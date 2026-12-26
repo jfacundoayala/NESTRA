@@ -1,10 +1,10 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { fromInside } from '../address'
 import type { Go } from '../App'
 import { CutView } from '../components/CutView'
 import { Line, MaterialField, NoLaser, NumberField, Page, sizeText, useMaterialName, useSheetText } from '../components/Basics'
 import { Guide } from '../components/Guide'
-import { OwnSheet } from '../components/OwnSheet'
+import { OwnSheet, useSplit } from '../components/OwnSheet'
 import { Passes, useCuttingCost } from '../components/Passes'
 import { SEARCH } from '../components/StackArt'
 import { Tabs } from '../components/Tabs'
@@ -16,10 +16,11 @@ import { FIT_START } from '../data/fit'
 import { searchWord } from '../data/guide'
 import { cutByShop, TOOLS } from '../data/ideas'
 import { sampleOf } from '../data/offers'
-import { allPieces, carry, labelsOf, LETTERS, readPlan, SPARE, writePlan } from '../data/plan'
+import { allPieces, carry, keepDraft, keptDraft, labelsOf, LETTERS, readPlan, SPARE, writePlan, type Plan } from '../data/plan'
 import { formatFor, formatOf, FORMATS, LONGEST, OTHER, sheetWrong, SIDE } from '../data/sheets'
 import { keptOwn } from '../ownStore'
 import { PIECES } from '../purchase/demo'
+import { withFee } from '../purchase/money'
 import { network } from '../stellar/network'
 import { useStore } from '../store'
 
@@ -37,14 +38,17 @@ export function Cut({ from, go }: { from?: string; go: Go }) {
   const [shared] = useState(() => (from ? readPlan(from) : undefined))
   /** Somebody else made it, so it is not theirs until they say so. The plans of the page itself need no notice. */
   const [sent] = useState(() => !!shared && !fromInside() && ![writePlan(DEMO), FIT_START].includes(writePlan(shared)))
-  const [material, setMaterial] = useState((shared ?? DEMO).material)
+  /** What they left here before going to another section. A link says which plan to open, so it goes first. */
+  const [left] = useState(() => (from ? undefined : keptDraft()))
+  const [first] = useState((): Plan => shared ?? left ?? DEMO)
+  const [material, setMaterial] = useState(first.material)
   const say = useSheetText(material)
-  const [pieces, setPieces] = useState((shared ?? DEMO).pieces)
-  const [turn, setTurn] = useState((shared ?? DEMO).turn)
-  const [sheet, setSheet] = useState<Size>(shared?.sheet ?? SHEET)
+  const [pieces, setPieces] = useState(first.pieces)
+  const [turn, setTurn] = useState(first.turn)
+  const [sheet, setSheet] = useState<Size>(first.sheet ?? SHEET)
   /** One more piece in case a cut goes wrong. Nobody has one until they ask for it. */
-  const [spare, setSpare] = useState<Size | undefined>(shared?.spare)
-  const cost = useCuttingCost()
+  const [spare, setSpare] = useState<Size | undefined>(first.spare)
+  const cost = useCuttingCost(left)
   /** Whoever has a sheet open in the contract comes back to it. */
   const [part, show] = useState<Part>(() => (network && keptOwn(network.nestra) ? 'share' : 'pieces'))
   /** The piece they are looking at. The spare one goes after the others. */
@@ -74,6 +78,15 @@ export function Cut({ from, go }: { from?: string; go: Go }) {
   }, [placed, base, spare, pieces, turn, sheet])
   const cutting = cost.of(cuts?.mine)
   const labels = labelsOf(placed ?? [], { pieces, spare })
+  const split = useSplit({ plan, placed, labels, cutting, start: left?.picked })
+  const draft = JSON.stringify({ plan, picked: split.picked, price: cost.price, fixed: cost.fixed })
+  /** Opening a plan is not working on it, so a link somebody only looks at does not replace what they had. */
+  const opened = useRef(draft)
+  useEffect(() => {
+    if (draft === opened.current) return
+    opened.current = ''
+    keepDraft(JSON.parse(draft))
+  }, [draft])
   const letter = (piece: number) => (spare && piece === pieces.length ? SPARE : LETTERS[piece]!)
   const chosen = Math.min(looked, all.length - 1)
   const units = all.reduce((sum, { count }) => sum + count, 0)
@@ -92,6 +105,11 @@ export function Cut({ from, go }: { from?: string; go: Go }) {
   }
   const total = all.reduce((sum, p) => sum + area(p), 0)
   const change = (index: number, part: Partial<Piece>) => setPieces(pieces.map((p, i) => (i === index ? { ...p, ...part } : p)))
+  /** The copy goes after the others, so every piece keeps its letter and its owner. It is the one looked at, and the keyboard goes to it. */
+  const [copies, setCopies] = useState(0)
+  const lastRow = useRef<HTMLButtonElement>(null)
+  useEffect(() => { if (copies) lastRow.current?.focus() }, [copies])
+  const duplicate = (index: number) => { setPieces([...pieces, { ...pieces[index]! }]); look(pieces.length); setCopies(copies + 1) }
   const save = () => {
     const on = listed?.id === 'demo' ? '' : ` · ${say('onSheet', { size: sizeText(sheet) })}`
     update({ list: [`Cut · ${name(material)} · ${pieces.map((p) => `${sizeText(p)} × ${p.count}`).join(', ')}${spare ? ` · ${t('spareName')} ${sizeText(spare)}` : ''}${on}`, ...list] })
@@ -113,7 +131,9 @@ export function Cut({ from, go }: { from?: string; go: Go }) {
   }
   const start = () => { setMaterial(DEMO.material); setPieces(DEMO.pieces); setTurn(DEMO.turn); setSheet(SHEET); setFormat('demo'); setSpare(undefined); look(0) }
   /** The letter of a row. It says which piece the drawing has marked, and a tap marks another. */
-  const mark = (piece: number) => <button className="letter" aria-label={t('lookAt', { piece: letter(piece) })} aria-pressed={piece === chosen} onClick={() => look(piece)}>{letter(piece)}</button>
+  const mark = (piece: number) => <button ref={piece === pieces.length - 1 ? lastRow : undefined} className="letter" aria-label={t('lookAt', { piece: letter(piece) })} aria-pressed={piece === chosen} onClick={() => look(piece)}>{letter(piece)}</button>
+  /** While they share the sheet, the sums say how many are in it and what theirs costs. */
+  const together = part === 'share' ? split.sums : undefined
   const pieceFields = (
     <>
       {sent && <p className="box from-link" data-testid="from-link">{t('planFromLink')}</p>}
@@ -147,6 +167,7 @@ export function Cut({ from, go }: { from?: string; go: Go }) {
           <NumberField label={t('width')} value={p.w} onChange={(w) => change(i, { w })} />
           <NumberField label={t('height')} value={p.h} onChange={(h) => change(i, { h })} />
           <NumberField label={t('count')} value={p.count} max={10} onChange={(count) => change(i, { count })} />
+          <button className="off" disabled={pieces.length === LETTERS.length} aria-label={t('duplicatePiece', { piece: LETTERS[i]! })} onClick={() => duplicate(i)}><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M5.75 5.75h8.5v8.5h-8.5zM10.25 5.5V1.75h-8.5v8.5H5.5" /></svg></button>
           {pieces.length > 1 && <button className="off" aria-label={t('removePiece', { piece: LETTERS[i]! })} onClick={() => { setPieces(pieces.filter((_, j) => j !== i)); look(0) }}>×</button>}
         </div>
       ))}
@@ -181,7 +202,7 @@ export function Cut({ from, go }: { from?: string; go: Go }) {
   )
   const sharing = (
     <>
-      <OwnSheet plan={plan} material={material} sheet={sheet} placed={placed} labels={labels} cutting={cutting} />
+      <OwnSheet split={split} plan={plan} material={material} sheet={sheet} placed={placed} labels={labels} cutting={cutting} />
       <button className="outline wide" disabled={!placed} onClick={share}>{t('sharePlan')}</button>
       <button className="outline wide" disabled={!placed} aria-describedby={plan === writePlan(DEMO) ? 'fit-demo' : undefined} onClick={findSheet}>{say('fitFind')}</button>
       {plan === writePlan(DEMO) && <small id="fit-demo">{t('fitDemoPieces')}</small>}
@@ -197,13 +218,19 @@ export function Cut({ from, go }: { from?: string; go: Go }) {
           </div>
           <div className="preview">
             <CutView placed={placed ?? []} sheet={real ? sheet : SHEET} material={material} label={letter} chosen={chosen} onChoose={look} />
-            <div aria-live="polite">
+            {/* The form that shares the sheet already says each change of the part. */}
+            <div aria-live={together ? 'off' : 'polite'}>
               {placed ? (
                 <>
                   <dl className="sums">
                     <div><dt>{t('sumUsed')}</dt><dd className="big">{percent(coverage(placed, sheet))}</dd></div>
-                    <div><dt>{t('sumPlaced')}</dt><dd>{placed.length} / {units}</dd></div>
-                    <div><dt>{t('sumCutting')}</dt><dd>{cutting > 0n ? amount(cutting) : t('sumNoCutting')}</dd></div>
+                    {!together && <div><dt>{t('sumPlaced')}</dt><dd>{placed.length} / {units}</dd></div>}
+                    {together ? (
+                      <>
+                        <div><dt>{t('sumPeople')}</dt><dd>{together.people}</dd></div>
+                        <div><dt>{t('sumPart')}</dt><dd>{amount(together.part)}</dd></div>
+                      </>
+                    ) : <div><dt>{t('sumCutting')}</dt><dd>{cutting > 0n ? amount(withFee(cutting)) : t('sumNoCutting')}</dd></div>}
                   </dl>
                   {spare && base && <p className="spare-use">{t('spareUse', { with: percent(coverage(placed, sheet)), without: percent(coverage(base, sheet)) })}</p>}
                 </>

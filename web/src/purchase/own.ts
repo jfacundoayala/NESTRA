@@ -169,6 +169,14 @@ export function momentOf({ told }: KeptSheet, closed: boolean): Moment {
 /** What is waiting and what already came back are the whole deposit: the purchase was undone and nothing is spent. */
 export const allBack = ({ deposit, told }: KeptSheet) => !!told && BigInt(told.waiting) + BigInt(told.back) === BigInt(deposit)
 
+/** The sheet filled or still can. Without this, what it costs once it fills is not to be said. */
+export function canFill(own: KeptSheet, closed: boolean) {
+  if (own.unsent || own.returned !== undefined || own.told?.status === 'Failed') return false
+  const moment = momentOf(own, closed)
+  if (moment === 'late' || (moment === 'full' && !own.told?.full)) return false
+  return moment !== 'change' || !allBack(own)
+}
+
 /** What the page says at each moment. */
 export function sayOf(own: KeptSheet, moment: Moment): TextKey {
   switch (moment) {

@@ -2,7 +2,7 @@
 export const TEXTS = {
   // Menu and notices
   home: ['Inicio', 'Home'],
-  myProject: ['Mi proyecto', 'My project'],
+  myProject: ['Mis proyectos', 'My Projects'],
   // The four sections. The title of each button says what it is for.
   cutName: ['Cortes', 'Cut'],
   bulkName: ['En grupo', 'Bulk'],
@@ -41,7 +41,7 @@ export const TEXTS = {
   testMoney: ['en USDC de prueba', 'in test USDC'],
   example: ['Ejemplo', 'Example'],
   save: ['Guardar', 'Save'],
-  saved: ['Guardado en Mi proyecto', 'Saved to My project'],
+  saved: ['Guardado en Mis proyectos', 'Saved to My Projects'],
 
   // Home
   title: ['Comprá lo justo.', 'Buy what you need.'],
@@ -55,8 +55,8 @@ export const TEXTS = {
   stackMdf: ['MDF', 'MDF'],
   seeOpportunities: ['Ver oportunidades', 'See opportunities'],
   lead: [
-    'Lo que te sobra puede ser justo lo que alguien más busca. Compartí la placa y pagá solo por tu pieza.',
-    'What you have left over may be just what someone else is looking for. Share the sheet and pay only for your piece.',
+    'Compartí una placa y pagá solo tu pieza. Lo que te sobra puede ser justo lo que alguien más busca.',
+    'Share a sheet and pay only for your piece. What you have left over could be just what someone else needs.',
   ],
   leadSaves: ['En la demo pagás {percent} % menos que por la tabla entera.', 'In the demo you pay {percent}% less than for the whole board.'],
   seekTitle: ['¿Qué materiales buscás?', 'What materials do you need?'],
@@ -265,10 +265,13 @@ export const TEXTS = {
   northWorkshop: ['Taller Norte · Corte incluido', 'Taller Norte workshop · Cutting included'],
 
   // The last spot
-  /** What the person pays comes first. The step per sheet is the reason and goes with the rule. */
-  lastSpotLead: ['Tu pieza ya cortada cuesta {cost}. Pedida suelta cuesta {alone} y la placa entera {whole}.', 'Your piece, already cut, costs {cost}. Ordered on its own it costs {alone} and the whole sheet costs {whole}.'],
+  /** What the person saves comes first, against the whole sheet and then against the loose piece. The step per sheet is the reason and goes with the rule. */
+  lastSpotLead: [
+    'Tu pieza ya cortada cuesta {cost}, {percent}\u00a0% menos que la placa entera de {whole} y {loose}\u00a0% menos que suelta a {alone}.',
+    'Your cut piece costs {cost}, {percent}% less than the whole sheet at {whole} and {loose}% less than on its own at {alone}.',
+  ],
   lastSpotStep: ['Con este lugar el precio por placa baja de {now} a {next} para todos.', 'With this spot the price per sheet drops from {now} to {next} for everyone.'],
-  lastSpotNoLeftover: ['Te llevás solo tu pieza, sin sobrante en tu casa. Pagás {percent} % menos que por la placa entera.', 'You take home only your piece, with no leftover at your home. You pay {percent}% less than for the whole sheet.'],
+  lastSpotNoLeftover: ['Te llevás solo tu pieza, sin sobrante en tu casa.', 'You take home only your piece, with no leftover at your home.'],
   /** The cause of the drop: the tiers in purchase/demo.ts and the rule that a shared sheet counts only when it is full. */
   lastSpotRule: [
     'El comercio cobra menos por placa cuando el grupo llega a 5 placas. Esta placa compartida es la número 5 y cuenta recién cuando los tres lugares están pagos.',
@@ -785,6 +788,8 @@ export const TEXTS = {
   planNote: ['Cotas en mm · Margen y separación de {gap} mm', 'Sizes in mm · {gap} mm margin and spacing'],
   sumUsed: ['Aprovechamiento', 'Sheet used'],
   sumPlaced: ['Ubicadas', 'Placed'],
+  sumPeople: ['Personas', 'People'],
+  sumPart: ['Tu parte si se completa', 'Your part if it fills up'],
   sumCutting: ['Corte estimado', 'Estimated cutting'],
   sumNoCutting: ['Sin calcular', 'Not worked out'],
   cutApprove: ['Plano orientativo. Validalo con el taller.', 'Approximate plan. Check it with the workshop.'],
@@ -811,6 +816,7 @@ export const TEXTS = {
   count: ['Cant.', 'Qty'],
   addPiece: ['+ Pieza', '+ Piece'],
   pieceName: ['Pieza {piece}', 'Piece {piece}'],
+  duplicatePiece: ['Duplicar la pieza {piece}', 'Duplicate piece {piece}'],
   removePiece: ['Quitar la pieza {piece}', 'Remove piece {piece}'],
   costShare: ['Parte del costo de la placa', 'Share of the sheet cost'],
   fitsTurned: ['Entra si permitís girar las piezas.', 'The pieces fit if you allow rotation.'],
@@ -1034,11 +1040,11 @@ export const TEXTS = {
   noLaserLeather: ['La mayoría del cuero se curte con cromo y a simple vista no se nota. Con láser puede soltar cromo tóxico. Se corta con trincheta y regla de metal. Avisale también a quien te lo corte.', 'Most leather is tanned with chromium and you cannot tell by looking. A laser can release toxic chromium. It is cut with a craft knife and a metal ruler. Tell whoever cuts it for you too.'],
   noLaserShort: ['Se corta con trincheta y nunca con láser.', 'It is cut with a craft knife and never with a laser.'],
 
-  // My project and posting
+  // My Projects and posting
   projectLead: ['Tus compras y lo que guardaste. Todo queda solo en este navegador.', 'Your orders and what you saved. It all stays in this browser only.'],
   emptyList: ['Todavía no guardaste nada.', 'Nothing saved yet.'],
   remove: ['Quitar', 'Remove'],
-  // My project as a profile: what happened in this browser
+  // My Projects as a profile: what happened in this browser
   profilePurchases: ['Compras', 'Orders'],
   profileSaved: ['Cortes y listas guardadas', 'Saved cuts and lists'],
   profileFavourites: ['Favoritos', 'Favorites'],
@@ -1130,15 +1136,17 @@ export const TEXTS = {
   tripTotal: ['Total con tu viaje', 'Total with your trip'],
   tripApart: ['El viaje lo calculás y lo pagás vos. NESTRA no lo cobra ni lo organiza.', 'You estimate and pay for the trip yourself. NESTRA does not charge for it or arrange it.'],
   tripBad: ['Escribí un importe de 0 a {max}.', 'Enter an amount from 0 to {max}.'],
-  // Cut: a spare piece, what the cutting costs by pass and the way to an open sheet (field notes of 24 December, proposals 2, 3 and 4)
+  // Cut: a spare piece, what the cutting costs and the way to an open sheet (field notes of 24 December, proposals 2, 3 and 4)
   spareAdd: ['Sumar una pieza de repuesto por si algo sale mal', 'Add a spare piece in case something goes wrong'],
   spareName: ['Repuesto', 'Spare'],
   spareStart: ['Empieza con la medida de la pieza A. Cambiala si querés.', 'It starts with the size of piece A. Change it if you like.'],
   spareUse: ['Con el repuesto usás {with} de la placa. Sin él {without}.', 'With the spare you use {with} of the sheet. Without it {without}.'],
   spareNoFit: ['Con el repuesto no entra. Achicalo o sacalo.', 'It does not fit with the spare. Make it smaller or remove it.'],
-  passesTitle: ['Costo del corte por pasada', 'Cutting cost per pass'],
-  passWhat: ['Una pasada es un corte recto de lado a lado.', 'A pass is one straight cut from side to side.'],
-  passPrice: ['Precio por pasada (en USDC de prueba)', 'Price per pass (in test USDC)'],
+  passesTitle: ['Corte del taller', 'Workshop cutting'],
+  passesExample: ['{price} (ejemplo)', '{price} (example)'],
+  passesChange: ['Cambiar el precio del taller', 'Change the workshop price'],
+  passWhat: ['Cada corte es recto y va de lado a lado.', 'Each cut is straight and goes from side to side.'],
+  passPrice: ['Precio por corte (en USDC de prueba)', 'Price per cut (in test USDC)'],
   passExample: ['Empieza en {price} como ejemplo. Cambialo por el que te pase tu comercio.', 'It starts at {price} as an example. Replace it with the one your shop gives you.'],
   passFixed: ['Preparación o costo fijo del taller (opcional, en USDC de prueba)', 'Workshop setup or fixed cost (optional, in test USDC)'],
   passFixedNote: ['Se suma una sola vez a cada plano.', 'It is added once to each plan.'],
@@ -1146,11 +1154,11 @@ export const TEXTS = {
   planNow: ['Tu plano', 'Your plan'],
   planNoSpare: ['Sin el repuesto', 'Without the spare'],
   planOther: ['Con las piezas en otro orden', 'With the pieces in another order'],
-  passesLine: ['{n} pasadas · {used} de la placa', '{n} passes · {used} of the sheet'],
-  passesOne: ['1 pasada · {used} de la placa', '1 pass · {used} of the sheet'],
+  passesLine: ['{n} cortes rectos · {used} de la placa', '{n} straight cuts · {used} of the sheet'],
+  passesOne: ['1 corte recto · {used} de la placa', '1 straight cut · {used} of the sheet'],
   useOrder: ['Usar este orden', 'Use this order'],
-  passesNone: ['Este plano no sale con cortes rectos de lado a lado. No podemos contar las pasadas.', 'This plan cannot be made with straight side-to-side cuts. We cannot count the passes.'],
-  passesSame: ['Probamos otros órdenes y ninguno baja las pasadas.', 'We tried other orders and none needs fewer passes.'],
+  passesNone: ['Este plano no sale con cortes rectos de lado a lado. No podemos calcular el costo del corte.', 'This plan cannot be made with straight side-to-side cuts. We cannot work out the cutting cost.'],
+  passesSame: ['Probamos otros órdenes y ninguno necesita menos cortes.', 'We tried other orders and none needs fewer cuts.'],
   passesNote: ['Es una cuenta orientativa con 4 % de servicio incluido. Preguntale a tu taller cómo cobra.', 'This is a rough estimate with the 4% service fee included. Ask your workshop how it charges.'],
   fitFind: ['Buscar una placa abierta donde entren', 'Find an open sheet where they fit'],
   fitDemoPieces: ['Estas son las tres piezas del ejemplo. Cargá la tuya antes de buscar.', 'These are the three pieces of the example. Enter your own before you search.'],
@@ -1215,8 +1223,8 @@ export const TEXTS = {
   sheetFixSoft: ['Corregí la medida del {one} para ver el plano.', 'Fix the size of the {one} to see the plan.'],
   onSheetSoft: ['en {one} de {size}', 'on a {size} {one}'],
   costShareSoft: ['Parte del costo del {one}', 'Share of the cost of the {one}'],
-  passesLineSoft: ['{n} pasadas · {used} del {one}', '{n} passes · {used} of the {one}'],
-  passesOneSoft: ['1 pasada · {used} del {one}', '1 pass · {used} of the {one}'],
+  passesLineSoft: ['{n} cortes rectos · {used} del {one}', '{n} straight cuts · {used} of the {one}'],
+  passesOneSoft: ['1 corte recto · {used} del {one}', '1 straight cut · {used} of the {one}'],
   fitFindSoft: ['Buscar una compra abierta donde entren', 'Find an open order where they fit'],
   ownTitleSoft: ['Compartí este {one} con otra persona', 'Share this {one} with someone else'],
   ownPricesSoft: [

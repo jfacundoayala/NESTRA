@@ -1,5 +1,5 @@
 import { expect, test, vi } from 'vitest'
-import { allPieces, CARRIED, carried, carry, dropCarried, readPlan, writePlan } from './plan'
+import { allPieces, CARRIED, carried, carry, DRAFT, dropCarried, dropDraft, keepDraft, keptDraft, readPlan, writePlan } from './plan'
 
 test('W10: a plan travels whole inside its link', () => {
   const plan = { material: 'acrylic', pieces: [{ w: 690, h: 760, count: 1 }, { w: 150, h: 100, count: 4 }], turn: true }
@@ -75,5 +75,29 @@ test('N3: a plan is carried from Cut whole, and without a place to keep it nothi
   carry(plan)
   dropCarried()
   expect(carried()).toBeUndefined()
+  vi.unstubAllGlobals()
+})
+
+test('what somebody left in Cut comes back whole, and only what the page could have written is read', () => {
+  const draft = { plan: 'mdf/460x304,120x90x2/turn/spare100x50', picked: ['A1', 'B2'], price: '1', fixed: '' }
+  // Without a place to keep it nothing breaks.
+  expect(() => { keepDraft(draft); dropDraft() }).not.toThrow()
+  expect(keptDraft()).toBeUndefined()
+  const kept = new Map<string, string>()
+  vi.stubGlobal('sessionStorage', { getItem: (key: string) => kept.get(key) ?? null, setItem: (key: string, value: string) => kept.set(key, value), removeItem: (key: string) => kept.delete(key) })
+  expect(keptDraft()).toBeUndefined()
+  keepDraft(draft)
+  const whole = { material: 'mdf', pieces: [{ w: 460, h: 304, count: 1 }, { w: 120, h: 90, count: 2 }], turn: true, spare: { w: 100, h: 50 }, picked: ['A1', 'B2'], price: '1', fixed: '' }
+  expect(keptDraft()).toEqual(whole)
+  // A size half typed is not a plan, so the last one that was stays.
+  keepDraft({ ...draft, plan: 'mdf/0x304' })
+  expect(keptDraft()).toEqual(whole)
+  for (const wrong of ['{', 'null', '7', JSON.stringify({ ...draft, plan: 'gold/1x1' }), JSON.stringify({ ...draft, plan: 5 }), JSON.stringify({ ...draft, picked: 'A1' }), JSON.stringify({ ...draft, picked: [1] }), JSON.stringify({ ...draft, picked: Array(91).fill('A1') }), JSON.stringify({ ...draft, price: 1 }), JSON.stringify({ ...draft, fixed: '1234567890123' })]) {
+    kept.set(DRAFT, wrong)
+    expect(keptDraft(), wrong.slice(0, 80)).toBeUndefined()
+  }
+  keepDraft(draft)
+  dropDraft()
+  expect(keptDraft()).toBeUndefined()
   vi.unstubAllGlobals()
 })

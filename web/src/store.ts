@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { dropDraft } from './data/plan'
 import { savedSpots } from './data/shops'
 import { savedHistory, track, type Bought } from './purchase/history'
 import { forgetOwn, ownLoose, ownPending } from './ownStore'
@@ -97,6 +98,7 @@ export const forget = () => update({ history: [] })
 /** Everything goes but the account and a sheet of Cut that still keeps a deposit. */
 export const restart = () => {
   if (network) forgetOwn(network.nestra)
+  dropDraft()
   update((now) => ({ ...EMPTY, draft: undefined, ...noPurchase(now) }))
 }
 

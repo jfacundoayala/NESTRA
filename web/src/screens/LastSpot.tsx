@@ -15,7 +15,7 @@ import { SeeMaterial, Tell, Viewer } from '../components/Viewer'
 import { WhoHolds } from '../components/WhoHolds'
 import { TxLink } from '../components/TxLink'
 import { fitFor, letterOf } from '../data/fit'
-import { LESS_THAN_WHOLE, WHOLE } from '../data/gain'
+import { LESS_THAN_LOOSE, LESS_THAN_WHOLE, WHOLE } from '../data/gain'
 import { allOffers } from '../data/offers'
 import { carried } from '../data/plan'
 import { SHOPS } from '../data/shops'
@@ -55,7 +55,7 @@ export function LastSpot({ go }: { go: Go }) {
       <div aria-live="polite">
         <button className="back" aria-label={t('back')} onClick={() => go('home')}>←</button>
         <h1 ref={title} tabIndex={-1}>{t(joined ? 'sheetComplete' : 'lastSpot')}</h1>
-        <p className="lead">{joined ? <><Fitted /> {t('droppedForAll')}</> : t('lastSpotLead', { cost: amount(EMILY_DEAL.cost), alone: amount(EMILY_ALONE), whole: amount(WHOLE) })}</p>
+        <p className="lead">{joined ? <><Fitted /> {t('droppedForAll')}</> : t('lastSpotLead', { cost: amount(EMILY_DEAL.cost), percent: LESS_THAN_WHOLE.percent, whole: amount(WHOLE), loose: LESS_THAN_LOOSE.percent, alone: amount(EMILY_ALONE) })}</p>
       </div>
       <SheetPlan
         placed={[...PIECES, ...mine]} material="mdf"
@@ -107,7 +107,7 @@ export function LastSpot({ go }: { go: Go }) {
         {!joined && <p className="terms" data-testid="step">{t('lastSpotStep', { now: amount(withFee(BEFORE.price)), next: amount(withFee(AFTER.price)) })}</p>}
         <p className="terms" data-testid="rule">{t('lastSpotRule')}</p>
         {/* What she does not take home. */}
-        <p className="terms" data-testid="no-leftover">{t('lastSpotNoLeftover', { percent: LESS_THAN_WHOLE.percent })}</p>
+        <p className="terms" data-testid="no-leftover">{t('lastSpotNoLeftover')}</p>
         <small className="notice">{t('cutIncluded')}</small>
         {joined ? (
           <>

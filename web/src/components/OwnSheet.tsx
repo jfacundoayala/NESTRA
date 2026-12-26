@@ -3,7 +3,7 @@ import { useKeepFocus } from '../focus'
 import { useLanguage } from '../i18n'
 import type { Placed, Size } from '../layout/pack'
 import { withFee, type Money } from '../purchase/money'
-import { costFor, depositFor, groupsOf, lastsOf, MAX_PIECES, MIN_PIECES, MINE, MOST_DEPOSIT, OPEN_CHOICES, OPEN_MINUTES, OWN_TIERS, piecesWrong, spotsOf, tooMuch } from '../purchase/own'
+import { canFill, costFor, depositFor, groupsOf, lastsOf, MAX_PIECES, MIN_PIECES, MINE, MOST_DEPOSIT, OPEN_CHOICES, OPEN_MINUTES, OWN_TIERS, piecesWrong, spotsOf, tooMuch } from '../purchase/own'
 import { network } from '../stellar/network'
 import { useStore } from '../store'
 import { useOwn } from '../useOwn'
@@ -12,31 +12,46 @@ import { OwnTold } from './OwnTold'
 import { SharedPlan } from './SharedPlan'
 import { Trouble } from './Trouble'
 
+/** A piece by its letter and its copy. The only copy is the first one, so asking for another does not rename it. */
+const nameOf = (label: string) => (label.length > 1 ? label : `${label}1`)
+
+/** Which pieces of a plan are theirs and what that spot costs. The tab that shares the sheet and the sums under the drawing say the same. */
+export function useSplit({ plan, placed, labels, cutting, start }: { plan: string; placed: Placed[] | null; labels: string[]; cutting: Money; /** The ones marked before, by name. */ start?: string[] }) {
+  const mineNow = useOwn()
+  const { own } = mineNow
+  const [picked, setPicked] = useState(start ?? [nameOf('A')])
+  const pieces = (placed ?? []).map(({ w, h }, index) => ({ label: labels[index] ?? '', w, h }))
+  // By name, because a piece added in the middle moves the ones after it. The plan can have changed since they were marked.
+  const mine = pieces.flatMap(({ label }, index) => (picked.includes(nameOf(label)) ? [index] : []))
+  const split = mine.length > 0 && mine.length < pieces.length
+  const seats = !piecesWrong(pieces.length) && split ? spotsOf(groupsOf(pieces, mine), cutting) : undefined
+  const mark = (index: number) => setPicked((mine.includes(index) ? mine.filter((one) => one !== index) : [...mine, index]).map((one) => nameOf(pieces[one]!.label)))
+  // Once they open it, the sums are those of the sheet kept, while it is still this drawing and it can fill or did.
+  // Until the contract answers what it keeps, they are the ones it was sent.
+  const kept = own && own.plan === plan && !own.joined && own.mine && canFill(own, mineNow.closed)
+    ? own.stored?.map(({ weight, work }, index) => ({ who: String(index), weight: BigInt(weight), work: BigInt(work) })) ?? spotsOf(groupsOf(own.pieces, own.mine), cutting) : undefined
+  const said = own ? kept : seats
+  return { mineNow, pieces, picked, mine, seats, mark, sums: said && { people: said.length, part: costFor(said, MINE) } }
+}
+
 /**
  * The plan of Cut, opened as a shared sheet in the contract on the test network: the pieces
  * the person marks are their spot, and the rest are the spot of whoever comes with their link.
  * Without the network it does the same sums and says that it is a simulation.
  */
-export function OwnSheet({ plan, material, sheet, placed, labels, cutting }: { plan: string; material: string; sheet: Size; placed: Placed[] | null; labels: string[]; cutting: Money }) {
+export function OwnSheet({ split, plan, material, sheet, placed, labels, cutting }: { split: ReturnType<typeof useSplit>; plan: string; material: string; sheet: Size; placed: Placed[] | null; labels: string[]; cutting: Money }) {
   const { t, amount } = useLanguage()
   const say = useSheetText(material)
   const { visit } = useStore()
-  const mineNow = useOwn()
+  const { mineNow, pieces, mine, seats, mark } = split
   const { own, busy, problem, write, begin } = mineNow
-  const [picked, setPicked] = useState<number[]>([0])
   const [minutes, setMinutes] = useState(OPEN_MINUTES)
   const [left, setLeft] = useState(0)
   const title = useKeepFocus<HTMLElement>(left)
 
-  const pieces = (placed ?? []).map(({ w, h }, index) => ({ label: labels[index] ?? '', w, h }))
-  // The plan can have changed since they were marked.
-  const mine = picked.filter((index) => index < pieces.length)
-  const split = mine.length > 0 && mine.length < pieces.length
-  const seats = !piecesWrong(pieces.length) && split ? spotsOf(groupsOf(pieces, mine), cutting) : undefined
   const deposit = seats && depositFor(seats, MINE)
   const over = !!network && !!seats && tooMuch(seats)
   const lasts = (choice: number) => t(lastsOf(choice).text, { n: lastsOf(choice).n })
-  const mark = (index: number) => setPicked(mine.includes(index) ? mine.filter((one) => one !== index) : [...mine, index].sort((a, b) => a - b))
 
   function open() {
     if (!placed || !seats || deposit === undefined) return

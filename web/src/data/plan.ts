@@ -67,3 +67,29 @@ export function carried(): Plan | undefined {
 export function dropCarried() {
   try { sessionStorage.removeItem(CARRIED) } catch { /* nothing was kept */ }
 }
+
+/** What somebody was doing in Cut: their plan, which pieces are theirs and what their workshop charges. */
+export interface Draft { plan: string; picked: string[]; price: string; fixed: string }
+/** It lasts while the tab is open, so going to another section and back loses nothing. */
+export const DRAFT = 'nestra-cut'
+
+/** While a size is half typed there is no plan to read, and the last one that could be read stays. */
+export function keepDraft(draft: Draft) {
+  if (!readPlan(draft.plan)) return
+  try { sessionStorage.setItem(DRAFT, JSON.stringify(draft)) } catch { /* then Cut opens with the example */ }
+}
+
+/** Read like a link: only what the page itself could have written is taken. */
+export function keptDraft(): (Plan & Omit<Draft, 'plan'>) | undefined {
+  try {
+    const { plan, picked, price, fixed } = JSON.parse(sessionStorage.getItem(DRAFT) ?? 'null') as Record<string, unknown>
+    const read = typeof plan === 'string' ? readPlan(plan) : undefined
+    const short = (text: unknown): text is string => typeof text === 'string' && text.length <= 12
+    if (!read || !Array.isArray(picked) || picked.length > 90 || !picked.every(short) || !short(price) || !short(fixed)) return
+    return { ...read, picked, price, fixed }
+  } catch { return undefined }
+}
+
+export function dropDraft() {
+  try { sessionStorage.removeItem(DRAFT) } catch { /* nothing was kept */ }
+}
