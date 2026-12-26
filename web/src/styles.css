@@ -264,21 +264,9 @@ button:disabled { opacity: .6; cursor: progress; }
 progress { accent-color: var(--wood); }
 /* A label is never cut to make room for what it names. */
 .option .line > span:first-child { overflow-wrap: normal; min-width: min-content; }
-.savings, .gains { margin-top: 32px; }
+.gains { margin-top: 32px; }
 .gains .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .gains .box { display: grid; gap: 6px; align-content: start; }
-.savings .box { flex-wrap: wrap; }
-.savings .cta { flex: none; max-width: 100%; }
-.savings .small { display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px 6px; }
-.savings .small img { width: 54px; height: 36px; object-fit: cover; border-radius: var(--radius); }
-.savings .shown { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 20px; align-items: center; margin: 14px 0; }
-.savings .shown > img { width: 100%; height: auto; border-radius: var(--radius); }
-.savings .box > span { flex: 1 1 8rem; }
-.savings .box .plan { flex: none; width: 96px; margin: 0; }
-.savings .big { margin: 14px 0 0; color: var(--brand); }
-.bar { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin-bottom: 14px; font-size: 0.875rem; }
-.bar i { grid-column: 1 / -1; height: 16px; border-radius: var(--radius); background: var(--wood); }
-.bar.with i { background: var(--brand); transition: width .3s; }
 
 /* Options that are all in sight. */
 .choice { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; padding: 4px; border-radius: var(--radius); background: var(--chip); }
@@ -583,7 +571,6 @@ main { overflow-wrap: anywhere; }
 /* On a phone the last spot shows the drop of the price without scrolling, and there is no room for more. */
 @media (max-width: 850px) { .last-spot .see { display: none; } }
 /* The page of a material. On a phone what it costs comes before the rest of the material. With room it goes on the right, along all of it. */
-.order > .viewer { margin-bottom: 10px; }
 .see { margin-top: 10px; }
 .of-material > .material { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
 @media (min-width: 851px) {
@@ -618,29 +605,10 @@ main { overflow-wrap: anywhere; }
 .guide [aria-live] { display: grid; gap: 10px; }
 .guide .box { display: grid; gap: 8px; justify-items: start; }
 .guide .box .small { background: var(--panel); }
-/* Bulk: the two ways of buying together, each under its short heading. */
-.mode { margin: 30px 0 4px; }
-.mode + p { margin: 8px 0 12px; }
-.shared { margin: 12px 0; }
-.shared .open-row { padding: 12px; border: 1px solid var(--border); background: var(--box); text-align: left; }
-/* Purchases people shared on their own, side by side when there is room. */
-.by-hand { gap: 12px; margin-top: 30px; }
-.by-hand h2 { margin: 0; }
-.by-hand ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
-.by-hand li { display: grid; grid-template-rows: auto 1fr auto; gap: 6px; justify-items: start; font-size: 0.9375rem; line-height: 1.45; }
-@media (min-width: 851px) { .by-hand .link { min-height: 24px; line-height: 24px; } }
 /* A real sample of the material fills the picture. */
 .picture.sample-of img { width: 100%; height: 100%; object-fit: cover; }
 .count { display: grid; gap: 4px; }
 .count progress { height: 8px; }
-.order { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
-/* Every sheet of the order. Mine has a star and the missing ones are only an outline. */
-.units { display: grid; gap: 8px; margin: 8px 0; }
-.units > div { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
-.units i { display: grid; place-items: center; background-size: cover; box-shadow: inset 0 0 0 1px #39221c33; }
-.units .mine { box-shadow: inset 0 0 0 3px var(--brand); }
-.units .mine b { padding: 0 6px; border-radius: var(--radius); background: var(--brand); color: white; font: 0.875rem/1.5 var(--text); }
-.units .open { border: 2px dashed var(--border); box-shadow: none; }
 /* What getting there takes: each figure under its name before either is cut, and the options one under another on a phone. */
 .trip { display: grid; gap: 8px; }
 .trip .line { flex-wrap: wrap; gap: 2px 14px; }
@@ -711,8 +679,8 @@ main { overflow-wrap: anywhere; }
 }
 @media (min-width: 851px) { .problem .why { grid-template-columns: 1fr 1fr; } }
 .problem ul { margin: 0; padding-left: 1.1em; font-size: 0.875rem; line-height: 1.4; }
-.problem details small, .savings details small, .gains details small { display: block; margin-top: 6px; }
-.problem summary, .savings summary { min-height: 44px; align-content: center; }
+.problem details small, .gains details small { display: block; margin-top: 6px; }
+.problem summary { min-height: 44px; align-content: center; }
 /* What nobody uses is seen as an area. */
 .plan.unused { background: repeating-linear-gradient(45deg, #39221c2e 0 2px, transparent 2px 9px), url(/materials/mdf-top.webp) center / cover, var(--wood); }
 .plan .piece.spare { background: none; color: var(--soft-ink); }
@@ -735,19 +703,13 @@ main { overflow-wrap: anywhere; }
 .case li b { display: block; font: 600 1.15rem var(--title); letter-spacing: -.03em; }
 .case .lived .big { font: 600 1.15rem/1.35 var(--title); letter-spacing: -.02em; color: var(--brand); }
 @media (max-width: 850px) {
-  .savings, .gains { margin-top: 18px; }
+  .gains { margin-top: 18px; }
   .shops > .band { margin: 28px 0 10px; }
   .shops > .gallery { gap: 12px; }
   .shop { padding: 14px; }
   .case .lived { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .case figure img { aspect-ratio: 1.25; object-fit: cover; object-position: 50% 62%; }
   .shop > .sample { width: calc(100% + 28px); margin: -14px -14px 2px; }
-  /* On a phone the materials go two by two, and the picture above the sums, wide and low. */
-  .savings > .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); }
-  .savings > .actions .small { text-align: left; gap: 8px; padding-right: 6px; }
-  .savings > .actions img { width: 46px; }
-  .savings .shown { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .savings .shown > img { aspect-ratio: 2.2; object-fit: cover; }
   .gains .others { grid-template-columns: minmax(0, 1fr); }
   .story a, .history a { padding: 13px 0; }
 }

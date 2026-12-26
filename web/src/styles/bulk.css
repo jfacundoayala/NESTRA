@@ -1,1 +1,192 @@
-/* Bulk. */
+/* Bulk: a market of open orders, by whole units or by places on a sheet. */
+.bulk { max-width: none; margin: 0 auto 40px; }
+.bulk .section-top { margin: 34px 0 20px; }
+.bulk .section-top small { color: var(--soft-ink); font-size: 0.875rem; }
+/* The search is part of what each tab shows, and with room it goes at the end of the line of the tabs. */
+.bulk .tabs { justify-content: start; gap: 0 22px; margin: 0; }
+.bulk .tabs button { min-height: 44px; padding: 12px 0; font-size: 1rem; }
+.bulk .find { margin: 0; padding: 10px 11px; }
+.bulk .lead { flex-wrap: wrap; align-items: start; gap: 12px 24px; margin: 21px 0 22px; }
+.bulk .lead p { flex: 1 1 18rem; max-width: none; margin: 0; font-size: 0.9375rem; }
+.bulk .lead small { display: block; margin-top: 2px; font-size: 0.8125rem; }
+.bulk .lead select { flex: 0 1 auto; width: auto; max-width: 100%; margin: 0; padding: 11px; }
+@media (min-width: 951px) {
+  .bulk .bulk-ways { display: grid; grid-template: auto auto / minmax(0, 1fr); }
+  .bulk .bulk-ways > .tabs { grid-area: 1 / 1; align-items: end; }
+  .bulk .bulk-ways > .tabs button { position: relative; z-index: 1; }
+  .bulk .bulk-ways > [role='tabpanel']:not([hidden]) { grid-area: 1 / 1 / span 2; display: grid; grid-template-rows: subgrid; }
+  .bulk .find { position: relative; z-index: 2; justify-self: end; width: 231px; margin-bottom: 10px; }
+}
+@media (max-width: 950px) {
+  .bulk .find { margin-top: 12px; }
+  .bulk .lead { margin-top: 16px; }
+}
+
+.bulk-market { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.bulk-market > li { grid-column: span 2; display: grid; border-bottom: 1px solid var(--border); }
+.bulk-lot { display: grid; grid-template-rows: auto 1fr; align-content: start; width: 100%; padding: 0 0 16px; text-align: left; font-size: 0.9375rem; }
+.bulk-lot:hover { opacity: 1; }
+.bulk-lot:hover .name, .bulk-lot:hover .see-it { color: var(--brand); }
+.bulk-lot .look { position: relative; display: grid; place-items: center; aspect-ratio: 2.15; overflow: hidden; }
+.bulk-lot .look img { width: 63%; height: auto; aspect-ratio: 1.5; margin-top: 4%; object-fit: cover; border-radius: var(--radius); }
+@media (prefers-reduced-motion: no-preference) {
+  .bulk-lot .look img { transition: scale .35s; }
+  .bulk-lot:hover .look img { scale: 1.045; }
+}
+.bulk-lot .flag { position: absolute; z-index: 1; left: 6px; top: 6px; padding: 2px 6px 2px 0; background: var(--paper); color: var(--brand); font-size: 0.8125rem; }
+.bulk-lot .bulk-facts { display: grid; align-content: start; gap: 8px; margin-top: 12px; }
+.bulk-lot .line { flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.bulk-lot .name { font: 700 1.4375rem/1.15 var(--title); letter-spacing: -.035em; }
+.bulk-lot .cost { margin-left: auto; color: var(--brand); }
+.bulk-lot .under { margin-left: auto; font-size: 0.8125rem; }
+.bulk-lot small { font-size: 0.875rem; color: var(--soft-ink); }
+.bulk-lot .warn { color: #952e17; font-size: 0.8125rem; }
+.bulk-lot .thick, .bulk-lot .size { font-family: var(--sizes); font-size: 0.875rem; }
+.bulk-lot .filled { display: block; height: 3px; margin-top: 4px; background: #e9e6e3; }
+.bulk-lot .filled i { display: block; height: 100%; background: var(--brand); }
+.bulk-lot .ordered { color: var(--good); font-size: 0.875rem; }
+.bulk-lot .see-it { margin-top: 2px; color: var(--brand); font-size: 0.875rem; }
+/* Who is on the sheet, next to its drawing. */
+.bulk-lot .on-it { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding-top: 10px; border-top: 1px solid var(--border); }
+.bulk-lot .on-it .plan { flex: none; width: 96px; margin: 0; }
+.bulk-lot .on-it > span { flex: 1 1 9rem; min-width: 0; display: grid; gap: 4px; }
+.bulk-lot .real { justify-self: start; padding: 2px 8px; border: 1px solid var(--good); border-radius: var(--radius); color: var(--good); font-size: 0.8125rem; }
+
+@media (min-width: 951px) {
+  /* The first one large, two at its side and the rest in threes. */
+  .bulk-market > li:first-child { grid-column: span 3; grid-row: span 2; border-right: 1px solid var(--panel); }
+  .bulk-market > li:first-child .bulk-lot { padding: 0 20px 20px; }
+  .bulk-market > li:first-child .look { aspect-ratio: 2.05; }
+  .bulk-market > li:first-child .flag { top: 5px; padding: 4px 10px; border-left: 3px solid var(--brand); }
+  .bulk-market > li:first-child .name { font-size: 1.875rem; }
+  .bulk-market > li:is(:nth-child(2), :nth-child(3)) { grid-column: span 3; }
+  .bulk-market > li:is(:nth-child(2), :nth-child(3)) .bulk-lot { grid-template: 1fr / 39% minmax(0, 1fr); column-gap: 4%; }
+  .bulk-market > li:is(:nth-child(2), :nth-child(3)) .look { aspect-ratio: 1.36; }
+  .bulk-market > li:nth-child(n + 4) { margin-top: 12px; }
+}
+@media (min-width: 621px) and (max-width: 950px) {
+  .bulk-market > li { grid-column: span 3; }
+  .bulk-market > li:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 620px) {
+  .bulk-market { gap: 40px 0; }
+  .bulk-market > li { grid-column: 1 / -1; }
+  .bulk-market > li:first-child .look { aspect-ratio: 1.65; }
+}
+@media (max-width: 950px) {
+  .bulk-market > li:first-child .flag { padding: 5px 8px; border-radius: var(--radius); background: var(--brand); color: #fff; }
+  .bulk-market > li:first-child .name { font-size: 1.8125rem; }
+}
+.bulk .none { display: grid; justify-items: start; gap: 16px; padding: 32px 0; }
+.bulk .none p { margin: 0; }
+.bulk .bulk-ways .actions { margin-top: 24px; }
+
+/* What explains it, one line each until somebody opens it. */
+.bulk .ends { margin-top: 48px; border-top: 1px solid var(--border); }
+.bulk .ends > details { border-bottom: 1px solid var(--border); }
+.bulk .ends > details > summary, .bulk .more summary { display: flex; align-items: center; gap: 12px; min-height: 48px; font-weight: bold; }
+.bulk .ends > details > summary::before, .bulk .more summary::before { content: '+'; width: 1ch; color: var(--brand); font-size: 1.25rem; line-height: 1; }
+.bulk .ends > details[open] > summary::before, .bulk .more details[open] > summary::before { content: '−'; }
+.bulk .ends > details > summary::-webkit-details-marker, .bulk .more summary::-webkit-details-marker { display: none; }
+.bulk .ends p { max-width: 760px; margin: 0 0 16px; font-size: 0.9375rem; }
+.by-hand ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px 32px; margin: 0 0 16px; padding: 0; list-style: none; }
+.by-hand li { display: grid; grid-template-rows: auto 1fr auto; gap: 4px; justify-items: start; font-size: 0.875rem; line-height: 1.45; }
+@media (min-width: 851px) { .by-hand .link { min-height: 24px; line-height: 24px; } }
+
+/* The same piece, bought loose or with others, with the prices of real shops. */
+.savings { margin-top: 32px; }
+.savings .box { flex-wrap: wrap; }
+.savings .cta { flex: none; max-width: 100%; }
+.savings .small { display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px 6px; }
+.savings .small img { width: 54px; height: 36px; object-fit: cover; border-radius: var(--radius); }
+.savings .shown { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 20px; align-items: center; margin: 14px 0; }
+.savings .shown > img { width: 100%; height: auto; border-radius: var(--radius); }
+.savings .box > span { flex: 1 1 8rem; }
+.savings .box .plan { flex: none; width: 96px; margin: 0; }
+.savings .big { margin: 14px 0 0; color: var(--brand); }
+.savings details small { display: block; margin-top: 6px; }
+.savings summary { min-height: 44px; align-content: center; }
+.bar { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin-bottom: 14px; font-size: 0.875rem; }
+.bar i { grid-column: 1 / -1; height: 16px; border-radius: var(--radius); background: var(--wood); }
+.bar.with i { background: var(--brand); transition: width .3s; }
+.bulk .savings { margin: 0 0 24px; padding: 0; background: none; }
+.bulk .savings h2 { font-size: 1.375rem; }
+.bulk .savings .bar i { height: 6px; }
+.bulk .savings .box.line { padding: 16px 0 0; border-top: 1px solid var(--border); border-radius: 0; }
+@media (max-width: 850px) {
+  .savings { margin-top: 18px; }
+  /* On a phone the materials go two by two, and the picture above the sums, wide and low. */
+  .savings > .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); }
+  .savings > .actions .small { text-align: left; gap: 8px; padding-right: 6px; }
+  .savings > .actions img { width: 46px; }
+  .savings .shown { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .savings .shown > img { aspect-ratio: 2.2; object-fit: cover; }
+}
+
+/* One order: the material on the left and what is asked for on the right. The name goes over the picture. */
+.bulk .window { width: min(900px, calc(100vw - 32px)); }
+.bulk .window::backdrop { backdrop-filter: blur(5px); }
+/* The button that closes it stays at hand while the rest moves. */
+.bulk .window[open] { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
+.bulk .window > .window-top { display: contents; }
+.bulk .window > .window-top h2 { grid-area: 1 / 1; padding: 26px 64px 0 34px; background: linear-gradient(90deg, var(--panel) 48%, var(--paper) 48%); font: 700 2.0625rem/1.1 var(--title); letter-spacing: -.045em; }
+.bulk .window > .window-top button { grid-area: 1 / 1 / span 2; justify-self: end; align-self: start; position: sticky; top: 10px; z-index: 2; margin: 10px 10px 0 0; border-radius: 50%; background: #ffffffd9; }
+.bulk .window > .window-in { grid-area: 2 / 1; min-width: 0; padding: 0; }
+.bulk-duo { display: grid; grid-template-columns: 48% 52%; font-size: 0.9375rem; }
+.bulk-duo .showcase, .bulk-duo .order { min-width: 0; padding: 0 34px 30px; }
+.bulk-duo .showcase { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; background: var(--panel); }
+.bulk-duo .showcase .line { align-items: start; }
+.bulk-duo small { color: var(--soft-ink); font-size: 0.8125rem; }
+.bulk-duo .showcase .line small { padding-top: 4px; }
+.bulk-duo .heart { flex: none; min-width: 44px; min-height: 44px; margin: -8px -8px -8px 0; color: var(--brand); }
+.bulk-duo .showcase > img { width: 100%; height: auto; border-radius: var(--radius); mix-blend-mode: multiply; }
+.bulk-duo .goal { display: grid; gap: 12px; }
+.bulk-duo .goal b { color: var(--brand); }
+.bulk-duo .track { display: flex; gap: 4px; }
+.bulk-duo .track i { flex: 1; height: 7px; border-radius: 2px; background: var(--border); }
+.bulk-duo .track .theirs { background: #504947; }
+.bulk-duo .track .mine { background: var(--brand); }
+.bulk-duo .order { display: grid; align-content: start; gap: 12px; }
+.bulk-duo h3 { margin: 0 0 6px; font: 700 1.375rem/1.2 var(--title); letter-spacing: -.03em; }
+.bulk-duo h3:focus { outline: none; }
+.bulk-duo .order .line { flex-wrap: wrap; gap: 4px 12px; font-size: inherit; }
+.bulk-duo .order .line > span { flex: 1 1 8rem; }
+.bulk-duo .order .line small { display: block; }
+.bulk-duo .step { display: grid; grid-template-columns: 44px minmax(32px, auto) 44px; align-items: center; border: 1px solid var(--field); border-radius: var(--radius); text-align: center; }
+.bulk-duo .step button { min-height: 44px; font-size: 1.125rem; }
+.bulk-duo .order input { flex: 0 1 134px; width: 134px; margin: 0; padding: 10px; text-align: center; appearance: textfield; }
+.bulk-duo .order input::-webkit-inner-spin-button { appearance: none; margin: 0; }
+.bulk-duo dl { display: grid; gap: 9px; margin: 4px 0 0; padding-top: 14px; border-top: 1px solid var(--border); }
+.bulk-duo dl > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; }
+.bulk-duo dd { margin: 0 0 0 auto; text-align: right; font-variant-numeric: tabular-nums; }
+.bulk-duo .total dd { color: var(--brand); font: 700 1.375rem/1.2 var(--title); letter-spacing: -.03em; }
+.bulk-duo .less { color: var(--brand); font-weight: bold; }
+.bulk-duo .order p { margin: 0; font-size: 0.9375rem; line-height: 1.45; color: var(--ink); }
+.bulk-duo .order p.warn { color: #952e17; }
+.bulk-duo .order p small { display: block; }
+.bulk-duo .cta { min-height: 45px; padding: 13px 16px; }
+.bulk-duo .pretends { text-align: center; font-size: 0.75rem; }
+.bulk-duo .done h3 i { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--good); color: #fff; font: bold 0.9375rem var(--text); }
+.bulk .more { padding: 6px 34px; border-top: 1px solid var(--border); }
+.bulk .more summary { font-size: 0.9375rem; }
+.bulk .more p { max-width: none; margin: 0 0 10px; font-size: 0.9375rem; line-height: 1.45; }
+.bulk .more .no-laser { margin: 10px 0; padding: 10px 14px; }
+.bulk .more .two { margin-top: 16px; }
+.bulk .more .unit { color: var(--soft-ink); }
+@media (max-width: 760px) {
+  .bulk .window { width: calc(100vw - 24px); max-height: calc(100dvh - 24px); margin: auto; border-radius: 6px; }
+  .bulk .window > .window-top h2 { padding: 18px 60px 0 19px; background: var(--panel); font-size: 1.4375rem; }
+  .bulk .window > .window-top button { top: 6px; margin: 6px 6px 0 0; background: #f7f7f5e6; }
+  .bulk-duo { grid-template-columns: minmax(0, 1fr); font-size: 0.875rem; }
+  .bulk-duo .showcase, .bulk-duo .order { padding: 0 19px 17px; }
+  .bulk-duo .showcase { gap: 6px; }
+  .bulk-duo .showcase > img { width: 155px; margin: -6px auto 0; }
+  .bulk-duo .goal { gap: 7px; }
+  .bulk-duo .order { gap: 9px; padding-top: 17px; }
+  .bulk-duo h3 { margin: 0; font-size: 1.1875rem; }
+  .bulk-duo dl { gap: 6px; padding-top: 10px; }
+  .bulk-duo .total dd { font-size: 1.1875rem; }
+  .bulk-duo .order p { font-size: 0.875rem; }
+  .bulk .more { padding: 4px 19px; }
+  .bulk .more .two { grid-template-columns: minmax(0, 1fr); }
+}
