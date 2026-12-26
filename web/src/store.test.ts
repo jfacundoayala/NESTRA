@@ -175,3 +175,15 @@ test('what another tab writes does not erase the purchase that a full browser le
   hears({ key })
   expect(page.latest()).toMatchObject({ list: ['theirs'], visit: { id: 7 } })
 })
+
+test('H7 and H8: materials and the profile are kept, what is not one of ours is left out, and starting over forgets them', () => {
+  const plank = { id: 'k', material: 'mdf', w: 400, h: 250, mm: 3 }
+  update({ materials: [plank], person: { name: 'Ana', city: 'Resistencia' } })
+  expect(latest()).toMatchObject({ materials: [plank], person: { name: 'Ana', city: 'Resistencia' } })
+  const [key] = [...kept.keys()]
+  kept.set(key!, JSON.stringify({ materials: [plank, { ...plank, w: -1 }, { ...plank, mm: '3' }, null, 'x'], person: { name: 5 } }))
+  expect(latest().materials).toEqual([plank])
+  expect(latest().person).toBeUndefined()
+  restart()
+  expect(latest().materials).toBeUndefined()
+})

@@ -1,110 +1,81 @@
-import { useState } from 'react'
-import type { Go } from '../App'
-import { Line, Page, useMaterialName } from '../components/Basics'
-import { OfferCard } from '../components/OfferCard'
-import { MyAccount } from '../components/MyAccount'
-import { TxLink } from '../components/TxLink'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { onMove } from '../address'
+import type { Go, Screen } from '../App'
+import { Deals } from '../components/Deals'
+import { Favourites, Materials, Posts, useMaterialCount } from '../components/Kept'
+import { Makings } from '../components/Makings'
+import { Profile } from '../components/Profile'
+import { Tabs } from '../components/Tabs'
 import { allOffers } from '../data/offers'
-import { useKeepFocus } from '../focus'
 import { useLanguage } from '../i18n'
 import type { TextKey } from '../i18n/texts'
-import { OUTCOMES, type Outcome } from '../purchase/history'
-import { forget, useStore } from '../store'
+import { dealsOf, underWay } from '../purchase/standing'
+import { useStore } from '../store'
 
-const STATE: Record<Outcome, TextKey> = { open: 'stateOpen', done: 'stateDone', back: 'stateBack' }
-const FILTER: Record<Outcome, TextKey> = { open: 'filterOpen', done: 'filterDone', back: 'filterBack' }
+const PARTS = ['projects', 'materials', 'purchases', 'favourites', 'posts'] as const
+type Part = (typeof PARTS)[number]
+const NAME: Record<Part, TextKey> = { projects: 'mineProjects', materials: 'mineMaterials', purchases: 'minePurchases', favourites: 'mineFavourites', posts: 'minePosts' }
+const partIn = (which?: string) => PARTS.find((part) => part === which)
+const pathOf = (part: Part): Screen => (part === 'projects' ? 'project' : `project/${part}`)
+/** The profile opens over the part they were in. */
+let last: Part = 'projects'
 
-/** What happened in this browser, the newest first. Nothing here is an example. */
-function Purchases({ go }: { go: Go }) {
-  const { t, amount } = useLanguage()
-  const { step, history, visit } = useStore()
-  const name = useMaterialName()
-  const [only, setOnly] = useState<Outcome>()
-  const [asking, setAsking] = useState(false)
-  const [cleared, setCleared] = useState(false)
-  const ask = useKeepFocus<HTMLDivElement>(`${asking} ${history.length > 0}`)
-  const shown = history.filter((one) => !only || one.state === only)
-  return (
-    <div className="panel">
-      {step !== 'none' && <button className="outline" onClick={() => go('purchase')}>{t('myPurchase')} · MDF 3 mm</button>}
-      {history.length > 1 && (
-        <div role="group" aria-label={t('historyFilter')}>
-          <small aria-hidden="true">{t('historyFilter')}</small>
-          <div className="choice">{OUTCOMES.map((state) => <button key={state} aria-pressed={only === state} onClick={() => setOnly(only === state ? undefined : state)}>{t(FILTER[state])}</button>)}</div>
-        </div>
-      )}
-      {history.length > 0 && (
-        <ul className="history" data-testid="history">
-          {shown.map((one) => (
-            <li className={`box ${one.state}`} key={one.n}>
-              <div className="line"><b>{name(one.material)}</b><span className="state">{t(STATE[one.state])}</span></div>
-              <Line label={t('historyAmount')}>{amount(BigInt(one.amount))}</Line>
-              <small>{t(one.purchase === undefined ? 'historySimulated' : 'onStellar')}{one.purchase !== undefined && '.'}</small>
-              <TxLink hash={one.hash}>{t('historyTx')}</TxLink>
-              {/* The purchase of the demo that is still the one in this browser. Its steps can be read again. */}
-              {!one.sheet && one.state === 'done' && step === 'picked' && one.purchase === visit?.id && <button className="outline" onClick={() => go('happened')}>{t('happenedTitle')}</button>}
-              {one.sheet && <button className="small" aria-label={`${t('historyOpen')}: ${name(one.material)}`} onClick={() => go(`sheet/${one.sheet!}`)}>{t('historyOpen')}</button>}
-            </li>
-          ))}
-        </ul>
-      )}
-      {history.length > 0 && !shown.length && <span>{t('historyNone')}</span>}
-      {/* With a purchase under way, saying there are none would contradict the button above. */}
-      {!history.length && step === 'none' && <>
-        <span>{t('historyEmpty')}</span>
-        <div className="actions"><button className="cta" onClick={() => go('last-spot')}>{t('enterAsEmily')}</button></div>
-      </>}
-      {/* The question is asked in the page, and the keyboard is taken to it. */}
-      <div className="told" aria-live="polite" ref={ask} tabIndex={-1}>
-        {/* The focus lands here after clearing, so it must say what happened. */}
-        {cleared && !history.length && <span>{t('historyCleared')}</span>}
-        {history.length > 0 && (asking ? (
-          <div className="box back">
-            <p>{t('historyClearAsk')}{step !== 'none' && ` ${t('historyClearKeeps')}`}</p>
-            <div className="actions">
-              <button className="cta" onClick={() => { forget(); setAsking(false); setOnly(undefined); setCleared(true) }}>{t('historyClearYes')}</button>
-              <button className="outline" onClick={() => setAsking(false)}>{t('historyClearNo')}</button>
-            </div>
-          </div>
-        ) : <button className="small" onClick={() => setAsking(true)}>{t('historyClear')}</button>)}
-      </div>
-    </div>
-  )
-}
-
-export function Project({ go }: { go: Go }) {
+/** My Projects: what the person makes, has, bought, likes and offers, all of it from this browser. `which` is the part to open, or the profile. */
+export function Project({ which, go }: { which?: string; go: Go }) {
   const { t } = useLanguage()
-  const { list, favourites, posts, update } = useStore()
-  const offers = allOffers(posts)
-  const liked = offers.filter((o) => favourites.includes(o.id))
-  const mine = offers.filter((o) => posts.some((post) => post.id === o.id))
+  const store = useStore()
+  const { makings, favourites, posts, step } = store
+  const [part, setPart] = useState(partIn(which) ?? (which === 'profile' ? last : 'projects'))
+  const [adding, setAdding] = useState<Part>()
+  const tabs = useRef<HTMLDivElement>(null)
+  last = part
+  // The address follows the part without a new page, so the keyboard stays on its tab and a reload opens the same one.
+  const show = (to: Part) => { setPart(to); history.replaceState(history.state, '', `#/${pathOf(to)}`) }
+  useEffect(() => onMove(() => {
+    const [, screen, to] = location.hash.split('/')
+    if (screen === 'project' && to !== 'profile') setPart(partIn(to) ?? 'projects')
+  }), [])
+  // On a phone the tabs are wider than the screen.
+  useEffect(() => {
+    const [row, tab] = ['[role=tablist]', '[aria-selected=true]'].map((one) => tabs.current?.querySelector<HTMLElement>(one))
+    if (row && tab) row.scrollLeft = tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2
+  }, [part])
+  const add = (what: Part) => ({ adding: adding === what, onAdd: (open: boolean) => setAdding(open ? what : undefined) })
+  const count: Record<Part, number> = {
+    projects: makings.length, materials: useMaterialCount(), purchases: dealsOf(store).length,
+    favourites: allOffers(posts).filter(({ id }) => favourites.includes(id)).length, posts: posts.length,
+  }
+  /** The one button of each part. An empty part has it next to what it explains. */
+  const main: Record<Part, [string, () => void] | undefined> = {
+    projects: [`+ ${t('mineNew')}`, () => setAdding('projects')],
+    materials: [`+ ${t('mineAdd')}`, () => setAdding('materials')],
+    purchases: underWay(step) !== undefined ? [t('mineSeePending'), () => go('purchase')] : step === 'none' ? [t('enterAsEmily'), () => go('last-spot')] : undefined,
+    favourites: [t('exploreName'), () => go('explore')],
+    posts: [`+ ${t('minePost')}`, () => go('post')],
+  }
+  const button = count[part] > 0 && main[part]
+  const content: Record<Part, ReactNode> = {
+    projects: <Makings {...add('projects')} go={go} />,
+    materials: <Materials {...add('materials')} go={go} />,
+    purchases: <Deals go={go} />,
+    favourites: <Favourites go={go} />,
+    posts: <Posts go={go} />,
+  }
   return (
-    <Page title={t('myProject')} back={() => go('home')}>
-      <p>{t('projectLead')}</p>
-      <div className="profile">
-        <MyAccount />
-        <h2>{t('profilePurchases')}</h2>
-        <Purchases go={go} />
-        <h2>{t('profileSaved')}</h2>
-        <div className="panel">
-          {list.map((entry, i) => (
-            <div className="box line" key={i}>
-              <span>{entry}</span>
-              <button aria-label={`${t('remove')}: ${entry}`} onClick={() => update({ list: list.filter((_, j) => j !== i) })}>×</button>
-            </div>
-          ))}
-          {!list.length && <span>{t('emptyList')}</span>}
-          <div className="actions">
-            <button className="cta" onClick={() => go('explore')}>{t('addMaterial')}</button>
-            <button className="outline" onClick={() => go('agent')}>{t('agentTitle')}</button>
-          </div>
+    <article className="mine-page">
+      <div className={`section-top at-${part}`}>
+        <h1>{t('myProject')}</h1>
+        <div className="does">
+          {button && <button className="cta" onClick={button[1]}>{button[0]}</button>}
+          <button className="to-profile" aria-label={t('profile')} title={t('profile')} onClick={() => go('project/profile')}><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3.2" /><path d="M3.8 17a6.2 6.2 0 0 1 12.4 0" /></svg></button>
         </div>
-        <h2>{t('profileFavourites')}</h2>
-        {liked.length ? <div className="gallery">{liked.map((o) => <OfferCard key={o.id} offer={o} go={go} />)}</div> : <p>{t('noFavourites')}</p>}
-        <h2>{t('profilePosts')}</h2>
-        {mine.length ? <div className="gallery">{mine.map((o) => <OfferCard key={o.id} offer={o} go={go} />)}</div> : <p>{t('noPosts')}</p>}
-        <div className="actions"><button className="outline" onClick={() => go('post')}>{t('offerOffcut')}</button></div>
       </div>
-    </Page>
+      <div ref={tabs}>
+        <Tabs label={t('mineParts')} now={part} onChange={show} tabs={PARTS.map((id) => [id, <>{t(NAME[id])} <span className="n">{count[id]}</span></>, content[id]] as const)} />
+      </div>
+      {/* The posts say it next to their title. */}
+      {part !== 'posts' && <small className="notice">{t('mineHere')}</small>}
+      {which === 'profile' && <Profile onClose={() => go(pathOf(part))} />}
+    </article>
   )
 }

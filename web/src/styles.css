@@ -139,7 +139,6 @@ label.which { display: block; }
 .cta + .notice, .notice + .outline, .notice + .small { margin-top: 10px; }
 .known { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 14px; }
 .known small { flex: 1 1 200px; margin: 0; }
-.account > :is(.outline, .notice, .known) { margin-top: 0; justify-self: start; }
 .touch { font-size: 0.875rem; margin-top: 14px; }
 .piece-row { margin: 14px 0; flex-wrap: wrap; }
 .piece-row label { flex: 1 1 4rem; }
@@ -643,17 +642,6 @@ main { overflow-wrap: anywhere; }
   .of-material > .panel .line { flex-wrap: wrap; row-gap: 2px; }
   .of-material > .panel .line > b:last-child { margin-left: auto; text-align: right; }
 }
-/* My Projects: sections with a short heading, and the history of purchases. */
-.profile h2 { margin: 30px 0 0; }
-.profile > p { margin: 12px 0; }
-.profile > .actions { margin: 14px 0; }
-.history { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.history .box { display: grid; gap: 8px; justify-items: start; border-left: 5px solid var(--border); }
-.history .line { width: 100%; flex-wrap: wrap; }
-.history .box.done { border-left-color: var(--good); }
-.history .box.back, .told .box.back { border-left: 5px solid var(--brand); }
-.history a { padding: 6px 0; }
-.history .state { padding: 4px 8px; background: var(--chip); }
 .told .box { display: grid; gap: 12px; }
 /* The shop's side: sections with a short heading, and rows that go under each other before they are cut. */
 .seller h2 { margin: 30px 0 4px; }
@@ -802,7 +790,7 @@ main { overflow-wrap: anywhere; }
   .savings .shown { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .savings .shown > img { aspect-ratio: 2.2; object-fit: cover; }
   .gains .others { grid-template-columns: minmax(0, 1fr); }
-  .story a, .history a { padding: 13px 0; }
+  .story a { padding: 13px 0; }
 }
 /* The three blocks that explain the home are read on a phone, so their words are a little smaller and closer. */
 .problem, .case, .gains { gap: 12px; }

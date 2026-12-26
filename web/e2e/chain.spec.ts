@@ -236,27 +236,26 @@ test('A16: with a fingerprint she makes her account, pays in and picks up', asyn
   expect((await savedVisit(page)).account.address).toBe(visit.account.address)
 })
 
-test('from the home page she finds where to enter with a fingerprint, and My Projects makes her account', async ({ page }) => {
+test('from the home page she finds where to enter with a fingerprint, and her profile makes her account', async ({ page }) => {
   const { kept } = await phone(page)
   await page.goto('/')
-  const touch = page.getByRole('link', { name: 'También podés entrar con tu huella o tu cara. Sin billetera ni contraseña.' })
-  await touch.click()
-  await expect(page.getByRole('button', { name: 'Creá tu cuenta de Stellar con tu huella o tu cara' })).toBeVisible()
-
-  await page.goto('/#/project')
+  await page.getByRole('button', { name: 'Mis proyectos' }).click()
+  await page.locator('main').getByRole('button', { name: 'Perfil' }).click()
   const mine = page.getByTestId('my-account')
   await expect(mine.getByRole('button', { name: 'Ya tengo una cuenta' })).toBeVisible()
   await mine.getByRole('button', { name: 'Creá tu cuenta de Stellar con tu huella o tu cara' }).click()
   await expect(mine.getByText('Tu cuenta está abierta en este navegador.')).toBeVisible()
   const { account } = await savedVisit(page)
   expect(account.address).toMatch(/^C/)
+  // Her address is there for who asks for it, with its page on the explorer.
+  await expect(mine.getByTestId('account')).toBeHidden()
+  await mine.getByText('Dirección en Stellar').click()
+  await expect(mine.getByTestId('account')).toBeVisible()
   await expect(mine.getByTestId('account')).toHaveAttribute('href', new RegExp(`/contract/${account.address}$`))
   await expect(mine.getByRole('button')).toHaveCount(0)
   expect(await kept()).toHaveLength(1)
 
-  // The home page has nothing else to offer, and the demo goes on with that same account.
-  await page.goto('/#/')
-  await expect(touch).toHaveCount(0)
+  // The demo goes on with that same account.
   await page.goto('/#/last-spot')
   await expect(page.getByRole('button', { name: 'Depositar 20,00' })).toBeEnabled()
   expect((await savedVisit(page)).account.address).toBe(account.address)
@@ -276,9 +275,11 @@ test('W7: on another phone the same fingerprint opens the account and finds the 
   const other = await (await browser.newContext()).newPage()
   const second = await phone(other)
   await second.receive(await first.kept())
-  await other.goto('/#/project')
+  await other.goto('/#/project/profile')
   await other.getByRole('button', { name: 'Ya tengo una cuenta' }).click()
-  await other.getByRole('button', { name: 'Mi compra · MDF 3 mm' }).click()
+  await expect(other.getByText('Tu cuenta está abierta en este navegador.')).toBeVisible()
+  await other.getByRole('button', { name: 'Cerrar', exact: true }).click()
+  await other.getByRole('button', { name: 'Ver compra' }).click()
   await expect(other.getByRole('button', { name: 'Cerrar la compra' })).toBeEnabled()
   const opened = await savedVisit(other)
   expect([opened.account.address, opened.id]).toEqual([account.address, id])

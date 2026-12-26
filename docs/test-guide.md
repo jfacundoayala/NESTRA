@@ -42,7 +42,7 @@ At any step, open **Where is my money?**. The contract holds it until Emily conf
 
 **Want to report a problem?** Before tapping **I picked it up**, tap **Report a problem**. Your money stays on hold and the shop is not paid. The demo has no arbiter screen, so tap **Problem solved and I picked it up** to finish.
 
-**Do you have a second device with the same Google or Apple account?** If you signed in with your fingerprint, open **My Projects** there and tap **I already have an account**. Your purchase appears.
+**Do you have a second device with the same Google or Apple account?** If you signed in with your fingerprint, open **My Projects** there, then **Profile**, and tap **I already have an account**. Your purchase appears.
 
 [Read a finished order](https://nestramarket.vercel.app/?lang=en#/happened/reference). Its story is read from the contract's events on Stellar, with a link for each step.
 
@@ -94,7 +94,7 @@ The pictures are 3D examples we made. They show the idea, not a photo of the res
 
 ## 6. An extra: let an agent buy for you
 
-Open **My Projects**, then **Buy with your AI agent**, and sign in with your fingerprint or face. The account gets test money automatically.
+Open **My Projects**, then **Materials** and **Buy with your AI agent**, and sign in with your fingerprint or face. The account gets test money automatically.
 
 | Do this | You should see |
 |---|---|
