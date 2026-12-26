@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { expect, test, type BrowserContext, type Page } from '@playwright/test'
 import { phone } from './phone'
+import { readableAmounts } from './seen'
 import { Account, Address, Contract, Keypair, nativeToScVal, rpc, scValToNative, TransactionBuilder, xdr } from '@stellar/stellar-sdk'
 
 /** The same demo with real transactions: VITE_NETWORK=local npm run e2e -- chain agent */
@@ -52,6 +53,7 @@ test('A1 on Stellar: what the screen says is what the contract says', async ({ p
   await page.getByRole('button', { name: 'Probar sin crear una cuenta' }).click()
   await page.getByRole('button', { name: 'Depositar 20,00' }).click()
   await expect(page.getByTestId('units')).toHaveText('5')
+  await readableAmounts(page)
   await page.getByRole('button', { name: 'Ver mi compra' }).click()
   const visit = await savedVisit(page)
   const id = nativeToScVal(visit.id, { type: 'u32' })
@@ -79,6 +81,25 @@ test('A1 on Stellar: what the screen says is what the contract says', async ({ p
   // The automatic people give back what they have left, for the next visits.
   const { cast } = await ask(demo, 'get_stage')
   for (const person of cast) await expect.poll(() => ask(usdc, 'balance', nativeToScVal(person, { type: 'address' }))).toBe(0n)
+})
+
+test('Last spot: in the simulation of a site that has a network, small phones show every new price above the button', async ({ page }) => {
+  // This visit has one more line on top, the way to the real thing. A build without a network does not have it.
+  for (const [width, height] of [[360, 640], [375, 667], [360, 740], [393, 873]]) {
+    await page.setViewportSize({ width: width!, height: height! })
+    for (const [language, deposit, real] of [['en', 'Deposit 20.00', 'Go to the version that uses Stellar'], ['es', 'Depositar 20,00', 'Ir a la versión que usa Stellar']]) {
+      await page.goto('about:blank')
+      await page.goto(`/?simulation&lang=${language}#/last-spot`)
+      await page.evaluate(() => localStorage.clear())
+      await page.reload()
+      await expect(page.getByTestId('pretend').getByRole('link', { name: real })).toBeVisible()
+      await page.getByRole('button', { name: deposit }).click()
+      await expect(page.getByTestId('units')).toHaveText('5')
+      await readableAmounts(page)
+      // The foot still says where the real one is.
+      await expect(page.locator('footer').getByRole('link', { name: real })).toBeVisible()
+    }
+  }
 })
 
 test('the foot of a story comes after the story, so it does not jump when Stellar answers', async ({ page }) => {
