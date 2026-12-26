@@ -42,7 +42,7 @@ At any step, open **Where is my money?**. The contract holds it until Emily conf
 
 **Want to report a problem?** Before tapping **I picked it up**, tap **Report a problem**. Your money stays on hold and the shop is not paid. The demo has no arbiter screen, so tap **Problem solved and I picked it up** to finish.
 
-**Do you have a second device with the same Google or Apple account?** If you signed in with your fingerprint, open **My project** there and tap **I already have an account**. Your purchase appears.
+**Do you have a second device with the same Google or Apple account?** If you signed in with your fingerprint, open **My Projects** there and tap **I already have an account**. Your purchase appears.
 
 [Read a finished order](https://nestramarket.vercel.app/?lang=en#/happened/reference). Its story is read from the contract's events on Stellar, with a link for each step.
 
@@ -94,7 +94,7 @@ The pictures are 3D examples we made. They show the idea, not a photo of the res
 
 ## 6. An extra: let an agent buy for you
 
-Open **My project**, then **Buy with your AI agent**, and sign in with your fingerprint or face. The account gets test money automatically.
+Open **My Projects**, then **Buy with your AI agent**, and sign in with your fingerprint or face. The account gets test money automatically.
 
 | Do this | You should see |
 |---|---|
@@ -119,7 +119,7 @@ These commands are for a machine with Node 24. Contract commands also need Rust 
 | `(cd web && npm ci && npm test)` | `Test Files  95 passed (95)` and `Tests  1185 passed (1185)` |
 | `(cd contracts/nestra && cargo test --locked)` from the repository root | `test result: ok. 81 passed; 0 failed; 1 ignored` |
 | `(cd web && npx playwright install chromium)` | Chromium downloads. Only the first time |
-| `(cd web && CI=1 VITE_NETWORK=none npm run e2e)` | `109 passed` and `44 skipped` for the simulated demo. The 44 need a deployment. CI runs 29 of them on a network of its own and we run the other 15 by hand on testnet |
+| `(cd web && CI=1 VITE_NETWORK=none npm run e2e)` | `110 passed` and `44 skipped` for the simulated demo. The 44 need a deployment. CI runs 29 of them on a network of its own and we run the other 15 by hand on testnet |
 
 The ten refusals of `judge.mjs` run on Stellar's simulator. Nothing is signed or sent. A `??` means that a server did not answer or that the spot was just taken. Run it again.
 

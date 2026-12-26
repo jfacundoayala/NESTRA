@@ -215,7 +215,7 @@ test('A16: with a fingerprint she makes her account, pays in and picks up', asyn
   expect((await savedVisit(page)).account.address).toBe(visit.account.address)
 })
 
-test('from the home page she finds where to enter with a fingerprint, and My project makes her account', async ({ page }) => {
+test('from the home page she finds where to enter with a fingerprint, and My Projects makes her account', async ({ page }) => {
   const { kept } = await phone(page)
   await page.goto('/')
   const touch = page.getByRole('link', { name: 'También podés entrar con tu huella o tu cara. Sin billetera ni contraseña.' })

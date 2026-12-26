@@ -2,7 +2,7 @@
 export const TEXTS = {
   // Menu and notices
   home: ['Inicio', 'Home'],
-  myProject: ['Mi proyecto', 'My project'],
+  myProject: ['Mis proyectos', 'My Projects'],
   // The four sections. The title of each button says what it is for.
   cutName: ['Cortes', 'Cut'],
   bulkName: ['En grupo', 'Bulk'],
@@ -41,7 +41,7 @@ export const TEXTS = {
   testMoney: ['en USDC de prueba', 'in test USDC'],
   example: ['Ejemplo', 'Example'],
   save: ['Guardar', 'Save'],
-  saved: ['Guardado en Mi proyecto', 'Saved to My project'],
+  saved: ['Guardado en Mis proyectos', 'Saved to My Projects'],
 
   // Home
   title: ['Comprá lo justo.', 'Buy what you need.'],
@@ -55,8 +55,8 @@ export const TEXTS = {
   stackMdf: ['MDF', 'MDF'],
   seeOpportunities: ['Ver oportunidades', 'See opportunities'],
   lead: [
-    'Lo que te sobra puede ser justo lo que alguien más busca. Compartí la placa y pagá solo por tu pieza.',
-    'What you have left over may be just what someone else is looking for. Share the sheet and pay only for your piece.',
+    'Compartí una placa y pagá solo tu pieza. Lo que te sobra puede ser justo lo que alguien más busca.',
+    'Share a sheet and pay only for your piece. What you have left over could be just what someone else needs.',
   ],
   leadSaves: ['En la demo pagás {percent} % menos que por la tabla entera.', 'In the demo you pay {percent}% less than for the whole board.'],
   seekTitle: ['¿Qué materiales buscás?', 'What materials do you need?'],
@@ -265,10 +265,13 @@ export const TEXTS = {
   northWorkshop: ['Taller Norte · Corte incluido', 'Taller Norte workshop · Cutting included'],
 
   // The last spot
-  /** What the person pays comes first. The step per sheet is the reason and goes with the rule. */
-  lastSpotLead: ['Tu pieza ya cortada cuesta {cost}. Pedida suelta cuesta {alone} y la placa entera {whole}.', 'Your piece, already cut, costs {cost}. Ordered on its own it costs {alone} and the whole sheet costs {whole}.'],
+  /** What the person saves comes first, against the whole sheet and then against the loose piece. The step per sheet is the reason and goes with the rule. */
+  lastSpotLead: [
+    'Tu pieza ya cortada cuesta {cost}, {percent}\u00a0% menos que la placa entera de {whole} y {loose}\u00a0% menos que suelta a {alone}.',
+    'Your cut piece costs {cost}, {percent}% less than the whole sheet at {whole} and {loose}% less than on its own at {alone}.',
+  ],
   lastSpotStep: ['Con este lugar el precio por placa baja de {now} a {next} para todos.', 'With this spot the price per sheet drops from {now} to {next} for everyone.'],
-  lastSpotNoLeftover: ['Te llevás solo tu pieza, sin sobrante en tu casa. Pagás {percent} % menos que por la placa entera.', 'You take home only your piece, with no leftover at your home. You pay {percent}% less than for the whole sheet.'],
+  lastSpotNoLeftover: ['Te llevás solo tu pieza, sin sobrante en tu casa.', 'You take home only your piece, with no leftover at your home.'],
   /** The cause of the drop: the tiers in purchase/demo.ts and the rule that a shared sheet counts only when it is full. */
   lastSpotRule: [
     'El comercio cobra menos por placa cuando el grupo llega a 5 placas. Esta placa compartida es la número 5 y cuenta recién cuando los tres lugares están pagos.',
@@ -785,6 +788,9 @@ export const TEXTS = {
   planNote: ['Cotas en mm · Margen y separación de {gap} mm', 'Sizes in mm · {gap} mm margin and spacing'],
   sumUsed: ['Aprovechamiento', 'Sheet used'],
   sumPlaced: ['Ubicadas', 'Placed'],
+  sumPasses: ['Pasadas', 'Passes'],
+  sumPeople: ['Personas', 'People'],
+  sumPart: ['Tu parte si se completa', 'Your part if it fills up'],
   sumCutting: ['Corte estimado', 'Estimated cutting'],
   sumNoCutting: ['Sin calcular', 'Not worked out'],
   cutApprove: ['Plano orientativo. Validalo con el taller.', 'Approximate plan. Check it with the workshop.'],
@@ -811,6 +817,7 @@ export const TEXTS = {
   count: ['Cant.', 'Qty'],
   addPiece: ['+ Pieza', '+ Piece'],
   pieceName: ['Pieza {piece}', 'Piece {piece}'],
+  duplicatePiece: ['Duplicar la pieza {piece}', 'Duplicate piece {piece}'],
   removePiece: ['Quitar la pieza {piece}', 'Remove piece {piece}'],
   costShare: ['Parte del costo de la placa', 'Share of the sheet cost'],
   fitsTurned: ['Entra si permitís girar las piezas.', 'The pieces fit if you allow rotation.'],
@@ -1034,11 +1041,11 @@ export const TEXTS = {
   noLaserLeather: ['La mayoría del cuero se curte con cromo y a simple vista no se nota. Con láser puede soltar cromo tóxico. Se corta con trincheta y regla de metal. Avisale también a quien te lo corte.', 'Most leather is tanned with chromium and you cannot tell by looking. A laser can release toxic chromium. It is cut with a craft knife and a metal ruler. Tell whoever cuts it for you too.'],
   noLaserShort: ['Se corta con trincheta y nunca con láser.', 'It is cut with a craft knife and never with a laser.'],
 
-  // My project and posting
+  // My Projects and posting
   projectLead: ['Tus compras y lo que guardaste. Todo queda solo en este navegador.', 'Your orders and what you saved. It all stays in this browser only.'],
   emptyList: ['Todavía no guardaste nada.', 'Nothing saved yet.'],
   remove: ['Quitar', 'Remove'],
-  // My project as a profile: what happened in this browser
+  // My Projects as a profile: what happened in this browser
   profilePurchases: ['Compras', 'Orders'],
   profileSaved: ['Cortes y listas guardadas', 'Saved cuts and lists'],
   profileFavourites: ['Favoritos', 'Favorites'],

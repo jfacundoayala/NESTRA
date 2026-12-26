@@ -58,6 +58,8 @@ nav img { width: 32px; height: 32px; }
   nav button { padding: 9px 7px; gap: 5px; }
   nav img { width: 26px; height: 26px; }
   header .actions { flex-wrap: nowrap; }
+  /* With large letters it takes another line and nothing leaves the page. */
+  header:not(:has(.account)) { flex-wrap: wrap; }
   header .actions:has(.account) { gap: 6px; }
   header .actions:has(.account) > * { padding: 10px 8px; }
 }
@@ -679,7 +681,7 @@ main { overflow-wrap: anywhere; }
   .of-material > .panel .line { flex-wrap: wrap; row-gap: 2px; }
   .of-material > .panel .line > b:last-child { margin-left: auto; text-align: right; }
 }
-/* My project: sections with a short heading, and the history of purchases. */
+/* My Projects: sections with a short heading, and the history of purchases. */
 .profile h2 { margin: 30px 0 0; }
 .profile > p { margin: 12px 0; }
 .profile > .actions { margin: 14px 0; }
@@ -934,6 +936,16 @@ main { overflow-wrap: anywhere; }
   .cut-parts .piece-row input { padding-inline: 8px; min-height: 44px; }
   .cut-parts .piece-row :is(.letter, .off) { width: 44px; min-width: 44px; min-height: 44px; }
   .view-head .choice button { min-height: 44px; }
+}
+/* A measure of four figures is read whole. */
+@media (max-width: 389px) { .cut-parts .piece-row input { padding-inline: 5px; } }
+/* On the smallest phones a row of pieces and the header still take one line. */
+@media (max-width: 351px) {
+  .cut-parts .piece-row { gap: 3px; }
+  .cut-parts .piece-row label { flex-basis: 2.6rem; }
+  .cut-parts .piece-row label:nth-of-type(3) { flex: 0 1 max(44px, 2.3rem); }
+  .cut-parts .piece-row input { padding-inline: 3px; }
+  header .small:last-child { padding-inline: 9px; }
 }
 /* The name of each measure is read once, over the first row. The fields of the others keep it for who cannot see them. */
 .cut-parts .piece-row ~ .piece-row:not([aria-label='Repuesto'], [aria-label='Spare']) > label { font-size: 0; }

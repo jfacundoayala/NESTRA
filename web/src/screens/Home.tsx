@@ -33,7 +33,7 @@ function Seek({ go }: { go: Go }) {
   )
 }
 
-/** That no wallet is needed. The last spot offers it only before a purchase is ready, and My project always does. */
+/** That no wallet is needed. The last spot offers it only before a purchase is ready, and My Projects always does. */
 function Touch() {
   const { t } = useLanguage()
   const { real, account, fingerprint } = useVisit()

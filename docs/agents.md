@@ -78,7 +78,7 @@ A complete agent of this kind is the test `G11` in [`web/e2e/agent.spec.ts`](../
 
 ### For the person
 
-1. Open **My project → Buy with your AI agent** and sign in with your fingerprint or face.
+1. Open **My Projects → Buy with your AI agent** and sign in with your fingerprint or face.
 2. Copy the request and give it to your agent. It already contains your account as the `owner`.
 3. When the agent finishes, it gives you a link. Open it to see the order.
 4. After picking up the piece, confirm it there. **Only your fingerprint or face can do it.** You can also report a problem.

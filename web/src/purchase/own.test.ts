@@ -1,7 +1,7 @@
 import { afterEach, expect, test, vi } from 'vitest'
 import { EMILY, EMILY_DEAL, PIECES, TIERS } from './demo'
 import { money, withFee } from './money'
-import { allBack, askAfter, cannotGetIn, closesAt, costFor, depositFor, GROUP_DEPOSIT, groupsOf, holds, lastsOf, MARGIN, mayForget, momentOf, QUICK, SETTLED, sureAt, MOST_OPEN_MINUTES, OPEN_CHOICES, OPEN_MINUTES, OWN_MOST, OWN_STOCK, OWN_TIERS, piecesIn, piecesWrong, sayOf, spotsOf, tooMuch, type KeptSheet, type PurchaseState } from './own'
+import { allBack, askAfter, canFill, cannotGetIn, closesAt, costFor, depositFor, GROUP_DEPOSIT, groupsOf, holds, lastsOf, MARGIN, mayForget, momentOf, QUICK, SETTLED, sureAt, MOST_OPEN_MINUTES, OPEN_CHOICES, OPEN_MINUTES, OWN_MOST, OWN_STOCK, OWN_TIERS, piecesIn, piecesWrong, sayOf, spotsOf, tooMuch, type KeptSheet, type PurchaseState } from './own'
 import { forgetOwn, keepOwn, keptOwn, watchOwn } from '../ownStore'
 import { seatDeal } from './prices'
 
@@ -161,6 +161,11 @@ test('where the purchase is comes from what the contract says', () => {
   // Nobody decided the complaint in time: the money is theirs again, and that goes first.
   expect(at(settled({ reviewUntil: 9, state: 1, waiting: '9' }))).toBe('change')
   expect(at(settled({ reviewUntil: 9, state: 2 }))).toBe('paid')
+  // What it costs once it fills is said only while it can fill or once it did.
+  const fills = (about: Partial<KeptSheet>, closed = false) => canFill({ ...sent, ...about }, closed)
+  expect([fills({}), fills({ told: told() }), fills({ told: told({ sold: true, full: true }) }, true), fills({ told: settled({ waiting: '7' }) })]).toEqual([true, true, true, true])
+  expect([fills({ told: told() }, true), fills({ told: told({ sold: true }) }), fills({ told: settled({ full: false, waiting: sent.deposit }) })]).toEqual([false, false, false])
+  expect([fills({ told: told({ status: 'Failed' }) }), fills({ returned: sent.deposit }), fills({ unsent: true })]).toEqual([false, false, false])
 })
 
 test('it is only forgotten when the shop was paid and their change is not in the contract any more', () => {
