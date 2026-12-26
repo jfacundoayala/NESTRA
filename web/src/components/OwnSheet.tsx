@@ -16,10 +16,10 @@ import { Trouble } from './Trouble'
 const nameOf = (label: string) => (label.length > 1 ? label : `${label}1`)
 
 /** Which pieces of a plan are theirs and what that spot costs. The tab that shares the sheet and the sums under the drawing say the same. */
-export function useSplit({ plan, placed, labels, cutting }: { plan: string; placed: Placed[] | null; labels: string[]; cutting: Money }) {
+export function useSplit({ plan, placed, labels, cutting, start }: { plan: string; placed: Placed[] | null; labels: string[]; cutting: Money; /** The ones marked before, by name. */ start?: string[] }) {
   const mineNow = useOwn()
   const { own } = mineNow
-  const [picked, setPicked] = useState([nameOf('A')])
+  const [picked, setPicked] = useState(start ?? [nameOf('A')])
   const pieces = (placed ?? []).map(({ w, h }, index) => ({ label: labels[index] ?? '', w, h }))
   // By name, because a piece added in the middle moves the ones after it. The plan can have changed since they were marked.
   const mine = pieces.flatMap(({ label }, index) => (picked.includes(nameOf(label)) ? [index] : []))
@@ -31,7 +31,7 @@ export function useSplit({ plan, placed, labels, cutting }: { plan: string; plac
   const kept = own && own.plan === plan && !own.joined && own.mine && canFill(own, mineNow.closed)
     ? own.stored?.map(({ weight, work }, index) => ({ who: String(index), weight: BigInt(weight), work: BigInt(work) })) ?? spotsOf(groupsOf(own.pieces, own.mine), cutting) : undefined
   const said = own ? kept : seats
-  return { mineNow, pieces, mine, seats, mark, sums: said && { people: said.length, part: costFor(said, MINE) } }
+  return { mineNow, pieces, picked, mine, seats, mark, sums: said && { people: said.length, part: costFor(said, MINE) } }
 }
 
 /**

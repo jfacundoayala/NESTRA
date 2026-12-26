@@ -735,9 +735,10 @@ main { overflow-wrap: anywhere; }
 .option { display: grid; gap: 10px; align-content: start; }
 .option h2 { margin: 0; font: bold 1.125rem var(--text); }
 .shops > .actions { margin-top: 12px; }
-/* Cut: what the cutting costs by pass. Each plan under its name, with the amount next to its passes or under them. */
+/* Cut: what the cutting costs, one line for each plan. The price behind it is folded. */
 .passes, .passes .told { display: grid; gap: 10px; justify-items: start; }
-.passes label, .pass-plan { justify-self: stretch; }
+.passes :is(label, .told, .pass-plan, details) { justify-self: stretch; }
+.passes summary { min-height: 44px; align-content: center; color: var(--brand); font-weight: bold; font-size: 0.9375rem; }
 .pass-plan { display: grid; gap: 2px; }
 .passes .line { flex-wrap: wrap; gap: 2px 14px; }
 .passes .line b { min-width: 0; overflow-wrap: anywhere; text-align: right; }

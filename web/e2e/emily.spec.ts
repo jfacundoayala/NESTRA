@@ -1848,28 +1848,37 @@ test('N2: a spare piece is added only when somebody asks for it, and the plan sa
   await expect(other.getByText(/Con el repuesto/)).toHaveCount(0)
   await other.goto('/#/cut/mdf/690x760/spare0x5')
   await expect(other.getByRole('status')).toContainText('no trae un plan')
+  // What they changed in that plan is still theirs, and starting over brings the example back.
   await other.goto('/#/cut')
+  await expect(other.getByLabel('Sumar una pieza de repuesto por si algo sale mal')).not.toBeChecked()
+  await expect(other.locator('.preview .big')).toHaveText('18,4 %')
+  await other.getByRole('button', { name: 'Restablecer', exact: true }).click()
   await expect(other.getByLabel('Sumar una pieza de repuesto por si algo sale mal')).not.toBeChecked()
   await expect(other.locator('.preview .big')).toHaveText('91,0 %')
 })
 
-test('N4: the cut plan says how many passes it takes and what they cost at the price somebody types', async ({ page }) => {
+test('N4: the cut plan says in one line what cutting costs, and the price behind it opens for whoever changes it', async ({ page }) => {
   await page.goto('/#/cut')
   await part(page, 'Costos')
   const box = page.getByTestId('passes')
   const plans = box.locator('.pass-plan')
-  const price = page.getByLabel('Precio por pasada (en USDC de prueba)')
-  await expect(box).toContainText('Una pasada es un corte recto de lado a lado.')
-  await expect(price).toHaveValue('0.50')
+  const counts = box.locator('.pass-count')
+  const price = page.getByLabel('Precio por corte (en USDC de prueba)')
+  // One line is all there is to read. The rest is folded.
   await expect(plans).toHaveCount(1)
-  await expect(plans).toContainText('Tu plano')
-  await expect(plans.locator('.line')).toContainText('7 pasadas · 91,0 % de la placa')
-  await expect(plans.locator('.line b')).toHaveText('3,64 USDC')
+  await expect(plans).toHaveText('Corte del taller3,64 USDC (ejemplo)')
+  await expect(price).toBeHidden()
+  await expect(counts).toBeHidden()
+  await box.getByText('Cambiar el precio del taller').click()
+  await expect(box.getByText('Cada corte es recto y va de lado a lado.')).toBeVisible()
+  await expect(price).toHaveValue('0.50')
+  await expect(counts).toHaveText('Tu plano: 7 cortes rectos · 91,0 % de la placa')
   // The price is made up and says so. The estimate is not what the workshop charges.
   await expect(box.getByText('Empieza en 0,50 USDC como ejemplo. Cambialo por el que te pase tu comercio.')).toBeVisible()
   await expect(box.getByText('Es una cuenta orientativa con 4 % de servicio incluido. Preguntale a tu taller cómo cobra.')).toBeVisible()
-  await expect(box.getByText('Probamos otros órdenes y ninguno baja las pasadas.')).toBeVisible()
+  await expect(box.getByText('Probamos otros órdenes y ninguno necesita menos cortes.')).toBeVisible()
   await expect(box.getByRole('button', { name: 'Usar este orden' })).toHaveCount(0)
+  // With the price of their own workshop it is no longer an example.
   await price.fill('1')
   await expect(plans.locator('.line b')).toHaveText('7,28 USDC')
   // Something that is not a price gives no amount.
@@ -1877,16 +1886,17 @@ test('N4: the cut plan says how many passes it takes and what they cost at the p
     await price.fill(bad)
     await expect(box.getByText('Escribí un precio de 0 a 100.')).toBeVisible()
     await expect(price).toHaveAttribute('aria-invalid', 'true')
-    await expect(plans).toContainText('7 pasadas · 91,0 % de la placa')
-    await expect(box.locator('.line')).toHaveCount(0)
+    await expect(counts).toContainText('7 cortes rectos · 91,0 % de la placa')
+    await expect(plans).toHaveText('Corte del tallerSin calcular')
+    await expect(box).not.toContainText(/\d USDC(?! como ejemplo)/)
   }
   // A price typed without its zero is a price.
   await price.fill('.5')
   await expect(price).not.toHaveAttribute('aria-invalid')
-  await expect(plans.locator('.line b')).toHaveText('3,64 USDC')
+  await expect(plans.locator('.line b')).toHaveText('3,64 USDC (ejemplo)')
   await price.fill('0.5')
   await expect(price).not.toHaveAttribute('aria-invalid')
-  await expect(plans.locator('.line b')).toHaveText('3,64 USDC')
+  await expect(plans.locator('.line b')).toHaveText('3,64 USDC (ejemplo)')
   // What the workshop charges once for the job is optional and is added once, before the service.
   const fixed = page.getByLabel('Preparación o costo fijo del taller (opcional, en USDC de prueba)')
   await expect(fixed).toHaveValue('')
@@ -1896,11 +1906,11 @@ test('N4: the cut plan says how many passes it takes and what they cost at the p
   await fixed.fill('1001')
   await expect(box.getByText('Escribí un importe de 0 a 1000.')).toBeVisible()
   await expect(fixed).toHaveAttribute('aria-invalid', 'true')
-  await expect(box.locator('.line')).toHaveCount(0)
+  await expect(plans).toHaveText('Corte del tallerSin calcular')
   await fixed.fill('')
   await expect(fixed).not.toHaveAttribute('aria-invalid')
-  await expect(plans.locator('.line b')).toHaveText('3,64 USDC')
-  // With a spare piece the two plans are side by side: more of the sheet used, or fewer passes.
+  await expect(plans.locator('.line b')).toHaveText('3,64 USDC (ejemplo)')
+  // With a spare piece the two plans are side by side: more of the sheet used, or fewer cuts.
   await part(page, 'Piezas')
   await page.getByLabel('Medida de la placa').selectOption('mdf-5')
   await page.getByLabel('Sumar una pieza de repuesto por si algo sale mal').check()
@@ -1908,8 +1918,11 @@ test('N4: the cut plan says how many passes it takes and what they cost at the p
   await expect(plans).toHaveCount(2)
   await expect(plans.nth(0)).toContainText('Tu plano')
   await expect(plans.nth(1)).toContainText('Sin el repuesto')
+  // What was opened stays open.
+  await expect(counts.nth(1)).toContainText('Sin el repuesto')
+  await expect(price).toBeVisible()
   const read = async (n: number) => {
-    const [, passes, used] = /(\d+) pasadas · ([\d,]+) % de la placa/.exec(await plans.nth(n).innerText())!
+    const [, passes, used] = /(\d+) cortes rectos · ([\d,]+) % de la placa/.exec(await counts.nth(n).innerText())!
     return { passes: Number(passes), used: Number(used!.replace(',', '.')) }
   }
   const [mine, without] = [await read(0), await read(1)]
@@ -1917,9 +1930,9 @@ test('N4: the cut plan says how many passes it takes and what they cost at the p
   expect(without).toEqual({ passes: 8, used: 18.4 })
   expect(mine.used).toBeGreaterThan(without.used)
   expect(mine.passes).toBeGreaterThanOrEqual(without.passes)
-  await expect(plans.nth(0).locator('.line b')).toHaveText('4,68 USDC')
-  await expect(plans.nth(1).locator('.line b')).toHaveText('4,16 USDC')
-  // The fixed amount goes on both plans, so they still differ only by their passes.
+  await expect(plans.nth(0).locator('.line b')).toHaveText('4,68 USDC (ejemplo)')
+  await expect(plans.nth(1).locator('.line b')).toHaveText('4,16 USDC (ejemplo)')
+  // The fixed amount goes on both plans, so they still differ only by their cuts.
   await fixed.fill('3')
   await expect(plans.nth(0).locator('.line b')).toHaveText('7,80 USDC')
   await expect(plans.nth(1).locator('.line b')).toHaveText('7,28 USDC')
@@ -1933,26 +1946,28 @@ test('N4: the cut plan says how many passes it takes and what they cost at the p
   expect(await box.evaluate((part) => [...part.querySelectorAll('*')].filter((each) => each.scrollWidth > each.clientWidth + 1 && getComputedStyle(each).display !== 'inline').length)).toBe(0)
 })
 
-test('N4: another order of the same pieces is offered only when it takes fewer passes, and a plan that cannot be counted has no amount', async ({ page }) => {
+test('N4: another order of the same pieces is offered only when it takes fewer cuts, and a plan that cannot be counted has no amount', async ({ page }) => {
   await page.goto('/?lang=en#/cut/mdf/300x100,300x500,700x100')
   await part(page, 'Costs')
   const box = page.getByTestId('passes')
   const plans = box.locator('.pass-plan')
+  const counts = box.locator('.pass-count')
   await expect(plans).toHaveCount(2)
   await expect(plans.nth(0)).toContainText('Your plan')
-  await expect(plans.nth(0).locator('.line')).toContainText('8 passes · 26.0% of the sheet')
-  await expect(plans.nth(0).locator('.line b')).toHaveText('4.16 USDC')
+  await expect(plans.nth(0).locator('.line b')).toHaveText('4.16 USDC (example)')
   await expect(plans.nth(1)).toContainText('With the pieces in another order')
-  await expect(plans.nth(1).locator('.line')).toContainText('7 passes · 26.0% of the sheet')
-  await expect(plans.nth(1).locator('.line b')).toHaveText('3.64 USDC')
+  await expect(plans.nth(1).locator('.line b')).toHaveText('3.64 USDC (example)')
+  await box.getByText('Change the workshop price').click()
+  await expect(counts).toHaveText(['Your plan: 8 straight cuts · 26.0% of the sheet', 'With the pieces in another order: 7 straight cuts · 26.0% of the sheet'])
   await expect(box).not.toContainText('We tried other orders')
   await expect(box.getByText('It starts at 0.50 USDC as an example. Replace it with the one your shop gives you.')).toBeVisible()
   await expect(box.getByText('This is a rough estimate with the 4% service fee included. Ask your workshop how it charges.')).toBeVisible()
   // Taking it only changes the order of her own pieces.
   await box.getByRole('button', { name: 'Use this order' }).click()
   await expect(plans).toHaveCount(1)
-  await expect(plans.locator('.line')).toContainText('7 passes · 26.0% of the sheet')
-  await expect(box.getByText('We tried other orders and none needs fewer passes.')).toBeVisible()
+  await expect(plans).toHaveText('Workshop cutting3.64 USDC (example)')
+  await expect(counts).toHaveText('Your plan: 7 straight cuts · 26.0% of the sheet')
+  await expect(box.getByText('We tried other orders and none needs fewer cuts.')).toBeVisible()
   await part(page, 'Pieces')
   await expect(page.getByLabel('Width').first()).toHaveValue('300')
   await expect(page.getByLabel('Height').first()).toHaveValue('500')
@@ -1964,19 +1979,20 @@ test('N4: another order of the same pieces is offered only when it takes fewer p
   await page.reload()
   await part(page, 'Costos')
   await expect(plans).toHaveCount(2)
-  await expect(plans.nth(0)).toContainText('Este plano no sale con cortes rectos de lado a lado. No podemos contar las pasadas.')
+  await expect(plans.nth(0)).toContainText('Este plano no sale con cortes rectos de lado a lado. No podemos calcular el costo del corte.')
   await expect(plans.nth(0)).not.toContainText('USDC')
-  await expect(plans.nth(0)).not.toContainText(/\d+ pasadas/)
-  await expect(plans.nth(1).locator('.line')).toContainText('8 pasadas · 66,7 % de la placa')
+  await expect(plans.nth(1).locator('.line b')).toHaveText('4,16 USDC (ejemplo)')
+  await expect(counts).toHaveText('Con las piezas en otro orden: 8 cortes rectos · 66,7 % de la placa')
   await box.getByRole('button', { name: 'Usar este orden' }).click()
   await expect(plans).toHaveCount(1)
-  await expect(plans.locator('.line')).toContainText('8 pasadas · 66,7 % de la placa')
+  await expect(counts).toHaveText('Tu plano: 8 cortes rectos · 66,7 % de la placa')
   // When no order we try can be counted, there is only the sentence.
   await page.goto('/#/cut/mdf/200x700,200x400,700x300,500x100,400x400')
   await page.reload()
   await part(page, 'Costos')
   await expect(plans).toHaveCount(1)
-  await expect(plans).toContainText('No podemos contar las pasadas.')
+  await expect(plans).toContainText('No podemos calcular el costo del corte.')
+  await expect(counts).toHaveCount(0)
   await expect(box.locator('.line')).toHaveCount(0)
   await expect(box).not.toContainText('Probamos otros órdenes')
   await expect(box.getByRole('button')).toHaveCount(0)
@@ -2768,16 +2784,17 @@ test('Audit: the plan of Cut becomes a shared sheet that somebody else can join,
   // The other two do not make a rectangle, so they are drawn apart and in one colour.
   await expect(own.locator('.plan .piece')).toHaveText(['Vos', 'A', 'B'])
   await expect(own.locator('.plan .piece.open.color-0')).toHaveCount(2)
-  // Without a price per pass there is no cutting in the deposit, and the note does not say there is.
+  // Without a price per cut there is no cutting in the deposit, and the note does not say there is.
   await part(page, 'Costos')
-  await page.getByLabel('Precio por pasada (en USDC de prueba)').fill('')
+  await page.getByText('Cambiar el precio del taller').click()
+  await page.getByLabel('Precio por corte (en USDC de prueba)').fill('')
   await part(page, 'Compartir placa')
   await expect(deposit).toHaveText('6,99 USDC')
   await expect(own.getByText('Es lo máximo que puede costar ese lugar con el 4 % de servicio. No incluye corte porque en Costos no hay un costo de corte calculado.', { exact: true })).toBeVisible()
   await expect(own.getByText(/Incluye su parte del corte/)).toHaveCount(0)
-  // The cutting is the one of the page: another price per pass is another deposit.
+  // The cutting is the one of the page: another price per cut is another deposit.
   await part(page, 'Costos')
-  await page.getByLabel('Precio por pasada (en USDC de prueba)').fill('1')
+  await page.getByLabel('Precio por corte (en USDC de prueba)').fill('1')
   await part(page, 'Compartir placa')
   await expect(deposit).toHaveText('8,15 USDC')
   await fits()
@@ -2833,24 +2850,23 @@ test('Audit: the plan of Cut becomes a shared sheet that somebody else can join,
   expect(errors).toEqual([])
 })
 
-test('Cut: a piece is duplicated without moving the others, and the sums say the straight cuts, the people and their part', async ({ page }) => {
+test('Cut: a piece is duplicated without moving the others, and the sums say the people and their part', async ({ page }) => {
   const sum = (name: string) => page.locator('.sums > div').filter({ has: page.getByText(name, { exact: true }) }).locator('dd')
   const own = page.getByTestId('own')
   const pick = (label: string) => own.getByLabel(label)
   await page.goto('/#/cut')
-  // The passes and their price are the ones of Costs, with the same service.
-  await expect(sum('Cortes rectos')).toHaveText('7')
+  // The cutting is the one of Costs, with the same service, and nobody has to count cuts.
+  await expect(page.locator('.sums dt')).toHaveText(['Aprovechamiento', 'Ubicadas', 'Corte estimado'])
   await expect(sum('Corte estimado')).toHaveText('3,64 USDC')
   await expect(sum('Personas')).toHaveCount(0)
   await part(page, 'Costos')
-  await expect(page.getByTestId('passes').locator('.pass-plan').first()).toContainText('7 pasadas · 91,0 % de la placa3,64 USDC')
+  await expect(page.getByTestId('passes').locator('.pass-plan').first()).toHaveText('Corte del taller3,64 USDC (ejemplo)')
   await expect(sum('Personas')).toHaveCount(0)
   // In the part that shares, how many people and what theirs costs, which is what the form says.
   await part(page, 'Compartir placa')
+  await expect(page.locator('.sums dt')).toHaveText(['Aprovechamiento', 'Personas', 'Tu parte si se completa'])
   await expect(sum('Personas')).toHaveText('2')
   await expect(sum('Tu parte si se completa')).toHaveText('26,52 USDC')
-  await expect(sum('Cortes rectos')).toHaveText('7')
-  await expect(sum('Ubicadas')).toHaveCount(0)
   await pick('B · 460 × 456 mm').check()
   const mine = (await own.locator('.line b').first().textContent())!
   await expect(sum('Tu parte si se completa')).toHaveText(mine)
@@ -2922,7 +2938,51 @@ test('Cut: a piece is duplicated without moving the others, and the sums say the
   }
   await page.getByRole('button', { name: 'View in English' }).click()
   await expect(page.getByRole('button', { name: 'Duplicate piece A' })).toBeVisible()
-  await expect(sum('Straight cuts')).toHaveCount(1)
+  await expect(sum('Estimated cutting')).toHaveCount(1)
+})
+
+test('Cut: going to another section and back keeps the pieces, whose they are and the price of the workshop', async ({ page }) => {
+  const width = (piece: string) => page.getByRole('group', { name: `Pieza ${piece}` }).getByLabel('Ancho')
+  const section = (name: string) => page.locator('nav').getByRole('button', { name, exact: true }).or(page.locator('nav').getByRole('link', { name, exact: true })).filter({ visible: true }).first().click()
+  const own = page.getByTestId('own')
+  await page.goto('/#/cut')
+  await width('C').fill('300')
+  await page.getByRole('button', { name: 'Duplicar la pieza C' }).click()
+  await width('D').fill('120')
+  await part(page, 'Costos')
+  await page.getByText('Cambiar el precio del taller').click()
+  await page.getByLabel('Precio por corte (en USDC de prueba)').fill('1')
+  await part(page, 'Compartir placa')
+  await own.getByLabel('D · 120 × 304 mm').check()
+  const mine = await own.locator('.line b').first().textContent()
+  // Through the menu, as a person goes.
+  await section('Explorar')
+  await expect(page).toHaveURL(/#\/explore$/)
+  await section('Cortes')
+  await expect(page.getByRole('group', { name: /^Pieza / })).toHaveCount(4)
+  await expect(width('C')).toHaveValue('300')
+  await expect(width('D')).toHaveValue('120')
+  await part(page, 'Costos')
+  await expect(page.getByLabel('Precio por corte (en USDC de prueba)')).toHaveValue('1')
+  await part(page, 'Compartir placa')
+  await expect(own.getByLabel('A · 690 × 760 mm')).toBeChecked()
+  await expect(own.getByLabel('D · 120 × 304 mm')).toBeChecked()
+  await expect(own.getByLabel('B · 460 × 456 mm')).not.toBeChecked()
+  expect(await own.locator('.line b').first().textContent()).toBe(mine)
+  // A link says which plan to open. Looking at it does not replace theirs, and neither does a size half typed.
+  await page.goto('/#/cut/mdf/150x100,300x200')
+  await expect(width('A')).toHaveValue('150')
+  await page.goto('/#/cut')
+  await expect(width('D')).toHaveValue('120')
+  await width('D').fill('')
+  await page.reload()
+  await expect(page.getByRole('group', { name: /^Pieza / })).toHaveCount(4)
+  // Starting over for somebody else forgets it.
+  page.once('dialog', (dialog) => void dialog.accept())
+  await page.locator('footer').getByRole('button', { name: 'Reiniciar demo para otra persona' }).click()
+  await page.goto('/#/cut')
+  await expect(page.getByRole('group', { name: /^Pieza / })).toHaveCount(3)
+  await expect(width('C')).toHaveValue('460')
 })
 
 test('W2: once an order that came undone gave everything back, another one can start', async ({ page }) => {

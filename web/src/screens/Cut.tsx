@@ -16,7 +16,7 @@ import { FIT_START } from '../data/fit'
 import { searchWord } from '../data/guide'
 import { cutByShop, TOOLS } from '../data/ideas'
 import { sampleOf } from '../data/offers'
-import { allPieces, carry, labelsOf, LETTERS, readPlan, SPARE, writePlan } from '../data/plan'
+import { allPieces, carry, keepDraft, keptDraft, labelsOf, LETTERS, readPlan, SPARE, writePlan, type Plan } from '../data/plan'
 import { formatFor, formatOf, FORMATS, LONGEST, OTHER, sheetWrong, SIDE } from '../data/sheets'
 import { keptOwn } from '../ownStore'
 import { PIECES } from '../purchase/demo'
@@ -38,14 +38,17 @@ export function Cut({ from, go }: { from?: string; go: Go }) {
   const [shared] = useState(() => (from ? readPlan(from) : undefined))
   /** Somebody else made it, so it is not theirs until they say so. The plans of the page itself need no notice. */
   const [sent] = useState(() => !!shared && !fromInside() && ![writePlan(DEMO), FIT_START].includes(writePlan(shared)))
-  const [material, setMaterial] = useState((shared ?? DEMO).material)
+  /** What they left here before going to another section. A link says which plan to open, so it goes first. */
+  const [left] = useState(() => (from ? undefined : keptDraft()))
+  const [first] = useState((): Plan => shared ?? left ?? DEMO)
+  const [material, setMaterial] = useState(first.material)
   const say = useSheetText(material)
-  const [pieces, setPieces] = useState((shared ?? DEMO).pieces)
-  const [turn, setTurn] = useState((shared ?? DEMO).turn)
-  const [sheet, setSheet] = useState<Size>(shared?.sheet ?? SHEET)
+  const [pieces, setPieces] = useState(first.pieces)
+  const [turn, setTurn] = useState(first.turn)
+  const [sheet, setSheet] = useState<Size>(first.sheet ?? SHEET)
   /** One more piece in case a cut goes wrong. Nobody has one until they ask for it. */
-  const [spare, setSpare] = useState<Size | undefined>(shared?.spare)
-  const cost = useCuttingCost()
+  const [spare, setSpare] = useState<Size | undefined>(first.spare)
+  const cost = useCuttingCost(left)
   /** Whoever has a sheet open in the contract comes back to it. */
   const [part, show] = useState<Part>(() => (network && keptOwn(network.nestra) ? 'share' : 'pieces'))
   /** The piece they are looking at. The spare one goes after the others. */
@@ -75,7 +78,15 @@ export function Cut({ from, go }: { from?: string; go: Go }) {
   }, [placed, base, spare, pieces, turn, sheet])
   const cutting = cost.of(cuts?.mine)
   const labels = labelsOf(placed ?? [], { pieces, spare })
-  const split = useSplit({ plan, placed, labels, cutting })
+  const split = useSplit({ plan, placed, labels, cutting, start: left?.picked })
+  const draft = JSON.stringify({ plan, picked: split.picked, price: cost.price, fixed: cost.fixed })
+  /** Opening a plan is not working on it, so a link somebody only looks at does not replace what they had. */
+  const opened = useRef(draft)
+  useEffect(() => {
+    if (draft === opened.current) return
+    opened.current = ''
+    keepDraft(JSON.parse(draft))
+  }, [draft])
   const letter = (piece: number) => (spare && piece === pieces.length ? SPARE : LETTERS[piece]!)
   const chosen = Math.min(looked, all.length - 1)
   const units = all.reduce((sum, { count }) => sum + count, 0)
@@ -214,7 +225,6 @@ export function Cut({ from, go }: { from?: string; go: Go }) {
                   <dl className="sums">
                     <div><dt>{t('sumUsed')}</dt><dd className="big">{percent(coverage(placed, sheet))}</dd></div>
                     {!together && <div><dt>{t('sumPlaced')}</dt><dd>{placed.length} / {units}</dd></div>}
-                    <div><dt>{t('sumPasses')}</dt><dd>{cuts?.mine ?? t('sumNoCutting')}</dd></div>
                     {together ? (
                       <>
                         <div><dt>{t('sumPeople')}</dt><dd>{together.people}</dd></div>
