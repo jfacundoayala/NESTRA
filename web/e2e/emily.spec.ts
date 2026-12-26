@@ -2833,13 +2833,13 @@ test('Audit: the plan of Cut becomes a shared sheet that somebody else can join,
   expect(errors).toEqual([])
 })
 
-test('Cut: a piece is duplicated without moving the others, and the sums say the passes, the people and their part', async ({ page }) => {
+test('Cut: a piece is duplicated without moving the others, and the sums say the straight cuts, the people and their part', async ({ page }) => {
   const sum = (name: string) => page.locator('.sums > div').filter({ has: page.getByText(name, { exact: true }) }).locator('dd')
   const own = page.getByTestId('own')
   const pick = (label: string) => own.getByLabel(label)
   await page.goto('/#/cut')
   // The passes and their price are the ones of Costs, with the same service.
-  await expect(sum('Pasadas')).toHaveText('7')
+  await expect(sum('Cortes rectos')).toHaveText('7')
   await expect(sum('Corte estimado')).toHaveText('3,64 USDC')
   await expect(sum('Personas')).toHaveCount(0)
   await part(page, 'Costos')
@@ -2849,7 +2849,7 @@ test('Cut: a piece is duplicated without moving the others, and the sums say the
   await part(page, 'Compartir placa')
   await expect(sum('Personas')).toHaveText('2')
   await expect(sum('Tu parte si se completa')).toHaveText('26,52 USDC')
-  await expect(sum('Pasadas')).toHaveText('7')
+  await expect(sum('Cortes rectos')).toHaveText('7')
   await expect(sum('Ubicadas')).toHaveCount(0)
   await pick('B · 460 × 456 mm').check()
   const mine = (await own.locator('.line b').first().textContent())!
@@ -2922,7 +2922,7 @@ test('Cut: a piece is duplicated without moving the others, and the sums say the
   }
   await page.getByRole('button', { name: 'View in English' }).click()
   await expect(page.getByRole('button', { name: 'Duplicate piece A' })).toBeVisible()
-  await expect(sum('Passes')).toHaveCount(1)
+  await expect(sum('Straight cuts')).toHaveCount(1)
 })
 
 test('W2: once an order that came undone gave everything back, another one can start', async ({ page }) => {

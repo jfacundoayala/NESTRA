@@ -788,7 +788,7 @@ export const TEXTS = {
   planNote: ['Cotas en mm · Margen y separación de {gap} mm', 'Sizes in mm · {gap} mm margin and spacing'],
   sumUsed: ['Aprovechamiento', 'Sheet used'],
   sumPlaced: ['Ubicadas', 'Placed'],
-  sumPasses: ['Pasadas', 'Passes'],
+  sumPasses: ['Cortes rectos', 'Straight cuts'],
   sumPeople: ['Personas', 'People'],
   sumPart: ['Tu parte si se completa', 'Your part if it fills up'],
   sumCutting: ['Corte estimado', 'Estimated cutting'],
