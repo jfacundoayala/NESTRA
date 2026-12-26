@@ -875,16 +875,6 @@ export const TEXTS = {
   guideUsed: ['Tu plan ahora usa {material}.', 'Your plan now uses {material}.'],
 
   // Bulk
-  bulkTitle: ['Comprá en grupo', 'Buy together'],
-  bulkShare: ['Compartir una placa', 'Share one sheet'],
-  bulkShareLead: ['Varias personas comparten una placa. Cada una se lleva la medida que necesita y paga solo esa pieza.', 'Several people share one sheet. Each one takes the size they need and pays only for that piece.'],
-  bulkShareAll: ['Ver todo lo que está abierto', 'See everything that is open'],
-  bulkUnits: ['Comprar varias unidades', 'Buy several units'],
-  bulkUnitsLead: [
-    'Varias personas piden placas, paños o cajas enteras del mismo material. Cuando el grupo llega a {n} el comercio cobra menos por cada una. Si no se llega podés recuperar todo lo que pusiste.',
-    'Several people order whole sheets, lengths or boxes of the same material. When the group reaches {n} the shop charges less for each one. If it falls short you can take back all you put in.',
-  ],
-  groupsMadeUp: ['Los grupos, los comercios y los precios son de ejemplo.', 'The groups, shops and prices are made up.'],
   /** Real purchases of other people. The sources are in data/byHand.ts. */
   byHandTitle: ['Ya pasa, a mano', 'It already happens, by hand'],
   byHandLead: ['Estas tres compras son reales. No tienen relación con NESTRA.', 'These three purchases are real. They have no relation with NESTRA.'],
@@ -910,8 +900,6 @@ export const TEXTS = {
     'A mano alguien tiene que juntar la plata, comprar y cortar. En NESTRA la plata de cada uno la guarda el contrato, que es un programa en Stellar. Las piezas las corta el taller.',
     'By hand somebody has to collect the money, buy and cut. In NESTRA the contract, a program on Stellar, holds what each person puts in. The workshop cuts the pieces.',
   ],
-  groupGone: ['Esa compra ya no está. Estas son las que siguen abiertas.', 'That order is no longer here. These are the open ones.'],
-  groupsAll: ['Ver todas las compras en grupo', 'See all group orders'],
   openGroup: ['Compra abierta', 'Group order · Open'],
   unitSheets: ['placas', 'sheets'],
   unitLengths: ['paños', 'lengths'],
@@ -924,24 +912,11 @@ export const TEXTS = {
   groupCount: ['{n} de {all} {units}', '{n} of {all} {units}'],
   groupMissing: ['Faltan {n} para que baje el precio.', '{n} more and the price drops.'],
   groupMissingOne: ['Falta 1 para que baje el precio.', '1 more and the price drops.'],
-  groupElse: ['Si no se llega a {n} podés recuperar todo.', 'If the group does not reach {n} you can take everything back.'],
-  groupReached: ['Con lo tuyo se llega a {n}. Todos pagan {price} por {one}.', 'With yours the group reaches {n}. Everyone pays {price} per {one}.'],
   groupAlone: ['Una sola en el comercio {price}', 'Just one from the shop {price}'],
   /** The same for a length or a rectangle, which are masculine in Spanish. */
   groupAloneSoft: ['Uno solo en el comercio {price}', 'Just one from the shop {price}'],
   groupPrice: ['En el grupo {price}', 'In the group {price}'],
-  myUnits: ['Mis {units} · {n}', 'My {units} · {n}'],
-  unitsTheirs: ['Ya se pidieron {n}', '{n} already ordered'],
-  unitsMine: ['Vos pedís {n}', '{n} yours'],
-  unitsLeft: ['Faltan {n}', '{n} to go'],
-  myLimit: ['Mi tope total', 'My total limit'],
-  groupWithout: ['Comprando sin el grupo', 'Buying without the group'],
-  groupYouPay: ['Pagás en el grupo', 'You pay in the group'],
-  youGetBack: ['Recuperás', 'You get back'],
-  limitTooLow: ['Con ese tope no entrás en la compra. Podrías recuperar todo.', 'That limit is too low to join. You could take everything back.'],
   serviceIncluded: ['Precio final con 4 % de servicio incluido.', 'Final price with the 4% service fee included.'],
-  simulateDeposit: ['Simular depósito', 'Simulate deposit'],
-  depositSaved: ['Depósito simulado', 'Simulated deposit'],
 
   // One material
   contribution: ['Materialoteca', 'Material library'],

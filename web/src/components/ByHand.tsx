@@ -5,12 +5,12 @@ import { useLanguage } from '../i18n'
 export function ByHand() {
   const { t } = useLanguage()
   return (
-    <div className="panel by-hand" data-testid="by-hand">
-      <h2>{t('byHandTitle')}</h2>
+    <details className="by-hand" data-testid="by-hand">
+      <summary>{t('byHandTitle')}</summary>
       <p>{t('byHandLead')}</p>
       <ul>
         {BY_HAND.map(({ where, what, source, href }) => (
-          <li key={where} className="box">
+          <li key={where}>
             <b>{t(where)}</b>
             <span>{t(what)}</span>
             <a className="link" href={href} target="_blank" rel="noreferrer">{t(source)} ↗</a>
@@ -18,6 +18,6 @@ export function ByHand() {
         ))}
       </ul>
       <p>{t('byHandWho')}</p>
-    </div>
+    </details>
   )
 }

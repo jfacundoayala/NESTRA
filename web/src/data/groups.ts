@@ -1,6 +1,7 @@
 import type { Size } from '../layout/pack'
 import type { Money } from '../purchase/money'
 import type { Tier } from '../purchase/prices'
+import type { Finish } from './looks'
 import { pieceIn, ROWS } from './shops'
 
 type Both = [string, string]
@@ -8,6 +9,8 @@ type Both = [string, string]
 export interface Group {
   id: string
   material: string
+  /** The finish they chose, when its picture is not the one of the material. */
+  finish?: Finish
   /** What they are making. */
   title: Both
   /** Who they are and how they use it. */
@@ -36,7 +39,7 @@ const lower = (price: Money): Money => (price * 9n) / 10n
  * Made-up cases, one for each material, always shown with that notice. All of them are things that our
  * materials are good for (USES in ideas.ts): nothing that holds a person, goes near food or gets hot.
  */
-const CASES: Pick<Group, 'id' | 'material' | 'title' | 'who' | 'joined'>[] = [
+const CASES: Pick<Group, 'id' | 'material' | 'finish' | 'title' | 'who' | 'joined'>[] = [
   {
     id: 'tile-mural', material: 'ceramic', joined: 7, title: ['Mural de cerámicos en una escuela', 'Tile mural at a school'],
     who: ['Cada familia pinta un cerámico y entre todas arman el mural de la entrada.', 'Each family paints a tile and together they make the mural at the entrance.'],
@@ -46,7 +49,7 @@ const CASES: Pick<Group, 'id' | 'material' | 'title' | 'who' | 'joined'>[] = [
     who: ['Dos grupos de teatro pintan las casas y los árboles del escenario.', 'Two theater groups are painting the houses and trees on the stage.'],
   },
   {
-    id: 'design-fair', material: 'acrylic', joined: 9, title: ['Llaveros para una feria de diseño', 'Keychains for a design fair'],
+    id: 'design-fair', material: 'acrylic', finish: 'acrylic-red', joined: 9, title: ['Llaveros para una feria de diseño', 'Keychains for a design fair'],
     who: ['Tres estudios cortan con láser llaveros y soportes para el celular.', 'Three studios are laser cutting keychains and phone stands.'],
   },
   {

@@ -101,7 +101,7 @@ test('A12: with the letters at twice the size, titles, prices and options keep t
   }))
   const SEEN: [string, string, string][] = [
     ['home', '.motto', 'Más proyectos. Menos desperdicio.'], ['cut', 'main h1', 'Plan de corte'], ['explore', 'main h1', 'Explorá materiales'],
-    ['bulk', 'main h1', 'Comprá en grupo'], ['inspire', '.families', 'Placa de cemento'], ['inspire/mdf-three', '.choice', 'Una publicada'], ['inspire/marble-two', '.library', 'Publicar en la Materialoteca'], ['purchase', '.steps', 'Depositado'],
+    ['bulk', 'main h1', 'En grupo'], ['inspire', '.families', 'Placa de cemento'], ['inspire/mdf-three', '.choice', 'Una publicada'], ['inspire/marble-two', '.library', 'Publicar en la Materialoteca'], ['purchase', '.steps', 'Depositado'],
     ['last-spot', '[data-testid=signShop] b', '81,12 USDC'], ['offer/eucalyptus', '.big', '2,00 USDC'], ['offer/eucalyptus', '.minis', 'Sujetalibros'],
     ['sheet/tiles-three', '.big', '9,36 USDC'], ['project', '.choice', 'Completadas'],
   ]
@@ -267,7 +267,8 @@ test('I9: faux leather, tarpaulin and leather say never with a laser, each with 
   for (const [n, language] of ['es', 'en'].entries())
     for (const [screen, says] of [['sheet/fauxleather-four', coated], ['bulk/bike-bags', coated], ['cut/tarp/400x300x2/1485x735', coated], ['sheet/leather-four', leather], ['inspire/leather-two', leather]] as const) {
       await page.goto(`/?lang=${language}#/${screen}`)
-      await expect(told, `${language} ${screen}`).toHaveText(says[n]!)
+      // An order opens in a window over the list, and the cards behind it have the short warning.
+      await expect(screen.startsWith('bulk/') ? page.getByRole('dialog').getByTestId('no-laser') : told, `${language} ${screen}`).toHaveText(says[n]!)
     }
 })
 
@@ -538,13 +539,23 @@ test('I5: the picture of an idea is made only when asked, says it is a concept, 
   await page.getByTestId('idea').first().screenshot({ path: 'test-results/picture.png' })
 })
 
-test('W1: the home compares a loose piece with a shared sheet and leads to the open spot', async ({ page }) => {
-  await page.goto('/')
+test('W1: Bulk compares a loose piece with a shared sheet and leads to the open spot', async ({ page }) => {
+  await page.goto('/#/bulk')
   const savings = page.getByTestId('savings')
+  // It waits at the end of the screen until somebody asks for it.
+  await expect(savings).toBeHidden()
+  await page.getByText('Compará con precios publicados').click()
+  await expect(savings.getByRole('heading')).toHaveText('Cuánto ahorrarías con precios publicados por comercios')
   // The shared sheet, and what it gains by joining a larger order.
   for (const text of ['entre 4', '$ 36.278', '$ 29.534', '$ 27.016', '26 % menos']) await expect(savings).toContainText(text)
   await savings.getByRole('button', { name: 'MDF 18 mm' }).click()
   await expect(savings).toContainText('18 % menos')
+  await savings.getByText('De dónde sale cada número').click()
+  await expect(savings.getByText('Está hecho en pesos con precios publicados por comercios argentinos el 23/12/2026.')).toBeVisible()
+  // The price of cutting acrylic is not confirmed, so only that one says it is an example.
+  await expect(page.getByTestId('savings-example')).toHaveCount(0)
+  await savings.getByRole('button', { name: 'Acrílico 3 mm' }).click()
+  await expect(page.getByTestId('savings-example')).toContainText('Cálculo de ejemplo.')
   await savings.getByRole('button', { name: 'Tomar este lugar' }).click()
   await expect(page.getByTestId('units')).toHaveText('4')
 })
@@ -1379,6 +1390,8 @@ test('wherever somebody goes into a material it can be turned, and its page tell
     ['last-spot', 'Placa entera · 1200 × 800 mm · 3 mm de grosor', 'Lisa y pareja. No tiene vetas.'],
   ] as const) {
     await page.goto(`/#/${screen}`)
+    // In the window of an order the material is one tap away.
+    if (screen.startsWith('bulk')) await page.getByRole('dialog').getByText('Material y comercio').click()
     await expect(page.locator('.viewer figcaption b'), screen).toHaveText(size)
     await expect(page.getByTestId('tell'), screen).toContainText(told)
     // A shared sheet says next to it who is in, so the picture does not call it open once it is full.
@@ -1564,48 +1577,142 @@ test('M2: from Cut the guide puts the material in the plan or looks for it in Ex
 
 test('B1: Bulk tells its two ways of buying together apart, and does what it did', async ({ page }) => {
   await page.goto('/#/bulk')
-  await expect(page.locator('main h2.mode')).toHaveText(['Compartir una placa', 'Comprar varias unidades'])
-  await expect(page.getByText('Varias personas comparten una placa. Cada una se lleva la medida que necesita y paga solo esa pieza.')).toBeVisible()
+  await expect(page.getByRole('tab')).toHaveText(['Por volumen', 'Compartir placa'])
+  await expect(page.getByText('Al llegar a 10 unidades el precio baja un 6,4 % con el servicio incluido.')).toBeVisible()
+  await expect(page.getByText('Los grupos, los comercios y los precios son de ejemplo.')).toBeVisible()
+  await page.getByText('Cómo funciona').click()
   await expect(page.getByText('Varias personas piden placas, paños o cajas enteras del mismo material. Cuando el grupo llega a 10 el comercio cobra menos por cada una. Si no se llega podés recuperar todo lo que pusiste.')).toBeVisible()
-  // Each way keeps its own under its heading, and there is a group order for each of twelve materials.
-  const [share, units] = await page.locator('main h2.mode').evaluateAll((titles) => titles.map((title) => title.getBoundingClientRect().top))
-  const shared = page.locator('.shared .open-row')
-  await expect(shared).toHaveCount(3)
-  await expect(shared.filter({ hasText: '¡Último lugar!' })).toHaveCount(1)
-  const last = await shared.last().evaluate((button) => button.getBoundingClientRect().top)
-  expect(last).toBeGreaterThan(share!)
-  expect(last).toBeLessThan(units!)
-  const groups = page.locator('.groups .card')
-  await expect(groups).toHaveCount(16)
-  expect(await groups.first().evaluate((card) => card.getBoundingClientRect().top)).toBeGreaterThan(units!)
+  // There is a group order for each of sixteen materials, and none of the sheets is among them.
+  const cards = page.getByRole('tabpanel').getByRole('listitem')
+  await expect(cards).toHaveCount(16)
+  await expect(cards.filter({ hasText: '¡Último lugar!' })).toHaveCount(0)
   await expect(page.locator('main')).not.toContainText('Resma')
 
-  const theater = groups.filter({ hasText: 'Escenografía para una obra de teatro' })
-  await expect(theater).toContainText('8 de 10 placas')
-  await expect(theater).toContainText('Una sola en el comercio 42,00 USDC')
-  await expect(theater).toContainText('En el grupo 39,31 USDC')
-  await theater.getByRole('button').first().click()
-  await expect(page.getByRole('heading', { level: 1, name: 'Escenografía para una obra de teatro' })).toBeVisible()
-  await expect(page.getByText('Si no se llega a 10 podés recuperar todo.')).toBeVisible()
-  // With the one that was missing the price drops for everybody, and what is left over comes back.
-  await page.getByLabel('Mis placas').focus()
-  await page.keyboard.press('ArrowRight')
-  await expect(page.getByText('Con lo tuyo se llega a 10. Todos pagan 39,31 USDC por placa.')).toBeVisible()
-  await expect(page.getByLabel('Mi tope total')).toHaveValue('84')
-  for (const [label, price] of [['Comprando sin el grupo', '84,00 USDC'], ['Pagás en el grupo', '78,62 USDC'], ['Recuperás', '5,38 USDC']] as const) await expect(page.locator('.line').filter({ hasText: label })).toContainText(price)
+  const theater = cards.filter({ hasText: 'Escenografía para una obra de teatro' })
+  for (const text of ['MDF', '3 mm', 'Faltan 2 unidades', '8 de 10 unidades', 'Individual · 42,00 USDC', '39,31 USDC']) await expect(theater).toContainText(text)
+  await theater.getByRole('button').click()
+  await expect(page).toHaveURL(/#\/bulk\/theater-set$/)
+  const order = page.getByRole('dialog', { name: 'MDF' })
+  await expect(order.getByText('Escenografía para una obra de teatro')).toBeVisible()
+  await expect(order.getByText('Falta 1 para llegar a 10')).toBeVisible()
+  await expect(order.getByText('Si no llegan a 10 podés recuperar todo.')).toBeVisible()
+  // With the one that was missing the price drops for everybody, and what is left over can come back.
+  await order.getByRole('button', { name: 'Sumar una unidad' }).click()
+  await expect(order.getByText('Con tu pedido llegan a la meta')).toBeVisible()
+  const limit = order.getByLabel('Límite total · USDC')
+  await expect(limit).toHaveValue('84.00')
+  for (const [label, price] of [['Sin grupo', '84,00 USDC'], ['En grupo', '75,60 USDC'], ['Servicio 4 %', '3,02 USDC'], ['Total', '78,62 USDC'], ['Ahorro neto', '5,38 USDC']] as const) await expect(order.locator('dl > div').filter({ hasText: label })).toContainText(price)
+  await expect(order.getByText('Si llegan a 10 podés recuperar 5,38 USDC del depósito.')).toBeVisible()
   // A limit that does not reach is said before anything is saved.
-  await page.getByLabel('Mi tope total').fill('50')
-  await expect(page.getByRole('button', { name: 'Simular depósito' })).toBeDisabled()
-  await page.getByLabel('Mi tope total').fill('84')
-  await page.getByRole('button', { name: 'Simular depósito' }).click()
-  await expect(page.getByText('Guardado en Mis proyectos')).toBeVisible()
-  await page.getByRole('button', { name: 'Ver todas las compras en grupo' }).click()
-  await expect(groups).toHaveCount(16)
-  await shared.filter({ hasText: 'MDF · 3 mm' }).click()
+  await limit.fill('50')
+  await expect(order.getByText('Tu límite no cubre el pedido.')).toBeVisible()
+  await expect(order.getByRole('button', { name: 'Simular depósito' })).toBeDisabled()
+  await limit.fill('84')
+  await order.getByRole('button', { name: 'Simular depósito' }).click()
+  await expect(order.getByRole('heading', { name: 'Depósito simulado' })).toBeFocused()
+  await expect(order.getByText('No se movió dinero. Quedó guardado en este navegador.')).toBeVisible()
+  await order.getByRole('button', { name: 'Cerrar' }).click()
+  await expect(page).toHaveURL(/#\/bulk$/)
+  await expect(cards).toHaveCount(16)
+
+  // The other way: each sheet with its drawing, who is on it and what the piece costs.
+  await part(page, 'Compartir placa')
+  await expect(page.getByText('Varias personas comparten una placa. Cada una se lleva la medida que necesita y paga solo esa pieza.')).toBeHidden()
+  await page.getByText('Cómo funciona').click()
+  await expect(page.getByText('Varias personas comparten una placa. Cada una se lleva la medida que necesita y paga solo esa pieza.')).toBeVisible()
+  await expect(cards).toHaveCount(9)
+  await expect(cards.filter({ hasText: '¡Último lugar!' })).toHaveCount(1)
+  await page.getByRole('button', { name: 'Ver las 33 compras' }).click()
+  await expect(cards).toHaveCount(33)
+  await cards.filter({ hasText: 'La Veta' }).filter({ hasText: '54,08 USDC' }).first().getByRole('button').click()
+  await expect(page).toHaveURL(/#\/sheet\/marble-four$/)
+  await page.goBack()
+  await cards.filter({ hasText: '¡Último lugar!' }).getByRole('button').click()
   await expect(page).toHaveURL(/#\/last-spot$/)
   await page.goto('/#/bulk')
-  await page.getByRole('button', { name: 'Ver todo lo que está abierto' }).click()
+  await part(page, 'Compartir placa')
+  await page.getByRole('button', { name: 'Buscar por medidas en Explorar' }).click()
   await expect(page).toHaveURL(/#\/explore$/)
+})
+
+test('B1: an order keeps its limits, is saved in this browser and can be changed', async ({ page }) => {
+  await page.goto('/#/bulk/craft-fair')
+  const order = page.getByRole('dialog', { name: 'Cuero vacuno' })
+  const [less, more] = [order.getByRole('button', { name: 'Restar una unidad' }), order.getByRole('button', { name: 'Sumar una unidad' })]
+  const units = order.getByRole('group', { name: 'Unidades' }).getByRole('status')
+  await expect(less).toHaveAttribute('aria-disabled', 'true')
+  for (let n = 0; n < 6; n++) await more.click({ force: true })
+  // Never more than five for one person.
+  await expect(units).toHaveText('5')
+  await expect(more).toHaveAttribute('aria-disabled', 'true')
+  await less.click()
+  await less.click()
+  await expect(units).toHaveText('3')
+  // What they wrote stays when the units change, when the language changes and when the window is closed.
+  await order.getByLabel('Límite total · USDC').fill('400')
+  await less.click()
+  await expect(order.getByLabel('Límite total · USDC')).toHaveValue('400')
+  await page.keyboard.press('Escape')
+  await expect(order).toHaveCount(0)
+  await expect(page).toHaveURL(/#\/bulk$/)
+  await page.getByRole('button', { name: 'View in English' }).click()
+  const card = page.getByRole('listitem').filter({ hasText: 'Cow leather' })
+  await card.getByRole('button').click()
+  const english = page.getByRole('dialog', { name: 'Cow leather' })
+  await expect(english.getByRole('group', { name: 'Units' }).getByRole('status')).toHaveText('2')
+  await expect(english.getByLabel('Total limit · USDC')).toHaveValue('400')
+  await english.getByRole('button', { name: 'Simulate deposit' }).click()
+  await expect(english.getByTestId('ordered')).toContainText('400.00 USDC')
+  const kept = () => page.evaluate(() => { const { groupOrders, list } = JSON.parse(localStorage.getItem('nestra-simulation') ?? localStorage.getItem('nestra-demo-1')!); return { list, orders: groupOrders.map(({ group, units, deposit }: { group: string; units: number; deposit: string }) => [group, units, deposit]) } })
+  expect((await kept()).orders).toEqual([['craft-fair', 2, '4000000000']])
+  expect((await kept()).list).toHaveLength(1)
+  // The browser's back closes the window, and the card tells what was ordered.
+  await page.goBack()
+  await expect(english).toHaveCount(0)
+  await expect(card).toContainText('Goal reached')
+  await expect(card).toContainText('You ordered 2')
+  // After a reload it is still there, and changing it takes its place.
+  await page.reload()
+  await card.getByRole('button').click()
+  await english.getByRole('button', { name: 'Change order' }).click()
+  await english.getByRole('button', { name: 'One unit less' }).click()
+  await english.getByRole('button', { name: 'Simulate deposit' }).click()
+  await expect(english.getByTestId('ordered')).toContainText('1 × Cow leather')
+  expect((await kept()).orders).toEqual([['craft-fair', 1, '4000000000']])
+  expect((await kept()).list).toHaveLength(1)
+  await english.getByRole('button', { name: 'See it in My Projects' }).click()
+  await expect(page).toHaveURL(/#\/project$/)
+})
+
+test('Bulk can be searched and sorted, and an order that closes leaves the list where it was', async ({ page }) => {
+  await page.goto('/#/bulk')
+  const cards = page.getByRole('tabpanel').getByRole('listitem')
+  const names = page.locator('[role=tabpanel]:not([hidden]) .name')
+  await expect(names.first()).toHaveText('Acrílico')
+  await page.getByLabel('Orden').selectOption({ label: 'Menor precio' })
+  await expect(names.first()).toHaveText('Cartón gris')
+  await page.getByLabel('Orden').selectOption({ label: 'Más cerca de la meta' })
+  const missing = (await cards.allTextContents()).map((text) => +/Faltan? (\d)/.exec(text)![1]!)
+  expect(missing).toEqual([...missing].sort((a, b) => a - b))
+  const search = page.getByRole('searchbox', { name: 'Buscar material' })
+  await search.fill('zinc')
+  await expect(page.getByRole('tabpanel').getByText('No encontramos ese material. Probá con otro nombre.')).toBeVisible()
+  await page.getByRole('button', { name: 'Borrar la búsqueda' }).click()
+  await expect(cards).toHaveCount(16)
+  await search.fill('acrilico')
+  await expect(names).toHaveText(['Acrílico'])
+  await search.fill('')
+  // Far down the list, closing leaves the same card at the same place, with the focus on it.
+  const osb = cards.filter({ hasText: 'OSB' })
+  await osb.scrollIntoViewIfNeeded()
+  const top = () => osb.evaluate((card) => Math.round(card.getBoundingClientRect().top))
+  const was = await top()
+  await osb.getByRole('button').click()
+  await expect(page.getByRole('dialog', { name: 'OSB' })).toBeVisible()
+  await page.getByRole('dialog').getByRole('button', { name: 'Cerrar' }).click()
+  await expect(osb).toBeFocused()
+  expect(Math.abs((await top()) - was)).toBeLessThanOrEqual(2)
+  await expect(page.getByLabel('Orden')).toHaveValue('closest')
 })
 
 test('A12: a screen that arrives late says it is loading, and then the keyboard starts at its title', async ({ page }) => {
@@ -2104,7 +2211,9 @@ test('Each person on a sheet has a colour of their own, the same in the drawing 
   await expect(last).toHaveCount(1)
   await expect(last.getByRole('img', { name: '2 de 3 personas' })).toBeVisible()
   await page.goto('/#/bulk')
-  await check(page.locator('.shared .open-row'), 3)
+  await part(page, 'Compartir placa')
+  await page.getByRole('button', { name: 'Ver las 33 compras' }).click()
+  await check(page.getByRole('tabpanel').getByRole('listitem'), 33)
   // With two people missing, each one has a colour, inside the sheet too.
   await page.goto('/#/sheet/mdf-three')
   await check(page.locator('main'), 1)
@@ -2562,10 +2671,12 @@ test('The four sections have their picture in the bar and in their box of the ho
   }
 })
 
-test('Audit: after the demo the home leads to the order and to another one, and no longer offers the spot', async ({ page }) => {
+test('Audit: after the demo Bulk leads to the order and to another one, and no longer offers the spot', async ({ page }) => {
+  /** The comparison of prices is where the page offers that spot besides the lists. */
+  const compare = async (summary: string) => { await page.evaluate(() => { location.hash = '/bulk' }); await page.getByText(summary, { exact: true }).click() }
   await page.goto('/#/last-spot')
   await page.getByRole('button', { name: 'Depositar 20,00' }).click()
-  await page.goto('/#/')
+  await compare('Compará con precios publicados')
   const savings = page.getByTestId('savings')
   // In the middle of an order there is nothing to start again.
   await expect(savings.getByTestId('took')).toContainText('Ya tomaste el último lugar.')
@@ -2576,16 +2687,18 @@ test('Audit: after the demo the home leads to the order and to another one, and 
   await expect(page.getByText('Cómo se repartieron tus 14,68')).toBeVisible()
   await page.goto('/#/')
   await expect(page.getByText('Falta 1 lugar en esta tabla.')).toHaveCount(0)
-  await expect(savings.getByRole('button', { name: 'Tomar este lugar' })).toHaveCount(0)
   await expect(page.getByTestId('shop').first()).toContainText('Placa completa')
   // The same in the other places that offered it.
-  await page.goto('/#/bulk')
-  await expect(page.locator('.shared .open-row').filter({ hasText: 'MDF · 3 mm' })).toContainText('Placa completa')
+  await compare('Compará con precios publicados')
+  await expect(page.getByText('Falta 1 lugar en esta tabla.')).toHaveCount(0)
+  await expect(savings.getByRole('button', { name: 'Tomar este lugar' })).toHaveCount(0)
+  await part(page, 'Compartir placa')
+  await expect(page.getByRole('tabpanel').getByRole('listitem').filter({ hasText: 'Taller Norte' }).first()).toContainText('Placa completa')
   await page.goto('/#/explore')
   await expect(page.getByText('Tu lugar · 14,68 USDC')).toBeVisible()
   await expect(page.getByText('14,68 USDC si se completa')).toHaveCount(0)
-  await page.goto('/#/')
   await page.getByRole('button', { name: 'View in English' }).click()
+  await compare('Compare with published prices')
   await expect(savings.getByTestId('took')).toContainText('You took the last spot.')
   for (const name of ['See my order', 'Start another order']) await expect(savings.getByRole('button', { name })).toBeVisible()
   await page.addStyleTag({ content: 'html { font-size: 200% }' })
@@ -2599,14 +2712,14 @@ test('Audit: after the demo the home leads to the order and to another one, and 
   await page.evaluate(() => { location.hash = '/last-spot' })
   await page.getByRole('button', { name: 'Start another order' }).click()
   await expect(page.getByTestId('units')).toHaveText('4')
-  await page.evaluate(() => { location.hash = '/' })
+  await compare('Compare with published prices')
   await expect(savings.getByRole('button', { name: 'Take this spot' })).toBeVisible()
-  // And from the home.
+  // And from Bulk.
   await page.evaluate(() => { location.hash = '/last-spot' })
   await page.getByRole('button', { name: 'Deposit 20.00' }).click()
   await page.getByRole('button', { name: 'See my order' }).click()
   for (const name of ['Close the group order', 'Get 5.32 USDC back', 'Play the shop and say it’s ready', 'I picked it up']) await page.getByRole('button', { name }).click()
-  await page.evaluate(() => { location.hash = '/' })
+  await compare('Compare with published prices')
   await savings.getByRole('button', { name: 'Start another order' }).click()
   await expect(page.getByTestId('units')).toHaveText('4')
 })
