@@ -1,8 +1,12 @@
 # Transactions
 
-Real transactions on Stellar **testnet**, made on the published site from 23 to 25 December 2026 (UTC), except where we say that they came from the command line or from a page on our computer. The money is Circle's test USDC. Four of the cases below are in the [video](https://nestramarket.vercel.app/video/nestra-demo-en.mp4): the whole purchase, the shop that does not deliver, and the two agents.
+Real transactions on Stellar **testnet**, made on the published site from 23 to 25 December 2026 (UTC), except where we say that they came from the command line or from a page on our computer. The money is Circle's test USDC.
 
 Testnet is reset from time to time. If a link stops working, that is why. Making a new purchase on [nestramarket.vercel.app](https://nestramarket.vercel.app) gives you your own five links, under **Check it on Stellar**.
+
+## The video
+
+The [video](https://nestramarket.vercel.app/video/nestra-demo-en.mp4) shows two real runs of 26 December 2026, made on testnet from a page on our computer. In the first one Emily completes the sheet: [deposit](https://stellar.expert/explorer/testnet/tx/793a4a83ef6c69a2a952356ba1ddbafdf1efc46a780353963710521b3864b88a), [close](https://stellar.expert/explorer/testnet/tx/51f95c2df58d8950c439be4c203afaa2d35d2264b850f99d21a0a72321bd7c21), [money back](https://stellar.expert/explorer/testnet/tx/4338fd410e9b37a49fb47b8b64558f2f37f5bf32532339f06e9a0582671fa43c), [ready](https://stellar.expert/explorer/testnet/tx/f65acf727716d68b21c384b65cd5009a840bd532e7e348cdc77a21d36f96c7fd), [payment](https://stellar.expert/explorer/testnet/tx/f121ebfb6b2607e1b3bab356281f70218d94b6248fbcecd306846849aa6c81f8). In the second one nobody takes the last spot: [deposits](https://stellar.expert/explorer/testnet/tx/ff3491d2c6ac8dc3b3537bd41d3cfc6428aa8947422b2e60fced532316fb2f76), [close](https://stellar.expert/explorer/testnet/tx/a7254ca14811ee67316cb1d68b40dd1fe1ce777783478f1e24a2c4411c6d1e3a), [money back to Sarah](https://stellar.expert/explorer/testnet/tx/210ec5860eebeea8786598dd99a5eb400f55216217e744fd5b122faed22831d8), [money back to Mike](https://stellar.expert/explorer/testnet/tx/bd4fe73c85388871fbf1be06e9edc2b0d209b60651ae6832befcaba19634e72e). The [Spanish video](https://nestramarket.vercel.app/video/nestra-demo-es.mp4) shows the same two cases with transactions of its own.
 
 ## The contracts
 

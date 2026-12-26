@@ -116,16 +116,16 @@ These commands are for a machine with Node 24. Contract commands also need Rust 
 | `node scripts/judge.mjs` (nothing to install) | `26 ok, 0 FAIL, 0 could not be checked, 1 skipped`. After `npm ci` in `web` it also runs the solvency check and says `27 ok` and `0 skipped` |
 | `node scripts/solvency.mjs` after `npm ci` in `web` | What the contract on testnet holds and what it owes, with a difference of 0, or more if someone sent it USDC |
 | `python scripts/prices.py` (`python3` on Linux and Mac) | Printed savings for acrylic, MDF and melamine, from 17.5% to 41.0% for the three board cases. Shared MDF 5.5 mm fee line `NESTRA charges 4,068`. Shared melamine fee line `NESTRA charges 9,087`. Ten melamine sheets fee line `NESTRA charges 69,724`. The script exits 0 |
-| `(cd web && npm ci && npm test)` | `Test Files  95 passed (95)` and `Tests  1185 passed (1185)` |
+| `(cd web && npm ci && npm test)` | `Test Files  95 passed (95)` and `Tests  1186 passed (1186)` |
 | `(cd contracts/nestra && cargo test --locked)` from the repository root | `test result: ok. 81 passed; 0 failed; 1 ignored` |
 | `(cd web && npx playwright install chromium)` | Chromium downloads. Only the first time |
-| `(cd web && CI=1 VITE_NETWORK=none npm run e2e)` | `111 passed` and `44 skipped` for the simulated demo. The 44 need a deployment. CI runs 29 of them on a network of its own and we run the other 15 by hand on testnet |
+| `(cd web && CI=1 VITE_NETWORK=none npm run e2e)` | `111 passed` and `45 skipped` for the simulated demo. The 45 need a deployment. CI runs 30 of them on a network of its own and we run the other 15 by hand on testnet |
 
 The ten refusals of `judge.mjs` run on Stellar's simulator. Nothing is signed or sent. A `??` means that a server did not answer or that the spot was just taken. Run it again.
 
 These counts are for this commit. [CI](https://github.com/jfacundoayala/nestra/actions/workflows/ci.yml) repeats them on every pull request and every push to main. Full commands are in [Testing](testing.md).
 
-The [English](https://nestramarket.vercel.app/video/nestra-demo-en.mp4) and [Spanish](https://nestramarket.vercel.app/video/nestra-demo-es.mp4) videos and the [GIF](video/nestra-demo.gif) predate the current visual identity.
+The [English](https://nestramarket.vercel.app/video/nestra-demo-en.mp4) and [Spanish](https://nestramarket.vercel.app/video/nestra-demo-es.mp4) videos and the [GIF](video/nestra-demo.gif) show the current design. They have no sound, and the waiting times are shortened. [The transactions they show](transactions.md#the-video).
 
 ## If something does not work
 
