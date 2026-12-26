@@ -236,12 +236,13 @@ test('A16: with a fingerprint she makes her account, pays in and picks up', asyn
   expect((await savedVisit(page)).account.address).toBe(visit.account.address)
 })
 
-test('from the home page she finds where to enter with a fingerprint, and My Projects makes her account', async ({ page }) => {
+test('from the home page the demo offers to enter with a fingerprint, and My Projects makes her account', async ({ page }) => {
   const { kept } = await phone(page)
   await page.goto('/')
-  const touch = page.getByRole('link', { name: 'También podés entrar con tu huella o tu cara. Sin billetera ni contraseña.' })
-  await touch.click()
-  await expect(page.getByRole('button', { name: 'Creá tu cuenta de Stellar con tu huella o tu cara' })).toBeVisible()
+  await expect(page.locator('.hero .notice')).toHaveText('Red de prueba de Stellar · Sin dinero real')
+  await page.getByRole('button', { name: 'Probá la demo' }).click()
+  const touch = page.getByRole('button', { name: 'Creá tu cuenta de Stellar con tu huella o tu cara' })
+  await expect(touch).toBeVisible()
 
   await page.goto('/#/project')
   const mine = page.getByTestId('my-account')
@@ -254,11 +255,11 @@ test('from the home page she finds where to enter with a fingerprint, and My Pro
   await expect(mine.getByRole('button')).toHaveCount(0)
   expect(await kept()).toHaveLength(1)
 
-  // The home page has nothing else to offer, and the demo goes on with that same account.
+  // The demo goes on from the home page with that same account, and offers no other one.
   await page.goto('/#/')
-  await expect(touch).toHaveCount(0)
-  await page.goto('/#/last-spot')
+  await page.getByRole('button', { name: 'Probar en Stellar' }).click()
   await expect(page.getByRole('button', { name: 'Depositar 20,00' })).toBeEnabled()
+  await expect(touch).toHaveCount(0)
   expect((await savedVisit(page)).account.address).toBe(account.address)
   expect(await kept()).toHaveLength(1)
 })

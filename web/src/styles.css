@@ -44,10 +44,7 @@ input[type='checkbox'], input[type='radio'] { width: auto; margin: 0 6px 0 0; }
 input[type='range'] { height: 44px; padding: 0; accent-color: var(--brand); }
 label { flex: 1; font-size: 0.875rem; min-width: 0; }
 
-.line, footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-footer { flex-wrap: wrap; font: 0.8125rem var(--text); color: var(--soft-ink); padding: 25px 0; }
-/* A finger needs 24 px to land on a link. */
-footer a { display: inline-block; min-height: 24px; line-height: 24px; }
+.line { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
 /* It is there for who moves with the keyboard, and only while it has the focus. */
 .skip { position: fixed; z-index: 6; top: 8px; left: 8px; padding: 12px 16px; background: var(--button); color: #fff; opacity: 0; transform: translateY(-200%); }
 .skip:focus { opacity: 1; transform: none; }
@@ -79,20 +76,9 @@ a.cta { display: inline-block; text-align: center; text-decoration: none; }
 .panel .small:not(.chosen) { background: var(--box); }
 .big { font: 600 clamp(1.125rem, 9vw, 2rem) var(--title); letter-spacing: -.03em; }
 
-.hero { display: grid; grid-template-columns: 52% 48%; align-items: center; padding: 28px 0 0; }
-
-.hero p { max-width: 420px; }
 section { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.tile { text-align: left; border-radius: var(--radius); padding: 25px; min-height: 142px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
-.tile b { font-size: 1.75rem; letter-spacing: -1.5px; }
-.tile i { font-style: normal; font-size: 1.625rem; }
-.tile img { width: 72px; height: 72px; }
-.tile { background: var(--box); border: 1px solid var(--border); }
-.tile:hover { opacity: 1; border-color: var(--brand); }
-.tile i { color: var(--brand); }
 .band { margin: 48px 0 22px; flex-wrap: wrap; }
 [data-start], .band h2, h2.band { scroll-margin-top: 16px; }
-.motto { font: 600 clamp(1rem, 6.7vw, 1.5rem) var(--title); margin: 40px 0 10px; text-wrap: balance; }
 
 article { max-width: 930px; margin: 40px auto; }
 article h1 { margin: 20px 0; }
@@ -140,7 +126,6 @@ label.which { display: block; }
 .known { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 14px; }
 .known small { flex: 1 1 200px; margin: 0; }
 .account > :is(.outline, .notice, .known) { margin-top: 0; justify-self: start; }
-.touch { font-size: 0.875rem; margin-top: 14px; }
 .piece-row { margin: 14px 0; flex-wrap: wrap; }
 .piece-row label { flex: 1 1 4rem; }
 .piece-row:has(.warn) > label { align-self: flex-start; }
@@ -449,17 +434,13 @@ article > [role='group'], article > label { display: block; margin-bottom: 14px;
   /* With these the name, the old price and the new one share a line at 360 px, and so do the dots and what they count. */
   .counter { column-gap: 12px; }
   .counter .dots i { width: 13px; }
-  .two, .hero, section, .gains .three { grid-template-columns: minmax(0, 1fr); }
-  .hero { padding: 24px 0 14px; }
-  .tile { min-height: 100px; padding: 20px; }
-  .tile img { width: 60px; height: 60px; }
+  .two, section, .gains .three { grid-template-columns: minmax(0, 1fr); }
   /* Everything a finger taps takes 44 px, also what looks smaller. */
   button, summary, select, input:not([type='checkbox'], [type='radio'], [type='range']) { min-height: 44px; }
   button, .card .line > .heart { min-width: 44px; }
   summary, label:has(> :is([type='checkbox'], [type='radio'])) { align-content: center; }
   label:has(> :is([type='checkbox'], [type='radio'])) { display: block; min-height: 44px; }
-  footer { gap: 0 14px; }
-  footer a, .link { display: inline-block; min-height: 44px; line-height: 44px; }
+  .link { display: inline-block; min-height: 44px; line-height: 44px; }
   .pretend a { min-height: 44px; line-height: 44px; }
   .pretend { align-items: center; }
   a.small, .proofs a { min-height: 44px; align-content: center; }
@@ -559,39 +540,10 @@ article > [role='group'], article > label { display: block; margin-bottom: 14px;
 h1, h2 { overflow-wrap: anywhere; }
 h2 { font-size: clamp(1.16rem, 2vw, 1.6rem); letter-spacing: -.04em; }
 article h1 { font-size: clamp(1.9rem, 3.4vw, 2.5rem); }
-.hero h1 { font-size: min(4.3vw, 3.6rem); line-height: 1.14; }
-/* Three lines, each one a step further in, as the two pieces of the isotype. */
-.hero h1 > * { display: block; }
-.hero h1 > :nth-child(2) { margin-left: .75em; }
-.hero h1 > :nth-child(3) { margin-left: 1.5em; }
-.hero .saves-line { margin: 0 0 18px; color: var(--brand); font-weight: bold; }
-.materials { position: relative; width: 100%; max-width: 620px; margin: auto; }
-.materials svg { display: block; width: 100%; overflow: visible; }
-.materials path { fill: transparent; cursor: pointer; touch-action: pan-y; }
-.materials path:focus-visible { outline: none; stroke: var(--ink); stroke-width: 3; }
-.materials .pick { position: absolute; top: 0; right: 0; display: flex; align-items: center; gap: 10px; margin: 0; padding: 8px 8px 8px 12px; border: 1px solid var(--ink); background: var(--box); color: var(--ink); font-size: .85rem; }
-.materials .pick .small { background: var(--button); color: #fff; }
-.materials output { position: absolute; top: 0; right: 0; background: var(--ink); color: var(--paper); font-size: .85rem; padding: 7px 12px; pointer-events: none; }
-.services { margin: 32px 0; }
-.services .line { width: 100%; }
-.services .tile { justify-content: start; gap: 6px; }
-.services b { font: 600 1.35rem var(--title); letter-spacing: -.04em; margin-top: 8px; }
-@media (max-width: 850px) {
-  .hero h1 { font-size: clamp(min(8.6vw, 3.6rem), 1.6rem, 12vw); }
-  .hero h1 > :nth-child(2) { margin-left: .4em; }
-  .hero h1 > :nth-child(3) { margin-left: .8em; }
-  .materials { max-width: 390px; }
-  .services { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8rem, 40%)), 1fr)); gap: 9px; }
-  .services .tile { padding: 14px; font-size: .88rem; }
-  .services b { font-size: 1.1rem; }
-}
-@media (max-width: 850px) {
-  .services .tile { min-width: 0; overflow-wrap: anywhere; }
-}
 .card .line { flex-wrap: wrap; }
 .card .line > *, .cta { min-width: 0; overflow-wrap: anywhere; white-space: normal; }
 main { overflow-wrap: anywhere; }
-.big, .motto { white-space: normal; overflow-wrap: anywhere; }
+.big { white-space: normal; overflow-wrap: anywhere; }
 .line:has(> b > .big) { flex-wrap: wrap; }
 .line > b:has(> .big) { min-width: 0; overflow-wrap: anywhere; text-align: right; }
 /* The material up close: a large picture that turns, or that shows its texture from very near. */
@@ -737,8 +689,7 @@ main { overflow-wrap: anywhere; }
 .own-spots li { display: grid; gap: 2px; padding-left: 10px; border-left: 5px solid var(--border); overflow-wrap: anywhere; }
 .own-spots li.mine { border-left-color: var(--good); }
 .panel .own .small { background: var(--panel); white-space: normal; }
-/* The example of the home: the same piece with the whole sheet or on a shared one. */
-.hero > .problem { grid-column: 1 / -1; margin: 28px 0 0; }
+/* The example: the same piece with the whole sheet or on a shared one. */
 .problem .sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: 10px; }
 .problem .box { display: grid; gap: 8px; align-content: start; padding: 12px; }
 .problem .plan { margin: 0; }
@@ -784,12 +735,8 @@ main { overflow-wrap: anywhere; }
 .case li b { display: block; font: 600 1.15rem var(--title); letter-spacing: -.03em; }
 .case .lived .big { font: 600 1.15rem/1.35 var(--title); letter-spacing: -.02em; color: var(--brand); }
 @media (max-width: 850px) {
-  .hero > .problem { margin: 18px 0 4px; }
-  .hero > .materials { order: 1; }
   .savings, .gains { margin-top: 18px; }
-  .services { margin: 18px 0; }
   .shops > .band { margin: 28px 0 10px; }
-  .motto { margin-top: 24px; }
   .shops > .gallery { gap: 12px; }
   .shop { padding: 14px; }
   .case .lived { grid-template-columns: minmax(0, 1fr); gap: 14px; }
@@ -810,16 +757,6 @@ main { overflow-wrap: anywhere; }
 .gains .three { gap: 8px; }
 .gains .three .box { display: block; padding: 10px 12px; font-size: 0.9375rem; line-height: 1.45; }
 .gains .three .box b::after { content: ' · '; font-weight: normal; }
-/* The home asks what they are looking for, and Explore opens with it. */
-.seek { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 40px; margin-top: 28px; padding: 22px 0; border: solid var(--border); border-width: 1px 0; }
-.seek h2 { margin: 0; }
-.seek form { flex: 0 1 420px; position: relative; }
-.seek input { margin: 0; padding: 14px 60px 14px 18px; border-radius: 30px; }
-.seek button { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; background: var(--button); color: #fff; font-size: 1.125rem; }
-@media (max-width: 850px) {
-  .hero > .seek { order: 2; margin-top: 10px; padding: 16px 0; }
-  .seek form { flex-basis: 100%; }
-}
 /* Cut: what the person sets on the left, in three parts, and the drawing always at its side. */
 .cut-screen article { max-width: none; margin: 24px auto; }
 .cut-screen h1 { margin: 8px 0 14px; }

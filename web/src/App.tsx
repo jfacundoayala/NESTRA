@@ -31,7 +31,7 @@ const SheetDetail = late(() => import('./screens/SheetDetail').then((file) => fi
 const ShopDetail = late(() => import('./screens/ShopDetail').then((file) => file.ShopDetail))
 const WhatIf = late(() => import('./screens/WhatIf').then((file) => file.WhatIf))
 
-export type Screen = 'home' | 'cut' | 'bulk' | 'explore' | 'inspire' | 'last-spot' | 'purchase' | 'seller' | 'project' | `project/${string}` | 'post' | 'what-if' | 'judge' | 'cheat' | 'agent' | 'glossary' | 'compare' | `bulk/${string}` | `cut/${string}` | `inspire/${string}` | 'explore/shops' | `offer/${string}` | `shop/${string}` | `sheet/${string}` | `order/${string}` | `join/${string}` | 'happened' | `happened/${string}`
+export type Screen = 'home' | 'cut' | 'bulk' | 'explore' | 'inspire' | 'last-spot' | 'purchase' | 'seller' | 'project' | `project/${string}` | 'post' | 'what-if' | 'judge' | 'cheat' | 'agent' | 'glossary' | 'compare' | `bulk/${string}` | `cut/${string}` | `inspire/${string}` | 'explore/shops' | 'explore/open' | `offer/${string}` | `shop/${string}` | `sheet/${string}` | `order/${string}` | `join/${string}` | 'happened' | `happened/${string}`
 export type Go = (screen: Screen) => void
 
 const CODE = 'https://github.com/jfacundoayala/nestra'
@@ -70,7 +70,8 @@ function Current({ screen, go }: { screen: Screen; go: Go }) {
     case 'cut': return <Cut go={go} />
     case 'bulk': return <Bulk go={go} />
     case 'explore':
-    case 'explore/shops': return <Explore go={go} />
+    case 'explore/shops':
+    case 'explore/open': return <Explore go={go} />
     case 'inspire': return <Inspire go={go} />
     case 'last-spot': return <LastSpot go={go} />
     case 'purchase': return <MyPurchase go={go} />
@@ -152,21 +153,23 @@ export function App() {
         </div>
       </header>
       <main key={screen} tabIndex={-1}>
-        {!network && !told && screen === first.current && (
+        {/* The home says it under its buttons. */}
+        {!network && !told && screen === first.current && screen !== 'home' && (
           <p className="pretend" role="note" data-testid="pretend">
             <span>{t('demoOnce')}</span>
             {realToo && <a href={link(location.hash, false)}>{t('backToNetwork')}</a>}
           </p>
         )}
-        {/* On the network it is one quiet line at the top of the pages where people arrive, with the words of the foot. */}
-        {network && ['home', 'last-spot', 'judge'].includes(screen) && <p className="pretend" role="note" data-testid="on-testnet"><span>{t('testnetDemo')}</span>{screen !== 'judge' && <a href="#/judge">{t('judgeLink')}</a>}</p>}
+        {/* On the network it is one quiet line at the top of the pages where a deposit can be left, with the words of the foot. */}
+        {network && ['last-spot', 'judge'].includes(screen) && <p className="pretend" role="note" data-testid="on-testnet"><span>{t('testnetDemo')}</span>{screen !== 'judge' && <a href="#/judge">{t('judgeLink')}</a>}</p>}
         {/* Where somebody can leave a deposit, or make an account, that this browser would forget. */}
         {network && ['last-spot', 'cut', 'join', 'agent', 'project'].includes(screen.split('/')[0]!) && !keeps && <p className="pretend" role="note" data-testid="no-store"><span>{t('noStore')}</span></p>}
         <Suspense fallback={<p className="wait" role="status">{t('loading')}</p>}><Current screen={screen} go={go} /><Arrived screen={screen} shown={shown} /></Suspense>
       </main>
       <footer>
-        <span>{t(real ? 'testnetDemo' : 'localDemo')}</span>
-        <span className="actions">
+        <span>© NESTRA</span>
+        <span className="where">{t(real ? 'testnetDemo' : 'localDemo')}</span>
+        <span className="links">
           <a href="#/glossary">{t('glossary')}</a>
           <a href="#/judge">{t('judgeLink')}</a>
           <a href="#/cheat">{t('cheatTitle')}</a>

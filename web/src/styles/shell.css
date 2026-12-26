@@ -37,7 +37,7 @@ nav .active::after { content: ''; position: absolute; left: 6px; right: 6px; bot
   .access { gap: 8px; }
   .access a, .access button { min-height: 44px; font-size: 0.8125rem; }
   .access a { display: grid; align-content: center; }
-  .access .mine { min-height: 38px; padding: 6px 9px; }
+  .access .mine { min-height: 44px; padding: 6px 9px; }
   .access .face { display: none; }
   nav { order: 3; flex: 1 0 100%; justify-content: space-between; gap: 0; }
   nav button { flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: center; gap: 2px; min-height: 50px; padding: 4px 0 7px; font-size: min(0.75rem, 3.4vw); overflow-wrap: anywhere; }
