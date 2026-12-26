@@ -1,8 +1,24 @@
+import { BULK } from './parts/bulk'
+import { CUT } from './parts/cut'
+import { EXPLORE } from './parts/explore'
+import { HOME } from './parts/home'
+import { INSPIRE } from './parts/inspire'
+import { PROJECTS } from './parts/projects'
+
 /** Every visible text, as [Spanish, English]. {name} is filled in by the screen. */
 export const TEXTS = {
+  ...HOME,
+  ...CUT,
+  ...BULK,
+  ...EXPLORE,
+  ...INSPIRE,
+  ...PROJECTS,
   // Menu and notices
   home: ['Inicio', 'Home'],
   myProject: ['Mis proyectos', 'My Projects'],
+  profile: ['Perfil', 'Profile'],
+  judgeShort: ['Jurado', 'For judges'],
+  closeWindow: ['Cerrar', 'Close'],
   // The four sections. The title of each button says what it is for.
   cutName: ['Cortes', 'Cut'],
   bulkName: ['En grupo', 'Bulk'],
@@ -67,7 +83,7 @@ export const TEXTS = {
     'Tu plata espera en un programa de Stellar. Si el grupo no se completa podés recuperarla toda.',
     'Your money waits in a program on Stellar. If the group doesn’t fill up you can take it all back.',
   ],
-  playEmily: ['Sos Emily y necesitás una pieza. Un minuto, sin dinero real.', 'Play as Emily and get one piece. One minute, no real money.'],
+  playEmily: ['Sos María y necesitás una pieza. Un minuto, sin dinero real.', 'Play as Mary and get one piece. One minute, no real money.'],
   automatic: ['En la demo las otras personas son automáticas', 'In this demo the other buyers are automated'],
   seeOpen: ['Ver compras abiertas', 'See open group orders'],
   cutTile: ['Necesito una pieza a medida.', 'I need a custom-cut piece.'],
@@ -545,10 +561,10 @@ export const TEXTS = {
   noDeliveryBack: ['Volvieron a vos {amount}. El comercio no cobró.', '{amount} came back to you. The shop was not paid.'],
   nobodyCame: ['El grupo no se completa', 'Not enough people join'],
   tryNobodyCame: ['Que no se complete el grupo', 'Leave the last spot empty'],
-  nobodyPaid: ['Sarah y Mike pagaron su parte. Falta alguien en la placa.', 'Sarah and Mike paid for their pieces. The sheet still needs one more person.'],
+  nobodyPaid: ['Ana y Juan pagaron su parte. Falta alguien en la placa.', 'Anna and John paid for their pieces. The sheet still needs one more person.'],
   nobodyClosed: ['Venció el plazo y nadie tomó el último lugar.', 'Time ran out and nobody took the last spot.'],
-  nobodySarah: ['Volvieron a Sarah {amount}.', '{amount} went back to Sarah.'],
-  nobodyMike: ['Volvieron a Mike {amount}.', '{amount} went back to Mike.'],
+  nobodySarah: ['Volvieron a Ana {amount}.', '{amount} went back to Anna.'],
+  nobodyMike: ['Volvieron a Juan {amount}.', '{amount} went back to John.'],
   caseRunning: ['Está pasando…', 'In progress…'],
   // Which step of a case is running while the person waits (purchase/cases.ts)
   caseStep: ['Paso {n} de {all}', 'Step {n} of {all}'],
@@ -556,8 +572,8 @@ export const TEXTS = {
   caseDeadline: ['Esperando que venza el plazo para pedir la devolución…', 'Waiting for the deadline to pass to ask for the refund…'],
   caseClosing: ['Esperando que venza el plazo para cerrar la compra…', 'Waiting for the deadline to pass to close the order…'],
   caseBack: ['Retirando la devolución…', 'Taking the refund…'],
-  caseSarah: ['Devolviendo la plata de Sarah…', 'Refunding Sarah…'],
-  caseMike: ['Devolviendo la plata de Mike…', 'Refunding Mike…'],
+  caseSarah: ['Devolviendo la plata de Ana…', 'Refunding Anna…'],
+  caseMike: ['Devolviendo la plata de Juan…', 'Refunding John…'],
   // Which operation is on its way to Stellar while the person waits (purchase/doing.ts). Never in the simulation
   doingXlm: ['Pidiendo XLM de prueba para usar la red…', 'Asking for test XLM to use the network…'],
   doingMoreUsdc: ['Cargando más USDC de prueba en la demo…', 'Adding more test USDC to the demo…'],
@@ -569,7 +585,8 @@ export const TEXTS = {
   doingDeposit: ['Depositando {deposit} de prueba en Stellar…', 'Depositing {deposit} of test money on Stellar…'],
   doingClose: ['Cerrando la compra en Stellar…', 'Closing the group order on Stellar…'],
   doingBack: ['Retirando {amount} del contrato en Stellar…', 'Taking {amount} out of the contract on Stellar…'],
-  doingBackTo: ['Retirando del contrato {amount} para {who}…', 'Taking {amount} for {who} out of the contract…'],
+  doingBackSarah: ['Retirando del contrato {amount} para Ana…', 'Taking {amount} for Anna out of the contract…'],
+  doingBackMike: ['Retirando del contrato {amount} para Juan…', 'Taking {amount} for John out of the contract…'],
   doingReady: ['Anotando en Stellar que está listo…', 'Recording on Stellar that it is ready…'],
   doingReport: ['Anotando el problema en Stellar…', 'Recording the problem on Stellar…'],
   doingPicked: ['Confirmando el retiro en Stellar…', 'Confirming the pickup on Stellar…'],
@@ -582,21 +599,21 @@ export const TEXTS = {
   // The judge mode: one tap plays a whole order and one that fails
   judgeLink: ['Para el jurado', 'For judges'],
   judgeTitle: ['Miralo funcionar solo', 'Watch it run by itself'],
-  judgeLead: ['Tocá una vez. La página hace de Emily en una compra entera y en otra que falla.', 'Tap once. The page plays Emily in one whole order and in one that fails.'],
+  judgeLead: ['Tocá una vez. La página hace de María en una compra entera y en otra que falla.', 'Tap once. The page plays Mary in one whole order and in one that fails.'],
   judgeHow: ['Los toques los hace un programa y no una persona. El comercio, el taller y los otros compradores son nuestros y automáticos.', 'A program does the tapping, not a person. The shop, the workshop and the other buyers are ours and automated.'],
   judgeTime: ['Tarda más o menos un minuto. Dejá esta pestaña abierta.', 'It takes about a minute. Keep this tab open.'],
   judgeStart: ['Empezar', 'Start'],
   judgeAgain: ['Verlo otra vez', 'Watch it again'],
-  judgeSetUp: ['Emily tiene una cuenta de prueba con {amount}. Queda un lugar en la placa.', 'Emily has a test account with {amount}. One spot is left on the sheet.'],
-  judgeIn: ['Emily depositó {amount}.', 'Emily deposited {amount}.'],
+  judgeSetUp: ['María tiene una cuenta de prueba con {amount}. Queda un lugar en la placa.', 'Mary has a test account with {amount}. One spot is left on the sheet.'],
+  judgeIn: ['María depositó {amount}.', 'Mary deposited {amount}.'],
   judgeFull: ['La placa se completó. El precio por placa bajó de {before} a {now} para todos.', 'The sheet filled up. The price per sheet went from {before} to {now} for everyone.'],
   judgeClosed: ['La compra se cerró a {now} por placa.', 'The group order closed at {now} per sheet.'],
-  judgeBack: ['Volvieron a Emily {amount}. Su pieza cuesta {cost}.', 'Emily got {amount} back. Her piece costs {cost}.'],
+  judgeBack: ['Volvieron a María {amount}. Su pieza cuesta {cost}.', 'Mary got {amount} back. Her piece costs {cost}.'],
   judgeReady: ['El comercio avisó que está listo. Es un programa nuestro y todavía no cobró.', 'The shop said it is ready. It is a program of ours and has not been paid yet.'],
-  judgePicked: ['Emily confirmó el retiro. El comercio y el taller cobraron {amount}.', 'Emily confirmed the pickup. The shop and the workshop got {amount}.'],
+  judgePicked: ['María confirmó el retiro. El comercio y el taller cobraron {amount}.', 'Mary confirmed the pickup. The shop and the workshop got {amount}.'],
   judgeFails: ['Ahora una que falla', 'Now one that fails'],
-  judgeFailIn: ['Emily depositó {amount} en otra compra. El plazo es de segundos.', 'Emily deposited {amount} in another order. The deadline is seconds away.'],
-  judgeFailBack: ['Volvieron a Emily {amount}, todo lo que puso. El comercio no cobró.', 'Emily got {amount} back, all she put in. The shop was not paid.'],
+  judgeFailIn: ['María depositó {amount} en otra compra. El plazo es de segundos.', 'Mary deposited {amount} in another order. The deadline is seconds away.'],
+  judgeFailBack: ['Volvieron a María {amount}, todo lo que puso. El comercio no cobró.', 'Mary got {amount} back, all she put in. The shop was not paid.'],
   judgeRecord: ['Ver el registro de la compra entera', 'See the record of the whole order'],
   judgeFailedBefore: ['Una compra de prueba nuestra que falló antes', 'A test order of ours that failed before'],
   // Trying to cheat: the live contract is asked to break its own rules and says why not
@@ -639,7 +656,7 @@ export const TEXTS = {
   cheatThere: ['En la versión que usa Stellar podés intentar esto.', 'In the version that uses Stellar you can try this.'],
   onTop: ['Dos piezas encimadas', 'Two overlapping pieces'],
   onTopLead: ['Arrastrá una pieza sobre otra o usá el botón. Después pedí que revisen el plano.', 'Drag one piece onto another or use the button. Then check the cutting plan.'],
-  onTopDo: ['Encimar tu pieza con la de Mike', 'Put your piece over Mike’s'],
+  onTopDo: ['Encimar tu pieza con la de Juan', 'Put your piece over John’s'],
   onTopUndo: ['Volver al plano original', 'Back to the original plan'],
   onTopAsk: ['Revisar el plano', 'Check the plan'],
   onTopMismatch: ['El contrato lo rechazó: hay una pieza sin medida o más piezas de las que acepta.', 'The contract refused it: a piece has no size or there are more pieces than it accepts.'],
@@ -1425,8 +1442,8 @@ export const TEXTS = {
   budgetClear: ['Quitar el presupuesto', 'Remove the budget'],
   // What happened in this purchase: the records the program wrote, as lines (purchase/story.ts)
   happenedTitle: ['Qué pasó en esta compra', 'What happened in this order'],
-  storyMine: ['Esta es la compra que hiciste en esta demo. Vos sos Emily.', 'This is the order you made in this demo. You are Emily.'],
-  storyMineSim: ['Esta es tu compra en la simulación. Vos sos Emily.', 'This is your order in the simulation. You are Emily.'],
+  storyMine: ['Esta es la compra que hiciste en esta demo. Vos sos María.', 'This is the order you made in this demo. You are Mary.'],
+  storyMineSim: ['Esta es tu compra en la simulación. Vos sos María.', 'This is your order in the simulation. You are Mary.'],
   storyNoneSim: ['Todavía no tomaste tu lugar. Esto es lo que ya hicieron los personajes automáticos.', 'You have not taken your spot yet. This is what the automatic characters have done so far.'],
   storyNotOther: ['La simulación no lee la compra número {n}. Las compras con número están en la red de prueba de Stellar.', 'The simulation does not read order number {n}. The orders with a number are on the Stellar test network.'],
   storyNotReference: [
@@ -1436,8 +1453,8 @@ export const TEXTS = {
   storyNoNumber: ['Lo que sigue a la barra en esta dirección no es un número de compra.', 'What follows the slash in this address is not an order number.'],
   storyOther: ['Esta es la compra número {n} de la red de prueba.', 'This is order number {n} on the test network.'],
   storyReference: [
-    'Esta es una compra de prueba terminada que hizo el equipo en el sitio publicado. No es la tuya. Emily es la compradora de ejemplo y sus pasos los dimos nosotros.',
-    'This is a finished test order the team made on the published site. It is not yours. Emily is the example buyer and her steps were ours.',
+    'Esta es una compra de prueba terminada que hizo el equipo en el sitio publicado. No es la tuya. María es la compradora de ejemplo y sus pasos los dimos nosotros.',
+    'This is a finished test order the team made on the published site. It is not yours. Mary is the example buyer and her steps were ours.',
   ],
   storyLive: [
     'Leído recién de la red de prueba de Stellar. Cada renglón sale de un registro que escribió el programa y no de esta página.',
@@ -1453,8 +1470,8 @@ export const TEXTS = {
     'These steps are a simulation in your browser. They did not go through Stellar and no money moved. That is why they have no time and no link.',
   ],
   storyAutomatic: [
-    'Sarah, Mike, la cartelería y la emprendedora son personajes automáticos de la demo. No son personas reales. El comercio y el taller también son automáticos.',
-    'Sarah, Mike, the sign shop and the small business are automatic characters of the demo. They are not real people. The shop and the workshop are automatic too.',
+    'Ana, Juan, la cartelería y la emprendedora son personajes automáticos de la demo. No son personas reales. El comercio y el taller también son automáticos.',
+    'Anna, John, the sign shop and the small business are automatic characters of the demo. They are not real people. The shop and the workshop are automatic too.',
   ],
   storyNotSaving: [
     'Los importes son un cálculo con USDC de prueba. Nadie ahorró dinero real.',
@@ -1476,9 +1493,9 @@ export const TEXTS = {
   storySeeOther: ['Ver la compra número {n}', 'See order number {n}'],
   storySeeReference: ['Ver una compra de prueba terminada', 'See a finished test order'],
   storySeeMine: ['Ver qué pasó en mi compra', 'See what happened in my order'],
-  storyWhoSarah: ['Sarah', 'Sarah'],
-  storyWhoMike: ['Mike', 'Mike'],
-  storyWhoEmily: ['Emily', 'Emily'],
+  storyWhoSarah: ['Ana', 'Anna'],
+  storyWhoMike: ['Juan', 'John'],
+  storyWhoEmily: ['María', 'Mary'],
   storyWhoLast: ['la última persona', 'the last buyer'],
   storyWhoSignShop: ['la cartelería', 'the sign shop'],
   storyWhoMaker: ['la emprendedora', 'the small business'],

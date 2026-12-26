@@ -4,10 +4,10 @@ import { allOffers, pageOf, sampleOf, unitOf, type Offer } from '../data/offers'
 import { costOf, cutsNear, drawnOf, mineOf, missingOf, NEAR, openSpots, peopleOf, pieceIn, placedOf, SHOPS, type Row } from '../data/shops'
 import { useLanguage } from '../i18n'
 import type { Placed } from '../layout/pack'
-import { EMILY, ON_SHEET, PIECES } from '../purchase/demo'
+import { EMILY, PIECES } from '../purchase/demo'
 import { network } from '../stellar/network'
 import { useStore } from '../store'
-import { Heart, NoLaser, sizeText, useMaterialName } from './Basics'
+import { Heart, NoLaser, sizeText, useMaterialName, useOnSheet } from './Basics'
 import { COLORS, SheetPlan, usePlanText, type PlanOf } from './SheetPlan'
 import { useCutPlace } from './Trip'
 
@@ -58,7 +58,8 @@ export function Queue({ row }: { row: Row }) {
 /** The same line for the sheet of the demo, the one that uses Stellar. */
 export function LastQueue({ says }: { says?: string }) {
   const you = useStore().step !== 'none'
-  return <People says={says} people={[...ON_SHEET.map((who) => ({ who, you: false, colour: 0 })), { you, colour: 0 }]} />
+  const names = useOnSheet()
+  return <People says={says} people={[...names.map((who) => ({ who, you: false, colour: 0 })), { you, colour: 0 }]} />
 }
 
 /** That sheet in small, inside a button that says the same in words. */

@@ -618,17 +618,17 @@ test('W5: the visitor makes it fail and the money comes back', async ({ page }) 
   await page.getByRole('button', { name: 'Que el comercio no entregue' }).click()
   await expect(page.getByText('Volvieron a vos 20,00 USDC. El comercio no cobró.')).toBeVisible()
   await page.getByRole('button', { name: 'Que no se complete el grupo' }).click()
-  await expect(page.getByText('Volvieron a Sarah 58,00 USDC.')).toBeVisible()
-  await expect(page.getByText('Volvieron a Mike 32,00 USDC.')).toBeVisible()
+  await expect(page.getByText('Volvieron a Ana 58,00 USDC.')).toBeVisible()
+  await expect(page.getByText('Volvieron a Juan 32,00 USDC.')).toBeVisible()
 })
 
 /** The lines of the judge mode, as the simulation tells them. */
 const RUN_LINES = [
-  'Emily tiene una cuenta de prueba con 20,00 USDC. Queda un lugar en la placa.', 'Emily depositó 20,00 USDC.',
+  'María tiene una cuenta de prueba con 20,00 USDC. Queda un lugar en la placa.', 'María depositó 20,00 USDC.',
   'La placa se completó. El precio por placa bajó de 43,68 USDC a 40,56 USDC para todos.', 'La compra se cerró a 40,56 USDC por placa.',
-  'Volvieron a Emily 5,32 USDC. Su pieza cuesta 14,68 USDC.', 'El comercio avisó que está listo. Es un programa nuestro y todavía no cobró.',
-  'Emily confirmó el retiro. El comercio y el taller cobraron 13,56 USDC.', 'Emily depositó 20,00 USDC en otra compra. El plazo es de segundos.',
-  'Venció el plazo y el comercio no entregó.', 'Volvieron a Emily 20,00 USDC, todo lo que puso. El comercio no cobró.',
+  'Volvieron a María 5,32 USDC. Su pieza cuesta 14,68 USDC.', 'El comercio avisó que está listo. Es un programa nuestro y todavía no cobró.',
+  'María confirmó el retiro. El comercio y el taller cobraron 13,56 USDC.', 'María depositó 20,00 USDC en otra compra. El plazo es de segundos.',
+  'Venció el plazo y el comercio no entregó.', 'Volvieron a María 20,00 USDC, todo lo que puso. El comercio no cobró.',
 ]
 
 test('W12: one tap plays a whole purchase and one that fails, line by line, and leaves the visitor’s own alone', async ({ page }) => {
@@ -751,7 +751,7 @@ test('A18: a part dragged onto another, or out of the sheet, is refused', async 
   await expect(panel).toContainText('Plano aprobado')
   // The piece is theirs, and what can be dragged says it is a group and not a picture.
   await expect(panel.getByRole('group', { name: /^Plano de la placa de 1200 × 800 mm\. .*Vos 460 × 304 mm/ })).toBeVisible()
-  await expect(panel.getByRole('button', { name: 'Encimar tu pieza con la de Mike' })).toBeVisible()
+  await expect(panel.getByRole('button', { name: 'Encimar tu pieza con la de Juan' })).toBeVisible()
   const emily = panel.getByText('Vos', { exact: true })
   const drag = async (dx: number, dy: number) => {
     await emily.scrollIntoViewIfNeeded()
@@ -2643,8 +2643,8 @@ test('Audit: a case that takes a while says which step is running', async ({ pag
   const nobody = page.getByTestId('NobodyCame')
   await nobody.getByRole('button', { name: 'Que no se complete el grupo' }).click()
   await expect(nobody.getByTestId('doing')).toHaveText('Paso 1 de 4 · Preparando una compra de prueba…')
-  await expect(nobody.getByTestId('doing')).toHaveText('Paso 3 de 4 · Devolviendo la plata de Sarah…')
-  await expect(nobody.getByText('Volvieron a Mike 32,00 USDC.')).toBeVisible()
+  await expect(nobody.getByTestId('doing')).toHaveText('Paso 3 de 4 · Devolviendo la plata de Ana…')
+  await expect(nobody.getByText('Volvieron a Juan 32,00 USDC.')).toBeVisible()
   // Once it is over there is no step left to name.
   await expect(nobody.getByTestId('doing')).toHaveCount(0)
   await page.getByRole('button', { name: 'View in English' }).click()
@@ -2673,7 +2673,7 @@ test('What happened: after the pickup the purchase is told step by step, as a si
   const how = page.getByTestId('story-simulated')
   await expect(how).toContainText('Simulación')
   await expect(how).toContainText('Estos pasos son una simulación en tu navegador. No pasaron por Stellar y no se movió dinero. Por eso no tienen hora ni enlace.')
-  await expect(how).toContainText('Sarah, Mike, la cartelería y la emprendedora son personajes automáticos de la demo. No son personas reales.')
+  await expect(how).toContainText('Ana, Juan, la cartelería y la emprendedora son personajes automáticos de la demo. No son personas reales.')
   await expect(how).toContainText('Los importes son un cálculo con USDC de prueba. Nadie ahorró dinero real.')
   expect(await how.evaluate((box) => box.compareDocumentPosition(document.querySelector('[data-testid=story]')!) & Node.DOCUMENT_POSITION_FOLLOWING)).toBeTruthy()
 
@@ -2682,7 +2682,7 @@ test('What happened: after the pickup the purchase is told step by step, as a si
   await expect(story.locator('li')).toHaveCount(21)
   for (const line of [
     'El comercio publicó la compra.',
-    'Sarah tomó el lugar 1 de la placa compartida y depositó 58,00 USDC.',
+    'Ana tomó el lugar 1 de la placa compartida y depositó 58,00 USDC.',
     'La cartelería pidió 2 placas enteras y depositó 87,36 USDC.',
     'Tomaste el lugar 3 de la placa compartida y depositaste 20,00 USDC.',
     'La placa compartida se completó. Desde ahora cuenta como una placa más del grupo.',
@@ -2703,7 +2703,7 @@ test('What happened: after the pickup the purchase is told step by step, as a si
   }
   await expect(totals).toContainText('Las cuentas cierran. Todo lo depositado volvió o se pagó.')
   await expect(page.getByTestId('pretend')).toHaveCount(0) // said once, on the first screen
-  await expect(page.getByTestId('whose')).toHaveText('Esta es tu compra en la simulación. Vos sos Emily.')
+  await expect(page.getByTestId('whose')).toHaveText('Esta es tu compra en la simulación. Vos sos María.')
 
   // On a 360 px phone, also with the letters at twice the size, in both languages.
   const fits = async () => expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
@@ -2734,7 +2734,7 @@ test('What happened: after the pickup the purchase is told step by step, as a si
   await expect(page.getByTestId('story').locator('li')).toHaveCount(21)
   // The finished order of the team is on Stellar. The simulation has only theirs, and does not pass it off as that one.
   await page.goto('/#/happened/reference')
-  await expect(page.getByTestId('whose')).toHaveText('Esto no es la compra de prueba terminada que hizo el equipo. Esa quedó en la red de prueba de Stellar y la simulación no la lee. Esta es tu compra en la simulación. Vos sos Emily.')
+  await expect(page.getByTestId('whose')).toHaveText('Esto no es la compra de prueba terminada que hizo el equipo. Esa quedó en la red de prueba de Stellar y la simulación no la lee. Esta es tu compra en la simulación. Vos sos María.')
   // Before taking a spot there is no order of theirs to tell.
   await page.evaluate(() => localStorage.clear())
   await page.goto('/?lang=es#/happened/57')
@@ -3117,9 +3117,9 @@ test('Outside review: with the keyboard the first stop skips the menu, and leave
 
 test('Outside review: the drawing of a sheet is told in words, with its size and its pieces', async ({ page }) => {
   await page.goto('/#/last-spot')
-  await expect(page.getByRole('img', { name: 'Plano de la placa de 1200 × 800 mm. Piezas Sarah 690 × 760 mm, Mike 460 × 456 mm, Lugar libre 460 × 304 mm.' })).toBeVisible()
+  await expect(page.getByRole('img', { name: 'Plano de la placa de 1200 × 800 mm. Piezas Ana 690 × 760 mm, Juan 460 × 456 mm, Lugar libre 460 × 304 mm.' })).toBeVisible()
   await page.getByRole('button', { name: 'View in English' }).click()
-  await expect(page.getByRole('img', { name: /^Plan of the 1200 × 800 mm sheet\. Pieces Sarah 690 × 760 mm, Mike 460 × 456 mm, Open spot 460 × 304 mm\.$/ })).toBeVisible()
+  await expect(page.getByRole('img', { name: /^Plan of the 1200 × 800 mm sheet\. Pieces Anna 690 × 760 mm, John 460 × 456 mm, Open spot 460 × 304 mm\.$/ })).toBeVisible()
   // The small ones are inside a button that says the same, and then they say nothing.
   await page.goto('/#/explore')
   await expect(page.getByTestId('shop').first()).toBeVisible()

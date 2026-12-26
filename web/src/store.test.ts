@@ -8,7 +8,7 @@ import { network } from './stellar/network'
 import { buyAgain, forget, inThat, latest, remembers, restart, update, type Visit } from './store'
 
 const visit = (id?: number): Visit => ({ nestra: 'nestra', demo: 'demo', secret: 'secret', id, links: {} })
-const saved = (one?: Visit) => ({ step: 'none' as const, visit: one, list: [], favourites: [], held: [], posts: [], taken: {}, history: [], trips: {} })
+const saved = (one?: Visit) => ({ step: 'none' as const, visit: one, list: [], favourites: [], held: [], posts: [], taken: {}, history: [], trips: {}, makings: [], groupOrders: [] })
 
 test('W8: what happened in a purchase is not written in another, nor after starting over', () => {
   const paid = inThat(visit(1), () => ({ step: 'deposited' }))

@@ -44,33 +44,10 @@ input[type='checkbox'], input[type='radio'] { width: auto; margin: 0 6px 0 0; }
 input[type='range'] { height: 44px; padding: 0; accent-color: var(--brand); }
 label { flex: 1; font-size: 0.875rem; min-width: 0; }
 
-header, nav, .line, footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-header { padding: 16px 0; border-bottom: 1px solid var(--border); }
-nav button { padding: 9px; font-size: 0.875rem; border-radius: var(--radius); }
-nav button { display: flex; align-items: center; gap: 8px; }
-nav img { width: 32px; height: 32px; }
-/* On a computer the isotype is already next to the name, so Home does not repeat it. On a phone the bar is at the foot and keeps the five. */
-@media (min-width: 851px) { nav button:first-child img { display: none; } }
-/* The bar with its icons fits in one line on a small computer too. */
-@media (min-width: 851px) and (max-width: 1080px) {
-  header { gap: 8px; }
-  nav { gap: 0; }
-  nav button { padding: 9px 7px; gap: 5px; }
-  nav img { width: 26px; height: 26px; }
-  header .actions { flex-wrap: nowrap; }
-  /* With large letters it takes another line and nothing leaves the page. */
-  header:not(:has(.account)) { flex-wrap: wrap; }
-  header .actions:has(.account) { gap: 6px; }
-  header .actions:has(.account) > * { padding: 10px 8px; }
-}
-/* On a phone it would take a line of its own. */
-@media (max-width: 850px) { header .account { display: none; } }
-/* On a small computer the end of the address is enough. */
-@media (max-width: 1199px) { header .account span { display: none; } }
+.line, footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
 footer { flex-wrap: wrap; font: 0.8125rem var(--text); color: var(--soft-ink); padding: 25px 0; }
 /* A finger needs 24 px to land on a link. */
 footer a { display: inline-block; min-height: 24px; line-height: 24px; }
-.brand { color: var(--brand); font: 500 1.625rem Jost; letter-spacing: .04em; font-size: 1.625rem; display: flex; align-items: center; gap: 9px; }
 /* It is there for who moves with the keyboard, and only while it has the focus. */
 .skip { position: fixed; z-index: 6; top: 8px; left: 8px; padding: 12px 16px; background: var(--button); color: #fff; opacity: 0; transform: translateY(-200%); }
 .skip:focus { opacity: 1; transform: none; }
@@ -81,12 +58,7 @@ main { min-height: calc(100vh - 85px); }
 .pretend { max-width: none; margin: 0 -5vw; padding: 6px 8px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 12px; color: var(--soft-ink); font-size: 0.8125rem; line-height: 1.4; }
 .pretend a { min-height: 24px; line-height: 24px; font-weight: bold; }
 .pretend span { line-height: 24px; }
-.mark { flex: none; width: 32px; height: 28px; background: url(/icon.svg) center/contain no-repeat; }
 .small { background: var(--chip); }
-/* Where the person is: the name of the section in the colour of the brand. */
-nav .active { color: var(--brand); font-weight: bold; }
-header .small { background: none; }
-header .small:last-child { border: 1px solid var(--field); padding: 12px 18px; }
 .small { font-size: 0.875rem; padding: 10px 12px; border-radius: var(--radius); white-space: nowrap; }
 .band .small { flex-shrink: 0; }
 .small.chosen { background: var(--button); color: #fff; }
@@ -470,15 +442,7 @@ article > [role='group'], article > label { display: block; margin-bottom: 14px;
 .words dt { font-weight: bold; }
 .words dd { margin: 5px 0 0; line-height: 1.5; color: var(--soft-ink); }
 @media (max-width: 850px) {
-  header { flex-wrap: wrap; gap: 8px; padding: 14px 0; }
-  html { scroll-padding-bottom: 90px; }
-  html:has(.last-spot) { scroll-padding-bottom: 160px; }
-  /* On a phone the five sections stay at the bottom, always in view. */
-  body { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
-  nav { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border); background: var(--paper); }
-  nav button { display: grid; justify-items: center; gap: 3px; padding: 6px 2px; font-size: min(0.75rem, 3.4vw); overflow-wrap: anywhere; }
-  nav img { display: block; width: 30px; height: 30px; }
-  nav .active { box-shadow: inset 0 3px 0 var(--brand); }
+  html:has(.last-spot) { scroll-padding-bottom: 90px; }
   th { font-size: 0.8125rem; }
   td s { font-size: 0.6875rem; }
   td b { font-size: 0.9375rem; }
@@ -489,9 +453,6 @@ article > [role='group'], article > label { display: block; margin-bottom: 14px;
   .hero { padding: 24px 0 14px; }
   .tile { min-height: 100px; padding: 20px; }
   .tile img { width: 60px; height: 60px; }
-  .brand { font-size: 1.375rem; }
-  .mark { width: 24px; height: 24px; }
-  header .small { font-size: 0.75rem; padding: 9px; }
   /* Everything a finger taps takes 44 px, also what looks smaller. */
   button, summary, select, input:not([type='checkbox'], [type='radio'], [type='range']) { min-height: 44px; }
   button, .card .line > .heart { min-width: 44px; }
@@ -509,7 +470,7 @@ article > [role='group'], article > label { display: block; margin-bottom: 14px;
   article { margin: 24px auto; }
   .ideas { grid-template-columns: minmax(0, 1fr); }
   /* What to do next is always at hand, before and after paying. */
-  .last-spot > .side > :is(.cta, .ways) { position: sticky; bottom: calc(73px + env(safe-area-inset-bottom)); z-index: 1; box-shadow: 0 0 0 9px var(--paper), -33px 0 0 9px var(--paper), 33px 0 0 9px var(--paper); }
+  .last-spot > .side > :is(.cta, .ways) { position: sticky; bottom: env(safe-area-inset-bottom); z-index: 1; box-shadow: 0 0 0 9px var(--paper), -33px 0 0 9px var(--paper), 33px 0 0 9px var(--paper); }
   .last-spot .plan { max-width: 236px; }
   .last-spot :is(th, td) { padding-block: 5px; }
   .last-spot .about { letter-spacing: -.02em; } /* one line at 360 px, so that her price is above the button */
@@ -520,7 +481,7 @@ article > [role='group'], article > label { display: block; margin-bottom: 14px;
   main:has(> .last-spot.complete) > .pretend { display: none; }
   /* With the letters at twice the size. */
   .small { white-space: normal; }
-  nav, .counter { flex-wrap: wrap; }
+  .counter { flex-wrap: wrap; }
   h1 { overflow-wrap: anywhere; }
   .panel { grid-template-columns: minmax(0, 1fr); }
   .panel label, .panel small { overflow-wrap: anywhere; }
@@ -625,7 +586,6 @@ article h1 { font-size: clamp(1.9rem, 3.4vw, 2.5rem); }
   .services b { font-size: 1.1rem; }
 }
 @media (max-width: 850px) {
-  nav { flex-wrap: wrap; }
   .services .tile { min-width: 0; overflow-wrap: anywhere; }
 }
 .card .line { flex-wrap: wrap; }
@@ -948,7 +908,6 @@ main { overflow-wrap: anywhere; }
   .cut-parts .piece-row label { flex-basis: 2.6rem; }
   .cut-parts .piece-row label:nth-of-type(3) { flex: 0 1 max(44px, 2.3rem); }
   .cut-parts .piece-row input { padding-inline: 3px; }
-  header .small:last-child { padding-inline: 9px; }
 }
 /* The name of each measure is read once, over the first row. The fields of the others keep it for who cannot see them. */
 .cut-parts .piece-row ~ .piece-row:not([aria-label='Repuesto'], [aria-label='Spare']) > label { font-size: 0; }
@@ -956,7 +915,6 @@ main { overflow-wrap: anywhere; }
 .cut-parts .piece-row input::-webkit-inner-spin-button { appearance: none; margin: 0; }
 .cut-parts .piece-row ~ .piece-row:not([aria-label='Repuesto'], [aria-label='Spare']) input { margin-top: 0; }
 .cut-parts .piece-row .warn { font-size: 0.75rem; }
-@media (min-width: 851px) { nav img { width: 25px; height: 25px; } }
 /* Trying to cheat: the small line goes under the answer, and the link under both. */
 .cheats .box small { display: block; margin-top: 8px; overflow-wrap: anywhere; }
 .cheats .proofs { margin: 8px 0 0; }

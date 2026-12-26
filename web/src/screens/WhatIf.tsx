@@ -1,6 +1,6 @@
 import { useRef, useState, useSyncExternalStore } from 'react'
 import type { Go } from '../App'
-import { Page } from '../components/Basics'
+import { Page, useOnSheet } from '../components/Basics'
 import { Progress } from '../components/Progress'
 import { SheetPlan } from '../components/SheetPlan'
 import { Trouble } from '../components/Trouble'
@@ -43,11 +43,11 @@ export function WhatIf({ go }: { go: Go }) {
 
 /** The longest wait between two lines of a case, with its deadline, is about 20 seconds. */
 const NEXT_LINE = 45_000
-const NAMES = ['Sarah', 'Mike']
 
 /** Two pieces in the same place: the plan is checked by the contract, not by this page (A18). */
 function OnTop() {
   const { t } = useLanguage()
+  const names = useOnSheet()
   const [placed, setPlaced] = useState(PIECES)
   const [answer, setAnswer] = useState<Problem | 'fits' | 'failed' | 'asking'>()
   /** An answer about a plan that has changed since is of no use. */
@@ -74,7 +74,7 @@ function OnTop() {
     <div className="panel" data-testid="OnTop">
       <h2>{t('onTop')}</h2>
       <p>{t('onTopLead')}</p>
-      <SheetPlan placed={placed} material="mdf" label={({ piece }) => NAMES[piece] ?? t('you')} onMove={move} />
+      <SheetPlan placed={placed} material="mdf" label={({ piece }) => names[piece] ?? t('you')} onMove={move} />
       <div className="actions">
         <button className="small" onClick={() => move(EMILY, PIECES[1]!.x, PIECES[1]!.y + 200)}>{t('onTopDo')}</button>
         <button className="small" onClick={() => { asked.current++; setPlaced(PIECES); setAnswer(undefined) }}>{t('onTopUndo')}</button>

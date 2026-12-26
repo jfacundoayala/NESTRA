@@ -3,9 +3,9 @@ import { useLanguage } from '../i18n'
 import type { TextKey } from '../i18n/texts'
 import { GAP, SHEET } from '../layout/pack'
 import { EMILY, PIECES } from '../purchase/demo'
+import { useOnSheet } from './Basics'
 import { SheetPlan, usePlanText } from './SheetPlan'
 
-const NAMES = ['Sarah', 'Mike']
 /** Where the drawing says how much is left: the band of the sheet above her piece. */
 const SPARE = { x: GAP, y: GAP, w: SHEET.w - 2 * GAP, h: PIECES[EMILY]!.y - 2 * GAP, piece: 0 }
 const ALONE: TextKey[] = ['problemAlonePay', 'problemAloneLeft', 'problemAloneCarry']
@@ -18,6 +18,7 @@ const WITH: TextKey[] = ['problemWithPay', 'problemWithLeft', 'problemWithCarry'
  */
 export function Problem() {
   const { t, amount } = useLanguage()
+  const names = useOnSheet()
   const planText = usePlanText()
   const values = { n: UNUSED, size: SHEET_CM }
   return (
@@ -41,7 +42,7 @@ export function Problem() {
           <b>{t('problemWith')}</b>
           <SheetPlan
             placed={PIECES} material="mdf"
-            label={({ piece }) => (piece === EMILY ? t('you') : NAMES[piece])}
+            label={({ piece }) => (piece === EMILY ? t('you') : names[piece])}
             className={({ piece }) => (piece === EMILY ? 'mine' : 'others')}
           />
           <b className="price">{amount(SHARED)}</b>

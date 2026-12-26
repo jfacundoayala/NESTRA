@@ -462,8 +462,8 @@ test('W5 on Stellar: the shop does not deliver, or the group does not fill up, a
   await page.getByRole('button', { name: 'Que el comercio no entregue' }).click()
   await expect(page.getByText('Volvieron a vos 20,00 USDC. El comercio no cobró.')).toBeVisible({ timeout: 60_000 })
   await page.getByRole('button', { name: 'Que no se complete el grupo' }).click()
-  await expect(page.getByText('Volvieron a Sarah 58,00 USDC.')).toBeVisible({ timeout: 60_000 })
-  await expect(page.getByText('Volvieron a Mike 32,00 USDC.')).toBeVisible()
+  await expect(page.getByText('Volvieron a Ana 58,00 USDC.')).toBeVisible({ timeout: 60_000 })
+  await expect(page.getByText('Volvieron a Juan 32,00 USDC.')).toBeVisible()
   // Checked in every run: the only alert there may be is the note that a step is taking longer than usual. A failure is never forgiven.
   const alarm = await page.evaluate(() => document.body.dataset.alarm)
   expect(alarm === undefined || alarm.startsWith('La red de prueba de Stellar está tardando'), `an alert that should not be there: ${alarm}`).toBe(true)
@@ -491,7 +491,7 @@ test('W12 on Stellar: one tap makes a whole purchase and one that fails, and the
   const lines = page.getByTestId('run').locator('li')
   await expect(lines).toHaveCount(10, { timeout: 150_000 })
   test.info().annotations.push({ type: 'seconds', description: ((Date.now() - from) / 1000).toFixed(1) })
-  await expect(lines).toContainText([/con 20,00\sUSDC/, /depositó 20,00\sUSDC/, /de 43,68\sUSDC a 40,56\sUSDC/, /cerró a 40,56\sUSDC/, /Volvieron a Emily 5,32\sUSDC\. Su pieza cuesta 14,68\sUSDC/, /todavía no cobró/, /cobraron 13,56\sUSDC/, /depositó 20,00\sUSDC en otra compra/, /Venció el plazo/, /Volvieron a Emily 20,00\sUSDC, todo lo que puso/])
+  await expect(lines).toContainText([/con 20,00\sUSDC/, /depositó 20,00\sUSDC/, /de 43,68\sUSDC a 40,56\sUSDC/, /cerró a 40,56\sUSDC/, /Volvieron a María 5,32\sUSDC\. Su pieza cuesta 14,68\sUSDC/, /todavía no cobró/, /cobraron 13,56\sUSDC/, /depositó 20,00\sUSDC en otra compra/, /Venció el plazo/, /Volvieron a María 20,00\sUSDC, todo lo que puso/])
   const alarm = await page.evaluate(() => document.body.dataset.alarm)
   expect(alarm === undefined || alarm.startsWith('La red de prueba de Stellar está tardando'), `an alert that should not be there: ${alarm}`).toBe(true)
   expect(await saved()).toBe(before)
@@ -518,7 +518,7 @@ test('W12 on Stellar: one tap makes a whole purchase and one that fails, and the
   const { orders, shared } = await purchase(id)
   expect([...orders, ...shared[0].seats].map(({ state }) => state)).toEqual([2, 2, 2, 2, 2])
   // The last buyer is the one of the lines, and the way back leads to them.
-  await expect(page.getByTestId('story')).toContainText('Emily')
+  await expect(page.getByTestId('story')).toContainText('María')
   await expect(page.getByTestId('story')).not.toContainText(/la última persona/i)
   await page.getByRole('button', { name: '← Volver' }).click()
   await expect(page).toHaveURL(/#\/judge$/)
@@ -556,7 +556,7 @@ test('W12: if the network goes away in the middle, what happened stays, nothing 
   await page.getByRole('button', { name: 'Reintentar' }).click()
   await expect(lines).toHaveCount(0)
   await expect(page.getByRole('alert')).toHaveCount(0)
-  await expect(lines.first()).toContainText('Emily tiene una cuenta de prueba con 20,00', { timeout: 90_000 })
+  await expect(lines.first()).toContainText('María tiene una cuenta de prueba con 20,00', { timeout: 90_000 })
   if (net().explorer) expect(await opened()).not.toBe(first)
 })
 
@@ -623,7 +623,7 @@ test('W13 on Stellar: the six attempts to cheat are refused by the live contract
 test('A18 on Stellar: the contract refuses a plan with a part on top of another', async ({ page }) => {
   await page.goto('/#/what-if')
   const panel = page.getByTestId('OnTop')
-  for (const [button, says] of [[undefined, 'Plano aprobado'], ['Encimar tu pieza con la de Mike', 'Plano rechazado. Dos piezas se pisan'], ['Volver al plano original', 'Plano aprobado']] as const) {
+  for (const [button, says] of [[undefined, 'Plano aprobado'], ['Encimar tu pieza con la de Juan', 'Plano rechazado. Dos piezas se pisan'], ['Volver al plano original', 'Plano aprobado']] as const) {
     if (button) await panel.getByRole('button', { name: button }).click()
     await panel.getByRole('button', { name: 'Revisar el plano' }).click()
     await expect(panel).toContainText(says)

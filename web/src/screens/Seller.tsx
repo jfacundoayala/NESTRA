@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { back } from '../address'
 import type { Go } from '../App'
-import { Line, Page, sizeText, Steps } from '../components/Basics'
+import { Line, Page, sizeText, Steps, useOnSheet } from '../components/Basics'
 import { useCutPlace } from '../components/Trip'
 import { useProgress } from '../components/Progress'
 import { Trouble } from '../components/Trouble'
@@ -30,7 +30,6 @@ const MOMENTS: Record<Moment, { done: number; text: TextKey }> = {
 /** In the simulation no money is on Stellar, so it says what the program would hold. */
 const WOULD: Partial<Record<Moment, TextKey>> = { open: 'sellerWouldOpen', full: 'sellerWouldFull', closed: 'sellerWouldClosed', ready: 'sellerWouldReady' }
 const PARTS = [['shop', 'shop'], ['workshop', 'workshop'], ['nestra', 'sellerService']] as const
-const NAMES = ['Sarah', 'Mike']
 const PROOFS: [Step, TextKey][] = [['deposited', 'proofDeposited'], ['closed', 'proofClosed'], ['ready', 'proofReady'], ['reported', 'proofReported'], ['picked', 'proofPicked']]
 /** What the shop collects once the last spot is taken. */
 const FULL = sellerSide(simulatedSeen('deposited')).shop.due
@@ -63,6 +62,7 @@ function useChain(step: Step, purchase?: number) {
 /** The same purchase seen by who sells: what was published, who is in, the money held and who collects it. */
 export function Seller({ go }: { go: Go }) {
   const { t, amount, english } = useLanguage()
+  const names = useOnSheet()
   const { step, visit } = useStore()
   const cutPlace = useCutPlace()
   const { real, busy, doing, problem, advance } = useVisit()
@@ -162,7 +162,7 @@ export function Seller({ go }: { go: Go }) {
                   const seat = i - (side.positions.length - PIECES.length)
                   return (
                     <tr role="row" key={one.who} data-testid={`buyer-${one.who}`}>
-                      <th role="rowheader" scope="row">{seat < 0 ? t(one.who as TextKey) : `${NAMES[seat] ?? t(one.deposit ? 'you' : 'freeSpot')} · ${sizeText(PIECES[seat]!)}`}</th>
+                      <th role="rowheader" scope="row">{seat < 0 ? t(one.who as TextKey) : `${names[seat] ?? t(one.deposit ? 'you' : 'freeSpot')} · ${sizeText(PIECES[seat]!)}`}</th>
                       <td role="cell">{one.deposit ? <><b>{amount(one.deposit)}</b><small>{stateOf(one)}</small></> : <span>{t('sellerMissing')}</span>}</td>
                     </tr>
                   )

@@ -57,8 +57,8 @@ export async function runCase(which: FailedCase, tell: (told: CaseTold) => void 
     tell(await moneyBack(me, () => { tell({}); say('doingBack', { amount: EMILY_DEPOSIT }) }, EMILY_DEPOSIT))
   } else {
     tell({ hash: (await whenAllowed({ contract: net.nestra, method: 'settle', args: [id] }, () => say('doingClose'))).hash })
-    tell(await moneyBack(cast[SARAH]!, () => say('doingBackTo', { amount: SARAH_DEPOSIT, who: 'Sarah' }), SARAH_DEPOSIT))
-    tell(await moneyBack(cast[MIKE]!, () => say('doingBackTo', { amount: MIKE_DEPOSIT, who: 'Mike' }), MIKE_DEPOSIT))
+    tell(await moneyBack(cast[SARAH]!, () => say('doingBackSarah', { amount: SARAH_DEPOSIT }), SARAH_DEPOSIT))
+    tell(await moneyBack(cast[MIKE]!, () => say('doingBackMike', { amount: MIKE_DEPOSIT }), MIKE_DEPOSIT))
   }
 
   // The rest get theirs too, and the demo's USDC goes back for the next visits.

@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import type { Go } from '../App'
-import { sizeText } from '../components/Basics'
+import { sizeText, useOnSheet } from '../components/Basics'
 import { FitTold } from '../components/FitTold'
 import { Fitted } from '../components/Fitted'
 import { OpenKnown } from '../components/OpenKnown'
@@ -22,13 +22,12 @@ import { SHOPS } from '../data/shops'
 import { useKeepFocus } from '../focus'
 import { useLanguage } from '../i18n'
 import type { TextKey } from '../i18n/texts'
-import { DELIVERY_DAYS, EMILY, EMILY_ALONE, EMILY_DEAL, EMILY_DEPOSIT, EMILY_REFUND, OPEN_DAYS, PIECES, snapshot } from '../purchase/demo'
+import { DELIVERY_DAYS, EMILY, EMILY_ALONE, EMILY_DEAL, EMILY_DEPOSIT, EMILY_REFUND, ON_SHEET, OPEN_DAYS, PIECES, snapshot } from '../purchase/demo'
 import { withFee } from '../purchase/money'
 import { network } from '../stellar/network'
 import { buyAgain, useStore } from '../store'
 import { useVisit } from '../visit'
 
-const NAMES = ['Sarah', 'Mike']
 const BEFORE = snapshot(false)
 const AFTER = snapshot(true)
 const OFFER = allOffers([]).find((offer) => offer.kind === 'spot')!
@@ -37,6 +36,7 @@ const SHOP = SHOPS.find(({ id }) => id === OFFER.shop)!
 /** The scene of the demo: Emily's piece fills the sheet and everyone's price drops. */
 export function LastSpot({ go }: { go: Go }) {
   const { t, amount } = useLanguage()
+  const names = useOnSheet()
   const { step, visit } = useStore()
   const cutPlace = useCutPlace()
   const { real, prepared, busy, doing, problem, account, fingerprint, arrive, enter, advance, ask } = useVisit()
@@ -59,7 +59,7 @@ export function LastSpot({ go }: { go: Go }) {
       </div>
       <SheetPlan
         placed={[...PIECES, ...mine]} material="mdf"
-        label={({ piece }) => (piece >= PIECES.length ? letterOf(plan!, piece - PIECES.length) : NAMES[piece] ?? (mine.length ? '' : t(joined ? 'you' : 'freeSpot')))}
+        label={({ piece }) => (piece >= PIECES.length ? letterOf(plan!, piece - PIECES.length) : names[piece] ?? (mine.length ? '' : t(joined ? 'you' : 'freeSpot')))}
         className={({ piece }) => (piece >= PIECES.length ? 'mine' : piece !== EMILY ? '' : joined ? 'arrives' : 'open')}
       />
       {/* Apart from the title and the drawing, so that the next step can stay in view along all of it. */}
@@ -83,9 +83,9 @@ export function LastSpot({ go }: { go: Go }) {
                 <td role="cell">{joined && <s>{amount(BEFORE.orders[i]!.deal.cost)}</s>} <b>{amount(order.deal.cost)}</b></td>
               </tr>
             ))}
-            {NAMES.map((name, i) => (
-              <tr role="row" key={name} data-testid={name}>
-                <th role="rowheader" scope="row">{name} · {sizeText(PIECES[i]!)}</th>
+            {ON_SHEET.map((who, i) => (
+              <tr role="row" key={who} data-testid={who}>
+                <th role="rowheader" scope="row">{names[i]} · {sizeText(PIECES[i]!)}</th>
                 {/* Until the sheet is full, their part of it is not sold either. */}
                 <td role="cell">{joined ? <b>{amount(AFTER.seats[i]!.deal.cost)}</b> : <span>{t('waits')}</span>}</td>
               </tr>
