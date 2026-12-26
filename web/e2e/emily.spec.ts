@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import jsQR from 'jsqr'
+import { readableAmounts } from './seen'
 
 /** Cut has three parts, one at a time. */
 const part = (page: Page, name: string) => page.getByRole('tab', { name, exact: true }).click()
@@ -23,6 +24,10 @@ test('A1: Emily takes the last spot, the price drops for everyone and she picks 
   await expect(page.getByRole('button', { name: 'Ver mi compra' })).toBeInViewport({ ratio: 1 })
   // The drop has to be seen without scrolling.
   for (const who of ['units', 'signShop', 'maker', 'Sarah', 'Mike', 'emily']) await expect(page.getByTestId(who)).toBeInViewport({ ratio: 1 })
+  for (const [width, height] of [[360, 640], [375, 667], [393, 873], [360, 740]]) {
+    await page.setViewportSize({ width: width!, height: height! })
+    await readableAmounts(page)
+  }
   await expect(page.getByTestId('signShop').locator('s')).toHaveText('87,36 USDC')
   await expect(page.getByTestId('signShop').locator('b')).toHaveText('81,12 USDC')
   // Together the three pieces cost more than a whole sheet, so the page says why.
