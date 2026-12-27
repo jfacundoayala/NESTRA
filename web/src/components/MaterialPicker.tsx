@@ -49,10 +49,16 @@ export function MaterialPicker({ value, onLook, onUse, onCancel }: { value: Look
   // It opens where the chosen one is.
   const [page, setPage] = useState(() => Math.floor(LOOKS.findIndex((look) => sameLook(look, value)) / PAGE))
   useEffect(() => { title.current?.focus() }, [])
+  // The whole page listens, because Safari gives no focus to a button that is tapped.
+  useEffect(() => {
+    const leave = (event: KeyboardEvent) => { if (event.key === 'Escape') onCancel() }
+    document.addEventListener('keydown', leave)
+    return () => document.removeEventListener('keydown', leave)
+  }, [onCancel])
   const list = LOOKS.filter((look) => found(words, look) && (!family || FAMILIES[+family]!.of.includes(look.material)))
   const from = page * PAGE
   return (
-    <div className="looks" role="region" aria-labelledby="looks-title" onKeyDown={(event) => { if (event.key === 'Escape') onCancel() }}>
+    <div className="looks" role="region" aria-labelledby="looks-title">
       <div className="line"><h2 id="looks-title" ref={title} tabIndex={-1}>{t('cutPick')}</h2><button className="off" aria-label={t('cutPickClose')} onClick={onCancel}>×</button></div>
       <div className="looks-find">
         <input type="search" aria-label={t('cutPickSearch')} placeholder={t('cutPickSearch')} value={words} onChange={(e) => { setWords(e.target.value); setPage(0) }} />

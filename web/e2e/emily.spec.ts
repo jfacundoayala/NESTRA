@@ -3302,6 +3302,8 @@ test('Audit: after the demo the home leads to the order and to another one, and 
   await expect(page.getByTestId('shop').first()).toContainText('Placa completa')
   // The same in the other places that offered it.
   await page.goto('/#/explore')
+  // Explore keeps the view by shop they were in.
+  await only(page, 'Todo')
   const taken = page.locator('.card').filter({ hasText: 'Ya tenés tu lugar' })
   await expect(taken.locator('.price')).toHaveText('14,68 USDC')
   await expect(taken).toContainText('Placa completa')
