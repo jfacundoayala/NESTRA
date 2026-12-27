@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Go } from '../App'
 import { Line, NumberField, Page, sizeText, useMaterialName } from '../components/Basics'
-import { boardText, useShortName } from '../components/Board'
+import { boardText, useShortName } from '../components/boardText'
 import { Families, MaterialSample } from '../components/Families'
 import { ProjectView, useWhy, type View } from '../components/Ideas'
 import { Window } from '../components/Window'

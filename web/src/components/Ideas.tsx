@@ -13,7 +13,7 @@ import { GAP, type Size } from '../layout/pack'
 import { useStore } from '../store'
 import { Assembly } from './Assembly'
 import { sizeText, useMaterialName } from './Basics'
-import { boardText, useShortName } from './Board'
+import { boardText, useShortName } from './boardText'
 import { SheetPlan } from './SheetPlan'
 import { Tabs } from './Tabs'
 

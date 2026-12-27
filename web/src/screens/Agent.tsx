@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { alone } from '../alone'
 import type { Go } from '../App'
 import { AgentPaid } from '../components/AgentPaid'
-import { Bot, CopyRequest, Line, Page, sizeText, Steps } from '../components/Basics'
+import { Bot, CopyRequest, Line, sizeText, Steps } from '../components/Basics'
+import { Board, Path } from '../components/Board'
 import { LimitBoard } from '../components/LimitBoard'
 import { Progress, useProgress } from '../components/Progress'
-import { SheetPlan } from '../components/SheetPlan'
 import { Trouble } from '../components/Trouble'
 import { OpenKnown, useLeave } from '../components/OpenKnown'
 import { useLanguage } from '../i18n'
@@ -30,7 +30,7 @@ const DONE: Record<Moment, number> = { waiting: 1, ready: 2, disputed: 2, paid: 
 export function Agent({ order, go }: { order?: string; go: Go }) {
   const { t, link } = useLanguage()
   return (
-    <Page title={t(order ? 'agentOrderTitle' : 'agentTitle')} back={() => go(order ? 'agent' : 'project')}>
+    <Path title={t(order ? 'agentOrderTitle' : 'agentTitle')} name="by-agent" back={() => go(order ? 'agent' : 'project')}>
       {!network ? (
         <>
           <p>{t('agentNeedsNetwork')}</p>
@@ -44,7 +44,7 @@ export function Agent({ order, go }: { order?: string; go: Go }) {
         </>
       ) : order ? <Order mailbox={order} go={go} /> : <Invite go={go} />}
       {network && <small className="notice">{t('onStellar')}.</small>}
-    </Page>
+    </Path>
   )
 }
 
@@ -179,7 +179,7 @@ function Order({ mailbox, go }: { mailbox: string; go: Go }) {
   return (
     <div className="panel" aria-live="polite">
       {order.fromDemo && (
-        <SheetPlan placed={PIECES} material="mdf" label={({ piece }) => (piece === EMILY ? t('yourPiece', { size: sizeText(PIECES[EMILY]!) }) : '')} className={({ piece }) => (piece === EMILY ? '' : 'others')} />
+        <Board placed={PIECES} label={({ piece }) => (piece === EMILY ? t('yourPiece', { size: sizeText(PIECES[EMILY]!) }) : '')} className={({ piece }) => (piece === EMILY ? 'mine' : '')} />
       )}
       {DONE[order.moment] > 0 && <Steps steps={STEPS} done={DONE[order.moment]} />}
       <p className="say">{t(NOW[order.moment])}</p>

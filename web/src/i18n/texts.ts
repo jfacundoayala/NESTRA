@@ -3,6 +3,7 @@ import { CUT } from './parts/cut'
 import { EXPLORE } from './parts/explore'
 import { HOME } from './parts/home'
 import { INSPIRE } from './parts/inspire'
+import { JUDGE } from './parts/judge'
 import { PROJECTS } from './parts/projects'
 
 /** Every visible text, as [Spanish, English]. {name} is filled in by the screen. */
@@ -12,6 +13,7 @@ export const TEXTS = {
   ...BULK,
   ...EXPLORE,
   ...INSPIRE,
+  ...JUDGE,
   ...PROJECTS,
   // Menu and notices
   home: ['Inicio', 'Home'],
@@ -155,8 +157,8 @@ export const TEXTS = {
   casePhoto: ['VÉRTICE terminada, con muestras de la madera de eucalipto que compraron', 'VÉRTICE finished, with samples of the eucalyptus wood they bought'],
   caseMemory: ['Son los números que recordamos.', 'These are the numbers as we remember them.'],
   caseMates: [
-    'Lucía habló con sus tres compañeros de equipo y con una persona de afuera. Una tuvo que comprar la tabla entera de MDF y la tiene en su casa sin uso. Las cuatro le dijeron que usarían NESTRA. A los otros grupos de la materia les pasó lo mismo, y en otras materias con otros materiales.',
-    'Lucía talked with her three teammates and with one person outside the team. One had to buy the whole MDF board and has it at home with no use. All four told her they would use NESTRA. The same happened to the other teams of that course, and in other courses with other materials.',
+    'Lucía habló con sus tres compañeros de equipo y con una persona de afuera. Las cuatro le dijeron que usarían NESTRA. A los otros grupos de la materia les pasó lo mismo, y en otras materias con otros materiales.',
+    'Lucía talked with her three teammates and with one person outside the team. All four told her they would use NESTRA. The same happened to the other teams of that course, and in other courses with other materials.',
   ],
   caseLink: ['Leer las notas de campo, en inglés', 'Read the field notes'],
   savingsTitle: ['Cuánto ahorrarías con precios publicados por comercios', 'How much you would save at prices shops publish'],
@@ -267,11 +269,6 @@ export const TEXTS = {
   northWorkshop: ['Taller Norte · Corte incluido', 'Taller Norte workshop · Cutting included'],
 
   // The last spot
-  /** What the person saves comes first, against the whole sheet and then against the loose piece. The step per sheet is the reason and goes with the rule. */
-  lastSpotLead: [
-    'Tu pieza ya cortada cuesta {cost}, {percent}\u00a0% menos que la placa entera de {whole} y {loose}\u00a0% menos que suelta a {alone}.',
-    'Your cut piece costs {cost}, {percent}% less than the whole sheet at {whole} and {loose}% less than on its own at {alone}.',
-  ],
   lastSpotStep: ['Con este lugar el precio por placa baja de {now} a {next} para todos.', 'With this spot the price per sheet drops from {now} to {next} for everyone.'],
   lastSpotNoLeftover: ['Te llevás solo tu pieza, sin sobrante en tu casa.', 'You take home only your piece, with no leftover at your home.'],
   /** The cause of the drop: the tiers in purchase/demo.ts and the rule that a shared sheet counts only when it is full. */
@@ -461,8 +458,8 @@ export const TEXTS = {
   sellerTitle: ['Lado del comercio', 'The shop’s side'],
   sellerSee: ['Ver el lado del comercio', 'See the shop’s side'],
   sellerLead: [
-    'En este ejemplo un grupo le compra 5 placas al comercio. Cuatro van enteras y la quinta la comparten tres personas. La plata queda apartada antes de cortar. El comercio y el taller reciben la plata cuando cada persona confirma el retiro. Si alguien no dice nada, cualquiera puede pedir ese pago cuando termina el plazo para avisar un problema.',
-    'In this example a group buys 5 sheets from the shop. Four go whole and three people share the fifth. The money is held before anything is cut. The shop and the workshop get paid when each buyer confirms the pickup. If a buyer says nothing, anyone can trigger that payment once the time to report a problem ends.',
+    'En este ejemplo un grupo le compra 5 placas al comercio. Cuatro van enteras y la quinta la comparten tres personas. La plata queda apartada antes de cortar.',
+    'In this example a group buys 5 sheets from the shop. Four go whole and three people share the fifth. The money is held before anything is cut.',
   ],
   sellerMadeUp: ['Ejemplo con un comercio, un taller y personas inventados', 'An example with a made-up shop, workshop and buyers'],
   sellerStepPosted: ['Publicado', 'Posted'],

@@ -35,15 +35,15 @@
 
 /* The projects as a board, and the favourites and the posts with it. */
 .mine-page ul { list-style: none; margin: 0; padding: 0; }
-.makings.board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 26px; }
+.makings.wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 26px; }
 .makings > li { min-width: 0; }
 .makings > li > button { display: block; width: 100%; text-align: left; }
 .makings > li > button:hover { opacity: 1; }
 .makings > li > button:hover h3 { color: var(--brand); }
-.makings.board h3 { margin: 14px 0 5px; }
+.makings.wall h3 { margin: 14px 0 5px; }
 .makings .of, .records .of { display: block; color: var(--soft-ink); font-size: 0.875rem; line-height: 1.45; overflow-wrap: anywhere; }
 .makings .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; font-size: 0.875rem; }
-.makings.board .foot { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+.makings.wall .foot { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
 .makings:not(.kept) .foot b { color: var(--brand); }
 .kept .heart { min-width: 44px; min-height: 40px; border: 1px solid var(--border); border-radius: var(--radius); color: var(--brand); font-size: 1.25rem; }
 
@@ -126,7 +126,7 @@
   .records > li { grid-template-columns: 105px minmax(0, 1fr) minmax(0, 1fr) auto 104px; gap: 16px; }
 }
 @media (max-width: 850px) {
-  .makings.board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .makings.wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mine-page .to-profile { display: grid; place-items: center; width: 44px; height: 44px; margin-left: auto; border: 1px solid var(--field); border-radius: 50%; }
   .to-profile svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; }
   .mine-page .section-top h1 { font-size: 1.625rem; }
@@ -148,9 +148,9 @@
 }
 @media (max-width: 700px) {
   .mine-page .tabs .n { display: none; }
-  .makings.board { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .makings.board h3 { margin-top: 10px; }
-  .makings.board .foot { margin-top: 8px; padding-top: 8px; }
+  .makings.wall { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .makings.wall h3 { margin-top: 10px; }
+  .makings.wall .foot { margin-top: 8px; padding-top: 8px; }
   .mine-page .mine-strip:not(.few, .to, .ask) > button { margin-left: 0; }
   .mine-page .mine-strip > button:not(.outline, .link) { font-size: 0.8125rem; }
   .makings.list > li > button, .records > li { grid-template-columns: 78px minmax(0, 1fr) auto; gap: 4px 12px; padding: 14px 0; }

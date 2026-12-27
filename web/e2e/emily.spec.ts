@@ -16,6 +16,8 @@ const chooseMaterial = async (page: Page, name: string) => {
 }
 /** Turning the pieces and the spare one are one tap away. */
 const more = (page: Page) => page.getByText('Giro y repuesto').click()
+/** What not everybody needs to read is one tap away. */
+const unfold = (inside: Page | Locator, name: string) => inside.locator('.fold > summary').getByText(name, { exact: true }).click()
 
 /** The demo, step by step, on the smallest phone (docs/test-guide.md). */
 test('A1: Emily takes the last spot, the price drops for everyone and she picks up her piece', async ({ page }) => {
@@ -27,7 +29,7 @@ test('A1: Emily takes the last spot, the price drops for everyone and she picks 
   await expect(page.getByTestId('units')).toHaveText('4')
   await expect(page.getByTestId('signShop')).toContainText('87,36')
   await expect(page.getByTestId('Sarah')).toContainText('espera que se complete')
-  await expect(page.getByText('Depositás 20,00 USDC. Pagás 14,68 USDC y recuperás 5,32 USDC si la placa se completa.')).toBeVisible()
+  await expect(page.getByTestId('deposit')).toHaveText('Depositás20,00 USDCRecuperás si se completa5,32 USDC')
 
   // On a phone, the next step is always at hand.
   await expect(page.getByRole('button', { name: 'Depositar 20,00' })).toBeInViewport({ ratio: 1 })
@@ -43,6 +45,7 @@ test('A1: Emily takes the last spot, the price drops for everyone and she picks 
   await expect(page.getByTestId('signShop').locator('s')).toHaveText('87,36 USDC')
   await expect(page.getByTestId('signShop').locator('b')).toHaveText('81,12 USDC')
   // Together the three pieces cost more than a whole sheet, so the page says why.
+  await unfold(page, 'Por qué baja el precio')
   await expect(page.getByText('Las tres piezas ya incluyen el corte del taller.')).toBeVisible()
 
   await page.getByRole('button', { name: 'Ver mi compra' }).click()
@@ -597,6 +600,8 @@ test('A21: a card says what is for sale and nothing else, and what to make with 
   for (const [name, material] of [['Eucalipto · 15 mm', 'eucalyptus'], ['Acrílico · 3 mm', 'acrylic'], ['MDF · 3 mm', 'mdf']] as const) {
     await page.goto('/#/explore')
     await cards.filter({ hasText: name }).getByRole('button').first().click()
+    // The first one of MDF is the last spot, where the material opens on request.
+    if (material === 'mdf') await unfold(page, 'Mirá el material de cerca')
     const uses = page.getByTestId('uses')
     const first = uses.locator('.minis button').first()
     await first.scrollIntoViewIfNeeded()
@@ -826,7 +831,7 @@ test('W12: one tap plays a whole purchase and one that fails, line by line, and 
   await expect(start).toBeInViewport({ ratio: 1 })
 
   // Nothing was on Stellar, so there is nothing to link, and the foot of the page says what this is.
-  await expect(page.locator('main').getByRole('link')).toHaveCount(0)
+  await expect(page.locator('.run').getByRole('link')).toHaveCount(0)
   await expect(page.locator('main')).not.toContainText('Red de prueba de Stellar')
   await expect(page.getByRole('contentinfo')).toContainText('Simulación en tu navegador · Sin dinero real')
   await expect(page.getByTestId('doing')).toHaveCount(0)
@@ -865,6 +870,60 @@ test('W12: the run goes on while the visitor looks at something else, fits on a 
   expect(await page.evaluate(() => scrollY)).toBe(0)
   await page.waitForTimeout(1500)
   await expect(lines).toHaveCount(10)
+})
+
+test('Judge: under the run, the real case, the saving and the gains are read one at a time, in both languages', async ({ page }) => {
+  await page.goto('/#/judge')
+  const [real, problem, gains] = [page.getByTestId('case'), page.getByTestId('problem'), page.getByTestId('gains')]
+  // The run comes first. Then what they can do on their own.
+  await expect(page.getByRole('group', { name: 'Probalo vos' }).getByRole('button')).toHaveText(['Probá la demo', '¿Y si algo sale mal?', 'Intentá hacer trampa', 'Comprar con tu agente de IA'])
+  expect((await page.locator('.run .cta').boundingBox())!.y).toBeLessThan((await page.getByRole('tablist').boundingBox())!.y)
+
+  await expect(real.getByRole('heading')).toHaveText('El caso real que originó NESTRA')
+  await expect(real.getByRole('img', { name: /VÉRTICE terminada/ })).toBeVisible()
+  await expect(real).toContainText('Gastó unos $ 50.000 en traslado, un 71 % más sobre lo que costó la madera.')
+  // What the others answered, without saying who.
+  await expect(real.getByRole('row')).toHaveText(['MaterialCompraSobrante', 'MDFTuvo que comprar la tabla enteraEstá en su casa sin uso', 'Cartón grisCompra de más por si se equivocaTiró lo chico y guarda lo grande', 'Plástico corrugadoSe arregló con lo que teníaNada. No le alcanzó'])
+  await expect(real).toContainText('Son conversaciones y no un estudio.')
+  await expect(real.getByRole('link', { name: 'Leer las notas de campo, en inglés' })).toHaveAttribute('href', 'https://github.com/jfacundoayala/nestra/blob/main/docs/field-notes.md')
+  await expect(problem).toBeHidden()
+
+  await part(page, 'El ahorro')
+  await expect(real).toBeHidden()
+  await expect(problem.getByRole('heading')).toHaveText('66 % menos que comprar la tabla entera')
+  await expect(problem.locator('.saves p')).toHaveText('Y 33 % menos que la misma pieza cortada por separado')
+  await expect(page.getByTestId('problem-alone')).toContainText('43,68 USDC')
+  await expect(page.getByTestId('problem-with')).toContainText('14,68 USDC')
+
+  await part(page, 'Lo que ganás')
+  await expect(gains.locator('li b')).toHaveText(['Plata', 'Plata inmovilizada', 'Espacio', 'Traslado', 'Tiempo', 'Desperdicio'])
+  await gains.getByText('Y del otro lado del mostrador').click()
+  await gains.getByRole('button', { name: 'Ver el lado del comercio' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Lado del comercio' })).toBeVisible()
+  // Whoever comes back finds the part that was open.
+  await page.goBack()
+  await expect(gains).toBeVisible()
+
+  await page.getByRole('button', { name: 'View in English' }).click()
+  await expect(page.getByRole('tab')).toHaveText(['The real case', 'The saving', 'What you gain'])
+  for (const width of [320, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 800 })
+    for (const name of ['The real case', 'The saving', 'What you gain']) {
+      await part(page, name)
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${name} ${width}`).toBeLessThanOrEqual(0)
+    }
+  }
+})
+
+test('Judge: the sheet beside the run fills up and its price drops with the lines', async ({ page }) => {
+  await page.goto('/?lang=en#/judge')
+  await expect(page.getByTestId('units')).toHaveText('4')
+  await expect(page.getByRole('img', { name: /Open spot 460 × 304 mm/ })).toBeVisible()
+  await page.getByRole('button', { name: 'Start', exact: true }).click()
+  await expect(page.getByTestId('run').locator('li')).toHaveCount(10)
+  await expect(page.getByTestId('units')).toHaveText('5')
+  await expect(page.locator('.counter')).toContainText('40.56 USDC per sheet')
+  await expect(page.getByRole('img', { name: /Mary 460 × 304 mm/ })).toBeVisible()
 })
 
 test('W13: in the simulation the page says that cheating proves nothing, and shows no answer', async ({ page }) => {
@@ -1564,6 +1623,8 @@ test('wherever somebody goes into a material it can be turned, and its page tell
     await page.goto(`/#/${screen}`)
     // In the window of an order the material is one tap away.
     if (screen.startsWith('bulk')) await page.getByRole('dialog').getByText('Material y comercio').click()
+    // Here the material is not the first thing, so it opens on request.
+    if (screen === 'last-spot') await unfold(page, 'Mirá el material de cerca')
     await expect(page.locator('.viewer figcaption b'), screen).toHaveText(size)
     await expect(page.getByTestId('tell'), screen).toContainText(told)
     // A shared sheet says next to it who is in, so the picture does not call it open once it is full.
@@ -2199,6 +2260,8 @@ test('N5: the options show price, wait and distance, and the trip is added apart
   // Her own trip is added next to the price, which stays as it was.
   const far = options.filter({ hasText: 'Dos Tablas' })
   const trip = far.getByLabel('Tu viaje ida y vuelta a Dos Tablas (opcional, en USDC de prueba)')
+  await expect(trip).toBeHidden()
+  await unfold(far, 'Sumar mi viaje')
   await trip.fill('5')
   await expect(far.locator('.line').filter({ hasText: 'Total con tu viaje' })).toContainText('31,00 USDC')
   await expect(far.locator('.line').filter({ hasText: 'Precio final en NESTRA' })).toContainText('26,00 USDC')
@@ -2870,6 +2933,7 @@ test('On a phone nothing of the first view is behind the buttons: the prices of 
       expect(row.y + row.height, `${lang} ${who}`).toBeLessThanOrEqual(foot)
     }
     if (width < 390) continue
+    // The sections are at the top now, so the whole window is for the screen.
     await page.goto(`/?lang=${lang}#/seller`)
     const way = page.getByRole('button', { name: lang === 'en' ? 'See the last spot' : 'Ver el último lugar' })
     await expect(way).toBeVisible()
@@ -2966,7 +3030,7 @@ test('Audit: the last spot says why the price drops, before and after', async ({
   const rule = 'El comercio cobra menos por placa cuando el grupo llega a 5 placas. Esta placa compartida es la número 5 y cuenta recién cuando los tres lugares están pagos.'
   await expect(page.getByTestId('rule')).toHaveText(rule)
   // What she pays comes first. The step per sheet is the reason and goes with the rule.
-  await expect(page.locator('.lead')).toHaveText('Tu pieza ya cortada cuesta 14,68 USDC, 66 % menos que la placa entera de 43,68 USDC y 33 % menos que suelta a 22,00 USDC.')
+  await expect(page.locator('.lead')).toHaveText('Tu pieza ya cortada · 460 × 304 mm 14,68 USDC 66 % menos que la placa entera de 43,68 USDC. 33 % menos que la misma pieza suelta a 22,00 USDC.')
   await expect(page.getByTestId('step')).toHaveText('Con este lugar el precio por placa baja de 43,68 USDC a 40,56 USDC para todos.')
   await expect(page.getByTestId('no-leftover')).toHaveText('Te llevás solo tu pieza, sin sobrante en tu casa.')
   await page.getByRole('button', { name: 'Depositar 20,00' }).click()
@@ -3214,7 +3278,7 @@ test('Audit: the agent screen is one tap away from the last spot and from My ord
   await fits()
   await page.getByRole('button', { name: /View in English/ }).click()
   await expect(page.locator('.actions').getByRole('button', { name: 'Buy with your AI agent' })).toBeVisible()
-  await expect(page.locator('.lead')).toHaveText('Your cut piece costs 14.68 USDC, 66% less than the whole sheet at 43.68 USDC and 33% less than on its own at 22.00 USDC.')
+  await expect(page.locator('.lead')).toHaveText('Your piece, already cut · 460 × 304 mm 14.68 USDC 66% less than the whole sheet at 43.68 USDC. 33% less than the same piece on its own at 22.00 USDC.')
   await expect(page.getByTestId('step')).toHaveText('With this spot the price per sheet drops from 43.68 USDC to 40.56 USDC for everyone.')
   await fits()
   await page.getByRole('button', { name: /Ver en español/ }).click()
@@ -3908,6 +3972,7 @@ test('Outside review: on a computer the deposit stays in view, and what gets the
   await expect(deposit).toBeInViewport({ ratio: 1 })
   await expect(page.getByTestId('term')).toHaveText('En la simulación no hay plazos. En la versión que usa Stellar la oferta queda abierta 29 días. Si la placa no se completara, al terminar ese plazo cerrarías la compra y recuperarías todo. El comercio tendría hasta 7 días después de esos 29 para avisar que está listo, aunque la compra se cierre antes. Si no avisara podrías recuperar todo.')
   // Down the screen, field by field, nothing that has the focus is covered by the button.
+  await unfold(page, 'Espera, distancia y tu viaje')
   const trip = page.getByLabel('Tu viaje ida y vuelta a Taller Norte (opcional, en USDC de prueba)')
   await trip.focus()
   const [field, button] = [(await trip.boundingBox())!, (await deposit.boundingBox())!]

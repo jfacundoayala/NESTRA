@@ -51,7 +51,7 @@ export function Makings({ adding, onAdd, go }: { adding: boolean; onAdd: (open: 
           <Head title={t('mineYourProjects')} said={said} at={head}>
             <Switch label={t('mineView')} value={seen} onChange={(to: View) => { view = to; setSeen(to) }} options={[['board', t('mineBoard')], ['list', t('mineList')]]} />
           </Head>
-          <ul className={`makings ${seen}`} data-testid="makings">
+          <ul className={`makings ${seen === 'board' ? 'wall' : 'list'}`} data-testid="makings">
             {inOrder(makings).map((making) => {
               const used = materialsIn(making)
               return (

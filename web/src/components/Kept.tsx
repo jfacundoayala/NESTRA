@@ -154,7 +154,7 @@ export function Favourites({ go }: { go: Go }) {
   return (
     <>
       <Head title={t('mineYourFavourites')} at={head} />
-      <ul className="makings board kept" data-testid="favourites">
+      <ul className="makings wall kept" data-testid="favourites">
         {liked.map((offer) => {
           const name = offer.group ? pick(offer.group.title) : short(offer.material)
           return (
@@ -190,7 +190,7 @@ export function Posts({ go }: { go: Go }) {
   return (
     <>
       <Head title={t('mineYourPosts')} said={said} at={head}><small className="aside">{t('minePostsLocal')}</small></Head>
-      <ul className="makings board kept" data-testid="posts">
+      <ul className="makings wall kept" data-testid="posts">
         {own.map((offer) => {
           const { mm = thickOf(offer.material) } = posts.find(({ id }) => id === offer.id)!
           const about = `${short(offer.material)}, ${sizeText(offer.size)}`

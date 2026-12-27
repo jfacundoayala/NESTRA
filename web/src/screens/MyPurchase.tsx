@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { Go } from '../App'
-import { Line, Page, Steps } from '../components/Basics'
+import { Line, Steps, useOnSheet } from '../components/Basics'
+import { Board, Path } from '../components/Board'
 import { AccountLink } from '../components/MyAccount'
 import { OpenKnown } from '../components/OpenKnown'
 import { useProgress } from '../components/Progress'
@@ -11,7 +12,7 @@ import { TxLink } from '../components/TxLink'
 import { useKeepFocus } from '../focus'
 import { useLanguage } from '../i18n'
 import type { TextKey } from '../i18n/texts'
-import { EMILY_DEAL, EMILY_DEPOSIT, EMILY_REFUND } from '../purchase/demo'
+import { EMILY, EMILY_DEAL, EMILY_DEPOSIT, EMILY_REFUND, PIECES } from '../purchase/demo'
 import type { EMILY_DOES } from '../purchase/doing'
 import { usePast } from '../past'
 import { network } from '../stellar/network'
@@ -78,57 +79,66 @@ export function MyPurchase({ go }: { go: Go }) {
   const { step, visit } = useStore()
   const { real, busy, doing, problem, advance, ask } = useVisit()
   const progress = useProgress()
+  const names = useOnSheet()
   // From that moment on the contract does not take a problem any more.
   const late = usePast(visit?.reviewUntil)
   const say = useKeepFocus<HTMLParagraphElement>(busy ? 'busy' : `${step} ${problem}`)
   if (step === 'none') {
     return (
-      <Page title={t('myPurchase')} back={() => go('home')}>
+      <Path title={t('myPurchase')} back={() => go('home')}>
         <p>{t('noPurchase')}</p>
         <button className="cta" onClick={() => go('last-spot')}>{t('seeLastSpot')}</button>
         <OpenKnown alone />
-      </Page>
+      </Path>
     )
   }
   const { done, text, button, next } = MOMENTS[step]
   const values = { deposit: amount(EMILY_DEPOSIT), cost: amount(EMILY_DEAL.cost), refund: amount(EMILY_REFUND) }
   return (
-    <Page title={t('myPurchase')} back={() => go('last-spot')}>
-      {done > 0 && <Steps steps={STEPS} done={done} />}
-      <div className="panel" aria-live="polite">
-        <p className="say" ref={say} tabIndex={-1}>{t(text, values)}</p>
-        {(step === 'ready' || step === 'reported') && <small>{t('confirmWarning')}</small>}
-        {step === 'ready' && <small>{t(late ? 'silentOver' : 'silentPays')}</small>}
-        {step === 'closed' && <small>{t('whyTwo')}</small>}
-        <Trouble problem={problem} busy={busy} />
-        <Unanswered purchase={visit?.id} busy={busy} ask={ask} />
-        {button && next && <button className="cta wide" disabled={busy} onClick={() => advance(next)}>{busy ? progress(doing) : t(button, values)}</button>}
-        {step === 'ready' && !late && <button className="outline wide" disabled={busy} onClick={() => { if (confirm(t('agentComplainAsk'))) advance('reported') }}>{t('agentComplain')}</button>}
-        {step === 'picked' && (
-          <div className="box split">
-            <b>{t('whoGotPaid', values)}</b>
-            {/* As `pay` in the contract moves it: two transfers leave and the fee is booked inside. */}
-            <small>{t(real ? 'paidLeft' : 'paidLeftSim')}</small>
-            <Line label={t('shop')}>{amount(EMILY_DEAL.shop)}</Line>
-            <Line label={t('workshop')}>{amount(EMILY_DEAL.workshop)}</Line>
-            <small>{t(real ? 'paidStays' : 'paidStaysSim')}</small>
-            <Line label={t('sellerService')}>{amount(EMILY_DEAL.nestra)}</Line>
-            <small data-testid="paid-demo">{t(real ? 'paidDemo' : 'paidDemoSim')}</small>
+    <Path title={t('myPurchase')} name="purchase" back={() => go('last-spot')}>
+      <div className="halves">
+        <div>
+          {done > 0 && <Steps steps={STEPS} done={done} />}
+          <div className="panel" aria-live="polite">
+            <p className="say" ref={say} tabIndex={-1}>{t(text, values)}</p>
+            {(step === 'ready' || step === 'reported') && <small>{t('confirmWarning')}</small>}
+            {step === 'ready' && <small>{t(late ? 'silentOver' : 'silentPays')}</small>}
+            {step === 'closed' && <small>{t('whyTwo')}</small>}
+            <Trouble problem={problem} busy={busy} />
+            <Unanswered purchase={visit?.id} busy={busy} ask={ask} />
+            {button && next && <button className="cta wide" disabled={busy} onClick={() => advance(next)}>{busy ? progress(doing) : t(button, values)}</button>}
+            {step === 'ready' && !late && <button className="outline wide" disabled={busy} onClick={() => { if (confirm(t('agentComplainAsk'))) advance('reported') }}>{t('agentComplain')}</button>}
+            {step === 'picked' && (
+              <div className="box split">
+                <b>{t('whoGotPaid', values)}</b>
+                {/* As `pay` in the contract moves it: two transfers leave and the fee is booked inside. */}
+                <small>{t(real ? 'paidLeft' : 'paidLeftSim')}</small>
+                <Line label={t('shop')}>{amount(EMILY_DEAL.shop)}</Line>
+                <Line label={t('workshop')}>{amount(EMILY_DEAL.workshop)}</Line>
+                <small>{t(real ? 'paidStays' : 'paidStaysSim')}</small>
+                <Line label={t('sellerService')}>{amount(EMILY_DEAL.nestra)}</Line>
+                <small data-testid="paid-demo">{t(real ? 'paidDemo' : 'paidDemoSim')}</small>
+              </div>
+            )}
+            {step === 'picked' && <button className="outline wide" onClick={() => go('happened')}>{t('happenedTitle')}</button>}
           </div>
-        )}
-        {step === 'picked' && <button className="outline wide" onClick={() => go('happened')}>{t('happenedTitle')}</button>}
+        </div>
+        {/* An order that came undone has no full sheet to show. */}
+        <Board placed={PIECES} label={({ piece }) => names[piece] ?? t('you')} className={({ piece }) => (piece !== EMILY ? '' : done ? 'arrives' : 'open')} />
+        <div>
+          <WhoHolds />
+          {step === 'reported' && <Decisions />}
+          <Proofs />
+          <div className="actions">
+            <button className="small" onClick={() => go('seller')}>{t('sellerSee')}</button>
+            <button className="small" onClick={() => go('what-if')}>{t('whatIfTitle')}</button>
+            <button className="small" onClick={() => go('agent')}>{t('agentTitle')}</button>
+            {network && <button className="small" onClick={() => go('happened/reference')}>{t('storySeeReference')}</button>}
+            {(step === 'picked' || step === 'returned') && <button className="small" onClick={() => { buyAgain(); go('last-spot') }}>{t('again')}</button>}
+          </div>
+          {real && <small className="notice">{t('onStellar')}.</small>}
+        </div>
       </div>
-      <WhoHolds />
-      {step === 'reported' && <Decisions />}
-      <Proofs />
-      <div className="actions">
-        <button className="small" onClick={() => go('seller')}>{t('sellerSee')}</button>
-        <button className="small" onClick={() => go('what-if')}>{t('whatIfTitle')}</button>
-        <button className="small" onClick={() => go('agent')}>{t('agentTitle')}</button>
-        {network && <button className="small" onClick={() => go('happened/reference')}>{t('storySeeReference')}</button>}
-        {(step === 'picked' || step === 'returned') && <button className="small" onClick={() => { buyAgain(); go('last-spot') }}>{t('again')}</button>}
-      </div>
-      {real && <small className="notice">{t('onStellar')}.</small>}
-    </Page>
+    </Path>
   )
 }
