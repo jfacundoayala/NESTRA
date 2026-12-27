@@ -44,12 +44,14 @@ nav .active::after { content: ''; position: absolute; left: 6px; right: 6px; bot
   nav img { width: 22px; height: 22px; }
   nav .active::after { left: 12%; right: 12%; }
 }
-@media (max-width: 351px) {
+/* With less room than this the name and the buttons would take two lines. */
+@media (max-width: 375px) {
   .brand { font-size: 1.0625rem; gap: 4px; }
   .mark { width: 20px; height: 18px; }
   .access { gap: 2px; }
   .access a, .access button { font-size: 0.75rem; }
-  .access .mine { padding-inline: 6px; }
+  header { column-gap: 2px; }
+  .access .mine { padding-inline: 4px; }
 }
 
 /* A window over the screen. The page behind keeps its place. */

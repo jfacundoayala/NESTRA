@@ -51,6 +51,27 @@ test.each(['mdf/20x30/spare0x5', 'mdf/20x30/spare6000x5', 'mdf/20x30/spare5x5/tu
   expect(readPlan(text)).toBeUndefined()
 })
 
+test('a finish goes in the link in the place of its material, and the links from before have none', () => {
+  const pieces = [{ w: 690, h: 760, count: 1 }]
+  for (const [finish, material] of [['acrylic-red', 'acrylic'], ['floral', 'denim']] as const) {
+    const plan = { material, pieces, turn: true, finish }
+    expect(writePlan(plan)).toBe(`${finish}/690x760/turn`)
+    expect(readPlan(writePlan(plan))).toEqual(plan)
+    expect(readPlan(`${material}/690x760`)).not.toHaveProperty('finish')
+  }
+  expect(readPlan('acrylic-blue/690x760')).toBeUndefined()
+})
+
+test('the thickness goes in the link only when the sheet does not say it, and only one that is sold', () => {
+  const plan = { material: 'mdf', pieces: [{ w: 20, h: 30, count: 1 }], turn: false }
+  const published = { ...plan, sheet: { w: 1830, h: 2600 } }
+  expect([writePlan({ ...plan, mm: 3 }), writePlan({ ...published, mm: 5.5 })]).toEqual(['mdf/20x30', 'mdf/20x30/1830x2600'])
+  for (const other of [{ ...plan, mm: 18 }, { ...plan, turn: true, sheet: { w: 2000, h: 1000 }, spare: { w: 5, h: 6 }, mm: 5.5 }]) expect(readPlan(writePlan(other))).toEqual(other)
+  expect(writePlan({ ...plan, sheet: { w: 2000, h: 1000 }, spare: { w: 5, h: 6 }, mm: 5.5 })).toBe('mdf/20x30/2000x1000/mm5.5/spare5x6')
+  // One that nobody sells, or one the page would not have written.
+  for (const wrong of ['mdf/20x30/mm19', 'mdf/20x30/mm3', 'eucalyptus/20x30/mm19', 'mdf/20x30/1830x2600/mm5.5']) expect(readPlan(wrong), wrong).toBeUndefined()
+})
+
 test('N2: all the pieces are the ones entered and then the spare, once', () => {
   const pieces = [{ w: 20, h: 30, count: 3 }]
   expect(allPieces({ pieces })).toBe(pieces)
@@ -89,6 +110,12 @@ test('what somebody left in Cut comes back whole, and only what the page could h
   keepDraft(draft)
   const whole = { material: 'mdf', pieces: [{ w: 460, h: 304, count: 1 }, { w: 120, h: 90, count: 2 }], turn: true, spare: { w: 100, h: 50 }, picked: ['A1', 'B2'], price: '1', fixed: '' }
   expect(keptDraft()).toEqual(whole)
+  // What they set in Costs comes back too. Something that is not of ours is left out, and the plan is still theirs.
+  keepDraft({ ...draft, whole: '68.5', people: '10', unit: 'cm' })
+  expect(keptDraft()).toEqual({ ...whole, whole: '68.5', people: '10', unit: 'cm' })
+  kept.set(DRAFT, JSON.stringify({ ...draft, whole: 5, people: '12', unit: 'inch' }))
+  expect(keptDraft()).toEqual(whole)
+  keepDraft(draft)
   // A size half typed is not a plan, so the last one that was stays.
   keepDraft({ ...draft, plan: 'mdf/0x304' })
   expect(keptDraft()).toEqual(whole)

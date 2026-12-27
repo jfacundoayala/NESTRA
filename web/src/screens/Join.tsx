@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
 import type { Go } from '../App'
-import { Line, NoLaser, Page, sizeText, useMaterialName } from '../components/Basics'
+import { Line, NoLaser, Page, sizeText } from '../components/Basics'
+import { surfaceOf, useLookName, useThickness } from '../components/MaterialPicker'
 import { OwnTold } from '../components/OwnTold'
 import { SharedPlan } from '../components/SharedPlan'
 import { Trouble } from '../components/Trouble'
 import { labelsOf, readPlan } from '../data/plan'
+import { thicknessOf } from '../data/sheets'
 import { useKeepFocus } from '../focus'
 import { useLanguage } from '../i18n'
 import { foundIn, joinProblem, readJoin, writeJoin, type Offered } from '../purchase/join'
@@ -18,7 +20,8 @@ import { useOwn } from '../useOwn'
 export function Join({ from, go }: { from: string; go: Go }) {
   const { t, amount, clock } = useLanguage()
   const { visit } = useStore()
-  const material = useMaterialName()
+  const lookName = useLookName()
+  const thick = useThickness()
   const mine = useOwn()
   const { own, busy, problem, forgettable, begin } = mine
   const [link] = useState(() => readJoin(from))
@@ -40,13 +43,14 @@ export function Join({ from, go }: { from: string; go: Go }) {
   if (!network) return page(<><p>{t('joinNeedsNetwork')}</p>{cut}</>)
   if (!link) return page(<><p>{t('joinBad')}</p>{cut}</>)
 
-  const labels = labelsOf(link.placed, readPlan(link.plan)!)
+  const plan = readPlan(link.plan)!
+  const labels = labelsOf(link.placed, plan)
   const pieces = link.placed.map(({ w, h }, index) => ({ label: labels[index]!, w, h }))
   const theirs = groupsOf(pieces, link.mine)[THEIRS]
   const drawing = (<>
     <SharedPlan
       placed={link.placed} first={link.mine} word={t('joinTakenSpot')} labels={labels} looks={['', here && own.joined ? 'arrives' : 'open']}
-      sheet={link.sheet} material={link.material} tall={link.sheet.h > link.sheet.w ? 450 : undefined}
+      sheet={link.sheet} material={link.material} surface={surfaceOf(plan)} tall={link.sheet.h > link.sheet.w ? 450 : undefined}
     />
     <NoLaser material={link.material} />
   </>)
@@ -69,7 +73,7 @@ export function Join({ from, go }: { from: string; go: Go }) {
   )
   return page(
     <>
-      <p ref={place} tabIndex={-1}>{t('joinLead', { material: material(link.material), whole })}</p>
+      <p ref={place} tabIndex={-1}>{t('joinLead', { material: `${lookName(plan)} · ${thick(plan.mm ?? thicknessOf(plan.material, link.sheet)!)}`, whole })}</p>
       {drawing}
       <div className="box own" data-testid="join">
         <b>{t('joinSpot')} · {theirs.map((piece) => `${piece.label} · ${sizeText(piece)}`).join(' + ')}</b>
