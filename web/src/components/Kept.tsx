@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import type { Go } from '../App'
+import { readTable, writeTable } from '../data/table'
 import { thingPhoto } from '../data/looks'
 import { materialOf, planOf, thickOf, usedIn } from '../data/mine'
 import { allOffers, HAND_OVER, MATERIALS, pageOf, type Offer } from '../data/offers'
@@ -31,7 +32,11 @@ export function Materials({ adding, onAdd, go }: { adding: boolean; onAdd: (open
   const names = (of: Making[]) => t('mineInProject', { names: of.map(({ name }) => name).join(', ') })
   const size = ({ w, h, mm }: { w?: number; h?: number; mm: number }) => (w && h ? `${w} × ${h} × ${mm} mm` : `${mm} mm`)
   /** Inspire starts with this material and its size. */
-  const ideas = (material: string, w?: number, h?: number) => { update({ draft: { material, w, h } }); go('inspire') }
+  /** Inspire opens with that very piece on the table when its three measures are known. */
+  const ideas = (material: string, w?: number, h?: number, mm?: number) => {
+    const address = w && h && mm ? writeTable([{ material, w, h, mm }]) : ''
+    go(readTable(address) ? `inspire/${address}` : 'inspire')
+  }
   const ways = (
     <div className="mine-strip to">
       <button className="outline" onClick={() => go('explore')}>{t('mineFind')}</button>
@@ -50,7 +55,7 @@ export function Materials({ adding, onAdd, go }: { adding: boolean; onAdd: (open
                 <Photo src={lookOf(material)} />
                 <h3>{short(material)}</h3>
                 <span className="of"><span className="mono">{size({ w, h, mm })}</span><small>{t('mineByYou')}</small></span>
-                <button className="outline" onClick={() => ideas(material, w, h)}>{t('inspireName')}</button>
+                <button className="outline" onClick={() => ideas(material, w, h, mm)}>{t('inspireName')}</button>
                 <button className="outline" aria-label={`${t('remove')}: ${short(material)}, ${size({ w, h, mm })}`} onClick={() => { update(({ materials: now = [] }) => ({ materials: now.filter((one) => one.id !== id) })); setSaid(t('mineRemoved')) }}>{t('remove')}</button>
               </li>
             ))}
@@ -59,7 +64,7 @@ export function Materials({ adding, onAdd, go }: { adding: boolean; onAdd: (open
                 <Photo src={lookOf(material)} />
                 <h3>{short(material)}</h3>
                 <span className="of"><span className="mono">{size({ w, h, mm })}</span><small>{names(of)}</small></span>
-                <button className="outline" onClick={() => ideas(material, w, h)}>{t('inspireName')}</button>
+                <button className="outline" onClick={() => ideas(material, w, h, mm)}>{t('inspireName')}</button>
               </li>
             ))}
             {likedOffcuts(allOffers(posts), favourites).map((offer) => (
