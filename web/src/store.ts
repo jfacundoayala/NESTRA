@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { dropKept } from './data/kept'
 import { dropDraft } from './data/plan'
 import { savedSpots } from './data/shops'
 import { savedHistory, track, type Bought } from './purchase/history'
@@ -125,6 +126,7 @@ export const forget = () => update({ history: [] })
 export const restart = () => {
   if (network) forgetOwn(network.nestra)
   dropDraft()
+  dropKept()
   update((now) => ({ ...EMPTY, draft: undefined, ...noPurchase(now) }))
 }
 

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
+import { back } from '../address'
 import type { Go } from '../App'
-import { Line, NoLaser, Page, useMaterialName } from '../components/Basics'
+import { Heart, Line, NoLaser, Page, sizeText, useMaterialName } from '../components/Basics'
 import { FitTold } from '../components/FitTold'
 import { Fitted } from '../components/Fitted'
 import { Queue, RowPlan, usePiece } from '../components/Rows'
@@ -29,7 +30,7 @@ export function SheetDetail({ id, go }: { id: string; go: Go }) {
   // The button is far below the drawing on a phone, and the drawing is where the place fills up.
   const drawing = useRef<HTMLDivElement>(null)
   useEffect(() => { if (arrived.length) drawing.current?.scrollIntoView({ block: 'nearest' }) }, [arrived.length])
-  if (!offer?.row) return <Page title={t('exploreTitle')} back={() => go('explore')}><p>{t('postGone')}</p></Page>
+  if (!offer?.row) return <Page title={t('exploreName')} back={() => go('explore')}><p>{t('postGone')}</p></Page>
   const { row } = offer
   const shop = SHOPS.find((one) => one.id === row.shop)!
   const open = openSpots(row, arrived)
@@ -41,7 +42,12 @@ export function SheetDetail({ id, go }: { id: string; go: Go }) {
   const fit = plan && fitFor(plan, offer, arrived)
   const write = (spots: number[]) => update(({ taken }) => ({ taken: { ...taken, [id]: spots } }))
   return (
-    <Page title={name(row.material)} back={() => go(`shop/${shop.id}`)}>
+    <article className="sheet-page">
+      <button className="go-back" onClick={() => back(() => go(`shop/${shop.id}`))}>← {t('back')}</button>
+      <div className="section-top">
+        <h1>{name(row.material)}</h1>
+        <Heart id={id} of={`${name(row.material)}, ${sizeText(offer.size)}`} />
+      </div>
       <div className="two of-material">
         <div className="stays" ref={drawing}>
           <RowPlan row={row} mine={fit?.placed && { placed: fit.placed, letter: (piece) => letterOf(plan!, piece) }} />
@@ -57,19 +63,24 @@ export function SheetDetail({ id, go }: { id: string; go: Go }) {
             {joined && open.length > 0 && <span>{t('youAreIn')}</span>}
             {!open.length && <><b className="big">{kind === 'box' ? t('boxReady') : <Fitted />}</b><p>{t(kind === 'box' ? 'shopPacks' : 'shopCuts', { shop: shop.name })}</p></>}
           </div>
-          <Line label={t('pieceForYou')}>{piece(row, mine)}</Line>
-          <Line label={t(({ box: 'allBoxForYou', slab: 'allSlabForYou', length: 'allLengthForYou', hide: 'allHideForYou', sheet: 'allForYou' } as const)[kind])}>{amount(aloneOf(row))}</Line>
-          <Line label={t('yourPart')}><span className="big">{amount(costOf(row, mine))}</span></Line>
-          <b className="less">{t('lessPay', { n: lessOf(row, mine) })}</b>
-          <small>{t(kind === 'box' ? 'boxFeeIncluded' : 'sheetCutIncluded')}</small>
-          <NoLaser material={row.material} />
-          {/* Without the network the line under the header already says it. */}
-          {network && <small className="notice">{t('notOnStellar')}.</small>}
-          <Trip shop={shop} cost={costOf(row, mine)} missing={open.length} mine={!joined} />
+          <div className="price-of">
+            <span>{t('yourPart')}</span>
+            <span className="big">{amount(costOf(row, mine))}</span>
+            <b className="less">{t('lessPay', { n: lessOf(row, mine) })}</b>
+          </div>
+          <Trip bare shop={shop} cost={costOf(row, mine)} missing={open.length} mine={!joined} />
           {!joined ? <button className="cta" onClick={() => write([mine])}>{t('takeSpot')}</button>
             : open.length > 0 ? <button className="cta" onClick={() => write([...arrived, open[0]!])}>{t('someoneElse')}</button>
             : null}
           {joined && <button className="outline" onClick={() => write([])}>{t(open.length ? 'leaveSpot' : 'sheetAgain')}</button>}
+          <div className="facts-of">
+            <Line label={t('pieceForYou')}>{piece(row, mine)}</Line>
+            <Line label={t(({ box: 'allBoxForYou', slab: 'allSlabForYou', length: 'allLengthForYou', hide: 'allHideForYou', sheet: 'allForYou' } as const)[kind])}>{amount(aloneOf(row))}</Line>
+          </div>
+          <small>{t(kind === 'box' ? 'boxFeeIncluded' : 'sheetCutIncluded')}</small>
+          <NoLaser material={row.material} />
+          {/* Without the network the line under the header already says it. */}
+          {network && <small className="notice">{t('notOnStellar')}.</small>}
         </div>
         <div className="material">
           <Viewer offer={offer} />
@@ -77,6 +88,6 @@ export function SheetDetail({ id, go }: { id: string; go: Go }) {
         </div>
       </div>
       <Uses offer={offer} go={go} />
-    </Page>
+    </article>
   )
 }

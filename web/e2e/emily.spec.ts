@@ -4,6 +4,16 @@ import { readableAmounts } from './seen'
 
 /** Cut has three parts, one at a time. */
 const part = (page: Page, name: string) => page.getByRole('tab', { name, exact: true }).click()
+/** Explore shows leftover pieces, open orders or both, and the open orders also by material or by shop. */
+const only = (page: Page, name: string) => page.getByRole('group', { name: /^(Qué ver|What to show)$/ }).getByRole('button', { name, exact: true }).click()
+const openBy = async (page: Page, name: string) => {
+  await only(page, /^By/.test(name) ? 'Open orders' : 'Compras abiertas')
+  await page.getByRole('group', { name: /^(Cómo ver las compras abiertas|How to see the open orders)$/ }).getByRole('button', { name, exact: true }).click()
+}
+/** A leftover piece opens in a window over Explore, and its model is one of its pictures. */
+const turnIt = (page: Page) => page.getByRole('dialog').getByRole('button', { name: /^(Girar la pieza|Turn the piece)$/ }).click()
+/** The two first steps of a post are right with what they bring. */
+const toPrice = async (page: Page) => { for (let step = 0; step < 2; step++) await page.getByRole('button', { name: 'Continuar', exact: true }).click() }
 
 /** The demo, step by step, on the smallest phone (docs/test-guide.md). */
 test('A1: Emily takes the last spot, the price drops for everyone and she picks up her piece', async ({ page }) => {
@@ -100,7 +110,7 @@ test('A12: with the letters at twice the size, titles, prices and options keep t
     return found
   }))
   const SEEN: [string, string, string][] = [
-    ['home', '.motto', 'Más proyectos. Menos desperdicio.'], ['cut', 'main h1', 'Plan de corte'], ['explore', 'main h1', 'Explorá materiales'],
+    ['home', '.motto', 'Más proyectos. Menos desperdicio.'], ['cut', 'main h1', 'Plan de corte'], ['explore', 'main h1', 'Explorar'],
     ['bulk', 'main h1', 'Comprá en grupo'], ['inspire', '.families', 'Placa de cemento'], ['inspire/mdf-three', '.choice', 'Una publicada'], ['inspire/marble-two', '.library', 'Publicar en la Materialoteca'], ['purchase', '.steps', 'Depositado'],
     ['last-spot', '[data-testid=signShop] b', '81,12 USDC'], ['offer/eucalyptus', '.big', '2,00 USDC'], ['offer/eucalyptus', '.minis', 'Sujetalibros'],
     ['sheet/tiles-three', '.big', '9,36 USDC'], ['project', '.choice', 'Completadas'],
@@ -167,7 +177,7 @@ test('A17 without an AI key: Inspire starts from a posted piece, a needed one or
   await expect(page.getByTestId('idea').locator('.plan .piece').first()).toBeVisible()
   await expect(page.getByText(/Usa el \d+\s% del material/).first()).toBeVisible()
   await page.getByRole('button', { name: 'Buscar este material' }).click()
-  await expect(page.getByRole('heading', { name: 'Explorá materiales' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Explorar' })).toBeVisible()
 
   await page.goto('/#/inspire')
   await pick(page, 'Fenólico')
@@ -212,13 +222,16 @@ test('A23: Inspire starts with our materials, and each one tells its care, how n
   await page.getByRole('button', { name: 'Publicar en la Materialoteca' }).click()
   await expect(page.getByLabel('Material')).toHaveValue('granite')
   await expect(page.locator('main')).toContainText('Tu sobrante queda en la Materialoteca')
-  await page.getByLabel('Zona y estado').fill('Haedo, sin uso')
-  await page.getByRole('button', { name: 'Publicar en esta demo' }).click()
+  await toPrice(page)
+  await page.getByLabel('Localidad, sin dirección exacta').fill('Haedo')
+  await page.getByRole('button', { name: 'Publicar en la demo' }).click()
+  await expect(page.getByRole('dialog')).toContainText('Quedó guardada solo en este navegador para la demo.')
   // It is found among the leftover pieces.
   await page.goto('/#/explore')
-  await page.getByRole('button', { name: 'Sobrantes', exact: true }).click()
-  await expect(page.getByRole('heading', { name: 'Materialoteca' })).toBeVisible()
-  await expect(page.locator('.gallery')).toContainText('Haedo, sin uso')
+  await only(page, 'Retazos')
+  await expect(page.getByText('Materialoteca', { exact: true })).toBeVisible()
+  await expect(page.locator('.gallery > *').first()).toContainText('Haedo')
+  await expect(page.locator('.gallery > *').first()).toContainText('Tu publicación')
 })
 
 test('A20: Inspire shows the thing finished, answers what the person asks and says what cannot be made', async ({ page }) => {
@@ -251,7 +264,7 @@ test('A20: Inspire shows the thing finished, answers what the person asks and sa
   await wish.press('Enter')
   await expect(page.getByTestId('note')).toContainText(/Necesitás una pieza de al menos \d+ × \d+ mm/)
   await page.getByRole('button', { name: 'Buscar otro material' }).click()
-  await expect(page.getByRole('heading', { name: 'Explorá materiales' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Explorar' })).toBeVisible()
 })
 
 test('I9: faux leather, tarpaulin and leather say never with a laser, each with its own reason, in both languages', async ({ page }) => {
@@ -329,7 +342,7 @@ test('A22: in the made-up shops, people wait on open sheets, and taking a spot f
   await page.reload()
   await page.goto('/#/offer/own-1')
   await expect(page.getByTestId('uses').locator('.minis img')).toHaveCount(3)
-  await page.getByTestId('uses').getByRole('button', { name: 'Ver más ideas' }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Ver ideas para esta pieza' }).click()
   await expect(page.getByTestId('idea')).toHaveCount(3)
   await page.goto('/#/shop/nobody')
   await expect(page.getByText('Ese comercio no está en la demo.')).toBeVisible()
@@ -345,8 +358,10 @@ test('I9: wherever PVC is cut, the page says never with a laser and why, in both
     // The cutting plan, a shared sheet with its cutting included, a leftover piece and Inspire.
     for (const screen of ['cut/pvc/400x300x2/1220x2440', 'sheet/pvc-four', 'offer/pvc', 'inspire/pvc-four']) {
       await page.goto(`/?lang=${language}#/${screen}`)
-      await expect(told, screen).toHaveText(says)
-      await expect(told, screen).toBeVisible()
+      // The leftover piece is in a window over the list, which has its own short notes.
+      const here = screen.startsWith('offer/') ? page.getByRole('dialog').getByTestId('no-laser') : told
+      await expect(here, screen).toHaveText(says)
+      await expect(here, screen).toBeVisible()
     }
     // The shop that cuts it says so on each of its PVC orders and not on the cardboard one.
     await page.goto(`/?lang=${language}#/shop/papel-y-punto`)
@@ -355,10 +370,14 @@ test('I9: wherever PVC is cut, the page says never with a laser and why, in both
     await page.goto(`/?lang=${language}#/compare`)
     // With them, the five of faux leather, tarpaulin and leather.
     await expect(told).toHaveText(Array(7).fill(short))
-    // In Explore, its two orders and its leftover piece, and those five. With a search its group order comes too.
-    await page.goto(`/?lang=${language}#/explore`)
+    // In the shops of Explore, its two orders and those five.
+    await page.goto(`/?lang=${language}#/explore/shops`)
     await expect(page.getByTestId('shop').filter({ hasText: 'Papel y Punto' }).getByTestId('no-laser')).toHaveText([short, short])
-    await expect(told).toHaveText(Array(8).fill(short))
+    await expect(told).toHaveText(Array(7).fill(short))
+    // The leftover pieces of leather and PVC say it on their cards. A search brings the orders of PVC, its leftover piece and its group order.
+    await only(page, language === 'es' ? 'Retazos' : 'Offcuts')
+    await expect(told).toHaveText([short, short])
+    await only(page, language === 'es' ? 'Todo' : 'All')
     await page.getByRole('searchbox').fill('PVC')
     await expect(told).toHaveText([short, short, short, short])
     // Nothing of the kind on another material.
@@ -465,9 +484,12 @@ test('A21: a card says what is for sale and nothing else, and what to make with 
     expect(await card.locator('img').count()).toBeLessThanOrEqual(1)
     await expect(card).not.toContainText(/Para (hacer )?(posavasos|organizadores|mesas|estantes)/)
   }
-  for (const [name, material] of [['Eucalipto · 15 mm', 'eucalyptus'], ['Acrílico · 3 mm', 'acrylic'], ['MDF · 3 mm', 'mdf']] as const) {
+  for (const [name, material] of [['Eucalipto', 'eucalyptus'], ['Acrílico', 'acrylic'], ['MDF', 'mdf']] as const) {
     await page.goto('/#/explore')
     await cards.filter({ hasText: name }).getByRole('button').first().click()
+    // On a leftover piece the ideas are folded, so what it is and what it costs come first.
+    const piece = material !== 'mdf'
+    if (piece) await page.getByText('¿Qué puedo hacer con esto?').click()
     const uses = page.getByTestId('uses')
     const first = uses.locator('.minis button').first()
     await first.scrollIntoViewIfNeeded()
@@ -477,7 +499,7 @@ test('A21: a card says what is for sale and nothing else, and what to make with 
     await uses.getByText('Cómo se hace').click()
     await expect(uses.locator('ol li')).toHaveCount(3)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360)
-    await uses.getByRole('button', { name: /^Ver las \d+ ideas/ }).click()
+    await (piece ? page.getByRole('dialog').getByRole('button', { name: 'Ver ideas para esta pieza' }) : uses.getByRole('button', { name: /^Ver las \d+ ideas/ })).click()
     expect(await page.getByTestId('idea').count()).toBeGreaterThanOrEqual(6) // for that same material, without asking again
     await expect(page.locator('.inspire')).toContainText(name)
   }
@@ -800,7 +822,7 @@ test('W6: the language somebody chose stays, even over the link they came with',
   await page.getByRole('button', { name: 'Cortes', exact: true }).click()
   await page.getByRole('button', { name: 'View in English' }).click()
   await page.goBack()
-  await expect(page).toHaveTitle('Explore materials · NESTRA')
+  await expect(page).toHaveTitle('Explore · NESTRA')
   // That address asked for the language they left, so it no longer does.
   await expect(page).not.toHaveURL(/lang=/)
   await page.reload()
@@ -1125,22 +1147,23 @@ test('W8: if the program of the page does not arrive, the page is not left blank
 
 test('a price can have cents, and one out of range breaks nothing', async ({ page }) => {
   await page.goto('/#/post')
+  await page.getByLabel('Material').selectOption('aluminium')
+  await toPrice(page)
   await page.getByLabel('¿Cómo lo ofrecés?').selectOption('sell')
   const price = page.getByLabel('Precio base')
   await price.fill('')
   await price.pressSequentially('9.55')
   await expect(price).toHaveValue('9.55')
-  await expect(page.getByText('9,93')).toBeVisible()
+  await expect(page.locator('.sums').getByText('9,93')).toBeVisible()
   await price.fill('1e30')
   await expect(price).toHaveValue('5000')
   await price.fill('9.55')
-  await page.getByPlaceholder('Centro · Sin uso').fill('Centro')
-  await page.getByLabel('Material').selectOption('aluminium')
-  await page.getByRole('button', { name: 'Publicar en esta demo' }).click()
-  await expect(page.getByText('9,93')).toBeVisible()
+  await page.getByLabel('Localidad, sin dirección exacta').fill('Centro')
+  await page.getByRole('button', { name: 'Publicar en la demo' }).click()
+  await expect(page.getByRole('dialog').getByText('9,93')).toBeVisible()
   // It shows the metal it is, on its page and on its card.
-  await expect(page.locator('.viewer .stage img').first()).toHaveAttribute('src', '/materials/aluminium.webp')
-  await page.getByRole('button', { name: '← Volver' }).click()
+  await expect(page.getByRole('dialog').getByRole('img').first()).toHaveAttribute('src', '/materials/aluminium.webp')
+  await page.getByRole('button', { name: 'Cerrar', exact: true }).click()
   await expect(page.locator('.card').filter({ hasText: '9,93' }).locator('.picture img')).toHaveAttribute('src', /\/materials\/aluminium\./)
 })
 
@@ -1197,6 +1220,7 @@ const frameSeen = (page: Page) => page.locator('.viewer .frames').evaluate((shee
 
 test('a material turns with buttons, keys and the mouse, and shows the frame of each angle', async ({ page }) => {
   await page.goto('/#/offer/eucalyptus')
+  await turnIt(page)
   const piece = page.getByRole('slider', { name: 'Eucalipto · 15 mm. Mide 300 × 200 mm. Girá la pieza con las flechas.' })
   await expect(piece).toHaveAttribute('aria-valuenow', '0')
   await expect(page.getByText('Esta pieza · 300 × 200 mm · 15 mm de grosor')).toBeVisible()
@@ -1247,6 +1271,7 @@ test('a material turns with buttons, keys and the mouse, and shows the frame of 
   await page.mouse.up()
   await expect.poll(async () => Number(await piece.getAttribute('aria-valuenow'))).toBeGreaterThan(180)
   await page.goto('/#/offer/pvc')
+  await turnIt(page)
   await expect(page.getByRole('slider')).toBeVisible()
   await expect(hint).toHaveCount(0)
 })
@@ -1254,6 +1279,7 @@ test('a material turns with buttons, keys and the mouse, and shows the frame of 
 test('the texture comes closer with a tap, the buttons, the keys and the wheel, and moves around', async ({ page, browserName }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/#/offer/eucalyptus')
+  await turnIt(page)
   await page.getByRole('button', { name: 'Mirar de cerca' }).click()
   await expect(page.getByRole('slider')).toHaveCount(0)
   const near = page.getByRole('group', { name: /^Eucalipto · 15 mm de cerca\./ })
@@ -1298,9 +1324,11 @@ test('the texture comes closer with a tap, the buttons, the keys and the wheel, 
   await expect.poll(async () => (await seen())[0]).toBeGreaterThan(1.2)
   await page.keyboard.press('Home')
   await near.evaluate((one) => one.blur())
-  const before = await page.evaluate(() => scrollY)
+  // The piece is in a window, and what scrolls is the window.
+  const down = () => page.getByRole('dialog').evaluate((window) => window.scrollTop)
+  const before = await down()
   await page.mouse.wheel(0, 200)
-  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before)
+  await expect.poll(down).toBeGreaterThan(before)
   expect(await seen()).toEqual([1, 0, 0])
 })
 
@@ -1310,6 +1338,9 @@ test('on a phone a finger that goes sideways turns the piece, and one that goes 
   const page = await context.newPage()
   const cdp = await context.newCDPSession(page)
   await page.goto('/?lang=en#/offer/eucalyptus')
+  await turnIt(page)
+  // The piece is in a window, and what scrolls is the window.
+  const down = () => page.getByRole('dialog').evaluate((window) => window.scrollTop)
   const piece = page.getByRole('slider')
   await expect(piece).toHaveAttribute('aria-valuenow', '0')
   const middle = async (of: Locator) => { const { x, y, width, height } = (await of.boundingBox())!; return { x: x + width / 2, y: y + height / 2 } }
@@ -1322,13 +1353,13 @@ test('on a phone a finger that goes sideways turns the piece, and one that goes 
   await swipe(100, 0)
   await expect(piece).not.toHaveAttribute('aria-valuenow', '0')
   const turned = await piece.getAttribute('aria-valuenow')
-  expect(await page.evaluate(() => scrollY)).toBe(0)
+  expect(await down()).toBe(0)
   await swipe(0, -120)
-  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(40)
+  await expect.poll(() => down()).toBeGreaterThan(40)
   await expect(piece).toHaveAttribute('aria-valuenow', turned!)
   // A tap on a page that is still moving only stops it, on a real phone too.
   let last = -1
-  await expect.poll(async () => { const now = await page.evaluate(() => scrollY); const still = now === last; last = now; return still }, { intervals: [200] }).toBe(true)
+  await expect.poll(async () => { const now = await down(); const still = now === last; last = now; return still }, { intervals: [200] }).toBe(true)
   // Two fingers that move apart bring the texture closer.
   await page.getByRole('button', { name: 'Look closely' }).tap()
   const near = page.getByRole('group', { name: /up close/ })
@@ -1356,6 +1387,7 @@ test('the pictures to turn a material are asked for only when it is in sight, an
   // They never arrive: it stays still, says so, and the rest works.
   await page.route(/-(turn|close)\.webp/, (route) => route.abort())
   await page.goto('/#/offer/acrylic')
+  await turnIt(page)
   await expect(page.getByText('No pudimos traer las imágenes para girarla. Igual podés mirarla de cerca.')).toBeVisible()
   const photo = page.getByRole('img', { name: 'Acrílico · 3 mm', exact: true })
   await expect(photo).toHaveAttribute('src', '/materials/acrylic.webp')
@@ -1379,6 +1411,7 @@ test('wherever somebody goes into a material it can be turned, and its page tell
     ['last-spot', 'Placa entera · 1200 × 800 mm · 3 mm de grosor', 'Lisa y pareja. No tiene vetas.'],
   ] as const) {
     await page.goto(`/#/${screen}`)
+    if (screen.startsWith('offer/')) await turnIt(page)
     await expect(page.locator('.viewer figcaption b'), screen).toHaveText(size)
     await expect(page.getByTestId('tell'), screen).toContainText(told)
     // A shared sheet says next to it who is in, so the picture does not call it open once it is full.
@@ -1641,7 +1674,7 @@ test('W8: a screen whose file does not arrive says so in both languages, and the
   await page.unrouteAll()
   await page.getByRole('button', { name: 'Inicio' }).click()
   await page.getByRole('navigation').getByRole('button', { name: 'Explorar' }).click()
-  await expect(page.getByRole('heading', { level: 1, name: 'Explorá materiales' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Explorar' })).toBeVisible()
 })
 
 test('the simulation never asks for the program that talks to Stellar', async ({ page }) => {
@@ -1707,7 +1740,7 @@ test('N6: each shop says where its cutting is done, and the page says which shop
     await expect(page.getByText('Taller Norte · Vende y corta en el mismo lugar · ejemplo')).toBeVisible()
   }
   // No shop went away, and each one has its line. Tiles are not cut.
-  await page.evaluate(() => { location.hash = '/explore' })
+  await page.evaluate(() => { location.hash = '/explore/shops' })
   await expect(page.getByTestId('shop')).toHaveCount(8)
   await expect(page.getByTestId('shop').filter({ hasText: /Vende y corta en el mismo lugar · ejemplo|Vende acá y lo corta un taller a \d+ m · ejemplo|No necesita corte/ })).toHaveCount(8)
   await expect(page.getByTestId('shop').filter({ hasText: 'No necesita corte' })).toHaveCount(1)
@@ -2009,6 +2042,7 @@ test('N4: another order of the same pieces is offered only when it takes fewer c
 
 test('Explore counts what is open of each material, and a tap shows only the orders of that one', async ({ page }) => {
   await page.goto('/#/explore')
+  await openBy(page, 'Por material')
   const open = page.getByTestId('open-of')
   await expect(page.getByRole('heading', { name: 'Compras abiertas por material' })).toBeVisible()
   // By family, as in Inspire, and with the thickness of each one.
@@ -2031,13 +2065,16 @@ test('Explore counts what is open of each material, and a tap shows only the ord
   await expect(page.locator('[data-testid=open-of] .sample')).toHaveCount(18)
   // A search that was still on would hide what the number counts, so choosing a material clears it.
   await page.getByRole('searchbox').fill('acrílico')
+  await expect(open).toHaveCount(0)
+  await openBy(page, 'Por material')
+  await expect(page.getByRole('searchbox')).toHaveValue('acrílico')
   const marble = open.filter({ hasText: 'Mármol' })
   await marble.click()
   await expect(page.getByRole('searchbox')).toHaveValue('')
   await expect(marble).toHaveAttribute('aria-pressed', 'true')
   await expect(page.getByTestId('shop')).toHaveCount(0)
   await expect(page.getByTestId('row')).toHaveCount(2)
-  for (const card of await page.getByTestId('row').all()) await expect(card.locator('.name')).toHaveText('Mármol · 20 mm')
+  for (const card of await page.getByTestId('row').all()) await expect(card.locator('.name')).toHaveText('Mármol')
   // The orders are further down than the buttons, so the focus goes to their title, and one button leads back.
   const chosen = page.getByRole('heading', { name: 'Mármol · 20 mm · 2 compras abiertas' })
   await expect(chosen).toBeFocused()
@@ -2051,7 +2088,11 @@ test('Explore counts what is open of each material, and a tap shows only the ord
   await marble.press('Enter')
   await expect(marble).toHaveAttribute('aria-pressed', 'false')
   await expect(marble).toBeFocused()
+  await expect(page.getByTestId('row')).toHaveCount(0)
+  // The shops are the other way in, with everything each one has open.
+  await openBy(page, 'Por comercio')
   await expect(page.getByTestId('shop')).toHaveCount(8)
+  await openBy(page, 'Por material')
   // The list is what the number said: a leftover or a full sheet of that material is not an open order.
   for (const [material, orders] of [['Eucalipto', 2], ['MDF', 3], ['Fenólico', 2], ['Granito', 1], ['Chapa de aluminio', 2], ['PVC espumado', 2]] as const) {
     await open.filter({ hasText: material }).click()
@@ -2060,6 +2101,7 @@ test('Explore counts what is open of each material, and a tap shows only the ord
   }
   await open.filter({ hasText: 'Granito' }).click()
   await page.goto('/?lang=en#/explore')
+  await openBy(page, 'By material')
   await expect(page.getByRole('heading', { name: 'Open orders by material' })).toBeVisible()
   await expect(open.filter({ hasText: 'Marble' })).toHaveText('Marble 20 mm 2 open orders 4 of 6 spots taken')
   await expect(open.filter({ hasText: 'Plywood' })).toHaveText('Plywood 18 mm 2 open orders 4 of 6 spots taken')
@@ -2069,9 +2111,9 @@ test('Explore counts what is open of each material, and a tap shows only the ord
   await expect(open.filter({ hasText: 'Gray cardboard' })).toHaveText('Gray cardboard 2 mm 1 open order 3 of 4 spots taken')
   await expect(page.getByText('Tap a material to see its open orders and how many spots are left. Tap it again to see everything. These are example orders, with made-up shops and people.', { exact: true })).toBeVisible()
   await open.filter({ hasText: 'Marble' }).click()
-  await expect(page.getByTestId('shop')).toHaveCount(0)
+  await expect(page.getByTestId('row')).toHaveCount(2)
   await open.filter({ hasText: 'Marble' }).click()
-  await expect(page.getByTestId('shop')).toHaveCount(8)
+  await expect(page.getByTestId('row')).toHaveCount(0)
 })
 
 test('Each person on a sheet has a colour of their own, the same in the drawing and in their circle', async ({ page }) => {
@@ -2096,7 +2138,7 @@ test('Each person on a sheet has a colour of their own, the same in the drawing 
       expect(places, said).toEqual(circles)
     }
   }
-  await page.goto('/#/explore')
+  await page.goto('/#/explore/shops')
   // Every sheet of the shops, and the one of the demo with its own line of people.
   const rows = page.locator('.shop .open-row')
   await check(rows, 33)
@@ -2113,7 +2155,7 @@ test('Each person on a sheet has a colour of their own, the same in the drawing 
 test('N3: the pieces of Cut go along to Explore, and each open place of that material says whether they go in', async ({ page }) => {
   await page.goto('/#/explore')
   await expect(page.getByTestId('fit')).toHaveCount(0)
-  await expect(page.getByTestId('shop')).toHaveCount(8)
+  await expect(page.getByTestId('fits')).toHaveCount(0)
   // The button opens Cut with one example piece to change, not with the three pieces of the shared sheet.
   await page.getByRole('button', { name: '¿Entra mi pieza? Cargala en Cortes' }).click()
   await expect(page).toHaveURL(/#\/cut\/mdf\/460x304$/)
@@ -2169,11 +2211,10 @@ test('N3: the pieces of Cut go along to Explore, and each open place of that mat
   await page.goBack()
   await expect(label(last)).toHaveText('Entra')
   // The price of the place is the same as without pieces.
-  await expect(card(thirds).filter({ hasText: 'MDF' }).locator('.foot b')).toHaveText('18,72 USDC')
+  await expect(card(thirds).filter({ hasText: 'MDF' }).locator('.price')).toHaveText('18,72 USDC')
   // Other materials say nothing, and the cards stay in their order.
   await page.getByRole('searchbox').fill('')
   await expect(page.getByTestId('fits')).toHaveCount(3)
-  await expect(page.getByTestId('shop')).toHaveCount(0)
   const order = await page.locator('.gallery .card .name').allInnerTexts()
   expect(order.length).toBeGreaterThan(10)
   await page.getByLabel('Ver solo donde entra').check()
@@ -2230,12 +2271,13 @@ test('N3: the pieces of Cut go along to Explore, and each open place of that mat
   await expect(page.locator('.plan .piece').nth(2)).toHaveText('Lugar libre')
   // An offcut of the same material says it on its own page, where the whole piece is what is paid.
   await carry('eucalyptus/250x150')
-  await page.locator('.card').filter({ hasText: 'Materialoteca' }).getByRole('button').first().click()
+  await page.locator('.card').filter({ hasText: 'Se regala.' }).getByRole('button').first().click()
   await expect(page).toHaveURL(/#\/offer\/eucalyptus$/)
-  await expect(told).toContainText('¿Entra mi pieza? Entra')
-  await expect(told).toContainText('El taller tiene que confirmar el plano antes de cortar.')
-  await expect(told).not.toContainText('Pagás el lugar entero')
-  await expect(told).not.toContainText('dibujadas')
+  const ofPiece = page.getByRole('dialog').getByTestId('fit')
+  await expect(ofPiece).toContainText('¿Entra mi pieza? Entra')
+  await expect(ofPiece).toContainText('El taller tiene que confirmar el plano antes de cortar.')
+  await expect(ofPiece).not.toContainText('Pagás el lugar entero')
+  await expect(ofPiece).not.toContainText('dibujadas')
 
   // The spare piece comes along with its letter.
   await carry('mdf/300x200/spare200x100')
@@ -2285,7 +2327,7 @@ test('N1: with a budget only what the guide admits for the use is offered, never
   for (const answer of ['Una caja u organizador', 'Adentro', 'No, es liviano', 'Me da igual']) await budget.getByRole('button', { name: answer }).click()
   await expect(budget.getByText('Hay 3 opciones para ese uso hasta 15,00 USDC.')).toBeVisible()
   await expect(budget.getByText('Para ese uso la guía indica MDF · 3 mm, Cartón gris · 2 mm y Acrílico · 3 mm.')).toBeVisible()
-  await expect(budget.getByText('Hay 13 opciones más dentro de tu máximo en materiales que la guía no indica para ese uso. No las mostramos.')).toBeVisible()
+  await expect(budget.getByText('Hay 18 opciones más dentro de tu máximo en materiales que la guía no indica para ese uso. No las mostramos.')).toBeVisible()
   await expect(budget.getByText('No bajamos el grosor para llegar al precio. Cada material tiene un solo grosor y está en su nombre.')).toBeVisible()
   await expect(budget.getByText('Comparamos tu máximo con el precio final en NESTRA. Tu viaje va aparte.')).toBeVisible()
   // The same order as Explore, the thickness in every name, the final price in every box, and the cheaper eucalyptus is not there.
@@ -2355,7 +2397,7 @@ test('N1: with a budget only what the guide admits for the use is offered, never
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
   await page.getByRole('button', { name: 'View in English' }).click()
   await expect(budget.getByText('3 options for that use up to 15.00 USDC.')).toBeVisible()
-  await expect(budget.getByText('13 more options are within your maximum in materials the guide does not list for that use. We do not show them.')).toBeVisible()
+  await expect(budget.getByText('18 more options are within your maximum in materials the guide does not list for that use. We do not show them.')).toBeVisible()
   await page.addStyleTag({ content: 'html { font-size: 200% }' })
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
   await page.getByRole('button', { name: 'Ver en español' }).click()
@@ -2582,8 +2624,10 @@ test('Audit: after the demo the home leads to the order and to another one, and 
   await page.goto('/#/bulk')
   await expect(page.locator('.shared .open-row').filter({ hasText: 'MDF · 3 mm' })).toContainText('Placa completa')
   await page.goto('/#/explore')
-  await expect(page.getByText('Tu lugar · 14,68 USDC')).toBeVisible()
-  await expect(page.getByText('14,68 USDC si se completa')).toHaveCount(0)
+  const taken = page.locator('.card').filter({ hasText: 'Ya tenés tu lugar' })
+  await expect(taken.locator('.price')).toHaveText('14,68 USDC')
+  await expect(taken).toContainText('Placa completa')
+  await expect(page.getByText('Falta 1 persona para ese precio')).toHaveCount(0)
   await page.goto('/#/')
   await page.getByRole('button', { name: 'View in English' }).click()
   await expect(savings.getByTestId('took')).toContainText('You took the last spot.')
@@ -3051,15 +3095,21 @@ test('A broken link and a wrong number are explained in the language of the page
   await expect(width).toHaveAttribute('aria-invalid', 'true')
 
   await page.goto('/#/post')
+  const next = page.getByRole('button', { name: 'Continuar', exact: true })
+  await next.click()
   const wide = page.getByRole('spinbutton', { name: 'Ancho (mm)' })
   await wide.fill('')
-  await page.getByRole('button', { name: 'Publicar en esta demo' }).click()
+  await next.click()
   await expect(wide).toBeFocused()
   await expect(wide).toHaveAccessibleDescription('De 1 a 5000')
-  await expect(page.getByText('Escribí dónde está y cómo está')).toBeVisible()
   await wide.fill('400')
-  await page.getByLabel('Zona y estado').fill('Centro. Sin uso')
-  await page.getByRole('button', { name: 'Publicar en esta demo' }).click()
+  await next.click()
+  const city = page.getByLabel('Localidad, sin dirección exacta')
+  await page.getByRole('button', { name: 'Publicar en la demo' }).click()
+  await expect(city).toBeFocused()
+  await expect(city).toHaveAccessibleDescription('Escribí en qué localidad está')
+  await city.fill('Centro')
+  await page.getByRole('button', { name: 'Publicar en la demo' }).click()
   await expect(page).toHaveURL(/#\/offer\/own-/)
 })
 
@@ -3121,7 +3171,7 @@ test('Outside review: the drawing of a sheet is told in words, with its size and
   await page.getByRole('button', { name: 'View in English' }).click()
   await expect(page.getByRole('img', { name: /^Plan of the 1200 × 800 mm sheet\. Pieces Anna 690 × 760 mm, John 460 × 456 mm, Open spot 460 × 304 mm\.$/ })).toBeVisible()
   // The small ones are inside a button that says the same, and then they say nothing.
-  await page.goto('/#/explore')
+  await page.goto('/#/explore/shops')
   await expect(page.getByTestId('shop').first()).toBeVisible()
   expect(await page.locator('main button .plan:not([aria-hidden=true])').count()).toBe(0)
 })
@@ -3143,8 +3193,11 @@ test('Outside review: on a computer the deposit stays in view, and what gets the
 
 test('Outside review: Explore searches first, saving in Cut is not the main step, and the fee of NESTRA says what it is', async ({ page }) => {
   await page.goto('/#/explore')
-  const [search, publish] = [(await page.getByRole('searchbox').boundingBox())!, (await page.getByRole('button', { name: '+ Publicar' }).boundingBox())!]
-  expect(search.y).toBeLessThan(publish.y)
+  // The search comes before anything there is to choose from, and it is in view from the start.
+  await expect(page.getByRole('searchbox')).toBeInViewport({ ratio: 1 })
+  const [search, kinds, card] = [(await page.getByRole('searchbox').boundingBox())!, (await page.getByRole('group', { name: 'Categorías' }).boundingBox())!, (await page.locator('.card').first().boundingBox())!]
+  expect(search.y).toBeLessThan(kinds.y)
+  expect(kinds.y).toBeLessThan(card.y)
   await page.goto('/#/cut')
   await expect(page.getByRole('button', { name: 'Guardar' })).toHaveClass(/outline/)
   await page.goto('/#/agent')
@@ -3153,6 +3206,8 @@ test('Outside review: Explore searches first, saving in Cut is not the main step
   // Passing a leftover on has a contribution that is all for NESTRA, and selling it has 4 % on each side.
   const [fixed, sale] = [page.getByText('Va entero a NESTRA por conectarlos y organizar la entrega.'), page.getByText('Servicio de NESTRA (4 % de cada lado)', { exact: true })]
   await page.goto('/#/post')
+  await toPrice(page)
+  await page.getByLabel('¿Cómo lo ofrecés?').selectOption('give')
   await expect(fixed).toBeVisible()
   await expect(page.locator('.line').filter({ hasText: 'Aporte de quien lo retira' })).toContainText('2,00 USDC')
   await expect(page.getByText('Recibís', { exact: true })).toHaveCount(0)
@@ -3164,24 +3219,145 @@ test('Outside review: Explore searches first, saving in Cut is not the main step
   await expect(fixed).toBeVisible()
   await expect(page.getByText('Recibe quien lo ofrece', { exact: true })).toHaveCount(0)
   await page.goto('/#/offer/eucalyptus-sale')
+  await page.getByText('Ver cómo se reparte el precio').click()
   await expect(sale).toBeVisible()
 })
 
-test('Explore: a search says how much it found next to the box, and leads to it', async ({ page }) => {
+test('Explore: a search says how much it found, in view, and leads to it', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 })
   await page.goto('/#/explore')
   const box = page.getByRole('searchbox')
-  const lead = page.getByRole('button', { name: /^Ver lo que encontramos/ })
-  await expect(lead).toHaveCount(0)
   await box.fill('denim')
   const cards = page.locator('.gallery > *')
-  await expect(lead).toHaveText(`Ver lo que encontramos (${await cards.count()}) ↓`)
-  await expect(lead).toBeInViewport()
-  await expect(cards.first()).not.toBeInViewport()
-  await lead.click()
+  await expect(cards.first()).toContainText('Denim')
+  await expect(page.getByRole('status')).toHaveText(`${await cards.count()} resultados · Ejemplos en USDC de prueba`)
+  await expect(page.getByRole('status')).toBeInViewport()
   await expect(cards.first()).toBeInViewport()
-  // The search key of the phone does the same.
+  // The search key of the phone goes to the first one, also from the top of a page with the sizes unfolded.
+  await page.getByRole('button', { name: 'Medidas' }).click()
   await page.evaluate(() => scrollTo(0, 0))
   await box.press('Enter')
-  await expect(cards.first()).toBeInViewport()
+  await expect(cards.first()).toBeInViewport({ ratio: 0.9 })
+})
+
+test('Explore: what is searched, its order and its place stay when a piece opens and closes, and when coming back', async ({ page }) => {
+  await page.goto('/#/explore')
+  const cards = page.locator('.gallery > *')
+  await page.getByRole('group', { name: 'Categorías' }).getByRole('button', { name: 'Maderas', exact: true }).click()
+  await only(page, 'Retazos')
+  await page.getByLabel('Ordenar').selectOption('price')
+  await expect(cards).toHaveCount(2)
+  await expect(cards.first()).toContainText('300 × 200 mm')
+  const same = async () => {
+    await expect(page.getByRole('button', { name: 'Maderas', exact: true })).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.getByRole('button', { name: 'Retazos', exact: true })).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.getByLabel('Ordenar')).toHaveValue('price')
+    await expect(cards).toHaveCount(2)
+  }
+  const piece = cards.last().getByRole('button').first()
+  await piece.scrollIntoViewIfNeeded()
+  const place = await page.evaluate(() => scrollY)
+  expect(place).toBeGreaterThan(0)
+  await piece.click()
+  await expect(page).toHaveURL(/#\/offer\/eucalyptus-sale$/)
+  await expect(page.getByRole('dialog', { name: 'Eucalipto' })).toBeVisible()
+  await page.getByRole('dialog').getByRole('button', { name: 'Cerrar' }).click()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await expect(page).toHaveURL(/#\/explore$/)
+  await same()
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(place)
+  // To the ideas for that piece and back with the browser.
+  await piece.click()
+  await page.getByRole('button', { name: 'Ver ideas para esta pieza' }).click()
+  await expect(page).toHaveURL(/#\/inspire\/eucalyptus-sale$/)
+  await page.goBack()
+  await expect(page.getByRole('dialog', { name: 'Eucalipto' })).toBeVisible()
+  await page.goBack()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await same()
+})
+
+test('Explore: the smallest size counts a piece on its side only while it may turn', async ({ page }) => {
+  await page.goto('/#/explore')
+  await only(page, 'Retazos')
+  await page.getByRole('button', { name: 'Medidas' }).click()
+  await page.getByLabel('Ancho mínimo (mm)').fill('500')
+  await page.getByLabel('Alto mínimo (mm)').fill('800')
+  const cards = page.locator('.gallery > *')
+  await expect(cards.first()).toContainText('800 × 500 mm')
+  const turned = await cards.count()
+  await page.getByLabel('Permitir giro').uncheck()
+  await expect(page.getByText('800 × 500 mm')).toHaveCount(0)
+  expect(await cards.count()).toBeLessThan(turned)
+})
+
+/** A picture made here, so no file of anybody is in the tests. */
+const drawn = async (page: Page, name: string, colour: string) => ({
+  name, mimeType: 'image/png',
+  buffer: Buffer.from((await page.evaluate((colour) => {
+    const canvas = Object.assign(document.createElement('canvas'), { width: 1600, height: 1200 })
+    const paper = canvas.getContext('2d')!
+    paper.fillStyle = colour
+    paper.fillRect(0, 0, 1600, 1200)
+    return canvas.toDataURL('image/png')
+  }, colour)).split(',')[1]!, 'base64'),
+})
+
+test('Post: photos are checked, made small and kept only in this browser, and going back keeps what was typed', async ({ page }) => {
+  await page.goto('/#/explore')
+  const sent: string[] = []
+  page.on('request', (request) => { if (request.method() !== 'GET') sent.push(request.url()) })
+  await page.getByRole('button', { name: '+ Publicar' }).click()
+  const window = page.getByRole('dialog', { name: 'Publicar un retazo' })
+  const files = window.getByLabel('Subir fotos')
+  await files.setInputFiles([await drawn(page, 'uno.png', '#a00'), { name: 'nota.txt', mimeType: 'text/plain', buffer: Buffer.from('no') }, await drawn(page, 'dos.png', '#00a')])
+  await expect(window.getByText('nota.txt no es JPG, PNG ni WebP.')).toBeVisible()
+  const mains = window.getByRole('button', { name: /^Usar la foto \d como principal$/ })
+  await expect(mains).toHaveCount(2)
+  // The one chosen as the main one goes first, and it is the one of the preview.
+  const second = await mains.nth(1).locator('img').getAttribute('src')
+  await mains.nth(1).click()
+  await expect(mains.first().locator('img')).toHaveAttribute('src', second!)
+  await expect(window.getByRole('complementary', { name: 'Vista previa' }).locator('img')).toHaveAttribute('src', second!)
+  // No more than five.
+  await files.setInputFiles(await Promise.all(['#111', '#222', '#333', '#444'].map((colour) => drawn(page, `${colour.slice(1)}.png`, colour))))
+  await expect(window.getByText('Se guardan hasta 5 fotos.')).toBeVisible()
+  await expect(mains).toHaveCount(5)
+  await window.getByRole('combobox', { name: /^Material/ }).selectOption('denim')
+  await window.getByRole('button', { name: 'Continuar' }).click()
+  await window.getByLabel('Terminación').fill('Azul oscuro')
+  await window.getByRole('button', { name: 'Continuar' }).click()
+  // Without a town it goes nowhere, and says why.
+  await window.getByRole('button', { name: 'Publicar en la demo' }).click()
+  await expect(window.getByText('Escribí en qué localidad está')).toBeVisible()
+  await window.getByLabel('Localidad, sin dirección exacta').fill('Resistencia')
+  for (let step = 0; step < 2; step++) await window.getByRole('button', { name: 'Volver' }).click()
+  await expect(mains).toHaveCount(5)
+  await toPrice(page)
+  await expect(window.getByLabel('Terminación')).toHaveValue('Azul oscuro')
+  await expect(window.getByLabel('Localidad, sin dirección exacta')).toHaveValue('Resistencia')
+  await window.getByRole('button', { name: 'Publicar en la demo' }).click()
+  const piece = page.getByRole('dialog', { name: 'Denim' })
+  await expect(piece.getByText('Listo. Quedó guardada solo en este navegador para la demo.')).toBeVisible()
+  await expect(piece.getByRole('button', { name: 'Foto 5' })).toBeVisible()
+  await piece.getByRole('button', { name: 'Cerrar' }).click()
+  // It is the first of the list, also after loading the page again, and it was sent nowhere.
+  await expect(page.locator('.gallery > *').first()).toContainText('Tu publicación')
+  await page.reload()
+  await expect(page.locator('.gallery > *').first().locator('img').first()).toHaveAttribute('src', second!)
+  expect(sent).toEqual([])
+})
+
+test('Post: with no room left in the browser it says so and loses nothing', async ({ page }) => {
+  await page.goto('/#/post')
+  const window = page.getByRole('dialog', { name: 'Publicar un retazo' })
+  await window.getByRole('combobox', { name: /^Material/ }).selectOption('denim')
+  const photo = await drawn(page, 'uno.png', '#a00')
+  // Something else took all of it but a few characters.
+  await page.evaluate(() => { for (let size = 4_000_000, n = 0; size > 200; ) try { localStorage.setItem(`full-${n++}`, 'x'.repeat(size)) } catch { size = Math.floor(size / 2) } })
+  await window.getByLabel('Subir fotos').setInputFiles(photo)
+  await expect(window.getByText('Este navegador no tiene lugar para esas fotos. Quitá alguna y probá otra vez. No se perdió nada.')).toBeVisible()
+  await expect(window.getByRole('combobox', { name: /^Material/ })).toHaveValue('denim')
+  await window.getByRole('button', { name: 'Continuar' }).click()
+  await expect(window.getByLabel('Ancho (mm)')).toHaveValue('400')
 })

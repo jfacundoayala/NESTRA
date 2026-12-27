@@ -88,7 +88,7 @@ test('N6: an offer whose cutting is far from its shop is not listed, and the one
   const all = [offer('a', 'far'), offer('b', 'edge'), offer('c', 'same'), offer('d', 'none'), offer('e'), offer('f', 'unknown')]
   expect(listed(all, shops).map(({ id }) => id)).toEqual(['b', 'c', 'd', 'e'])
   // None of the example shops is far, so everything we had is still there.
-  expect(allOffers([])).toHaveLength(6 + GROUPS.length + ROWS.length)
+  expect(allOffers([])).toHaveLength(11 + GROUPS.length + ROWS.length)
   expect(listed(allOffers([]))).toEqual(allOffers([]))
 })
 
