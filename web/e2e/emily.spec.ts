@@ -3110,7 +3110,7 @@ test('Home: the search goes to Explore with Enter and with its button, and keeps
 
 test('Home: the same piece in three ways moves the drawing and the values, with the 66 % first and the deposit apart', async ({ page }) => {
   await page.goto('/?lang=es')
-  const [ways, told, board] = [page.getByTestId('ways'), page.getByTestId('way'), page.locator('.board')]
+  const [ways, told, board] = [page.getByTestId('ways'), page.getByTestId('way'), page.locator('.tilted')]
   const choose = (name: string) => ways.getByRole('button', { name, exact: true })
   await expect(ways).toContainText('Necesitás una pieza de MDF de 460 × 304 mm. Tu pieza completa la placa de Ana y Juan.')
   await expect(choose('Con Nestra')).toHaveAttribute('aria-pressed', 'true')

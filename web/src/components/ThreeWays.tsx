@@ -29,7 +29,7 @@ function Board({ way }: { way: Way }) {
   const shown = way === 'with' ? PIECES : [HERS]
   const says = way === 'loose' ? words('piece', HERS, [], () => '') : words('sheet', SHEET, shown, ({ piece }) => names[piece])
   return (
-    <div className={`board ${way}`} role="img" aria-label={says} style={{ aspectRatio: SHEET.w / SHEET.h }}>
+    <div className={`tilted ${way}`} role="img" aria-label={says} style={{ aspectRatio: SHEET.w / SHEET.h }}>
       {PIECES.map(({ x, y, w, h, piece }) => (
         <div key={piece} className={piece === EMILY ? 'hers' : 'other'} style={{ left: part(x, SHEET.w), top: part(y, SHEET.h), width: part(w, SHEET.w), height: part(h, SHEET.h) }}>
           <span>{names[piece]}</span>

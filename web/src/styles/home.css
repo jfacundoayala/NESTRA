@@ -45,19 +45,19 @@
 .three-ways .label i { margin: 0 1.6em; font-style: normal; }
 
 /* The sheet, tilted, with each piece a little lifted from it. */
-.board { position: relative; margin: 34px 0 46px; background: #ddd1bd; box-shadow: 0 6px #a28867, 0 20px 25px #42230c1a; transform: skewY(-4deg) scale(.96); }
-.board div { position: absolute; display: grid; place-items: center; background: linear-gradient(120deg, #e9d3b0b3, #cba676b3), url(/photos/surface-mdf.webp) center / cover; box-shadow: 0 3px 0 #917857, 0 6px 10px #3619031a; font: 600 clamp(0.875rem, 1.4vw, 1.5rem) var(--title); text-align: center; }
-.board .other:nth-child(1) { transform: translate(-4%, -2%); }
-.board .other:nth-child(2) { transform: translate(4%, -5%); }
-.board .hers { background: linear-gradient(120deg, #8e2b42, #581023); color: #fff; box-shadow: 0 5px #42101b, 0 18px 18px #36190325; transform: translate(10%, 11%); }
-.board:not(.with) .other { visibility: hidden; opacity: 0; }
+.tilted { position: relative; margin: 34px 0 46px; background: #ddd1bd; box-shadow: 0 6px #a28867, 0 20px 25px #42230c1a; transform: skewY(-4deg) scale(.96); }
+.tilted div { position: absolute; display: grid; place-items: center; background: linear-gradient(120deg, #e9d3b0b3, #cba676b3), url(/photos/surface-mdf.webp) center / cover; box-shadow: 0 3px 0 #917857, 0 6px 10px #3619031a; font: 600 clamp(0.875rem, 1.4vw, 1.5rem) var(--title); text-align: center; }
+.tilted .other:nth-child(1) { transform: translate(-4%, -2%); }
+.tilted .other:nth-child(2) { transform: translate(4%, -5%); }
+.tilted .hers { background: linear-gradient(120deg, #8e2b42, #581023); color: #fff; box-shadow: 0 5px #42101b, 0 18px 18px #36190325; transform: translate(10%, 11%); }
+.tilted:not(.with) .other { visibility: hidden; opacity: 0; }
 /* The whole sheet: her piece is only a mark on what she takes home. */
-.board.whole { background: linear-gradient(120deg, #e9d3b0b3, #cba676b3), url(/photos/surface-mdf.webp) center / cover; }
-.board.whole .hers { border: 2px dashed var(--brand); background: none; color: var(--brand); box-shadow: none; transform: none; }
+.tilted.whole { background: linear-gradient(120deg, #e9d3b0b3, #cba676b3), url(/photos/surface-mdf.webp) center / cover; }
+.tilted.whole .hers { border: 2px dashed var(--brand); background: none; color: var(--brand); box-shadow: none; transform: none; }
 /* The piece on its own, in the middle and nearer. */
-.board.loose { background: none; box-shadow: none; }
-.board.loose .hers { transform: translate(-74%, -75%) scale(1.65); }
-@media (prefers-reduced-motion: no-preference) { .board, .board div { transition: transform .5s, opacity .5s, visibility .5s, box-shadow .5s, background-color .5s; } }
+.tilted.loose { background: none; box-shadow: none; }
+.tilted.loose .hers { transform: translate(-74%, -75%) scale(1.65); }
+@media (prefers-reduced-motion: no-preference) { .tilted, .tilted div { transition: transform .5s, opacity .5s, visibility .5s, box-shadow .5s, background-color .5s; } }
 
 .three-ways .switch { display: flex; justify-content: center; gap: 6px; }
 .three-ways .switch button { min-height: 42px; padding: 10px 14px; border: 1px solid var(--field); border-radius: 50px; }
@@ -105,7 +105,7 @@ footer a:hover, footer button:hover { color: var(--brand); opacity: 1; text-deco
   .three-ways h2 span { display: inline; }
   .three-ways .told-first p { margin: 9px 0 6px; font-size: 1rem; }
   .three-ways .drawn { max-width: 520px; margin: 0; }
-  .board { margin: 18px 0 20px; }
+  .tilted { margin: 18px 0 20px; }
   .three-ways .switch { flex-wrap: wrap; gap: 4px; margin-bottom: 14px; }
   .three-ways .switch button { flex: 1 1 auto; min-height: 44px; padding: 8px; font-size: 0.875rem; }
   .three-ways .way-told .actions button { flex: 1 1 100%; }

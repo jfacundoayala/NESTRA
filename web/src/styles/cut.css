@@ -147,7 +147,7 @@
 .view-end small { color: var(--soft-ink); }
 
 @media (min-width: 851px) {
-  .cut-parts { grid-template-columns: clamp(330px, 27%, 400px) minmax(0, 1fr); gap: 0; }
+  .cut-parts { grid-template-columns: clamp(330px, 33%, 470px) minmax(0, 1fr); gap: 0; }
   .cut-parts > .cut-panel { padding-right: 26px; border-right: 1px solid var(--border); }
   .cut-parts > .preview { padding-left: 38px; align-self: start; position: sticky; top: 16px; }
 }

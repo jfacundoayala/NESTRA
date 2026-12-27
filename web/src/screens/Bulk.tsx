@@ -12,7 +12,7 @@ import { Window } from '../components/Window'
 import { ENOUGH, type Group } from '../data/groups'
 import { samplePhoto } from '../data/looks'
 import { arrange, gathered, groupPrice, lessInGroup, MAX_MINE, quote, SORTS, type Sort } from '../data/market'
-import { allOffers, pageOf, sampleOf, type Offer } from '../data/offers'
+import { allOffers, isSoft, pageOf, sampleOf, type Offer } from '../data/offers'
 import { costOf, mineOf, SHOPS } from '../data/shops'
 import { useLanguage } from '../i18n'
 import type { TextKey } from '../i18n/texts'
@@ -35,7 +35,12 @@ let opened: { id: string; top: number } | undefined
 /** What was chosen in an order and not confirmed yet. */
 const typed = new Map<string, { units: number; limit?: string }>()
 
-const lookOf = ({ material, group }: Offer) => samplePhoto(group?.finish ?? material) ?? sampleOf(material)
+/** Its picture alone on white. A board or a slab with none is drawn lying down, with its own surface. */
+function LotPhoto({ offer: { material, group } }: { offer: Offer }) {
+  const alone = samplePhoto(group?.finish ?? material)
+  const lying = !alone && !isSoft(material)
+  return <img className={lying ? 'lying' : undefined} src={alone ?? (lying ? `/materials/${material}-top.webp` : sampleOf(material))} alt="" width={504} height={333} loading="lazy" />
+}
 /** The name of a material without its thickness, which goes apart. */
 function useNames() {
   const name = useMaterialName()
@@ -144,7 +149,7 @@ function Lot({ offer, tag, note, price, under, action, onOpen, children }: {
   const { short, thick } = useNames()(offer.material)
   return (
     <button className="bulk-lot" onClick={(event) => onOpen(offer, event.currentTarget)}>
-      <span className="look"><img src={lookOf(offer)} alt="" width={504} height={333} loading="lazy" /><b className="flag">{tag}</b></span>
+      <span className="look"><LotPhoto offer={offer} /><b className="flag">{tag}</b></span>
       <span className="bulk-facts">
         <span className="line"><b className="name">{short}</b><b className="cost">{price}</b></span>
         <span className="line"><small><span className="thick">{thick}</span> · {note}</small>{under && <small className="under">{under}</small>}</span>
@@ -244,7 +249,7 @@ function Order({ offer, group, go, onClose }: { offer: Offer; group: Group; go: 
       <div className="bulk-duo">
         <div className="showcase">
           <div className="line"><small>{pick(group.title)}</small><Heart id={offer.id} of={pick(group.title)} /></div>
-          <img src={lookOf(offer)} alt="" width={504} height={333} />
+          <LotPhoto offer={offer} />
           <div className="goal">
             <b>{missing === 0 ? t('bulkMeets') : missing === 1 ? t('bulkToGoalOne', { all: ENOUGH }) : t('bulkToGoal', { n: missing, all: ENOUGH })}</b>
             <span className="track" aria-hidden="true">{Array.from({ length: Math.max(ENOUGH, group.joined + mine) }, (_, i) => <i key={i} className={i < group.joined ? 'theirs' : i < group.joined + mine ? 'mine' : ''} />)}</span>

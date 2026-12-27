@@ -28,6 +28,7 @@
 .bulk-lot:hover { opacity: 1; }
 .bulk-lot:hover .name, .bulk-lot:hover .see-it { color: var(--brand); }
 .bulk-lot .look { position: relative; display: grid; place-items: center; aspect-ratio: 2.15; overflow: hidden; }
+.bulk img.lying { transform: rotateX(49deg) rotateZ(-20deg); border-radius: 2px; box-shadow: 0 1px #fffc, 0 5px #a9a39a, 0 8px #7d766c, 10px 18px 18px #2a1c1440; }
 .bulk-lot .look img { width: 63%; height: auto; aspect-ratio: 1.5; margin-top: 4%; object-fit: cover; border-radius: var(--radius); }
 @media (prefers-reduced-motion: no-preference) {
   .bulk-lot .look img { transition: scale .35s; }
@@ -125,7 +126,6 @@
 
 /* One order: the material on the left and what is asked for on the right. The name goes over the picture. */
 .bulk .window { width: min(900px, calc(100vw - 32px)); }
-.bulk .window::backdrop { backdrop-filter: blur(5px); }
 /* The button that closes it stays at hand while the rest moves. */
 .bulk .window[open] { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
 .bulk .window > .window-top { display: contents; }
