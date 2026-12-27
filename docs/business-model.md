@@ -223,13 +223,13 @@ The price difference is only one of six costs. Someone who buys a whole sheet to
 
 | | Amount | What it includes | Where to check |
 |---|---:|---|---|
-| Emily's spot on the shared sheet | 14.68 | 16% of a sheet at 39.00, which is 6.24, plus 7.88 of preparation and cutting, plus our 4%. To the last decimal 14.6848 | [`the_last_place_completes_the_sheet_and_lowers_everyones_price`](../contracts/nestra/src/test.rs#L768) |
+| Mary's spot on the shared sheet | 14.68 | 16% of a sheet at 39.00, which is 6.24, plus 7.88 of preparation and cutting, plus our 4%. To the last decimal 14.6848 | [`the_last_place_completes_the_sheet_and_lowers_everyones_price`](../contracts/nestra/src/test.rs#L768) |
 | One whole sheet | 43.68 | One uncut sheet at 42.00 plus our 4%. It is the price per sheet of the group order before the shared sheet fills. The demo has no price for one sheet bought outside a group | The same test |
 | The same piece cut on its own | 22.00 | A made-up shop price for the cut piece. It is in the page and not in the contract | `EMILY_ALONE` in [`web/src/purchase/demo.ts`](../web/src/purchase/demo.ts) |
 
-So Emily pays 29.00 less than for the whole sheet, which is 66% less. She pays 7.32 less than for the piece cut on its own, which is 33% less. Her piece is 460 × 304 mm on a 1200 × 800 mm sheet. That is 0.14 m² of 0.96 m², about 15% of the sheet. She pays 16% of its price because the three pieces cover 91% of the sheet and the three buyers share the rest. Alone she would keep about 85% of the sheet, 0.82 m², that she did not need.
+So Mary pays 29.00 less than for the whole sheet, which is 66% less. She pays 7.32 less than for the piece cut on its own, which is 33% less. Her piece is 460 × 304 mm on a 1200 × 800 mm sheet. That is 0.14 m² of 0.96 m², about 15% of the sheet. She pays 16% of its price because the three pieces cover 91% of the sheet and the three buyers share the rest. Alone she would keep about 85% of the sheet, 0.82 m², that she did not need.
 
-Emily deposits 20.00 so that the demo shows change coming back. The contract would accept 15.184. In Cut the page asks only for the most that a spot can cost.
+Mary deposits 20.00 so that the demo shows change coming back. The contract would accept 15.184. In Cut the page asks only for the most that a spot can cost.
 
 The step from 43.68 to 40.56 per sheet explains part of it. Without that step her spot would cost 15.18 and not 14.68.
 
@@ -357,10 +357,10 @@ If we had to pay to find buyers, we could not spend much: one sheet of MDF 5.5 m
 
 | One run of each | What that run cost on the test network |
 |---|---:|
-| Emily's whole purchase, five transactions | 0.035 XLM |
+| Mary's whole purchase, five transactions | 0.035 XLM |
 | An agent's order with x402, four transactions | 0.127 XLM |
 
-These are the fees of the [transactions we published](transactions.md), not counting the cost of opening accounts, and `node scripts/fees.mjs` asks Stellar for them again. With XLM at 0.115 dollars (CoinGecko, 23 December 2026), Emily's purchase cost less than half a US cent. This is what that run cost and not a fixed price. On 25 December 2026 the same five steps without a fingerprint account cost 0.015 XLM, 0.0077 of it for [the deposit](https://stellar.expert/explorer/testnet/tx/a632354a192a70003b19570ff0f840af06a5a31d31332733d739946646c5a5ac). The real network may charge a different amount. Today a test account pays it and not the buyer. [Who pays the network](why-stellar.md#who-pays-the-network). Hosting, support, the arbiter and an audit have not been estimated yet.
+These are the fees of the [transactions we published](transactions.md), not counting the cost of opening accounts, and `node scripts/fees.mjs` asks Stellar for them again. With XLM at 0.115 dollars (CoinGecko, 23 December 2026), Mary's purchase cost less than half a US cent. This is what that run cost and not a fixed price. On 25 December 2026 the same five steps without a fingerprint account cost 0.015 XLM, 0.0077 of it for [the deposit](https://stellar.expert/explorer/testnet/tx/a632354a192a70003b19570ff0f840af06a5a31d31332733d739946646c5a5ac). The real network may charge a different amount. Today a test account pays it and not the buyer. [Who pays the network](why-stellar.md#who-pays-the-network). Hosting, support, the arbiter and an audit have not been estimated yet.
 
 ## What NESTRA keeps
 

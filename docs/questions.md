@@ -62,11 +62,11 @@ Not yet. Bringing shops on board comes after the hackathon. We plan to start wit
 
 The contract takes the cheapest price step the group reached. In the demo a sheet costs 42.00 from 3 sheets and 39.00 from 5. Each spot pays its share of the sheet plus its cutting. The buyer pays 4% on top and the shop and the workshop receive 4% less.
 
-Emily, the buyer in our demo, has about 15% of the sheet and pays 16%, because the buyers share the waste. That is 6.24. With a made-up 7.88 of cutting and our 4% she pays 14.6848.
+Mary, the buyer in our demo, has about 15% of the sheet and pays 16%, because the buyers share the waste. That is 6.24. With a made-up 7.88 of cutting and our 4% she pays 14.6848.
 
 The contract does not check the shares. The workshop signs them, and in Cut that is a test account made by your browser.
 
-**Proof.** [The formula](contract.md#how-the-price-is-worked-out) and [the test with Emily's numbers](../contracts/nestra/src/test.rs#L768).
+**Proof.** [The formula](contract.md#how-the-price-is-worked-out) and [the test with Mary's numbers](../contracts/nestra/src/test.rs#L768).
 
 ## 8. What if two people take the last spot, or pieces overlap?
 

@@ -1,17 +1,18 @@
 import type { Room, Told } from '../data/company'
 import { peopleOf, SHOPS } from '../data/shops'
 import { useLanguage } from '../i18n'
-import { Line, useMaterialName, useOnSheet } from './Basics'
+import { Line, useMaterialName, useNameOf, useOnSheet } from './Basics'
 import type { Other } from './CutView'
 import { useLength, type Length } from './units'
 
 /** Who is already on an open sheet, with what is theirs. */
 export function useOthersOn() {
   const demo = useOnSheet()
+  const nameOf = useNameOf()
   return ({ offer, free }: Room, arrived: number[] = []): Other[] => {
     const people = offer.row && peopleOf(offer.row, arrived)
     return free.others.flatMap((place, index) => {
-      const name = people ? people[place.piece]?.who : demo[index]
+      const name = people ? nameOf(people[place.piece]?.who) : demo[index]
       return name ? [{ name, placed: [place] }] : []
     })
   }

@@ -59,14 +59,14 @@ This is the example in the demo. People, shops and prices are made up. The trans
 Each sheet costs 42 USDC if the group buys 3 or more, and 39 if it buys 5 or more.
 
 1. A sign shop and a small business order 2 sheets each. That makes 4.
-2. Sarah and Mike share another sheet. One spot is still open.
-3. Emily finds it. Her piece, 460 × 304 mm, fits exactly. She deposits her limit: 20.00.
+2. Anna and John share another sheet. One spot is still open.
+3. Mary finds it. Her piece, 460 × 304 mm, fits exactly. She deposits her limit: 20.00.
 4. The sheet is full, so it counts. **Now there are 5 sheets, and the price drops for the five people in the group order**, from 43.68 to 40.56 per sheet with our fee.
-5. The group order closes. Emily's piece costs 14.68 and she gets 5.32 back. Cut on its own it would have cost 22.00.
+5. The group order closes. Mary's piece costs 14.68 and she gets 5.32 back. Cut on its own it would have cost 22.00.
 6. The shop says the goods are ready.
-7. Emily picks up her piece and confirms, and the shop and the workshop get paid for it. If she forgets, they can be paid when the time to report a problem ends.
+7. Mary picks up her piece and confirms, and the shop and the workshop get paid for it. If she forgets, they can be paid when the time to report a problem ends.
 
-**Where Emily's 14.68 goes.** When she confirms the pickup 13.56 leave the contract, 5.99 to the shop and 7.56 to the workshop. NESTRA's 1.13 is recorded as a fee and stays in the contract until anyone calls `collect_fees`. To the last decimal 13.5552 of the 14.6848 leave and 1.1296 stay, which is why the rounded parts look one cent apart. In the demo the shop is our own Demo contract.
+**Where Mary's 14.68 goes.** When she confirms the pickup 13.56 leave the contract, 5.99 to the shop and 7.56 to the workshop. NESTRA's 1.13 is recorded as a fee and stays in the contract until anyone calls `collect_fees`. To the last decimal 13.5552 of the 14.6848 leave and 1.1296 stay, which is why the rounded parts look one cent apart. In the demo the shop is our own Demo contract.
 
 **Why the shared sheet waits for everyone.** The group order buys whole sheets from the shop. The contract counts it only when all of its spots are paid, so nobody can be left paying for an empty one. That is why the last spot can lower the price for everyone. Here it does because the full sheet is number 5 and the cheaper price step starts at 5.
 

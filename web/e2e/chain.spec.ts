@@ -554,7 +554,7 @@ test('W12: if the network goes away in the middle, what happened stays, nothing 
     // The deposit and the refund of the one that failed before are those of docs/transactions.md.
     const rows = readFileSync('../docs/transactions.md', 'utf8').split('\n')
     const [paid, back] = await page.locator('.run .proofs a').evaluateAll((all) => all.map((one) => (one as HTMLAnchorElement).href))
-    expect(rows.find((row) => row.includes('Emily deposits 20.00 and the purchase closes'))).toContain(paid)
+    expect(rows.find((row) => row.includes('Mary deposits 20.00 and the purchase closes'))).toContain(paid)
     expect(rows.find((row) => row.includes('the 20.00 go back'))).toContain(back)
   }
   await page.waitForTimeout(3000)

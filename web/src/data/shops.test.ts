@@ -1,3 +1,4 @@
+import { NAMES, type Name } from './names'
 import { GROUPS } from './groups'
 import { existsSync } from 'node:fs'
 import { expect, test } from 'vitest'
@@ -57,9 +58,19 @@ test('the aluminium and the PVC of the shops are the sheets Cut offers, lying do
   expect(SHOPS.filter(({ id }) => ['papel-y-punto', 'obra-seca'].includes(id)).map(({ sells }) => sells)).toEqual([['Cartón y PVC para maquetas', 'Cardboard and PVC for models'], ['Placas para obra y chapa de aluminio', 'Boards for building and aluminium sheet']])
 })
 
+test('nobody is twice on a sheet, in any language, and nobody has a name of the demo', () => {
+  for (const { id, spots } of ROWS) {
+    const names = [...spots.flatMap(({ who }) => who ?? []), 'Martina', 'Lucas', 'Rosa'] as Name[]
+    for (const said of [names, names.map((name) => NAMES[name])]) {
+      expect(new Set(said).size, id).toBe(said.length)
+      expect(said.filter((name) => ['María', 'Ana', 'Juan', 'Mary', 'Anna', 'John'].includes(name)), id).toEqual([])
+    }
+  }
+})
+
 test('the first to arrive is you, and the next ones have a name', () => {
   const row = ROWS.find(({ id }) => id === 'mdf-three')!
-  expect(peopleOf(row, [1, 2])).toEqual([{ who: 'Olivia', you: false }, { who: undefined, you: true }, { who: 'Amy', you: false }])
+  expect(peopleOf(row, [1, 2])).toEqual([{ who: row.spots[0]!.who, you: false }, { who: undefined, you: true }, { who: 'Martina', you: false }])
   expect(openSpots(row, [1, 2])).toEqual([])
   expect(mineOf(row, [1, 2])).toBe(1)
 })

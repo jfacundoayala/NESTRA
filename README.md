@@ -16,9 +16,9 @@
 
 **You need a piece of wood the size of a tray. The shop sells boards bigger than a door.** You pay for the whole board, it does not fit in your car and the rest ends up behind a closet. With NESTRA several people buy that board together. Each one makes one trip, takes home only their piece and pays only for that.
 
-**In our demo you play Emily. Her piece, already cut, costs 14.68.**
+**In our demo you play Mary. Her piece, already cut, costs 14.68.**
 
-| Instead of | It costs | Emily pays |
+| Instead of | It costs | Mary pays |
 |---|---:|---:|
 | The whole board | 43.68 | **66% less** |
 | The same piece cut on its own | 22.00 | **33% less** |
@@ -27,7 +27,7 @@
 
 **No stranger holds your money.** It waits in a contract on Stellar and we have no key to take it. If the group does not fill up you can take it all back.
 
-**Why one small piece lowers everybody's price.** Shops call the board a **sheet** and one person's part is a **spot**. Two companies buy two sheets each. Sarah and Mike share the fifth and Emily takes its last spot. Now that sheet is full, so it counts as number 5 and this shop's lower price starts there. Each company goes from 87.36 to 81.12 and together they save 12.48. The price does not drop each time somebody joins. It drops when a full sheet reaches one of the shop's price steps.
+**Why one small piece lowers everybody's price.** Shops call the board a **sheet** and one person's part is a **spot**. Two companies buy two sheets each. Anna and John share the fifth and Mary takes its last spot. Now that sheet is full, so it counts as number 5 and this shop's lower price starts there. Each company goes from 87.36 to 81.12 and together they save 12.48. The price does not drop each time somebody joins. It drops when a full sheet reaches one of the shop's price steps.
 
 ## Judge this in 60 seconds
 
@@ -48,7 +48,7 @@ No wallet, registration or real money. Open **[the last spot](https://nestramark
 With more time ([full guide](docs/test-guide.md)):
 
 - **[Watch it run by itself](https://nestramarket.vercel.app/?lang=en#/judge)** and tap **Start**. A program plays one order that works and one that fails.
-- **[What if something goes wrong?](https://nestramarket.vercel.app/?lang=en#/what-if)** Tap **Let the shop miss the deadline**. Emily gets her 20.00 back and the shop is not paid.
+- **[What if something goes wrong?](https://nestramarket.vercel.app/?lang=en#/what-if)** Tap **Let the shop miss the deadline**. Mary gets her 20.00 back and the shop is not paid.
 - **[Try to cheat](https://nestramarket.vercel.app/?lang=en#/cheat)** and tap **Try the six**. The live contract refuses each one and says why.
 - **[Cut](https://nestramarket.vercel.app/?lang=en#/cut).** Enter your pieces, go to **Share sheet** and tap **Open this sheet on Stellar testnet**. A second account takes the rest if you open your link in a private window.
 
@@ -72,7 +72,7 @@ All the money is test money. No shop has agreed to anything yet. **Inspire** is 
 ```text
 $ node scripts/judge.mjs
   ok    nestra, which holds the money: 1bfc9d07…
-  ok    20.00 went in, 5.32 came back, so Emily paid 14.68
+  ok    20.00 went in, 5.32 came back, so Mary paid 14.68
   ok    Take the same money back twice: refused, error 108 NothingToClaim. The same call worked once, in ba01e527…
   ok    Take the free spot with the money of somebody who did not sign: refused, Error(Auth, InvalidAction). With the signature taken as given it says yes
 26 ok, 0 FAIL, 0 could not be checked, 1 skipped. It took 1 seconds.

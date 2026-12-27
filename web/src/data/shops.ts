@@ -1,6 +1,7 @@
 import { around, GAP, type Placed, type Size } from '../layout/pack'
 import { money, type Money } from '../purchase/money'
 import { seatDeal, type Seat } from '../purchase/prices'
+import type { Name } from './names'
 
 /** Who cuts what the shop sells: the shop itself, a workshop some metres away, or nobody (tiles). Example data. */
 export type CutPlace = { where: 'same' } | { where: 'near'; metres: number } | { where: 'none' }
@@ -30,7 +31,7 @@ export const cutsNear = ({ cut }: Pick<Shop, 'cut'>) => cut.where !== 'near' || 
 
 type Part = Omit<Placed, 'piece'>
 /** One person's part. Without a name, the spot is open. */
-interface Spot { who?: string; parts: Part[] }
+interface Spot { who?: Name; parts: Part[] }
 /** A sheet, a slab, a length of fabric or a box of tiles that several people are filling. */
 export interface Row {
   id: string
@@ -66,8 +67,8 @@ const HIDE: Size = { w: 1500, h: 800 }
 /** Twelve tiles of 300 × 300 mm. */
 const TILES: Size = { w: 1250, h: 940 }
 
-/** People in the order of the parts. An empty name is an open spot. */
-const shared = (people: string[], parts: Part[][]): Spot[] => parts.map((one, i) => ({ who: people[i] || undefined, parts: one }))
+/** People in the order of the parts. A part without a name is an open spot. */
+const shared = (people: Name[], parts: Part[][]): Spot[] => parts.map((one, i) => ({ who: people[i], parts: one }))
 const halves = (sheet: Size) => [0, 1].map((x) => [cells(sheet, 2, 1)(x, 0)])
 const thirds = (sheet: Size) => [0, 1, 2].map((x) => [cells(sheet, 3, 1)(x, 0)])
 const quarters = (sheet: Size) => [0, 1, 2, 3].map((n) => [cells(sheet, 2, 2)(n % 2, n >> 1)])
@@ -80,42 +81,42 @@ const tiles = (...columns: number[]) => columns.map((many, i) => {
 
 /** A shop with an order for 4 people lists one first: fewer spots fill up sooner. */
 export const ROWS: Row[] = [
-  { id: 'plywood-four', shop: 'taller-norte', material: 'plywood', sheet: BOARD, price: money('62'), cut: money('4'), spots: shared(['Owen', 'Lily', 'Jake'], quarters(BOARD)) },
-  { id: 'melamine-four', shop: 'taller-norte', material: 'melamine', sheet: BOARD, price: money('58'), cut: money('4'), spots: shared(['Cora', 'Dean'], quarters(BOARD)) },
-  { id: 'mdf-three', shop: 'taller-norte', material: 'mdf', sheet: BOARD, price: money('42'), cut: money('4'), spots: shared(['Olivia'], thirds(BOARD)) },
-  { id: 'wood-four', shop: 'dos-tablas', material: 'eucalyptus', sheet: BOARD, price: money('68'), cut: money('4'), spots: shared(['Noah', 'Grace', 'Ben'], quarters(BOARD)) },
-  { id: 'wood-three', shop: 'dos-tablas', material: 'eucalyptus', sheet: BOARD, price: money('68'), cut: money('4'), spots: shared(['Chloe', 'Ryan'], bigAndTwo(BOARD)) },
-  { id: 'mdf-two', shop: 'dos-tablas', material: 'mdf', sheet: BOARD, price: money('42'), cut: money('4'), spots: shared(['Zoe'], halves(BOARD)) },
-  { id: 'plywood-two', shop: 'dos-tablas', material: 'plywood', sheet: BOARD, price: money('62'), cut: money('4'), spots: shared(['Nina'], halves(BOARD)) },
-  { id: 'melamine-three', shop: 'dos-tablas', material: 'melamine', sheet: BOARD, price: money('58'), cut: money('4'), spots: shared(['Eli', 'Maya'], bigAndTwo(BOARD)) },
-  { id: 'fibercement-four', shop: 'obra-seca', material: 'fibercement', sheet: BOARD, price: money('34'), cut: money('5'), spots: shared(['Paul', 'June', 'Carl'], quarters(BOARD)) },
-  { id: 'osb-three', shop: 'obra-seca', material: 'osb', sheet: BOARD, price: money('30'), cut: money('3'), spots: shared(['Iris'], thirds(BOARD)) },
-  { id: 'fibercement-two', shop: 'obra-seca', material: 'fibercement', sheet: BOARD, price: money('34'), cut: money('5'), spots: shared(['Tess'], halves(BOARD)) },
-  { id: 'aluminium-four', shop: 'obra-seca', material: 'aluminium', sheet: ALUMINIUM, price: money('100'), cut: money('4'), spots: shared(['Beth', 'Walt'], quarters(ALUMINIUM)) },
-  { id: 'aluminium-two', shop: 'obra-seca', material: 'aluminium', sheet: ALUMINIUM, price: money('100'), cut: money('4'), spots: shared(['Gail'], halves(ALUMINIUM)) },
-  { id: 'tiles-four', shop: 'cuatro-esquinas', material: 'ceramic', sheet: TILES, price: money('36'), cut: money('0'), box: true, spots: shared(['Adam', 'Ella', 'Jack'], tiles(1, 1, 1, 1)) },
-  { id: 'tiles-three', shop: 'cuatro-esquinas', material: 'ceramic', sheet: TILES, price: money('36'), cut: money('0'), box: true, spots: shared(['Nora'], tiles(2, 1, 1)) },
-  { id: 'marble-four', shop: 'la-veta', material: 'marble', sheet: SLAB, price: money('160'), cut: money('12'), spots: shared(['Ivy', 'Leo', 'Ruth'], quarters(SLAB)) },
-  { id: 'marble-two', shop: 'la-veta', material: 'marble', sheet: SLAB, price: money('160'), cut: money('12'), spots: shared(['Sam'], halves(SLAB)) },
-  { id: 'granite-three', shop: 'la-veta', material: 'granite', sheet: SLAB, price: money('190'), cut: money('12'), spots: shared(['Vera', 'Hank'], thirds(SLAB)) },
-  { id: 'acrylic-four', shop: 'luz-clara', material: 'acrylic', sheet: ACRYLIC, price: money('54'), cut: money('4'), spots: shared(['Alice', 'Tom'], quarters(ACRYLIC)) },
-  { id: 'acrylic-two', shop: 'luz-clara', material: 'acrylic', sheet: ACRYLIC, price: money('54'), cut: money('4'), spots: shared(['Max'], halves(ACRYLIC)) },
-  { id: 'glass-four', shop: 'luz-clara', material: 'glass', sheet: PANE, price: money('48'), cut: money('5'), spots: shared(['Gwen', 'Hugo', 'Mila'], quarters(PANE)) },
-  { id: 'glass-two', shop: 'luz-clara', material: 'glass', sheet: PANE, price: money('48'), cut: money('5'), spots: shared(['Theo'], halves(PANE)) },
-  { id: 'card-four', shop: 'papel-y-punto', material: 'greyboard', sheet: CARD, price: money('9'), cut: money('0.5'), spots: shared(['Kate', 'Finn', 'Dora'], quarters(CARD)) },
-  { id: 'pvc-four', shop: 'papel-y-punto', material: 'pvc', sheet: PVC, price: money('44'), cut: money('2'), spots: shared(['Lena', 'Omar', 'Judy'], quarters(PVC)) },
-  { id: 'pvc-three', shop: 'papel-y-punto', material: 'pvc', sheet: PVC, price: money('44'), cut: money('2'), spots: shared(['Stan'], thirds(PVC)) },
-  { id: 'denim-four', shop: 'corte-y-pliegue', material: 'denim', sheet: LENGTH, price: money('30'), cut: money('1'), spots: shared(['Rita', 'Dan', 'Elsa'], quarters(LENGTH)) },
-  { id: 'denim-two', shop: 'corte-y-pliegue', material: 'denim', sheet: LENGTH, price: money('30'), cut: money('1'), spots: shared(['Toby'], halves(LENGTH)) },
-  { id: 'fauxleather-four', shop: 'corte-y-pliegue', material: 'fauxleather', sheet: FAUX, price: money('21'), cut: money('1'), spots: shared(['Cleo', 'Ian'], quarters(FAUX)) },
-  { id: 'tarp-four', shop: 'corte-y-pliegue', material: 'tarp', sheet: LENGTH, price: money('27'), cut: money('1'), spots: shared(['Burt', 'Wren', 'Otto'], quarters(LENGTH)) },
-  { id: 'tarp-three', shop: 'corte-y-pliegue', material: 'tarp', sheet: LENGTH, price: money('27'), cut: money('1'), spots: shared(['Fay'], thirds(LENGTH)) },
-  { id: 'leather-four', shop: 'corte-y-pliegue', material: 'leather', sheet: HIDE, price: money('130'), cut: money('4'), spots: shared(['Ada', 'Neil', 'Peg'], quarters(HIDE)) },
-  { id: 'leather-two', shop: 'corte-y-pliegue', material: 'leather', sheet: HIDE, price: money('130'), cut: money('4'), spots: shared(['Gus'], halves(HIDE)) },
+  { id: 'plywood-four', shop: 'taller-norte', material: 'plywood', sheet: BOARD, price: money('62'), cut: money('4'), spots: shared(['Mateo', 'Sofía', 'Tomás'], quarters(BOARD)) },
+  { id: 'melamine-four', shop: 'taller-norte', material: 'melamine', sheet: BOARD, price: money('58'), cut: money('4'), spots: shared(['Elena', 'Pedro'], quarters(BOARD)) },
+  { id: 'mdf-three', shop: 'taller-norte', material: 'mdf', sheet: BOARD, price: money('42'), cut: money('4'), spots: shared(['Clara'], thirds(BOARD)) },
+  { id: 'wood-four', shop: 'dos-tablas', material: 'eucalyptus', sheet: BOARD, price: money('68'), cut: money('4'), spots: shared(['Pablo', 'Julia', 'Andrés'], quarters(BOARD)) },
+  { id: 'wood-three', shop: 'dos-tablas', material: 'eucalyptus', sheet: BOARD, price: money('68'), cut: money('4'), spots: shared(['Laura', 'Marcos'], bigAndTwo(BOARD)) },
+  { id: 'mdf-two', shop: 'dos-tablas', material: 'mdf', sheet: BOARD, price: money('42'), cut: money('4'), spots: shared(['Isabel'], halves(BOARD)) },
+  { id: 'plywood-two', shop: 'dos-tablas', material: 'plywood', sheet: BOARD, price: money('62'), cut: money('4'), spots: shared(['Diego'], halves(BOARD)) },
+  { id: 'melamine-three', shop: 'dos-tablas', material: 'melamine', sheet: BOARD, price: money('58'), cut: money('4'), spots: shared(['Marta', 'Carlos'], bigAndTwo(BOARD)) },
+  { id: 'fibercement-four', shop: 'obra-seca', material: 'fibercement', sheet: BOARD, price: money('34'), cut: money('5'), spots: shared(['Alicia', 'Miguel', 'Nora'], quarters(BOARD)) },
+  { id: 'osb-three', shop: 'obra-seca', material: 'osb', sheet: BOARD, price: money('30'), cut: money('3'), spots: shared(['Jorge'], thirds(BOARD)) },
+  { id: 'fibercement-two', shop: 'obra-seca', material: 'fibercement', sheet: BOARD, price: money('34'), cut: money('5'), spots: shared(['Raquel'], halves(BOARD)) },
+  { id: 'aluminium-four', shop: 'obra-seca', material: 'aluminium', sheet: ALUMINIUM, price: money('100'), cut: money('4'), spots: shared(['Daniel', 'Irene'], quarters(ALUMINIUM)) },
+  { id: 'aluminium-two', shop: 'obra-seca', material: 'aluminium', sheet: ALUMINIUM, price: money('100'), cut: money('4'), spots: shared(['Luis'], halves(ALUMINIUM)) },
+  { id: 'tiles-four', shop: 'cuatro-esquinas', material: 'ceramic', sheet: TILES, price: money('36'), cut: money('0'), box: true, spots: shared(['Paula', 'Felipe', 'Susana'], tiles(1, 1, 1, 1)) },
+  { id: 'tiles-three', shop: 'cuatro-esquinas', material: 'ceramic', sheet: TILES, price: money('36'), cut: money('0'), box: true, spots: shared(['Hugo'], tiles(2, 1, 1)) },
+  { id: 'marble-four', shop: 'la-veta', material: 'marble', sheet: SLAB, price: money('160'), cut: money('12'), spots: shared(['Teresa', 'Simón', 'Silvia'], quarters(SLAB)) },
+  { id: 'marble-two', shop: 'la-veta', material: 'marble', sheet: SLAB, price: money('160'), cut: money('12'), spots: shared(['Adrián'], halves(SLAB)) },
+  { id: 'granite-three', shop: 'la-veta', material: 'granite', sheet: SLAB, price: money('190'), cut: money('12'), spots: shared(['Olivia', 'Samuel'], thirds(SLAB)) },
+  { id: 'acrylic-four', shop: 'luz-clara', material: 'acrylic', sheet: ACRYLIC, price: money('54'), cut: money('4'), spots: shared(['Eva', 'Martín'], quarters(ACRYLIC)) },
+  { id: 'acrylic-two', shop: 'luz-clara', material: 'acrylic', sheet: ACRYLIC, price: money('54'), cut: money('4'), spots: shared(['Renata'], halves(ACRYLIC)) },
+  { id: 'glass-four', shop: 'luz-clara', material: 'glass', sheet: PANE, price: money('48'), cut: money('5'), spots: shared(['Bruno', 'Julieta', 'Gabriel'], quarters(PANE)) },
+  { id: 'glass-two', shop: 'luz-clara', material: 'glass', sheet: PANE, price: money('48'), cut: money('5'), spots: shared(['Dora'], halves(PANE)) },
+  { id: 'card-four', shop: 'papel-y-punto', material: 'greyboard', sheet: CARD, price: money('9'), cut: money('0.5'), spots: shared(['Mateo', 'Sofía', 'Tomás'], quarters(CARD)) },
+  { id: 'pvc-four', shop: 'papel-y-punto', material: 'pvc', sheet: PVC, price: money('44'), cut: money('2'), spots: shared(['Elena', 'Pedro', 'Clara'], quarters(PVC)) },
+  { id: 'pvc-three', shop: 'papel-y-punto', material: 'pvc', sheet: PVC, price: money('44'), cut: money('2'), spots: shared(['Pablo'], thirds(PVC)) },
+  { id: 'denim-four', shop: 'corte-y-pliegue', material: 'denim', sheet: LENGTH, price: money('30'), cut: money('1'), spots: shared(['Julia', 'Andrés', 'Laura'], quarters(LENGTH)) },
+  { id: 'denim-two', shop: 'corte-y-pliegue', material: 'denim', sheet: LENGTH, price: money('30'), cut: money('1'), spots: shared(['Marcos'], halves(LENGTH)) },
+  { id: 'fauxleather-four', shop: 'corte-y-pliegue', material: 'fauxleather', sheet: FAUX, price: money('21'), cut: money('1'), spots: shared(['Isabel', 'Diego'], quarters(FAUX)) },
+  { id: 'tarp-four', shop: 'corte-y-pliegue', material: 'tarp', sheet: LENGTH, price: money('27'), cut: money('1'), spots: shared(['Marta', 'Carlos', 'Alicia'], quarters(LENGTH)) },
+  { id: 'tarp-three', shop: 'corte-y-pliegue', material: 'tarp', sheet: LENGTH, price: money('27'), cut: money('1'), spots: shared(['Miguel'], thirds(LENGTH)) },
+  { id: 'leather-four', shop: 'corte-y-pliegue', material: 'leather', sheet: HIDE, price: money('130'), cut: money('4'), spots: shared(['Nora', 'Jorge', 'Raquel'], quarters(HIDE)) },
+  { id: 'leather-two', shop: 'corte-y-pliegue', material: 'leather', sheet: HIDE, price: money('130'), cut: money('4'), spots: shared(['Daniel'], halves(HIDE)) },
 ]
 
 /** Who comes in the simulation, after you. */
-const NEXT = ['Amy', 'Luke', 'Rose']
+const NEXT: Name[] = ['Martina', 'Lucas', 'Rosa']
 /** The people on each spot. `arrived` are the spots taken since you came: yours is the first one. */
 export const peopleOf = (row: Row, arrived: number[] = []) => row.spots.map((spot, i) => {
   const turn = arrived.indexOf(i)

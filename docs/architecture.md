@@ -47,7 +47,7 @@ Fitting parts is hard work and checking them is cheap. That is why they are done
 | [`mailbox`](../contracts/mailbox) | Takes one spot with the payment it received, or sends it back. Anyone may call `enter` and `collect`, because they can only take the spot of that order or send money to its refund address. Only the order's owner can call `confirm` and `dispute` | Only on the way |
 | [`permit`](../contracts/permit) | A person's limit for their agent, in one shop. It moves the person's USDC to the mailbox of that person's own order, and can do nothing else with it. See [Agents](agents.md#with-a-limit) | No |
 | [`demo`](../contracts/demo) | Prepares a purchase for each visitor in one transaction. NESTRA gives it no special rights: to the contract, it is just another shop | Test USDC for visitors |
-| [`person`](../contracts/person) | One automatic person of the demo, such as Sarah or Mike | Test USDC |
+| [`person`](../contracts/person) | One automatic person of the demo, such as Anna or John | Test USDC |
 
 **Why the demo's people are contracts.** They sign without a secret key. So no server has to protect keys for them, and whoever clones the repository gets a working demo without configuring anything.
 

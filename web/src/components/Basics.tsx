@@ -1,6 +1,7 @@
 import { useId, useState, type ReactNode } from 'react'
 import { useLanguage } from '../i18n'
 import type { TextKey } from '../i18n/texts'
+import { NAMES, type Name } from '../data/names'
 import { toxicOf, type Toxic } from '../data/laser'
 import { isSoft, MATERIALS, sampleOf, unitOf, type Offer } from '../data/offers'
 import { ON_SHEET } from '../purchase/demo'
@@ -31,6 +32,12 @@ export function Choice<T extends string | number | boolean>({ label, options, va
       <div className={`choice ${options.length > 3 ? 'many' : ''}`}>{options.map(([id, text]) => <button key={`${id}`} aria-pressed={id === value} onClick={() => onChange(id)}>{text}</button>)}</div>
     </div>
   )
+}
+
+/** The name of an example person in the language of the page. */
+export function useNameOf() {
+  const { pick } = useLanguage()
+  return (who?: Name) => who && pick([who, NAMES[who]])
 }
 
 /** The two people already on the sheet of the demo, by the name each language gives them. */
