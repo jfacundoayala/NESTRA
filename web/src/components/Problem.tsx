@@ -49,14 +49,11 @@ export function Problem() {
           <ul>{WITH.map((line) => <li key={line}>{t(line)}</li>)}</ul>
         </div>
       </div>
-      <div className="why">
-        <p>{t('problemSaved', { less: amount(LESS_THAN_WHOLE.amount), loose: amount(LOOSE) })}</p>
-        <p>{t('problemWhy', { now: amount(STEP[0]), next: amount(STEP[1]) })}</p>
-        <p>{t('safe')}</p>
-      </div>
+      <p>{t('problemSaved', { less: amount(LESS_THAN_WHOLE.amount), loose: amount(LOOSE) })}</p>
       <small><b>{t('example')}</b> · {t('problemNote')}</small>
       <details>
         <summary>{t('problemNoteHow')}</summary>
+        <p>{t('problemWhy', { now: amount(STEP[0]), next: amount(STEP[1]) })} {t('safe')}</p>
         <small>{t('problemNoteMore', { cost: amount(SHARED), loose: amount(LOOSE), whole: amount(WHOLE), bare: amount(WHOLE_BARE), lessBare: amount(LESS_THAN_BARE.amount), percentBare: LESS_THAN_BARE.percent, fifth: amount(WHOLE_FIFTH), lessFifth: amount(LESS_THAN_FIFTH.amount), percentFifth: LESS_THAN_FIFTH.percent })}</small>
       </details>
     </div>

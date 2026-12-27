@@ -1,18 +1,22 @@
 import { useEffect, useId, useState } from 'react'
 import { back } from '../address'
 import type { Go } from '../App'
-import { Choice, Line, NoLaser, offerPlace, Page, sizeText, useMaterialName } from '../components/Basics'
+import { Choice, Line, NoLaser, offerPlace, sizeText, useMaterialName } from '../components/Basics'
+import { Path } from '../components/Board'
 import { usePiece } from '../components/Rows'
 import { Trip, useCutPlace } from '../components/Trip'
 import { BUDGET_ASKED, BUDGET_MAX, budgetOf, choices, within } from '../data/budget'
 import { options } from '../data/compare'
 import { keepAnswers, keptAnswers, QUESTIONS, whyNone, type Answers } from '../data/guide'
 import { list } from '../data/ideas'
-import { HAND_OVER, pageOf } from '../data/offers'
+import { HAND_OVER, pageOf, sampleOf } from '../data/offers'
 import { mineOf } from '../data/shops'
 import { useLanguage } from '../i18n'
 import type { TextKey } from '../i18n/texts'
 import { useStore } from '../store'
+
+/** A sample of the material. Its name is right under it. */
+const Seen = ({ material }: { material: string }) => <img className="seen" src={sampleOf(material)} alt="" width={480} height={320} loading="lazy" />
 
 /**
  * The open sheets side by side: final price, people missing, distance and the person's own trip. It ranks nothing.
@@ -39,7 +43,7 @@ export function Compare({ go }: { go: Go }) {
   const all = found?.shown ?? options(posts, taken, step).filter(({ offer }) => !material || offer.material === material)
   const materials = [...new Set(options(posts, taken, step).map(({ offer }) => offer.material))]
   return (
-    <Page title={t('compareTitle')} back={() => back(() => go('explore'))}>
+    <Path title={t('compareTitle')} name="compare" back={() => back(() => go('explore'))}>
       <p>{t('compareLead')}</p>
       <details className="panel other budget" data-testid="budget" open={asked} onToggle={(e) => setAsked(e.currentTarget.open)}>
         <summary>{t('budgetOpen')}</summary>
@@ -79,10 +83,11 @@ export function Compare({ go }: { go: Go }) {
           </select>
         </label>
       )}
-      <div className="gallery compare">
+      <div className="gallery">
         {all.map(({ offer, cost, missing, shop }) => (!shop || missing === undefined ? (
           // An offcut has no shop, no wait and no trip of ours to add: its final price and where to see it.
           <div key={offer.id} className="box option" data-testid="option" role="group" aria-labelledby={`option-${offer.id}`}>
+            <Seen material={offer.material} />
             <h2 id={`option-${offer.id}`}>{name(offer.material)}</h2>
             <small>{[t(offer.tag), offerPlace(offer, t)].filter(Boolean).join(' · ')}</small>
             <Line label={t('pieceForYou')}>{sizeText(offer.size)}</Line>
@@ -92,12 +97,13 @@ export function Compare({ go }: { go: Go }) {
           </div>
         ) : (
           <div key={offer.id} className="box option" data-testid="option" role="group" aria-labelledby={`option-${offer.id}`}>
+            <Seen material={offer.material} />
             <h2 id={`option-${offer.id}`}>{name(offer.material)}</h2>
             <small>{t('example')} · {shop.name} · {cutPlace(shop)}</small>
             <NoLaser material={offer.material} short />
             {offer.kind === 'spot' && <small>{t(missing ? 'lastSpot' : 'lastSpotTaken')}</small>}
             <Line label={t('pieceForYou')}>{offer.row ? piece(offer.row, mineOf(offer.row, taken[offer.row.id])) : sizeText(offer.size)}</Line>
-            <Trip bare shop={shop} cost={cost} missing={missing} mine={offer.row ? !taken[offer.row.id]?.length : step === 'none'} />
+            <Trip bare folded shop={shop} cost={cost} missing={missing} mine={offer.row ? !taken[offer.row.id]?.length : step === 'none'} />
             <button className="outline wide" onClick={() => go(pageOf(offer))}>{t('seeOption')}</button>
           </div>
         )))}
@@ -105,6 +111,6 @@ export function Compare({ go }: { go: Go }) {
       {/* A piece passed on for a contribution has a fixed difference, not the 4 %, so the sentence is only said when it is true of every price listed. */}
       <small className="notice">{t('compareOrder')}{!all.some(({ offer }) => offer.split === HAND_OVER) && ` ${t('serviceIncluded')}`}</small>
       <small className="notice">{t('shopsMadeUp')} {t('farHidden')}</small>
-    </Page>
+    </Path>
   )
 }

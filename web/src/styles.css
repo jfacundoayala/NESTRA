@@ -195,28 +195,10 @@ label > .warn { display: block; margin-top: 4px; line-height: 1.3; }
 @keyframes arrive { from { transform: translate(60%, 90%) rotate(9deg); opacity: 0; } }
 /* Right after the piece arrives, the two of the isotype fit. Both make the same move, because one is drawn turned around. */
 .fitted svg { height: 1.25em; vertical-align: -.28em; margin-right: .5em; overflow: visible; fill: currentColor; }
-@media (min-width: 851px) { .last-spot .fitted svg { height: 2em; vertical-align: -.6em; margin-right: .6em; } }
 .fitted path { animation: fit .6s .6s cubic-bezier(.3, .8, .3, 1) backwards; }
 @keyframes fit { from { transform: translate(-72px, -52px); } }
 
-/* What gets the focus never ends up behind the button that stays in view. */
-html:has(.last-spot) { scroll-padding-bottom: 90px; }
-/* The whole scene has to fit in a phone without scrolling. */
-.last-spot { max-width: 480px; margin: 14px auto; }
-.last-spot h1 { font-size: min(2.125rem, 10.5vw); margin: 0; }
-.last-spot .lead { clear: left; margin: 2px 0 10px; font-size: 1rem; }
-.last-spot .plan { max-width: 330px; }
-.last-spot .back { float: left; margin-right: 4px; font-size: 1.625rem; line-height: 34px; text-align: left; }
 .about { margin-top: 6px; text-align: center; }
-.last-spot.complete h1 { color: var(--brand); }
-.counter { display: flex; align-items: center; gap: 12px; margin: 10px 0; font-size: 0.875rem; line-height: 1.35; }
-.counter > b { font: 600 3.25rem/1 var(--title); }
-.complete .counter > b { color: var(--brand); animation: grow .6s .4s backwards; }
-@keyframes grow { from { transform: scale(.4); } 60% { transform: scale(1.3); } }
-.dots { display: flex; gap: 5px; margin-left: auto; }
-.dots i { width: 20px; height: 14px; border: 2px solid var(--ink); border-radius: var(--radius); }
-.dots i.on { background: var(--ink); }
-.complete .dots i.on { background: var(--brand); border-color: var(--brand); }
 table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
 caption { text-align: left; font-size: 0.75rem; color: var(--soft-ink); padding-bottom: 2px; }
 th { font-weight: 400; text-align: left; }
@@ -227,15 +209,10 @@ td b { font-size: 1.125rem; }
 td s, td small { color: var(--soft-ink); margin-right: 4px; font-size: 0.8125rem; }
 td small { display: block; margin: 0; }
 td span { font-size: 0.8125rem; color: var(--soft-ink); }
-.complete td b { color: var(--brand); }
 .terms { margin: 8px 0; font-size: 0.875rem; line-height: 1.4; }
 /* How a payment was split: what left the program and what stays in it, each under its own line. */
 .box.split { display: grid; gap: 4px; }
 .box.split small { margin-top: 8px; line-height: 1.45; }
-.last-spot .cta { margin-top: 6px; }
-.ways { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; margin-top: 6px; background: var(--paper); }
-.last-spot .ways > * { margin: 0; padding: 4px 10px; line-height: 1.25; }
-.last-spot .ways > .outline { font-size: 0.8125rem; }
 
 .steps { list-style: none; padding: 0; margin: 22px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(4.2rem, 1fr)); gap: 6px; font-size: 0.8125rem; text-align: center; }
 .steps li { display: grid; justify-items: center; align-content: start; gap: 6px; color: var(--soft-ink); }
@@ -442,13 +419,9 @@ article > [role='group'], article > label { display: block; margin-bottom: 14px;
 .words dt { font-weight: bold; }
 .words dd { margin: 5px 0 0; line-height: 1.5; color: var(--soft-ink); }
 @media (max-width: 850px) {
-  html:has(.last-spot) { scroll-padding-bottom: 90px; }
   th { font-size: 0.8125rem; }
   td s { font-size: 0.6875rem; }
   td b { font-size: 0.9375rem; }
-  /* With these the name, the old price and the new one share a line at 360 px, and so do the dots and what they count. */
-  .counter { column-gap: 12px; }
-  .counter .dots i { width: 13px; }
   .two, .hero, section, .gains .three { grid-template-columns: minmax(0, 1fr); }
   .hero { padding: 24px 0 14px; }
   .tile { min-height: 100px; padding: 20px; }
@@ -469,19 +442,8 @@ article > [role='group'], article > label { display: block; margin-bottom: 14px;
   .picture { height: 160px; }
   article { margin: 24px auto; }
   .ideas { grid-template-columns: minmax(0, 1fr); }
-  /* What to do next is always at hand, before and after paying. */
-  .last-spot > .side > :is(.cta, .ways) { position: sticky; bottom: env(safe-area-inset-bottom); z-index: 1; box-shadow: 0 0 0 9px var(--paper), -33px 0 0 9px var(--paper), 33px 0 0 9px var(--paper); }
-  .last-spot .plan { max-width: 236px; }
-  .last-spot :is(th, td) { padding-block: 5px; }
-  .last-spot .about { letter-spacing: -.02em; } /* one line at 360 px, so that her price is above the button */
-  /* Here the button may stay in view along the whole screen, also with big letters. */
-  .last-spot > .side { display: contents; }
-  article.last-spot { margin-top: 8px; }
-  /* After the drop its room is for the new prices. */
-  main:has(> .last-spot.complete) > .pretend { display: none; }
   /* With the letters at twice the size. */
   .small { white-space: normal; }
-  .counter { flex-wrap: wrap; }
   h1 { overflow-wrap: anywhere; }
   .panel { grid-template-columns: minmax(0, 1fr); }
   .panel label, .panel small { overflow-wrap: anywhere; }
@@ -510,10 +472,6 @@ article > [role='group'], article > label { display: block; margin-bottom: 14px;
 }
 /* On a computer the drawing stays in view next to its prices. */
 @media (min-width: 851px) { .stays { position: sticky; top: 24px; } }
-/* On a short phone nothing is left half seen above the buttons: the drawing keeps its size and the prices start below them. */
-@media (max-width: 600px) and (max-height: 700px) { .last-spot .plan { max-width: 270px; } }
-/* Once it is full the new prices matter more, so on a short phone the drawing takes only what they leave. The rest of the screen needs 553 px. */
-@media (max-width: 600px) { .last-spot.complete .plan { max-width: clamp(110px, (100svh - 553px) * 1.5, 236px); } }
 /* Five in a row leave little room for the longest names. */
 @media (min-width: 601px) and (max-width: 850px) { .families b { font-size: 0.8125rem; } }
 @media (min-width: 851px) {
@@ -524,30 +482,10 @@ article > [role='group'], article > label { display: block; margin-bottom: 14px;
   .chosen-one h2 { font-size: 1.875rem; }
   .chosen-one p { align-self: start; }
   .panel.agent, .panel.other { max-width: 560px; }
-  article:not(.last-spot) > .uses { grid-template: repeat(5, auto) 1fr / 1fr 1fr; column-gap: 24px; }
-  article:not(.last-spot) > .uses .idea { grid-area: 1 / 2 / span 6; }
+  article > .uses { grid-template: repeat(5, auto) 1fr / 1fr 1fr; column-gap: 24px; }
+  article > .uses .idea { grid-area: 1 / 2 / span 6; }
 }
-/* With room to spare, the sheet stays in sight next to what each one pays. */
-@media (min-width: 851px) {
-  .last-spot { max-width: 1040px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; align-content: start; margin: 32px auto; }
-  .last-spot > * { grid-column: 2; min-width: 0; }
-  /* The next step stays at the foot of the window while its place is further down. */
-  .last-spot > .side > :is(.cta, .ways) { position: sticky; bottom: 12px; z-index: 1; box-shadow: 0 0 0 12px var(--paper); }
-  .last-spot > .plan { grid-column: 1; grid-row: 1 / span 2; max-width: none; align-self: start; position: sticky; top: 24px; }
-  .last-spot h1 { font-size: 2.875rem; }
-  .last-spot .back { margin-right: 14px; line-height: 52px; }
-  .about { margin: 0; text-align: left; }
-}
-/* On a low window what she pays is seen whole above the button that stays at the foot. */
-@media (min-width: 851px) and (max-height: 790px) {
-  article.last-spot { margin-top: 10px; }
-  .last-spot h1 { font-size: 2.25rem; }
-  .last-spot .back { line-height: 40px; }
-  .last-spot .see { margin-top: 2px; }
-  .last-spot .counter { margin: 6px 0; }
-  .last-spot .counter > b { font-size: 2.625rem; }
-  .last-spot td small { display: inline; margin-right: 8px; }
-}
+@media (min-width: 851px) { .about { margin: 0; text-align: left; } }
 /* Showing a wait only after a while is not movement, so it stays. */
 @media (prefers-reduced-motion: reduce) { *:not(.wait, .late), ::before, ::after { animation: none !important; transition: none !important; } }
 .concept { margin: 10px 0 0; }
@@ -627,9 +565,6 @@ main { overflow-wrap: anywhere; }
 .tell dl > div { display: flex; flex-wrap: wrap; gap: 2px 14px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 0.9375rem; line-height: 1.45; }
 .tell dt { flex: 0 1 8rem; font-weight: bold; }
 .tell dd { flex: 1 1 10rem; min-width: 0; margin: 0; color: var(--soft-ink); }
-.last-spot .viewer, .last-spot .tell { margin-top: 24px; }
-/* On a phone the last spot shows the drop of the price without scrolling, and there is no room for more. */
-@media (max-width: 850px) { .last-spot .see { display: none; } }
 /* The page of a material. On a phone what it costs comes before the rest of the material. With room it goes on the right, along all of it. */
 .order > .viewer { margin-bottom: 10px; }
 .see { margin-top: 10px; }
@@ -655,13 +590,6 @@ main { overflow-wrap: anywhere; }
 .history a { padding: 6px 0; }
 .history .state { padding: 4px 8px; background: var(--chip); }
 .told .box { display: grid; gap: 12px; }
-/* The shop's side: sections with a short heading, and rows that go under each other before they are cut. */
-.seller h2 { margin: 30px 0 4px; }
-.seller .box { display: grid; gap: 8px; margin: 16px 0; }
-.seller .line { flex-wrap: wrap; }
-.seller .box h2 { margin: 0; font: bold 1rem var(--text); }
-/* On a wide screen each sum stays near its name. */
-.seller table { max-width: 560px; }
 /* Which material: each answer of ours is a box, with its buttons under the reason. */
 .guide [aria-live] { display: grid; gap: 10px; }
 .guide .box { display: grid; gap: 8px; justify-items: start; }
@@ -915,8 +843,3 @@ main { overflow-wrap: anywhere; }
 .cut-parts .piece-row input::-webkit-inner-spin-button { appearance: none; margin: 0; }
 .cut-parts .piece-row ~ .piece-row:not([aria-label='Repuesto'], [aria-label='Spare']) input { margin-top: 0; }
 .cut-parts .piece-row .warn { font-size: 0.75rem; }
-/* Trying to cheat: the small line goes under the answer, and the link under both. */
-.cheats .box small { display: block; margin-top: 8px; overflow-wrap: anywhere; }
-.cheats .proofs { margin: 8px 0 0; }
-/* With the letters at twice the size a price still fits on one line of a small phone. */
-.cheats h2 { font-size: min(clamp(1.16rem, 2vw, 1.6rem), 9vw); }

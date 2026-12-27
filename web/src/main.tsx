@@ -12,6 +12,7 @@ import './styles/bulk.css'
 import './styles/explore.css'
 import './styles/inspire.css'
 import './styles/projects.css'
+import './styles/judge.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

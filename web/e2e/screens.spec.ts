@@ -211,12 +211,12 @@ test('with the letters at twice the size, step 21 of a story does not read as st
   await expect(lines).toHaveCount(21)
   await page.setViewportSize({ width: 320, height: 640 })
   await page.addStyleTag({ content: 'html { font-size: 200% }' })
-  // The browser draws the number on the left of its line, outside of it.
+  // The number is drawn in the room that its line leaves on the left, and it has to fit there whole.
   expect(await lines.last().evaluate((line) => {
     const pen = document.createElement('canvas').getContext('2d')!
-    pen.font = getComputedStyle(line).font
-    return line.getBoundingClientRect().left - pen.measureText('21.').width
-  })).toBeGreaterThanOrEqual(0)
+    pen.font = getComputedStyle(line, '::before').font
+    return parseFloat(getComputedStyle(line).paddingLeft) - pen.measureText('21').width
+  })).toBeGreaterThanOrEqual(4)
 })
 
 test('the language changes in Cut without losing the pieces somebody wrote', async ({ page }) => {

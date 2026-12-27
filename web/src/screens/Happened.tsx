@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { back } from '../address'
 import type { Go } from '../App'
-import { Line, Page } from '../components/Basics'
+import { Line } from '../components/Basics'
+import { Path } from '../components/Board'
 import { useLanguage } from '../i18n'
 import { TEXTS, type TextKey } from '../i18n/texts'
 import { TIERS } from '../purchase/demo'
@@ -95,7 +96,7 @@ export function Happened({ which, go }: { which?: string; go: Go }) {
   if (!network) {
     const events = simulatedStory(step)
     return (
-      <Page title={t('happenedTitle')} back={leave}>
+      <Path title={t('happenedTitle')} name="happened" back={leave}>
         {unknown && <p role="alert" data-testid="story-no-number">{t('storyNoNumber')}</p>}
         <p data-testid="whose">{which === 'reference' ? `${t('storyNotReference')} ` : asked !== undefined && `${t('storyNotOther', { n: asked })} `}{t(step === 'none' ? 'storyNoneSim' : 'storyMineSim')}</p>
         {realToo && which === 'reference' && <p><a className="link" href={link('#/happened/reference', false)}>{t('storySeeReference')}</a></p>}
@@ -106,10 +107,14 @@ export function Happened({ which, go }: { which?: string; go: Go }) {
           <small>{t('storyAutomatic')}</small>
           <small>{t('storyNotSaving')}</small>
         </div>
-        <Totals events={events} />
-        <h2>{t('storySteps')}</h2>
-        <Lines lines={storyLines(events, SIMULATED_CAST, TIERS)} mine />
-      </Page>
+        <div className="halves">
+          <Totals events={events} />
+          <div>
+            <h2>{t('storySteps')}</h2>
+            <Lines lines={storyLines(events, SIMULATED_CAST, TIERS)} mine />
+          </div>
+        </div>
+      </Path>
     )
   }
 
@@ -118,7 +123,7 @@ export function Happened({ which, go }: { which?: string; go: Go }) {
   const shop = target === 'reference' ? events.flatMap((one) => (one.kind === 'created' ? [one.supplier] : []))[0] : network.demo
   const cast = demoCast(events, shop, target === 'reference' || target === mine || played.has(target) ? 'emily' : 'last')
   return (
-    <Page title={t('happenedTitle')} back={leave}>
+    <Path title={t('happenedTitle')} name="happened" back={leave}>
       {unknown && <p role="alert" data-testid="story-no-number">{t('storyNoNumber')}</p>}
       <p>{target === 'reference' ? t('storyReference') : target === mine ? t('storyMine') : t('storyOther', { n: target })}</p>
       <div className="told-how" aria-live="polite">
@@ -136,13 +141,17 @@ export function Happened({ which, go }: { which?: string; go: Go }) {
           </div>
         )}
       </div>
-      {events.length > 0 && <>
-        {/* First whether it adds up, and then the records it comes from. */}
-        {fromTheStart(events) && <Totals events={events} />}
-        <h2>{t('storySteps')}</h2>
-        {!fromTheStart(events) && <p data-testid="story-partial">{t('storyPartial')}</p>}
-        <Lines lines={storyLines(events, cast, cast.size ? TIERS : undefined)} explorer={network.explorer} mine={target === mine} />
-      </>}
+      {events.length > 0 && (
+        <div className="halves">
+          {/* First whether it adds up, and then the records it comes from. */}
+          {fromTheStart(events) && <Totals events={events} />}
+          <div>
+            <h2>{t('storySteps')}</h2>
+            {!fromTheStart(events) && <p data-testid="story-partial">{t('storyPartial')}</p>}
+            <Lines lines={storyLines(events, cast, cast.size ? TIERS : undefined)} explorer={network.explorer} mine={target === mine} />
+          </div>
+        </div>
+      )}
       {/* After the answer, so the foot does not jump when it arrives. */}
       {read.state !== 'reading' && <>
         <div className="actions">
@@ -151,6 +160,6 @@ export function Happened({ which, go }: { which?: string; go: Go }) {
         </div>
         <small className="notice">{t('onStellar')}.</small>
       </>}
-    </Page>
+    </Path>
   )
 }

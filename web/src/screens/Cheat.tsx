@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import type { Go } from '../App'
-import { Page } from '../components/Basics'
+import { Fold, Path } from '../components/Board'
 import { TxLink } from '../components/TxLink'
 import { useLanguage } from '../i18n'
 import { CHEATS, type Attempt, type Cheat as Which, type Verdict } from '../purchase/cheat'
@@ -42,17 +42,19 @@ export function Cheat({ go }: { go: Go }) {
   const asking = answers.includes('asking')
   const refused = answers.filter((one) => typeof one === 'object' && one.is === 'refused').length
   return (
-    <Page title={t('cheatTitle')} back={() => go('judge')}>
+    <Path title={t('cheatTitle')} name="cheat" back={() => go('judge')}>
       <p>{t('cheatLead')}</p>
       {/* It stays on while it asks, so the keyboard is not left nowhere. */}
-      <button className="cta wide" aria-disabled={asking} onClick={() => { if (!asking) void ask(CHEATS.map(({ id }) => id)) }}>{t(asking ? 'cheatAsking' : 'cheatAll')}</button>
+      <button className="cta" aria-disabled={asking} onClick={() => { if (!asking) void ask(CHEATS.map(({ id }) => id)) }}>{t(asking ? 'cheatAsking' : 'cheatAll')}</button>
       <p key={`${english}`} role="status" data-testid="count">{!asking && answers.every(Boolean) && t('cheatCount', { n: refused, all: CHEATS.length })}</p>
-      <div className="two cheats">
+      <div className="cheats">
         {CHEATS.map((one) => <Try key={one.id} attempt={one} said={said[one.id]} onTry={() => void ask([one.id])} />)}
       </div>
-      <small className="notice">{t('cheatHow')}</small>
-      <small className="notice">{t('cheatRepeat')} <code>node scripts/judge.mjs</code></small>
-    </Page>
+      <Fold title={t('pathCheat')}>
+        <p className="terms">{t('cheatHow')}</p>
+        <p className="terms">{t('cheatRepeat')} <code>node scripts/judge.mjs</code></p>
+      </Fold>
+    </Path>
   )
 }
 
@@ -62,12 +64,12 @@ function Try({ attempt, said, onTry }: { attempt: Attempt; said?: Verdict | 'ask
   const asking = said === 'asking'
   const id = `cheat-${attempt.id}`
   return (
-    <div className="panel" data-testid={id}>
+    <div className="try" data-testid={id}>
       <h2 id={id}>{t(attempt.title, figures)}</h2>
       {/* Always there, because a screen reader only follows a place that was there before the words. In the other language it is another place. */}
       <div key={`${english}`} role="status">{said && !asking && <Answer attempt={attempt} verdict={said} />}</div>
       {/* Six buttons say the same, so each one is also called by what it tries. */}
-      <button id={`${id}-do`} aria-labelledby={`${id}-do ${id}`} className="outline wide" aria-disabled={asking} onClick={() => { if (!asking) onTry() }}>{t(asking ? 'cheatAsking' : said ? 'cheatAgain' : 'cheatDo')}</button>
+      <button id={`${id}-do`} aria-labelledby={`${id}-do ${id}`} className="outline" aria-disabled={asking} onClick={() => { if (!asking) onTry() }}>{t(asking ? 'cheatAsking' : said ? 'cheatAgain' : 'cheatDo')}</button>
     </div>
   )
 }
@@ -97,14 +99,12 @@ function Pretend({ go }: { go: Go }) {
   const { t, link } = useLanguage()
   const figures = useFigures()
   return (
-    <Page title={t('cheatTitle')} back={() => go('judge')}>
+    <Path title={t('cheatTitle')} name="cheat" back={() => go('judge')}>
       <p>{t('cheatPretend')}</p>
       {realToo && <p><a href={link('#/cheat', false)}>{t('backToNetwork')}</a></p>}
-      <div className="panel">
-        <p>{t('cheatThere')}</p>
-        <ul>{CHEATS.map(({ id, title }) => <li key={id}>{t(title, figures)}</li>)}</ul>
-      </div>
+      <h2>{t('cheatThere')}</h2>
+      <ul>{CHEATS.map(({ id, title }) => <li key={id}>{t(title, figures)}</li>)}</ul>
       <small className="notice">{t('cheatRepeat')} <code>node scripts/judge.mjs</code></small>
-    </Page>
+    </Path>
   )
 }
