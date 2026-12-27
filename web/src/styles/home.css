@@ -1,0 +1,118 @@
+/* Home: a first look, the search, the same piece in three ways, and the foot of every page. */
+
+/* The words on the left and the materials loose on the white of the page. */
+.home .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; min-height: min(calc(100svh - 200px), 900px); padding: 18px 0; }
+.home h1 { font-size: min(4.3vw, 3.6rem); font-weight: 700; line-height: 1.14; letter-spacing: -.055em; }
+/* Three lines, each one a step further in, as the two pieces of the isotype. */
+.home h1 > * { display: block; }
+.home h1 > :nth-child(2) { margin-left: .75em; }
+.home h1 > :nth-child(3) { margin-left: 1.5em; }
+.home .hero p { max-width: 23.5em; margin: 44px 0 32px; color: var(--ink); font-size: clamp(1.0625rem, 1.42vw, 1.3125rem); line-height: 1.5; text-wrap: balance; }
+.home .hero .actions { gap: 14px; }
+.home .hero .cta { padding: 18px 23px; }
+.home .hero .outline { padding: 17px 22px; font-size: 0.9375rem; font-weight: bold; }
+.home .hero .notice { margin-top: 16px; font-size: 0.875rem; }
+
+.materials { position: relative; width: 100%; max-width: 700px; margin: auto; }
+.materials svg { display: block; width: 100%; height: auto; }
+.materials image { filter: drop-shadow(0 6px 5px #20100618); }
+.materials path { fill: transparent; }
+.materials a:focus-visible { outline: none; }
+.materials a:focus-visible path { stroke: var(--brand); stroke-width: 8; filter: drop-shadow(0 0 6px #fff); }
+.materials .tip { position: absolute; transform: translate(-50%, -100%); padding: 7px 12px; border-radius: var(--radius); background: var(--ink); color: #fff; font-size: 0.875rem; white-space: nowrap; pointer-events: none; }
+
+/* These two take the whole width of the window, and their words stay in line with the rest. The border image paints outside without making the page wider. */
+.seek { border-image: linear-gradient(var(--border) 1px, transparent 1px, transparent calc(100% - 1px), var(--border) calc(100% - 1px)) fill 0 / 0 / 0 100vmax; }
+.three-ways { border-image: linear-gradient(var(--panel), var(--panel)) fill 0 / 0 / 0 100vmax; }
+
+.seek { display: flex; align-items: center; justify-content: center; gap: 12px 4vw; padding: 26px 0; }
+.seek h2 { font-size: clamp(1.375rem, 2vw, 2rem); }
+.seek h2 label { font-size: inherit; }
+.seek .field { display: flex; align-items: center; flex: 0 1 560px; min-width: 0; padding: 5px; border: 1px solid var(--field); border-radius: 36px; background: var(--box); }
+.seek .field:focus-within { border-color: var(--brand); outline: 2px solid var(--brand); outline-offset: 2px; }
+.seek input { min-width: 0; margin: 0; padding: 0 14px; border: 0; background: none; outline: none; }
+.seek button { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--button); color: #fff; font-size: 24px; line-height: 1; }
+
+.three-ways { display: grid; grid-template: 'drawn first' auto 'drawn told' 1fr / minmax(0, 1fr) minmax(0, 1fr); column-gap: 9%; padding: 56px 2.2%; }
+.three-ways .told-first { grid-area: first; }
+.three-ways .drawn { grid-area: drawn; margin-top: 40px; }
+.three-ways .way-told { grid-area: told; }
+.three-ways h2 { font-size: clamp(2rem, 3.5vw, 3.0625rem); font-weight: 700; line-height: 1.01; letter-spacing: -.061em; }
+.three-ways h2 span { display: block; }
+.three-ways p { margin: 0; color: var(--ink); }
+.three-ways .told-first p { max-width: 420px; margin: 16px 0 22px; font-size: 1.1875rem; line-height: 1.5; }
+.three-ways .label { color: var(--soft-ink); font: 0.8125rem/1.4 var(--sizes); letter-spacing: .08em; text-transform: uppercase; }
+.three-ways .label i { margin: 0 1.6em; font-style: normal; }
+
+/* The sheet, tilted, with each piece a little lifted from it. */
+.tilted { position: relative; margin: 34px 0 46px; background: #ddd1bd; box-shadow: 0 6px #a28867, 0 20px 25px #42230c1a; transform: skewY(-4deg) scale(.96); }
+.tilted div { position: absolute; display: grid; place-items: center; background: linear-gradient(120deg, #e9d3b0b3, #cba676b3), url(/photos/surface-mdf.webp) center / cover; box-shadow: 0 3px 0 #917857, 0 6px 10px #3619031a; font: 600 clamp(0.875rem, 1.4vw, 1.5rem) var(--title); text-align: center; }
+.tilted .other:nth-child(1) { transform: translate(-4%, -2%); }
+.tilted .other:nth-child(2) { transform: translate(4%, -5%); }
+.tilted .hers { background: linear-gradient(120deg, #8e2b42, #581023); color: #fff; box-shadow: 0 5px #42101b, 0 18px 18px #36190325; transform: translate(10%, 11%); }
+.tilted:not(.with) .other { visibility: hidden; opacity: 0; }
+/* The whole sheet: her piece is only a mark on what she takes home. */
+.tilted.whole { background: linear-gradient(120deg, #e9d3b0b3, #cba676b3), url(/photos/surface-mdf.webp) center / cover; }
+.tilted.whole .hers { border: 2px dashed var(--brand); background: none; color: var(--brand); box-shadow: none; transform: none; }
+/* The piece on its own, in the middle and nearer. */
+.tilted.loose { background: none; box-shadow: none; }
+.tilted.loose .hers { transform: translate(-74%, -75%) scale(1.65); }
+@media (prefers-reduced-motion: no-preference) { .tilted, .tilted div { transition: transform .5s, opacity .5s, visibility .5s, box-shadow .5s, background-color .5s; } }
+
+.three-ways .switch { display: flex; justify-content: center; gap: 6px; }
+.three-ways .switch button { min-height: 42px; padding: 10px 14px; border: 1px solid var(--field); border-radius: 50px; }
+.three-ways .switch [aria-pressed='true'] { border-color: var(--ink); background: var(--ink); color: #fff; }
+
+.three-ways .price { display: block; margin: 6px 0 10px; color: var(--brand); font: 600 min(clamp(1.9375rem, 3vw, 2.875rem), 11vw)/1.15 var(--title); letter-spacing: -.061em; }
+.three-ways .way-told p { max-width: 440px; font-size: 1rem; line-height: 1.5; }
+.three-ways .way-told .first { margin-bottom: 6px; font-size: 1.125rem; }
+.three-ways .first b { color: var(--brand); }
+.three-ways .deposit { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+.three-ways .deposit span { color: var(--soft-ink); font-size: 0.875rem; }
+.three-ways .deposit b { display: block; color: var(--ink); font-size: 1.3125rem; font-variant-numeric: tabular-nums; }
+.three-ways .deposit small { flex: 1 1 100%; max-width: 460px; font-size: 0.875rem; }
+.three-ways .way-told .took { margin-top: 14px; font-weight: bold; }
+.three-ways .way-told .actions { gap: 8px; margin-top: 12px; }
+.three-ways .way-told .actions button { padding: 12px 16px; font-size: 0.9375rem; }
+.three-ways .way-told .outline { border-color: var(--field); background: var(--box); color: var(--brand); font-weight: bold; }
+.three-ways .way-told .notice { margin-top: 12px; font-size: 0.8125rem; }
+.three-ways details { margin-top: 6px; }
+.three-ways summary { width: fit-content; min-height: 32px; align-content: center; color: var(--brand); font-weight: bold; }
+
+/* One quiet line. */
+footer { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding: 20px 0 0; border-top: 1px solid var(--border); color: var(--soft-ink); font-size: 0.8125rem; }
+main:has(> .home) + footer { border-color: transparent; border-image: linear-gradient(var(--border) 1px, transparent 1px) fill 0 / 0 / 0 100vmax; }
+footer .links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+@media (min-width: 1240px) { footer .links { margin-left: auto; } }
+/* A finger needs 24 px to land on a link. */
+footer a { display: inline-block; min-height: 24px; line-height: 24px; text-decoration: none; }
+footer a:hover, footer button:hover { color: var(--brand); opacity: 1; text-decoration: underline; }
+
+@media (max-width: 850px) {
+  .home .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 28px 0 24px; }
+  .home h1 { font-size: clamp(min(8.6vw, 3.6rem), 1.6rem, 12vw); }
+  .home h1 > :nth-child(2) { margin-left: .75em; }
+  .home h1 > :nth-child(3) { margin-left: 1.5em; }
+  .home .hero p { margin: 24px 0; text-wrap: initial; }
+  .home .hero .actions, .three-ways .way-told .actions { max-width: 440px; }
+  .home .hero .actions { gap: 8px; }
+  .home .hero :is(.cta, .outline) { flex: 1 1 auto; padding: 14px 10px; }
+  .materials { max-width: 380px; margin-top: 20px; }
+  .seek { display: block; padding: 22px 0; }
+  .seek .field { margin-top: 12px; }
+  .three-ways { display: block; padding: 28px 0; }
+  .three-ways h2 { font-size: min(1.875rem, 7.7vw); line-height: 1.1; }
+  .three-ways h2 span { display: inline; }
+  .three-ways .told-first p { margin: 9px 0 6px; font-size: 1rem; }
+  .three-ways .drawn { max-width: 520px; margin: 0; }
+  .tilted { margin: 18px 0 20px; }
+  .three-ways .switch { flex-wrap: wrap; gap: 4px; margin-bottom: 14px; }
+  .three-ways .switch button { flex: 1 1 auto; min-height: 44px; padding: 8px; font-size: 0.875rem; }
+  .three-ways .way-told .actions button { flex: 1 1 100%; }
+  .three-ways summary { min-height: 44px; }
+  footer { gap: 0 16px; padding-top: 12px; }
+  footer .links { gap: 0 18px; }
+  footer a { min-height: 44px; line-height: 44px; }
+}
+/* The whole hint fits in the narrowest phone. */
+@media (max-width: 351px) { .seek input { padding: 0 2px 0 10px; } }

@@ -84,7 +84,7 @@ Some materials carry *board* or *sheet* in their own name, such as melamine boar
 | **Shop** | Comercio | `supplier`, and `shop` in the permit | The business that sells the material. It opens the group order, chooses the workshop and says when the goods are ready. | The workshop. In the United States "shop" can also be a place where wood is cut: here it never is |
 | **Workshop** | Taller | `workshop` | The business that cuts the shared sheet. It sets the price of its work when it opens the sheet. | The shop |
 | **Arbiter** | Árbitro | `arbiter`, `resolve` | Who decides a reported problem, with two options only: pay the shop and the workshop, or refund the buyer. In this prototype it is the NESTRA team. | An administrator. An arbiter cannot take the money or change the rules |
-| **Emily, Sarah and Mike** | Los mismos nombres | `cast`, `person` | Made-up buyers. The visitor plays Emily, and small contracts play the others. | Real users |
+| **Mary, Anna and John** | María, Ana y Juan | `cast`, `person` | Made-up buyers. The visitor plays Mary, and small contracts play the others. | Real users |
 
 ## The money
 

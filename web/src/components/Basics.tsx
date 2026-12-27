@@ -1,8 +1,10 @@
 import { useId, useState, type ReactNode } from 'react'
 import { useLanguage } from '../i18n'
 import type { TextKey } from '../i18n/texts'
+import { NAMES, type Name } from '../data/names'
 import { toxicOf, type Toxic } from '../data/laser'
 import { isSoft, MATERIALS, sampleOf, unitOf, type Offer } from '../data/offers'
+import { ON_SHEET } from '../purchase/demo'
 import { toggle, useStore } from '../store'
 
 export const Line = ({ label, children }: { label: ReactNode; children: ReactNode }) => (
@@ -30,6 +32,18 @@ export function Choice<T extends string | number | boolean>({ label, options, va
       <div className={`choice ${options.length > 3 ? 'many' : ''}`}>{options.map(([id, text]) => <button key={`${id}`} aria-pressed={id === value} onClick={() => onChange(id)}>{text}</button>)}</div>
     </div>
   )
+}
+
+/** The name of an example person in the language of the page. */
+export function useNameOf() {
+  const { pick } = useLanguage()
+  return (who?: Name) => who && pick([who, NAMES[who]])
+}
+
+/** The two people already on the sheet of the demo, by the name each language gives them. */
+export function useOnSheet() {
+  const { t } = useLanguage()
+  return ON_SHEET.map((who) => t(`storyWho${who}`))
 }
 
 /** The person's agent. */
@@ -78,7 +92,7 @@ export function useMaterialName() {
 }
 
 const SOFT = {
-  partShare: 'partShareSoft', partShareGo: 'partShareGoSoft', sheetSize: 'sheetSizeSoft', sheetDemo: 'sheetDemoSoft', sheetFromDemo: 'sheetFromDemoSoft', sheetWidth: 'sheetWidthSoft', sheetHeight: 'sheetHeightSoft',
+  partShare: 'partShareSoft', sheetSize: 'sheetSizeSoft', sheetDemo: 'sheetDemoSoft', sheetFromDemo: 'sheetFromDemoSoft', sheetWidth: 'sheetWidthSoft', sheetHeight: 'sheetHeightSoft',
   sheetBad: 'sheetBadSoft', sheetFix: 'sheetFixSoft', onSheet: 'onSheetSoft', costShare: 'costShareSoft', passesLine: 'passesLineSoft', passesOne: 'passesOneSoft',
   fitFind: 'fitFindSoft', ownTitle: 'ownTitleSoft', ownPrices: 'ownPricesSoft', ownSpots: 'ownSpotsSoft', ownOpen: 'ownOpenSoft', ownOpenSim: 'ownOpenSimSoft',
 } as const satisfies Partial<Record<TextKey, TextKey>>

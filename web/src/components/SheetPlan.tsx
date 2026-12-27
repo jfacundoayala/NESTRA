@@ -24,14 +24,14 @@ export const COLORS = 6
 /** The pictures of a surface are this wide for their height. */
 const PICTURE = 1.5
 /** The part of the material that a piece takes, so the grain goes on from one piece to the next. In percent of the piece. */
-const cutOf = (p: Placed, sheet: Size, material: string) => {
+const cutOf = (p: Placed, sheet: Size, picture?: string) => {
   const [w, h] = sheet.w / sheet.h > PICTURE ? [sheet.w, sheet.w / PICTURE] : [sheet.h * PICTURE, sheet.h]
   const at = (from: number, whole: number, piece: number) => (whole === piece ? 0 : (from / (whole - piece)) * 100)
-  return { backgroundImage: topOf(material), backgroundSize: `${(w / p.w) * 100}% ${(h / p.h) * 100}%`, backgroundPosition: `${at(p.x, w, p.w)}% ${at(p.y, h, p.h)}%` }
+  return { backgroundImage: picture, backgroundSize: `${(w / p.w) * 100}% ${(h / p.h) * 100}%`, backgroundPosition: `${at(p.x, w, p.w)}% ${at(p.y, h, p.h)}%` }
 }
 
 /** The sheet seen from above. After six pieces the colours are repeated, so every piece also has its label. */
-export function SheetPlan({ placed, label, className, sheet = SHEET, material = '', tall, kind = 'sheet', says, quiet, onMove, textured, onPick }: {
+export function SheetPlan({ placed, label, className, sheet = SHEET, material = '', tall, kind = 'sheet', says, quiet, onMove, textured, surface, onPick }: {
   placed: Placed[]
   sheet?: Size
   /** Its id, to show the sheet in its own material. It is seen on the open places. */
@@ -49,6 +49,8 @@ export function SheetPlan({ placed, label, className, sheet = SHEET, material = 
   onMove?: (index: number, x: number, y: number) => void
   /** Each piece is seen in the material, and what is left of the sheet stays empty. */
   textured?: boolean
+  /** Its picture seen from above, when it is another one than the one of its material. */
+  surface?: string
   /** With it, a tap on a piece chooses it. The screen has a button for each one too, for who does not use a mouse. */
   onPick?: (piece: number) => void
 }) {
@@ -66,7 +68,7 @@ export function SheetPlan({ placed, label, className, sheet = SHEET, material = 
     piece.onpointerup = piece.onpointercancel = () => { piece.onpointermove = null }
   }
   return (
-    <div {...told} className={`plan ${material} ${textured ? 'textured' : ''}`} style={{ aspectRatio: sheet.w / sheet.h, maxWidth: tall && (tall * sheet.w) / sheet.h, ...(!textured && { backgroundImage: topOf(material), backgroundSize: 'cover' }) }}>
+    <div {...told} className={`plan ${material} ${textured ? 'textured' : ''}`} style={{ aspectRatio: sheet.w / sheet.h, maxWidth: tall && (tall * sheet.w) / sheet.h, ...(!textured && { backgroundImage: surface ?? topOf(material), backgroundSize: 'cover' }) }}>
       {placed.map((p, i) => (
         <div
           key={i}
@@ -76,7 +78,7 @@ export function SheetPlan({ placed, label, className, sheet = SHEET, material = 
           style={{
             left: `${(p.x / sheet.w) * 100}%`, top: `${(p.y / sheet.h) * 100}%`,
             width: `${(p.w / sheet.w) * 100}%`, height: `${(p.h / sheet.h) * 100}%`,
-            ...(textured && cutOf(p, sheet, material)),
+            ...(textured && cutOf(p, sheet, surface ?? topOf(material))),
           }}
         ><span>{label(p)}</span></div>
       ))}

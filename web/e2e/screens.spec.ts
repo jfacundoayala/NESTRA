@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 
 /** Every screen of the simulation, in the sizes we look at and in both languages (docs/test-guide.md). */
-const SCREENS = ['home', 'cut', 'bulk', 'bulk/theater-set', 'explore', 'inspire', 'inspire/mdf-three', 'last-spot', 'purchase', 'seller', 'project', 'post', 'what-if', 'judge', 'cheat', 'agent', 'glossary', 'compare', 'happened', 'offer/eucalyptus', 'shop/dos-tablas', 'sheet/tiles-three', 'sheet/denim-four', 'sheet/leather-four', 'bulk/bike-bags', 'cut/pvc/400x300x2/1220x2440', 'join/xx', 'order/x', 'nowhere']
+const SCREENS = ['home', 'cut', 'bulk', 'bulk/theater-set', 'explore', 'inspire', 'inspire/mdf-three', 'last-spot', 'purchase', 'seller', 'project', 'project/materials', 'project/purchases', 'project/favourites', 'project/posts', 'project/profile', 'post', 'what-if', 'judge', 'cheat', 'agent', 'glossary', 'compare', 'happened', 'offer/eucalyptus', 'shop/dos-tablas', 'sheet/tiles-three', 'sheet/denim-four', 'sheet/leather-four', 'bulk/bike-bags', 'cut/pvc/400x300x2/1220x2440', 'join/xx', 'order/x', 'nowhere']
 const SIZES = [[1440, 900], [1280, 800], [960, 720], [768, 1024], [390, 844], [360, 800], [320, 640]] as const
 
 /** What is wrong with the screen that is drawn now. Nothing when it is fine. */
@@ -128,6 +128,31 @@ test('on a low window the price of the last spot is seen whole above the button 
   }
 })
 
+for (const [width, height] of [[390, 844], [320, 640], [1440, 900]] as const) {
+  test(`every part of Cut fits and complains of nothing at ${width} x ${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    const fits = async (what: string) => expect(await page.evaluate(faults, width < 700), what).toEqual([])
+    await page.goto('/#/cut/eucalyptus/300x200,1100x150x2/spare100x80')
+    await expect(page.locator('main h1')).toBeVisible()
+    // On a phone the drawing goes before the fields, and on a computer the fields are on its left.
+    const [fields, drawing] = [(await page.locator('.cut-panel').boundingBox())!, (await page.locator('.preview').boundingBox())!]
+    if (width < 700) expect(drawing.y + drawing.height).toBeLessThanOrEqual(fields.y)
+    else expect(fields.x + fields.width).toBeLessThanOrEqual(drawing.x)
+    await page.getByRole('button', { name: /^Material: / }).click()
+    await fits('the materials')
+    await page.keyboard.press('Escape')
+    await page.getByRole('tab', { name: 'Costos' }).click()
+    await page.getByText('¿Cómo se reparte?').click()
+    await fits('the costs')
+    await page.getByRole('tab', { name: 'Compartir placa' }).click()
+    for (const name of ['Sumarme', 'Crear compra', 'Individual']) {
+      await page.getByRole('button', { name, exact: true }).click()
+      await fits(name)
+      await expect(page.locator('.cut-screen .cta:visible'), `one main button in ${name}`).toHaveCount(1)
+    }
+  })
+}
+
 test('the tab says which screen it shows, also when its title changes and at an address nobody knows', async ({ page }) => {
   await page.goto('/#/cut')
   await expect(page).toHaveTitle('Plan de corte · NESTRA')
@@ -211,12 +236,12 @@ test('with the letters at twice the size, step 21 of a story does not read as st
   await expect(lines).toHaveCount(21)
   await page.setViewportSize({ width: 320, height: 640 })
   await page.addStyleTag({ content: 'html { font-size: 200% }' })
-  // The browser draws the number on the left of its line, outside of it.
+  // The number is drawn in the room that its line leaves on the left, and it has to fit there whole.
   expect(await lines.last().evaluate((line) => {
     const pen = document.createElement('canvas').getContext('2d')!
-    pen.font = getComputedStyle(line).font
-    return line.getBoundingClientRect().left - pen.measureText('21.').width
-  })).toBeGreaterThanOrEqual(0)
+    pen.font = getComputedStyle(line, '::before').font
+    return parseFloat(getComputedStyle(line).paddingLeft) - pen.measureText('21').width
+  })).toBeGreaterThanOrEqual(4)
 })
 
 test('the language changes in Cut without losing the pieces somebody wrote', async ({ page }) => {

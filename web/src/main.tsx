@@ -5,6 +5,14 @@ import { Safe } from './components/Safe'
 import { LanguageProvider } from './i18n'
 import { VisitProvider } from './visit'
 import './styles.css'
+import './styles/shell.css'
+import './styles/home.css'
+import './styles/cut.css'
+import './styles/bulk.css'
+import './styles/explore.css'
+import './styles/inspire.css'
+import './styles/projects.css'
+import './styles/judge.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

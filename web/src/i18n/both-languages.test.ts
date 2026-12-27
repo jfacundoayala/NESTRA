@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest'
 import { CARE, FAMILIES } from '../data/care'
 import { forMaterial, suits, TOOLS, USES, WRITTEN } from '../data/ideas'
+import { MIXES } from '../data/mixes'
 import { MATERIALS } from '../data/offers'
 import { SHOPS } from '../data/shops'
 import { TELL } from '../data/tell'
@@ -19,6 +20,7 @@ const told: Told[] = [
   ...Object.entries(CARE).flatMap(([id, { like, safe, keep }]) => [like, ...safe, keep].map(([spanish, english]): Told => [`care ${id}`, spanish, english])),
   ...Object.entries(TELL).flatMap(([id, { face, edge, other }]) => [face, edge, other].map(([spanish, english]): Told => [`tell ${id}`, spanish, english])),
   ...WRITTEN.flatMap(({ slug, title, how, steps, own }) => [title, how, ...[steps, ...Object.values(own ?? {})].flatMap((one) => one[0].map((step, i) => [step, one[1][i] ?? '']))].map(([spanish, english]): Told => [slug, spanish!, english!])),
+  ...MIXES.flatMap(({ slug, title, how, steps, takes }) => [title, how, ...steps[0].map((step, i) => [step, steps[1][i] ?? '']), ...takes.map(({ role }) => role)].map(([spanish, english]): Told => [slug, spanish!, english!])),
 ]
 /** Words that only one of the two languages has. */
 const SPANISH = /[áéíóúñ¿¡]|\b(el|los|las|una|con|para|que|del|cortá|placa)\b/i
@@ -38,6 +40,7 @@ test('every material has its uses, its tools and its example in both languages',
 
 test('every idea has the same steps in both languages', () => {
   for (const { slug, steps, own } of WRITTEN) for (const [spanish, english] of [steps, ...Object.values(own ?? {})]) expect(english.length, slug).toBe(spanish.length)
+  for (const { slug, steps: [spanish, english] } of MIXES) expect(english.length, slug).toBe(spanish.length)
 })
 
 test('I9: the laser warning of PVC says the same in both languages: never, why and what to use', () => {

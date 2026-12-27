@@ -172,17 +172,17 @@ const moved = async ({ moves }, from, to) => (await moves)
   .reduce((sum, { amount }) => sum + BigInt(amount.replace('.', '')), 0n)
 
 const inOrder = (claim, one) => check(claim, async () => { await one.moves; return link('tx', one.hash) })
-inOrder('Emily made her deposit', deposit)
+inOrder('Mary made her deposit', deposit)
 inOrder('The order closed', close)
-inOrder('Emily got money back', refund)
+inOrder('Mary got money back', refund)
 inOrder('The shop said it was ready, through our demo contract', ready)
-inOrder('Emily confirmed the pickup', pickup)
-check(`${README.deposit} went in, ${README.back} came back, so Emily paid ${README.paid}`, async () => {
+inOrder('Mary confirmed the pickup', pickup)
+check(`${README.deposit} went in, ${README.back} came back, so Mary paid ${README.paid}`, async () => {
   const [put, back] = await Promise.all([moved(deposit, EMILY, net.nestra), moved(refund, net.nestra, EMILY)])
   const seen = [put, back, put - back].map(usdc)
   must(seen.join() === Object.values(README).join(), `Stellar says ${seen[0]} in, ${seen[1]} back and ${seen[2]} paid`)
 })
-check('The pickup paid the shop and the workshop, and never more than Emily paid', async () => {
+check('The pickup paid the shop and the workshop, and never more than Mary paid', async () => {
   const [put, back, shop, out] = await Promise.all([moved(deposit, EMILY, net.nestra), moved(refund, net.nestra, EMILY), moved(pickup, net.nestra, net.demo), moved(pickup, net.nestra)])
   const [workshop, stayed] = [out - shop, put - back - out]
   must(shop > 0n && workshop > 0n && stayed >= 0n, `shop ${usdc(shop)}, workshop ${usdc(workshop)}, left ${usdc(stayed)}`)

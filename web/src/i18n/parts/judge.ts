@@ -1,0 +1,37 @@
+/** The demo and what the judges see: the last spot, the run, the attempts to cheat. As [Spanish, English]. */
+export const JUDGE = {
+  /** What her piece costs is read first, and then against what. The step per sheet is the reason and goes with the counter. */
+  pathPiece: ['Tu pieza ya cortada', 'Your piece, already cut'],
+  pathLessWhole: ['{percent}\u00a0% menos que la placa entera de {whole}.', '{percent}% less than the whole sheet at {whole}.'],
+  pathLessLoose: ['{percent}\u00a0% menos que la misma pieza suelta a {alone}.', '{percent}% less than the same piece on its own at {alone}.'],
+  pathBoard: ['MDF 3 mm / 1200 × 800 mm', 'MDF 3 mm / 1200 × 800 mm'],
+  pathDeposit: ['Depositás', 'You deposit'],
+  pathBack: ['Recuperás si se completa', 'You get back if it fills up'],
+  // What opens on request
+  pathWhy: ['Por qué baja el precio', 'Why the price drops'],
+  pathTerm: ['Plazos y devolución', 'Deadlines and refund'],
+  pathTrip: ['Espera, distancia y tu viaje', 'Wait, distance and your trip'],
+  pathTripMine: ['Sumar mi viaje', 'Add my trip'],
+  pathLook: ['Mirá el material de cerca', 'Look at the material up close'],
+  pathCheat: ['Cómo se revisa cada trampa', 'How each attempt is checked'],
+  // The page of the judges
+  pathOwn: ['Probalo vos', 'Try it yourself'],
+  pathParts: ['Por qué existe NESTRA', 'Why NESTRA exists'],
+  pathCase: ['El caso real', 'The real case'],
+  pathSaving: ['El ahorro', 'The saving'],
+  pathGains: ['Lo que ganás', 'What you gain'],
+  pathAsked: ['Tres le contestaron por chat', 'Three of them answered by chat'],
+  pathAskedMaterial: ['Material', 'Material'],
+  pathAskedBought: ['Compra', 'Purchase'],
+  pathAskedLeft: ['Sobrante', 'Leftover'],
+  pathMdf: ['MDF', 'MDF'],
+  pathMdfBought: ['Tuvo que comprar la tabla entera', 'Had to buy the whole board'],
+  pathMdfLeft: ['Está en su casa sin uso', 'It is at home with no use'],
+  pathCardboard: ['Cartón gris', 'Gray cardboard'],
+  pathCardboardBought: ['Compra de más por si se equivoca', 'Buys extra in case of mistakes'],
+  pathCardboardLeft: ['Tiró lo chico y guarda lo grande', 'Small pieces thrown away, large ones kept'],
+  pathPlastic: ['Plástico corrugado', 'Corrugated plastic'],
+  pathPlasticBought: ['Se arregló con lo que tenía', 'Managed with what was there'],
+  pathPlasticLeft: ['Nada. No le alcanzó', 'Nothing. It ran short'],
+  pathAskedNote: ['Son conversaciones y no un estudio.', 'These are conversations and not a study.'],
+} satisfies Record<string, [string, string]>

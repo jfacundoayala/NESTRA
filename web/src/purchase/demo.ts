@@ -36,8 +36,8 @@ export const PIECES: Placed[] = [
   { x: 710, y: 476, w: 460, h: 304, piece: 2 },
 ]
 
-/** Who already has a place on that sheet, in the order of the pieces. */
-export const ON_SHEET = ['Sarah', 'Mike']
+/** Who already has a place on that sheet, in the order of the pieces. Their names on the page are in texts.ts. */
+export const ON_SHEET = ['Sarah', 'Mike'] as const
 
 const WHOLE_UNITS = ORDERS.reduce((sum, order) => sum + order.units, 0)
 

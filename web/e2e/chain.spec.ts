@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { expect, test, type BrowserContext, type Page } from '@playwright/test'
 import { phone } from './phone'
+import { readableAmounts } from './seen'
 import { Account, Address, Contract, Keypair, nativeToScVal, rpc, scValToNative, TransactionBuilder, xdr } from '@stellar/stellar-sdk'
 
 /** The same demo with real transactions: VITE_NETWORK=local npm run e2e -- chain agent */
@@ -52,6 +53,7 @@ test('A1 on Stellar: what the screen says is what the contract says', async ({ p
   await page.getByRole('button', { name: 'Probar sin crear una cuenta' }).click()
   await page.getByRole('button', { name: 'Depositar 20,00' }).click()
   await expect(page.getByTestId('units')).toHaveText('5')
+  await readableAmounts(page)
   await page.getByRole('button', { name: 'Ver mi compra' }).click()
   const visit = await savedVisit(page)
   const id = nativeToScVal(visit.id, { type: 'u32' })
@@ -79,6 +81,25 @@ test('A1 on Stellar: what the screen says is what the contract says', async ({ p
   // The automatic people give back what they have left, for the next visits.
   const { cast } = await ask(demo, 'get_stage')
   for (const person of cast) await expect.poll(() => ask(usdc, 'balance', nativeToScVal(person, { type: 'address' }))).toBe(0n)
+})
+
+test('Last spot: in the simulation of a site that has a network, small phones show every new price above the button', async ({ page }) => {
+  // This visit has one more line on top, the way to the real thing. A build without a network does not have it.
+  for (const [width, height] of [[360, 640], [375, 667], [360, 740], [393, 873]]) {
+    await page.setViewportSize({ width: width!, height: height! })
+    for (const [language, deposit, real] of [['en', 'Deposit 20.00', 'Go to the version that uses Stellar'], ['es', 'Depositar 20,00', 'Ir a la versión que usa Stellar']]) {
+      await page.goto('about:blank')
+      await page.goto(`/?simulation&lang=${language}#/last-spot`)
+      await page.evaluate(() => localStorage.clear())
+      await page.reload()
+      await expect(page.getByTestId('pretend').getByRole('link', { name: real })).toBeVisible()
+      await page.getByRole('button', { name: deposit }).click()
+      await expect(page.getByTestId('units')).toHaveText('5')
+      await readableAmounts(page)
+      // The foot still says where the real one is.
+      await expect(page.locator('footer').getByRole('link', { name: real })).toBeVisible()
+    }
+  }
 })
 
 test('the foot of a story comes after the story, so it does not jump when Stellar answers', async ({ page }) => {
@@ -215,29 +236,35 @@ test('A16: with a fingerprint she makes her account, pays in and picks up', asyn
   expect((await savedVisit(page)).account.address).toBe(visit.account.address)
 })
 
-test('from the home page she finds where to enter with a fingerprint, and My Projects makes her account', async ({ page }) => {
+test('from the home page the demo offers to enter with a fingerprint, and her profile makes her account', async ({ page }) => {
   const { kept } = await phone(page)
   await page.goto('/')
-  const touch = page.getByRole('link', { name: 'También podés entrar con tu huella o tu cara. Sin billetera ni contraseña.' })
-  await touch.click()
-  await expect(page.getByRole('button', { name: 'Creá tu cuenta de Stellar con tu huella o tu cara' })).toBeVisible()
+  await expect(page.locator('.hero .notice')).toHaveText('Red de prueba de Stellar · Sin dinero real')
+  await page.getByRole('button', { name: 'Probá la demo' }).click()
+  const touch = page.getByRole('button', { name: 'Creá tu cuenta de Stellar con tu huella o tu cara' })
+  await expect(touch).toBeVisible()
 
-  await page.goto('/#/project')
+  await page.getByRole('button', { name: 'Mis proyectos' }).click()
+  await page.locator('main').getByRole('button', { name: 'Perfil' }).click()
   const mine = page.getByTestId('my-account')
   await expect(mine.getByRole('button', { name: 'Ya tengo una cuenta' })).toBeVisible()
   await mine.getByRole('button', { name: 'Creá tu cuenta de Stellar con tu huella o tu cara' }).click()
   await expect(mine.getByText('Tu cuenta está abierta en este navegador.')).toBeVisible()
   const { account } = await savedVisit(page)
   expect(account.address).toMatch(/^C/)
+  // Her address is there for who asks for it, with its page on the explorer.
+  await expect(mine.getByTestId('account')).toBeHidden()
+  await mine.getByText('Dirección en Stellar').click()
+  await expect(mine.getByTestId('account')).toBeVisible()
   await expect(mine.getByTestId('account')).toHaveAttribute('href', new RegExp(`/contract/${account.address}$`))
   await expect(mine.getByRole('button')).toHaveCount(0)
   expect(await kept()).toHaveLength(1)
 
-  // The home page has nothing else to offer, and the demo goes on with that same account.
+  // The demo goes on from the home page with that same account, and offers no other one.
   await page.goto('/#/')
-  await expect(touch).toHaveCount(0)
-  await page.goto('/#/last-spot')
+  await page.getByRole('button', { name: 'Probar en Stellar' }).click()
   await expect(page.getByRole('button', { name: 'Depositar 20,00' })).toBeEnabled()
+  await expect(touch).toHaveCount(0)
   expect((await savedVisit(page)).account.address).toBe(account.address)
   expect(await kept()).toHaveLength(1)
 })
@@ -255,9 +282,11 @@ test('W7: on another phone the same fingerprint opens the account and finds the 
   const other = await (await browser.newContext()).newPage()
   const second = await phone(other)
   await second.receive(await first.kept())
-  await other.goto('/#/project')
+  await other.goto('/#/project/profile')
   await other.getByRole('button', { name: 'Ya tengo una cuenta' }).click()
-  await other.getByRole('button', { name: 'Mi compra · MDF 3 mm' }).click()
+  await expect(other.getByText('Tu cuenta está abierta en este navegador.')).toBeVisible()
+  await other.getByRole('button', { name: 'Cerrar', exact: true }).click()
+  await other.getByRole('button', { name: 'Ver compra' }).click()
   await expect(other.getByRole('button', { name: 'Cerrar la compra' })).toBeEnabled()
   const opened = await savedVisit(other)
   expect([opened.account.address, opened.id]).toEqual([account.address, id])
@@ -441,8 +470,8 @@ test('W5 on Stellar: the shop does not deliver, or the group does not fill up, a
   await page.getByRole('button', { name: 'Que el comercio no entregue' }).click()
   await expect(page.getByText('Volvieron a vos 20,00 USDC. El comercio no cobró.')).toBeVisible({ timeout: 60_000 })
   await page.getByRole('button', { name: 'Que no se complete el grupo' }).click()
-  await expect(page.getByText('Volvieron a Sarah 58,00 USDC.')).toBeVisible({ timeout: 60_000 })
-  await expect(page.getByText('Volvieron a Mike 32,00 USDC.')).toBeVisible()
+  await expect(page.getByText('Volvieron a Ana 58,00 USDC.')).toBeVisible({ timeout: 60_000 })
+  await expect(page.getByText('Volvieron a Juan 32,00 USDC.')).toBeVisible()
   // Checked in every run: the only alert there may be is the note that a step is taking longer than usual. A failure is never forgiven.
   const alarm = await page.evaluate(() => document.body.dataset.alarm)
   expect(alarm === undefined || alarm.startsWith('La red de prueba de Stellar está tardando'), `an alert that should not be there: ${alarm}`).toBe(true)
@@ -470,7 +499,7 @@ test('W12 on Stellar: one tap makes a whole purchase and one that fails, and the
   const lines = page.getByTestId('run').locator('li')
   await expect(lines).toHaveCount(10, { timeout: 150_000 })
   test.info().annotations.push({ type: 'seconds', description: ((Date.now() - from) / 1000).toFixed(1) })
-  await expect(lines).toContainText([/con 20,00\sUSDC/, /depositó 20,00\sUSDC/, /de 43,68\sUSDC a 40,56\sUSDC/, /cerró a 40,56\sUSDC/, /Volvieron a Emily 5,32\sUSDC\. Su pieza cuesta 14,68\sUSDC/, /todavía no cobró/, /cobraron 13,56\sUSDC/, /depositó 20,00\sUSDC en otra compra/, /Venció el plazo/, /Volvieron a Emily 20,00\sUSDC, todo lo que puso/])
+  await expect(lines).toContainText([/con 20,00\sUSDC/, /depositó 20,00\sUSDC/, /de 43,68\sUSDC a 40,56\sUSDC/, /cerró a 40,56\sUSDC/, /Volvieron a María 5,32\sUSDC\. Su pieza cuesta 14,68\sUSDC/, /todavía no cobró/, /cobraron 13,56\sUSDC/, /depositó 20,00\sUSDC en otra compra/, /Venció el plazo/, /Volvieron a María 20,00\sUSDC, todo lo que puso/])
   const alarm = await page.evaluate(() => document.body.dataset.alarm)
   expect(alarm === undefined || alarm.startsWith('La red de prueba de Stellar está tardando'), `an alert that should not be there: ${alarm}`).toBe(true)
   expect(await saved()).toBe(before)
@@ -497,7 +526,7 @@ test('W12 on Stellar: one tap makes a whole purchase and one that fails, and the
   const { orders, shared } = await purchase(id)
   expect([...orders, ...shared[0].seats].map(({ state }) => state)).toEqual([2, 2, 2, 2, 2])
   // The last buyer is the one of the lines, and the way back leads to them.
-  await expect(page.getByTestId('story')).toContainText('Emily')
+  await expect(page.getByTestId('story')).toContainText('María')
   await expect(page.getByTestId('story')).not.toContainText(/la última persona/i)
   await page.getByRole('button', { name: '← Volver' }).click()
   await expect(page).toHaveURL(/#\/judge$/)
@@ -525,7 +554,7 @@ test('W12: if the network goes away in the middle, what happened stays, nothing 
     // The deposit and the refund of the one that failed before are those of docs/transactions.md.
     const rows = readFileSync('../docs/transactions.md', 'utf8').split('\n')
     const [paid, back] = await page.locator('.run .proofs a').evaluateAll((all) => all.map((one) => (one as HTMLAnchorElement).href))
-    expect(rows.find((row) => row.includes('Emily deposits 20.00 and the purchase closes'))).toContain(paid)
+    expect(rows.find((row) => row.includes('Mary deposits 20.00 and the purchase closes'))).toContain(paid)
     expect(rows.find((row) => row.includes('the 20.00 go back'))).toContain(back)
   }
   await page.waitForTimeout(3000)
@@ -535,7 +564,7 @@ test('W12: if the network goes away in the middle, what happened stays, nothing 
   await page.getByRole('button', { name: 'Reintentar' }).click()
   await expect(lines).toHaveCount(0)
   await expect(page.getByRole('alert')).toHaveCount(0)
-  await expect(lines.first()).toContainText('Emily tiene una cuenta de prueba con 20,00', { timeout: 90_000 })
+  await expect(lines.first()).toContainText('María tiene una cuenta de prueba con 20,00', { timeout: 90_000 })
   if (net().explorer) expect(await opened()).not.toBe(first)
 })
 
@@ -602,7 +631,7 @@ test('W13 on Stellar: the six attempts to cheat are refused by the live contract
 test('A18 on Stellar: the contract refuses a plan with a part on top of another', async ({ page }) => {
   await page.goto('/#/what-if')
   const panel = page.getByTestId('OnTop')
-  for (const [button, says] of [[undefined, 'Plano aprobado'], ['Encimar tu pieza con la de Mike', 'Plano rechazado. Dos piezas se pisan'], ['Volver al plano original', 'Plano aprobado']] as const) {
+  for (const [button, says] of [[undefined, 'Plano aprobado'], ['Encimar tu pieza con la de Juan', 'Plano rechazado. Dos piezas se pisan'], ['Volver al plano original', 'Plano aprobado']] as const) {
     if (button) await panel.getByRole('button', { name: button }).click()
     await panel.getByRole('button', { name: 'Revisar el plano' }).click()
     await expect(panel).toContainText(says)

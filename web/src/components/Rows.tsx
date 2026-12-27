@@ -4,10 +4,10 @@ import { allOffers, pageOf, sampleOf, unitOf, type Offer } from '../data/offers'
 import { costOf, cutsNear, drawnOf, mineOf, missingOf, NEAR, openSpots, peopleOf, pieceIn, placedOf, SHOPS, type Row } from '../data/shops'
 import { useLanguage } from '../i18n'
 import type { Placed } from '../layout/pack'
-import { EMILY, ON_SHEET, PIECES } from '../purchase/demo'
+import { EMILY, PIECES } from '../purchase/demo'
 import { network } from '../stellar/network'
 import { useStore } from '../store'
-import { Heart, NoLaser, sizeText, useMaterialName } from './Basics'
+import { Heart, NoLaser, sizeText, useMaterialName, useNameOf, useOnSheet } from './Basics'
 import { COLORS, SheetPlan, usePlanText, type PlanOf } from './SheetPlan'
 import { useCutPlace } from './Trip'
 
@@ -15,8 +15,9 @@ import { useCutPlace } from './Trip'
 export function RowPlan({ row, tall, mine }: { row: Row; /** A small one, inside a button that says the same in words. */ tall?: number; mine?: { placed: Placed[]; letter: (piece: number) => string } }) {
   const { t } = useLanguage()
   const people = peopleOf(row, useStore().taken[row.id])
+  const nameOf = useNameOf()
   // On the small ones there is no room for the names: the line of people says them.
-  const name = (spot: number) => (people[spot]!.you ? t('you') : tall ? '' : (people[spot]!.who ?? t(row.box ? 'openTile' : 'freeSpot')))
+  const name = (spot: number) => (people[spot]!.you ? t('you') : tall ? '' : (nameOf(people[spot]!.who) ?? t(row.box ? 'openTile' : 'freeSpot')))
   const seats = row.spots.length
   const words = usePlanText()
   const kind: PlanOf = row.box ? 'box' : unitOf(row.material)
@@ -51,14 +52,16 @@ function People({ people, says }: { people: Person[]; /** Instead of how many ar
 }
 
 export function Queue({ row }: { row: Row }) {
+  const nameOf = useNameOf()
   const people = peopleOf(row, useStore().taken[row.id])
-  return <People people={people.map((one, i) => ({ ...one, colour: missingOf(row, i) }))} />
+  return <People people={people.map((one, i) => ({ ...one, who: nameOf(one.who), colour: missingOf(row, i) }))} />
 }
 
 /** The same line for the sheet of the demo, the one that uses Stellar. */
 export function LastQueue({ says }: { says?: string }) {
   const you = useStore().step !== 'none'
-  return <People says={says} people={[...ON_SHEET.map((who) => ({ who, you: false, colour: 0 })), { you, colour: 0 }]} />
+  const names = useOnSheet()
+  return <People says={says} people={[...names.map((who) => ({ who, you: false, colour: 0 })), { you, colour: 0 }]} />
 }
 
 /** That sheet in small, inside a button that says the same in words. */

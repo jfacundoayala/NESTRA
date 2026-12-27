@@ -7,7 +7,7 @@ import { SheetPlan, usePlanText } from './SheetPlan'
  */
 export function SharedPlan({ placed, first, word, labels, looks, ...rest }: {
   placed: Placed[]; first: number[]; word: string; labels: string[]; looks: [first: string, other: string]
-  sheet: Size; material: string; tall?: number
+  sheet: Size; material: string; surface?: string; tall?: number
 }) {
   const words = usePlanText()
   const nameOf = (piece: Placed) => (first.includes(placed.indexOf(piece)) ? word : labels[placed.indexOf(piece)])

@@ -31,7 +31,7 @@ const SheetDetail = late(() => import('./screens/SheetDetail').then((file) => fi
 const ShopDetail = late(() => import('./screens/ShopDetail').then((file) => file.ShopDetail))
 const WhatIf = late(() => import('./screens/WhatIf').then((file) => file.WhatIf))
 
-export type Screen = 'home' | 'cut' | 'bulk' | 'explore' | 'inspire' | 'last-spot' | 'purchase' | 'seller' | 'project' | 'post' | 'what-if' | 'judge' | 'cheat' | 'agent' | 'glossary' | 'compare' | `bulk/${string}` | `cut/${string}` | `inspire/${string}` | 'explore/shops' | `offer/${string}` | `shop/${string}` | `sheet/${string}` | `order/${string}` | `join/${string}` | 'happened' | `happened/${string}`
+export type Screen = 'home' | 'cut' | 'bulk' | 'explore' | 'inspire' | 'last-spot' | 'purchase' | 'seller' | 'project' | `project/${string}` | 'post' | 'what-if' | 'judge' | 'cheat' | 'agent' | 'glossary' | 'compare' | `bulk/${string}` | `cut/${string}` | `inspire/${string}` | 'explore/shops' | 'explore/open' | `offer/${string}` | `shop/${string}` | `sheet/${string}` | `order/${string}` | `join/${string}` | 'happened' | `happened/${string}`
 export type Go = (screen: Screen) => void
 
 const CODE = 'https://github.com/jfacundoayala/nestra'
@@ -63,13 +63,15 @@ function Current({ screen, go }: { screen: Screen; go: Go }) {
   if (screen.startsWith('cut/')) return <Cut from={screen.slice(4)} go={go} />
   if (screen.startsWith('join/')) return <Join from={screen.slice(5)} go={go} />
   if (screen.startsWith('inspire/')) return <Inspire key={screen} from={screen.slice(8)} go={go} />
+  if (screen.startsWith('project/')) return <Project which={screen.slice(8)} go={go} />
   if (screen.startsWith('order/')) return <Agent order={screen.slice(6)} go={go} />
   if (screen.startsWith('happened/')) return <Happened which={screen.slice(9)} go={go} />
   switch (screen) {
     case 'cut': return <Cut go={go} />
     case 'bulk': return <Bulk go={go} />
     case 'explore':
-    case 'explore/shops': return <Explore go={go} />
+    case 'explore/shops':
+    case 'explore/open': return <Explore go={go} />
     case 'inspire': return <Inspire go={go} />
     case 'last-spot': return <LastSpot go={go} />
     case 'purchase': return <MyPurchase go={go} />
@@ -117,10 +119,11 @@ const rememberTold = () => { try { localStorage.setItem(TOLD, '1') } catch { /* 
 
 export function App() {
   const { t, english, link, switchLanguage } = useLanguage()
-  const { restart } = useStore()
+  const { restart, person } = useStore()
+  const initials = person?.name.trim().split(/\s+/).slice(0, 2).map((word) => word.slice(0, 1).toUpperCase()).join('')
   /** Writing the sheet of Cut can fail in a browser that kept everything until then. */
   const keeps = useSyncExternalStore(watchOwn, remembers)
-  const { real, busy, account } = useVisit()
+  const { real, busy } = useVisit()
   const [screen, go] = useScreen()
   const shown = useRef(screen)
   // Said once, on the first screen of the first visit. After that the foot of every page says it.
@@ -129,7 +132,7 @@ export function App() {
   useEffect(() => { if (!network && screen !== first.current) { setTold(true); rememberTold() } }, [screen])
   useEffect(() => { 'requestIdleCallback' in globalThis ? requestIdleCallback(warm) : setTimeout(warm, 1500) }, [])
   // In Spanish each section has its name in Spanish, and also says what it is for.
-  const menu: [Screen, string, string, string?][] = [['home', t('home'), 'icon'], ['cut', t('cutName'), 'cut', t('cutMeans')], ['bulk', t('bulkName'), 'bulk', t('bulkMeans')], ['explore', t('exploreName'), 'explore', t('exploreMeans')], ['inspire', t('inspireName'), 'inspire', t('inspireMeans')]]
+  const menu: [Screen, string, string, string?][] = [['home', t('home'), ''], ['cut', t('cutName'), 'cut', t('cutMeans')], ['bulk', t('bulkName'), 'bulk', t('bulkMeans')], ['explore', t('exploreName'), 'explore', t('exploreMeans')], ['inspire', t('inspireName'), 'inspire', t('inspireMeans')]]
   return (
     <>
       <header>
@@ -138,31 +141,36 @@ export function App() {
         <button className="brand" onClick={() => go('home')}><span className="mark" />NESTRA</button>
         <nav>
           {menu.map(([to, label, icon, means]) => (
-            <button key={to} className={screen.split('/')[0] === to ? 'active' : ''} aria-current={screen.split('/')[0] === to ? 'page' : undefined} title={english ? undefined : means} onClick={() => go(to)}><img src={`/${icon}.svg`} width="32" height="32" alt="" />{label}</button>
+            <button key={to} className={screen.split('/')[0] === to ? 'active' : ''} aria-current={screen.split('/')[0] === to ? 'page' : undefined} title={english ? undefined : means} onClick={() => go(to)}>{icon && <img src={`/${icon}.svg`} width="24" height="24" alt="" />}{label}</button>
           ))}
         </nav>
-        <div className="actions">
-          {account && network?.explorer && <a className="small account" href={`${network.explorer}/contract/${account}`} target="_blank" rel="noreferrer" aria-label={`${t('stellarAccount')} C…${account.slice(-4)}`}><span>{t('stellarAccount')} </span>C…{account.slice(-4)}<span> ↗</span></a>}
-          <button className="small" lang={english ? 'es' : 'en'} aria-label={t('otherLanguageLabel')} onClick={switchLanguage}>{t('otherLanguage')}</button>
-          <button className="small" aria-current={screen === 'project' ? 'page' : undefined} onClick={() => go('project')}>{t('myProject')}</button>
+        <div className="access">
+          <a href="#/judge" aria-current={screen === 'judge' ? 'page' : undefined}>{t('judgeShort')} ↗</a>
+          <button lang={english ? 'es' : 'en'} aria-label={t('otherLanguageLabel')} onClick={switchLanguage}>{t('otherLanguage')}</button>
+          <button className="mine" aria-current={screen.split('/')[0] === 'project' && screen !== 'project/profile' ? 'page' : undefined} onClick={() => go('project')}>{t('myProject')}</button>
+          <button className={initials ? 'face named' : 'face'} aria-label={t('profile')} title={t('profile')} aria-current={screen === 'project/profile' ? 'page' : undefined} onClick={() => go('project/profile')}>
+            {initials || <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3.2" /><path d="M3.8 17a6.2 6.2 0 0 1 12.4 0" /></svg>}
+          </button>
         </div>
       </header>
       <main key={screen} tabIndex={-1}>
-        {!network && !told && screen === first.current && (
+        {/* The home says it under its buttons. */}
+        {!network && !told && screen === first.current && screen !== 'home' && (
           <p className="pretend" role="note" data-testid="pretend">
             <span>{t('demoOnce')}</span>
             {realToo && <a href={link(location.hash, false)}>{t('backToNetwork')}</a>}
           </p>
         )}
-        {/* On the network it is one quiet line at the top of the pages where people arrive, with the words of the foot. */}
-        {network && ['home', 'last-spot', 'judge'].includes(screen) && <p className="pretend" role="note" data-testid="on-testnet"><span>{t('testnetDemo')}</span>{screen !== 'judge' && <a href="#/judge">{t('judgeLink')}</a>}</p>}
+        {/* On the network it is one quiet line at the top of the pages where a deposit can be left, with the words of the foot. */}
+        {network && ['last-spot', 'judge'].includes(screen) && <p className="pretend" role="note" data-testid="on-testnet"><span>{t('testnetDemo')}</span>{screen !== 'judge' && <a href="#/judge">{t('judgeLink')}</a>}</p>}
         {/* Where somebody can leave a deposit, or make an account, that this browser would forget. */}
         {network && ['last-spot', 'cut', 'join', 'agent', 'project'].includes(screen.split('/')[0]!) && !keeps && <p className="pretend" role="note" data-testid="no-store"><span>{t('noStore')}</span></p>}
         <Suspense fallback={<p className="wait" role="status">{t('loading')}</p>}><Current screen={screen} go={go} /><Arrived screen={screen} shown={shown} /></Suspense>
       </main>
       <footer>
-        <span>{t(real ? 'testnetDemo' : 'localDemo')}</span>
-        <span className="actions">
+        <span>© NESTRA</span>
+        <span className="where">{t(real ? 'testnetDemo' : 'localDemo')}</span>
+        <span className="links">
           <a href="#/glossary">{t('glossary')}</a>
           <a href="#/judge">{t('judgeLink')}</a>
           <a href="#/cheat">{t('cheatTitle')}</a>

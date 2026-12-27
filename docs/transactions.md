@@ -24,19 +24,19 @@ The names of the people in the demo changed on 23 December, and with them its co
 
 | Step | What happened | Transaction |
 |---|---|---|
-| 1. Emily makes the deposit | 20.00 USDC go from Emily's fingerprint account to the contract. The shared sheet is full, and the group reaches 5 sheets | [`b04f4d8a…`](https://stellar.expert/explorer/testnet/tx/b04f4d8a5e03266743b22586269ec4779c3607eb1aee66651fd279d32791f2ed) |
+| 1. Mary makes the deposit | 20.00 USDC go from Mary's fingerprint account to the contract. The shared sheet is full, and the group reaches 5 sheets | [`b04f4d8a…`](https://stellar.expert/explorer/testnet/tx/b04f4d8a5e03266743b22586269ec4779c3607eb1aee66651fd279d32791f2ed) |
 | 2. The purchase closes | The final price is fixed at 40.56 per sheet | [`ff8cf1d4…`](https://stellar.expert/explorer/testnet/tx/ff8cf1d488b94062d847e31b523f622fbeed15de0fe009513201da5e899ae2c6) |
-| 3. Emily gets money back | 5.32 USDC return | [`ba01e527…`](https://stellar.expert/explorer/testnet/tx/ba01e527bb55b03ec52b644023c1e15a7ca4b898d7c78a78f517a94ad08fe26c) |
+| 3. Mary gets money back | 5.32 USDC return | [`ba01e527…`](https://stellar.expert/explorer/testnet/tx/ba01e527bb55b03ec52b644023c1e15a7ca4b898d7c78a78f517a94ad08fe26c) |
 | 4. The shop says it is ready | The time to report a problem starts | [`1210d8a9…`](https://stellar.expert/explorer/testnet/tx/1210d8a9654f432db5bbc48e54ade7722c80db62541ad61094fd54efeb602820) |
-| 5. Emily picks up and confirms | Of her 14.68 USDC, 13.56 leave the contract in this transaction. The shop gets 5.99 and the workshop 7.56. NESTRA's 1.13 is recorded as a fee and stays in the contract until anyone calls `collect_fees` | [`2fc08466…`](https://stellar.expert/explorer/testnet/tx/2fc084665281401210f15703b0b29978649d3fc827a14edf90a038f061ceeffc) |
+| 5. Mary picks up and confirms | Of her 14.68 USDC, 13.56 leave the contract in this transaction. The shop gets 5.99 and the workshop 7.56. NESTRA's 1.13 is recorded as a fee and stays in the contract until anyone calls `collect_fees` | [`2fc08466…`](https://stellar.expert/explorer/testnet/tx/2fc084665281401210f15703b0b29978649d3fc827a14edf90a038f061ceeffc) |
 
 These amounts are rounded to two decimals and USDC has seven. Stellar Expert writes the 5.32 that came back as `53152000`, which is 5.3152. To the last decimal 13.5552 of the 14.6848 leave and 1.1296 stay, so the rounded parts look one cent apart. In this demo the shop that is paid is our own Demo contract and not a real shop.
 
-Emily's account was opened with a fingerprint, simulated by the browser. We have not yet tested the fingerprint account on a real phone. The account is [`CCVTQB3HJO4F2AGWDP4R6HWD4NWYW5FN6UZJSOG5I5PLHXS42JZM25AX`](https://stellar.expert/explorer/testnet/contract/CCVTQB3HJO4F2AGWDP4R6HWD4NWYW5FN6UZJSOG5I5PLHXS42JZM25AX).
+Mary's account was opened with a fingerprint, simulated by the browser. We have not yet tested the fingerprint account on a real phone. The account is [`CCVTQB3HJO4F2AGWDP4R6HWD4NWYW5FN6UZJSOG5I5PLHXS42JZM25AX`](https://stellar.expert/explorer/testnet/contract/CCVTQB3HJO4F2AGWDP4R6HWD4NWYW5FN6UZJSOG5I5PLHXS42JZM25AX).
 
 ## The example accounts were renewed
 
-Stellar archives what nobody renews. On 25 December 2026 we renewed the two fingerprint accounts of these examples, [Emily's](https://stellar.expert/explorer/testnet/tx/1b8ae37c19155e6ec2c24866cea121a73b78230b5637380a72dd446558416c77) and [the one of the agent's owner](https://stellar.expert/explorer/testnet/tx/63ce9f4c428cee26de90737628bbc888d18706201dd585a9ac1d56debebb6375). The contract of each account is renewed until late February 2027. The records of its key and its rules are renewed only until about 22 January 2027. Archived is not deleted, and a later transaction can [restore it](https://developers.stellar.org/docs/learn/fundamentals/contract-development/storage/state-archival). We have not tested that.
+Stellar archives what nobody renews. On 25 December 2026 we renewed the two fingerprint accounts of these examples, [Mary's](https://stellar.expert/explorer/testnet/tx/1b8ae37c19155e6ec2c24866cea121a73b78230b5637380a72dd446558416c77) and [the one of the agent's owner](https://stellar.expert/explorer/testnet/tx/63ce9f4c428cee26de90737628bbc888d18706201dd585a9ac1d56debebb6375). The contract of each account is renewed until late February 2027. The records of its key and its rules are renewed only until about 22 January 2027. Archived is not deleted, and a later transaction can [restore it](https://developers.stellar.org/docs/learn/fundamentals/contract-development/storage/state-archival). We have not tested that.
 
 ## Your own plan in Cut
 
@@ -66,19 +66,19 @@ The Cut screen turns your pieces into a shared sheet in the same contract. One p
 
 | Step | Transaction |
 |---|---|
-| 1. Emily deposits 20.00 and the purchase closes | [`3620d75b…`](https://stellar.expert/explorer/testnet/tx/3620d75b084717fee18d0a1a53afda94bb9993e2b53f2e1c3f11ca68d1ad1ece) |
+| 1. Mary deposits 20.00 and the purchase closes | [`3620d75b…`](https://stellar.expert/explorer/testnet/tx/3620d75b084717fee18d0a1a53afda94bb9993e2b53f2e1c3f11ca68d1ad1ece) |
 | 2. The deadline passes and the 20.00 go back. The shop is not paid | [`5d8dac96…`](https://stellar.expert/explorer/testnet/tx/5d8dac961d132e5af25f3c579ee7815d9ff18f8774f5fd8c386c89c8f382ddb8) |
 
 ## The group does not fill up
 
-Sarah and Mike made their deposits for a shared sheet, and nobody took the last spot. Only that sheet is canceled: the people who ordered whole sheets in the same purchase go on.
+Anna and John made their deposits for a shared sheet, and nobody took the last spot. Only that sheet is canceled: the people who ordered whole sheets in the same purchase go on.
 
 | Step | Transaction |
 |---|---|
-| 1. Sarah deposits 58.00 and Mike 32.00 | [`c5a49e56…`](https://stellar.expert/explorer/testnet/tx/c5a49e562444388a64b6d09d51b8afc62d58dd6b76efd2951c9bde51b56576db) |
+| 1. Anna deposits 58.00 and John 32.00 | [`c5a49e56…`](https://stellar.expert/explorer/testnet/tx/c5a49e562444388a64b6d09d51b8afc62d58dd6b76efd2951c9bde51b56576db) |
 | 2. Time runs out and the purchase closes | [`8d9983db…`](https://stellar.expert/explorer/testnet/tx/8d9983db827f9aefa39c96a80798d1832135997728524c2ae665961a5ea843ad) |
-| 3. 58.00 go back to Sarah | [`4bebd393…`](https://stellar.expert/explorer/testnet/tx/4bebd393dbbbe8f82d92bd08fb6928beaf492e43d2a9a71681387604186dfb22) |
-| 4. 32.00 go back to Mike | [`947dda2e…`](https://stellar.expert/explorer/testnet/tx/947dda2e829e31304098c67d21594a71d3bbb319bd03c2ac8ac9673bc859e0bc) |
+| 3. 58.00 go back to Anna | [`4bebd393…`](https://stellar.expert/explorer/testnet/tx/4bebd393dbbbe8f82d92bd08fb6928beaf492e43d2a9a71681387604186dfb22) |
+| 4. 32.00 go back to John | [`947dda2e…`](https://stellar.expert/explorer/testnet/tx/947dda2e829e31304098c67d21594a71d3bbb319bd03c2ac8ac9673bc859e0bc) |
 
 ## A buyer complains and the arbiter decides
 

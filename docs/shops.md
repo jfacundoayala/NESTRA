@@ -30,8 +30,8 @@ PVC must never be cut with a laser because it gives off toxic gases such as [chl
 
 The site says so on each order and leftover piece of these four materials, in Cut, in the price comparison and in Inspire. Denim can be cut with a laser if the extractor is on, but we recommend scissors.
 
-![Three made-up shops with open sheets. Each one shows who is waiting, how many people are missing and which spot is open](images/shops.webp)
+![Explore by shop, with three made-up shops and the sheet or box each one has open](images/shops.webp)
 
-The eight made-up shops are Taller Norte, Dos Tablas, Cuatro Esquinas, La Veta, Luz Clara, Papel y Punto, Obra Seca and Corte y Pliegue. Tests that the plans fit, that the parts add up to the price, and that a shared part costs less than the whole sheet are in [`web/src/data/shops.test.ts`](../web/src/data/shops.test.ts) and test `A22` in [`web/e2e/emily.spec.ts`](../web/e2e/emily.spec.ts#L266).
+The eight made-up shops are Taller Norte, Dos Tablas, Cuatro Esquinas, La Veta, Luz Clara, Papel y Punto, Obra Seca and Corte y Pliegue. Tests that the plans fit, that the parts add up to the price, and that a shared part costs less than the whole sheet are in [`web/src/data/shops.test.ts`](../web/src/data/shops.test.ts) and test `A22` in [`web/e2e/emily.spec.ts`](../web/e2e/emily.spec.ts#L413).
 
 See also [the project](project.md#6-the-parts-of-the-site), [Inspire](inspire.md) and the [judge's guide](test-guide.md).

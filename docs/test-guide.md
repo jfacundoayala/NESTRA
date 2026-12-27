@@ -10,7 +10,7 @@ Open **[Watch it run by itself](https://nestramarket.vercel.app/?lang=en#/judge)
 
 | Step | You should see |
 |---|---|
-| 1 | Emily has a test account with 20.00 USDC and one spot is left on the sheet |
+| 1 | Mary has a test account with 20.00 USDC and one spot is left on the sheet |
 | 2 and 3 | She deposits 20.00. The sheet fills up and the price per sheet goes from 43.68 to 40.56 for everyone. Both lines link to the same transaction |
 | 4 and 5 | The group order closes at 40.56 per sheet. She gets 5.32 back, so her piece costs 14.68 |
 | 6 and 7 | The shop says it is ready, and is not paid yet. She confirms the pickup, and the shop and the workshop get 13.56 |
@@ -24,9 +24,9 @@ The sections below are the same steps by hand.
 
 | Do this | You should see |
 |---|---|
-| Open [the last spot](https://nestramarket.vercel.app/?lang=en#/last-spot) | One open spot on a sheet that Sarah and Mike already share |
+| Open [the last spot](https://nestramarket.vercel.app/?lang=en#/last-spot) | One open spot on a sheet that Anna and John already share |
 | Tap **Try it without an account**. If you prefer a passkey, tap **Create your Stellar account with your fingerprint or face**. The passkey account is tested in desktop browsers with a simulated fingerprint and not yet on a real phone | After a few seconds, a test account exists on Stellar and **Deposit 20.00 USDC** is available |
-| Look at the sheet | Sarah's and Mike's pieces are there, and the last spot is Emily's size |
+| Look at the sheet | Anna's and John's pieces are there, and the last spot is Mary's size |
 | Tap **Deposit 20.00 USDC** | The group goes from 4 sheets to 5. The price per sheet drops from 43.68 to 40.56 for everyone. The sign shop's two sheets drop from 87.36 to 81.12. They did not have to do anything |
 
 ## 2. Finish the purchase
@@ -34,15 +34,15 @@ The sections below are the same steps by hand.
 | Do this | You should see |
 |---|---|
 | Tap **See my order**, then **Close the group order** | The final price is fixed |
-| Tap **Get 5.32 USDC back** | 5.32 USDC return. Emily's piece costs 14.68 |
+| Tap **Get 5.32 USDC back** | 5.32 USDC return. Mary's piece costs 14.68 |
 | Tap **Play the shop and say it’s ready** | A real shop would do this step. The time to report a problem starts |
 | Tap **I picked it up** | Of the 14.68, 13.56 leave the contract in this transaction (13.5552 to the last decimal). The shop gets 5.99 and the workshop 7.56. In this demo another test program of ours plays the shop. NESTRA's 1.13 is recorded as a fee and stays in the contract until anyone calls `collect_fees`. The page shows what the network charged for your five steps and links under **Check it on Stellar** |
 
-At any step, open **Where is my money?**. The contract holds it until Emily confirms the pickup or the time to report a problem ends. If she says nothing by then, anyone can have the shop paid.
+At any step, open **Where is my money?**. The contract holds it until Mary confirms the pickup or the time to report a problem ends. If she says nothing by then, anyone can have the shop paid.
 
 **Want to report a problem?** Before tapping **I picked it up**, tap **Report a problem**. Your money stays on hold and the shop is not paid. The demo has no arbiter screen, so tap **Problem solved and I picked it up** to finish.
 
-**Do you have a second device with the same Google or Apple account?** If you signed in with your fingerprint, open **My Projects** there and tap **I already have an account**. Your purchase appears.
+**Do you have a second device with the same Google or Apple account?** If you signed in with your fingerprint, open **My Projects** there, then **Profile**, and tap **I already have an account**. Your purchase appears.
 
 [Read a finished order](https://nestramarket.vercel.app/?lang=en#/happened/reference). Its story is read from the contract's events on Stellar, with a link for each step.
 
@@ -52,9 +52,9 @@ Open **[What if something goes wrong?](https://nestramarket.vercel.app/?lang=en#
 
 | Do this | You should see |
 |---|---|
-| Tap **Let the shop miss the deadline** | A failed order. Emily's 20.00 come back. The shop is not paid. The page says the money returned and the shop did not get paid |
+| Tap **Let the shop miss the deadline** | A failed order. Mary's 20.00 come back. The shop is not paid. The page says the money returned and the shop did not get paid |
 | Confirm the refund | Tap **See proof** next to a step. It opens that transaction on Stellar |
-| Tap **Leave the last spot empty** | Sarah gets 58.00 back, and Mike 32.00. Only that shared sheet is canceled |
+| Tap **Leave the last spot empty** | Anna gets 58.00 back, and John 32.00. Only that shared sheet is canceled |
 | Drag one piece onto another, then **Check the plan** | The contract rejects it. Two pieces cannot occupy the same place |
 
 Then open **[Try to cheat](https://nestramarket.vercel.app/?lang=en#/cheat)** and tap **Try the six**. The page asks the live contract to break six of its rules and shows its answer to each one, with the name of the error. Nothing is signed or sent.
@@ -83,18 +83,19 @@ In **Explore**, open a sheet at any shop and tap **Take this spot**. The shops a
 | Do this | You should see |
 |---|---|
 | Open any material | Below the price, in small text, what it is for and three finished things. **See all 7 ideas**, with the number for that piece, shows the rest |
-| Open **Inspire** and tap a material | What it is like, how to work with it safely and how not to waste it. Below, three things you could make, each one finished, with its cutting plan. Every part fits |
+| Open **Inspire** | A table with three materials as an example, and a desk organizer made with them. See its materials, its pieces, the result and how it comes apart. Every part fits |
+| Tap **Add material** and choose another one | What you could make with it, each thing finished and with its cutting plan. In **Material**, **Care** says how to work with it safely and how not to waste it |
 | Open **How to make it** | The steps and the tools for that material |
 | Tap a purpose, such as **Business** | It answers in the chat, and its ideas come first |
 | Write *a box*, or *algo para mi escritorio* | It understands the question in both languages |
 | Tap **Post in the Material library** | The form to post a leftover, with that material filled in. Whoever picks it up contributes 2.00 USDC, all of it for NESTRA |
 | Write *a plate for food* or *a shelf for books* | It says no, says why, and offers what that piece is good for |
 
-The pictures are 3D examples we made. They show the idea, not a photo of the result. More in [Inspire](inspire.md) and [Shops](shops.md).
+The pictures are illustrations. They show the idea, not a photo of the result. More in [Inspire](inspire.md) and [Shops](shops.md).
 
 ## 6. An extra: let an agent buy for you
 
-Open **My Projects**, then **Buy with your AI agent**, and sign in with your fingerprint or face. The account gets test money automatically.
+Open **My Projects**, then **Materials** and **Buy with your AI agent**, and sign in with your fingerprint or face. The account gets test money automatically.
 
 | Do this | You should see |
 |---|---|
@@ -119,7 +120,7 @@ These commands are for a machine with Node 24. Contract commands also need Rust 
 | `(cd web && npm ci && npm test)` | `Test Files  95 passed (95)` and `Tests  1185 passed (1185)` |
 | `(cd contracts/nestra && cargo test --locked)` from the repository root | `test result: ok. 81 passed; 0 failed; 1 ignored` |
 | `(cd web && npx playwright install chromium)` | Chromium downloads. Only the first time |
-| `(cd web && CI=1 VITE_NETWORK=none npm run e2e)` | `111 passed` and `44 skipped` for the simulated demo. The 44 need a deployment. CI runs 29 of them on a network of its own and we run the other 15 by hand on testnet |
+| `(cd web && CI=1 VITE_NETWORK=none npm run e2e)` | `139 passed` and `45 skipped` for the simulated demo. The 45 need a deployment. CI runs 30 of them on a network of its own and we run the other 15 by hand on testnet |
 
 The ten refusals of `judge.mjs` run on Stellar's simulator. Nothing is signed or sent. A `??` means that a server did not answer or that the spot was just taken. Run it again.
 

@@ -38,7 +38,7 @@ test('What if: whoever leaves in the middle of a case and comes back finds it wh
   // The same case, and neither of the two can start again while it goes on.
   await expect(panel.locator('li')).not.toHaveCount(0)
   await expect(page.getByTestId('NoDelivery').getByRole('button')).toBeDisabled()
-  await expect(panel.getByText('Volvieron a Mike 32,00 USDC.')).toBeVisible()
+  await expect(panel.getByText('Volvieron a Juan 32,00 USDC.')).toBeVisible()
   await expect(panel.locator('li')).toHaveCount(4)
 })
 

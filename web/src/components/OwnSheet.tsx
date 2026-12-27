@@ -13,7 +13,7 @@ import { SharedPlan } from './SharedPlan'
 import { Trouble } from './Trouble'
 
 /** A piece by its letter and its copy. The only copy is the first one, so asking for another does not rename it. */
-const nameOf = (label: string) => (label.length > 1 ? label : `${label}1`)
+export const nameOf = (label: string) => (label.length > 1 ? label : `${label}1`)
 
 /** Which pieces of a plan are theirs and what that spot costs. The tab that shares the sheet and the sums under the drawing say the same. */
 export function useSplit({ plan, placed, labels, cutting, start }: { plan: string; placed: Placed[] | null; labels: string[]; cutting: Money; /** The ones marked before, by name. */ start?: string[] }) {
@@ -31,7 +31,7 @@ export function useSplit({ plan, placed, labels, cutting, start }: { plan: strin
   const kept = own && own.plan === plan && !own.joined && own.mine && canFill(own, mineNow.closed)
     ? own.stored?.map(({ weight, work }, index) => ({ who: String(index), weight: BigInt(weight), work: BigInt(work) })) ?? spotsOf(groupsOf(own.pieces, own.mine), cutting) : undefined
   const said = own ? kept : seats
-  return { mineNow, pieces, picked, mine, seats, mark, sums: said && { people: said.length, part: costFor(said, MINE) } }
+  return { mineNow, pieces, picked, setPicked, mine, seats, mark, sums: said && { people: said.length, part: costFor(said, MINE) } }
 }
 
 /**
@@ -39,7 +39,7 @@ export function useSplit({ plan, placed, labels, cutting, start }: { plan: strin
  * the person marks are their spot, and the rest are the spot of whoever comes with their link.
  * Without the network it does the same sums and says that it is a simulation.
  */
-export function OwnSheet({ split, plan, material, sheet, placed, labels, cutting }: { split: ReturnType<typeof useSplit>; plan: string; material: string; sheet: Size; placed: Placed[] | null; labels: string[]; cutting: Money }) {
+export function OwnSheet({ split, plan, material, surface, sheet, placed, labels, cutting }: { split: ReturnType<typeof useSplit>; plan: string; material: string; surface?: string; sheet: Size; placed: Placed[] | null; labels: string[]; cutting: Money }) {
   const { t, amount } = useLanguage()
   const say = useSheetText(material)
   const { visit } = useStore()
@@ -80,7 +80,7 @@ export function OwnSheet({ split, plan, material, sheet, placed, labels, cutting
               <div aria-live="polite">
                 {!seats ? <p className="warn">{t('ownSplit')}</p> : (
                   <>
-                    <SharedPlan placed={placed} first={mine} word={t('you')} labels={labels} looks={['mine', 'open']} sheet={sheet} material={material} tall={150} />
+                    <SharedPlan placed={placed} first={mine} word={t('you')} labels={labels} looks={['mine', 'open']} sheet={sheet} material={material} surface={surface} tall={150} />
                     <Line label={t('ownCost')}>{amount(costFor(seats, MINE))}</Line>
                     <Line label={t('ownDeposit')}>{amount(deposit!)}</Line>
                     <small style={{ display: 'block' }}>{t(cutting > 0n ? 'ownDepositNote' : 'ownDepositNoCut')}</small>
@@ -88,8 +88,6 @@ export function OwnSheet({ split, plan, material, sheet, placed, labels, cutting
                   </>
                 )}
               </div>
-              <small>{say('ownPrices', { first: amount(withFee(OWN_TIERS[0]!.price)), next: amount(withFee(OWN_TIERS[1]!.price)) })}</small>
-              <small>{t('ownExample')}</small>
               <fieldset className="own-lasts">
                 <legend>{t('ownLasts')}</legend>
                 {OPEN_CHOICES.map((choice, index) => (
@@ -98,10 +96,17 @@ export function OwnSheet({ split, plan, material, sheet, placed, labels, cutting
                   </label>
                 ))}
               </fieldset>
-              <small>{t(network ? 'ownLastsNote' : 'ownLastsSim')}</small>
               <Trouble problem={problem} busy={busy} patience={150_000} />
               <button className="cta" disabled={busy || !seats || over} onClick={open}>{say(network ? 'ownOpen' : 'ownOpenSim')}</button>
               {network && visit?.account && <small>{t('approveHelp')}</small>}
+              <details>
+                <summary>{t('cutHow')}</summary>
+                <div className="told">
+                  <small>{say('ownPrices', { first: amount(withFee(OWN_TIERS[0]!.price)), next: amount(withFee(OWN_TIERS[1]!.price)) })}</small>
+                  <small>{t('ownExample')}</small>
+                  <small>{t(network ? 'ownLastsNote' : 'ownLastsSim')}</small>
+                </div>
+              </details>
             </>
           )}
         </>

@@ -24,12 +24,12 @@ In the demo the shop charges 42.00 USDC per sheet from 3 sheets and 39.00 from 5
 
 | Moment | Sheets that count | Price per sheet with our fee |
 |---|---:|---:|
-| Two buyers order 2 whole sheets each. Sarah and Mike share another one with a spot still open | 4 | 43.68 |
-| Emily deposits 20.00 for the last spot, so the shared sheet is full | 5 | 40.56 |
+| Two buyers order 2 whole sheets each. Anna and John share another one with a spot still open | 4 | 43.68 |
+| Mary deposits 20.00 for the last spot, so the shared sheet is full | 5 | 40.56 |
 
-The price drops for all five buyers. Emily's piece costs 14.68 and she gets 5.32 back. [The seven steps](project.md#4-one-purchase-step-by-step), from the open spot to the pickup.
+The price drops for all five buyers. Mary's piece costs 14.68 and she gets 5.32 back. [The seven steps](project.md#4-one-purchase-step-by-step), from the open spot to the pickup.
 
-**Where Emily's 14.68 goes.** When she confirms the pickup 13.56 leave the contract, 5.99 to the shop and 7.56 to the workshop. NESTRA's 1.13 is recorded as a fee and stays in the contract until anyone calls `collect_fees`. To the last decimal 13.5552 of the 14.6848 leave and 1.1296 stay, which is why the rounded parts look one cent apart. In the demo the shop is our own Demo contract.
+**Where Mary's 14.68 goes.** When she confirms the pickup 13.56 leave the contract, 5.99 to the shop and 7.56 to the workshop. NESTRA's 1.13 is recorded as a fee and stays in the contract until anyone calls `collect_fees`. To the last decimal 13.5552 of the 14.6848 leave and 1.1296 stay, which is why the rounded parts look one cent apart. In the demo the shop is our own Demo contract.
 
 **Why the shared sheet waits for everyone.** The group order buys whole sheets from the shop. The contract counts it only when all of its spots are paid, so nobody can be left paying for an empty one. Here the full sheet is number 5, where the cheaper price step starts. If the group were still at 3 sheets the price would stay the same.
 
@@ -119,7 +119,7 @@ This is a count of subjects. It says nothing about the quality of anybody's work
 
 ## Economics
 
-On Emily's piece the saving is 66% against buying the whole sheet, and 33% against the same piece cut alone. Those are demo prices. [What each figure includes](business-model.md#what-you-gain-is-more-than-the-discount).
+On Mary's piece the saving is 66% against buying the whole sheet, and 33% against the same piece cut alone. Those are demo prices. [What each figure includes](business-model.md#what-you-gain-is-more-than-the-discount).
 
 With real published prices a quarter of a shared sheet **would cost 17.5% to 41% less** than the same piece cut alone in the three board cases we calculated, with the sheet 97% full. With the cut at ARS 2,500, which one seller quoted by chat, the range is 15% to 37%. This is a calculation from published prices. [`python scripts/prices.py`](../scripts/prices.py) repeats the math. Sources and acrylic are in [the business model](business-model.md#what-people-really-save).
 
@@ -226,7 +226,7 @@ If the agent names its user as the owner, only that person can confirm the picku
 | Your own plan in Cut, shared by link on testnet. Two people deposit from their own accounts and each one pays for their part | The example shop of that sheet and the buyer of the other one. Whoever opens the sheet plays the shop |
 | The web page's check that the pieces fit | The shops with open sheets in Explore, except the last spot at Taller Norte, the offers in Explore and Bulk and the selling or passing on of leftover pieces |
 | The limit that you give an agent. The USDC token's allowance enforces the amount and the date | The practice agent. The web page runs it and it signs with its own key |
-| The sizes, parts and steps of each idea in Inspire | The pictures of the finished objects. They are 3D examples we made and not photos. The samples of the materials, also the ones you can turn, are 3D material renders made by [`scripts/material_samples.py`](../scripts/material_samples.py) and not photos either. For twelve surfaces the render uses photographs of real ones that are free to use (CC0). The ideas made of denim and leather use two of them too. The only photo of a real object is VÉRTICE, the table Lucía's team built |
+| The sizes, parts and steps of each idea in Inspire | The pictures of the finished objects. They are illustrations and not photos of real products. The pictures of materials on the home page, in Cut and in Explore only show what each material looks like, and not the piece on offer. The samples of the materials you can turn are 3D renders made by [`scripts/material_samples.py`](../scripts/material_samples.py) and not photos either. For twelve surfaces the render uses photographs of real ones that are free to use (CC0). The ideas made of denim and leather use two of them too. The only photo of a real object is VÉRTICE, the table Lucía's team built |
 
 | We know | How |
 |---|---|
@@ -255,4 +255,4 @@ If the agent names its user as the owner, only that person can confirm the picku
 
 ## Tests
 
-81 tests pass in `nestra`. That makes 114 contract tests. The web has 1,186 unit tests. [CI](https://github.com/jfacundoayala/nestra/actions/workflows/ci.yml) repeats them on every pull request and every push to main. Commands, Safari counts and the claim map are in [Testing](testing.md). Every public claim and its proof is in [claims](claims.md).
+81 tests pass in `nestra`. That makes 114 contract tests. The web has 1,245 unit tests. [CI](https://github.com/jfacundoayala/nestra/actions/workflows/ci.yml) repeats them on every pull request and every push to main. Commands, Safari counts and the claim map are in [Testing](testing.md). Every public claim and its proof is in [claims](claims.md).

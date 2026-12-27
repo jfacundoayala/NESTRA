@@ -1,6 +1,8 @@
 import { useSyncExternalStore } from 'react'
+import { dropKept } from './data/kept'
 import { dropDraft } from './data/plan'
 import { savedSpots } from './data/shops'
+import { dropTable } from './data/table'
 import { savedHistory, track, type Bought } from './purchase/history'
 import { forgetOwn, ownLoose, ownPending } from './ownStore'
 import { network } from './stellar/network'
@@ -10,7 +12,31 @@ export type Step = 'none' | 'deposited' | 'closed' | 'refunded' | 'ready' | 'rep
   /** The purchase came undone: her money waits for her, and then she has all of it. */
   | 'undone' | 'returned'
 
-export interface Post { id: string; material: string; w: number; h: number; sale: boolean; price: string; place: string }
+export interface Post {
+  id: string; material: string; w: number; h: number; sale: boolean; price: string; place: string
+  /** What the three steps of posting ask besides. A post from before has none of it. `photos` are small pictures kept in this browser, the main one first. */
+  photos?: string[]; mm?: number; finish?: string; state?: string; flaws?: string; city?: string; handover?: 'pickup' | 'delivery' | 'both'
+}
+/** Something the person is making, or an idea they saved. It is kept in this browser. */
+export interface Making {
+  id: string; name: string; state: 'idea' | 'doing' | 'done'
+  /** The address of a picture of ours. */
+  picture?: string
+  materials: { material: string; w?: number; h?: number; mm?: number; count?: number }[]
+  note?: string
+  /** A cut plan as its link says it (data/plan.ts). */
+  plan?: string
+  /** What Inspire opens it with again, after #/inspire/. */
+  idea?: string
+  /** When it was saved, in milliseconds. */
+  at: number
+}
+/** A piece of material somebody has at hand and wrote down, in millimetres. */
+export interface Material { id: string; material: string; w: number; h: number; mm: number }
+/** What a person writes in their profile. It never leaves this browser. */
+export interface Person { name: string; city: string }
+/** Whole units reserved with a group, only in the simulation. */
+export interface GroupOrder { group: string; units: number; /** In the smallest unit of USDC, as text. */ deposit: string; at: number }
 /** The account a person made with their fingerprint. */
 export interface Account { address: string; credential: string }
 /** Emily's own purchase on the test network. The key only ever holds test money. */
@@ -36,11 +62,11 @@ export interface Visit {
   opened?: string
 }
 type Change = Partial<Data>
-interface Data { step: Step; visit?: Visit; list: string[]; favourites: string[]; held: string[]; posts: Post[]; /** The spots taken in each simulated sheet. The person's own is the first. */ taken: Record<string, number[]>; /** The purchases this browser saw happen, the newest first. */ history: Bought[]; /** What the person says their own round trip to each shop costs, as they typed it, by shop. */ trips: Record<string, string>; draft?: { material: string; w?: number; h?: number } }
+interface Data { step: Step; visit?: Visit; list: string[]; favourites: string[]; held: string[]; posts: Post[]; /** The spots taken in each simulated sheet. The person's own is the first. */ taken: Record<string, number[]>; /** The purchases this browser saw happen, the newest first. */ history: Bought[]; /** What the person says their own round trip to each shop costs, as they typed it, by shop. */ trips: Record<string, string>; /** Newest first. */ makings: Making[]; groupOrders: GroupOrder[]; /** Newest first. */ materials?: Material[]; person?: Person; draft?: { material: string; w?: number; h?: number } }
 
 /** An account without a purchase. */
 export const NOTHING = { id: undefined, paying: undefined, reviewUntil: undefined, links: {}, opened: undefined }
-const EMPTY: Data = { step: 'none', list: [], favourites: [], held: [], posts: [], taken: {}, history: [], trips: {} }
+const EMPTY: Data = { step: 'none', list: [], favourites: [], held: [], posts: [], taken: {}, history: [], trips: {}, makings: [], groupOrders: [] }
 /** The simulation never touches the purchase on Stellar. */
 const KEY = network ? 'nestra-demo-1' : 'nestra-simulation'
 
@@ -48,11 +74,23 @@ const KEY = network ? 'nestra-demo-1' : 'nestra-simulation'
 const savedTrips = (saved: unknown): Record<string, string> =>
   Object.fromEntries(Object.entries((saved ?? {}) as Record<string, unknown>).filter((one): one is [string, string] => typeof one[1] === 'string'))
 
+/** What does not look like one of ours is left out, so a broken one never stops a screen. */
+const savedMakings = (saved: unknown): Making[] =>
+  (Array.isArray(saved) ? saved : []).filter((one): one is Making => typeof one?.id === 'string' && typeof one.name === 'string' && ['idea', 'doing', 'done'].includes(one.state) && Array.isArray(one.materials) && typeof one.at === 'number')
+const savedGroupOrders = (saved: unknown): GroupOrder[] =>
+  (Array.isArray(saved) ? saved : []).filter((one): one is GroupOrder => typeof one?.group === 'string' && Number.isInteger(one.units) && one.units > 0 && /^\d+$/.test(one.deposit) && typeof one.at === 'number')
+const savedMaterials = (saved: unknown): Material[] | undefined =>
+  Array.isArray(saved) ? saved.filter((one): one is Material => typeof one?.id === 'string' && typeof one.material === 'string' && [one.w, one.h, one.mm].every((side) => side > 0 && Number.isFinite(side))) : undefined
+const savedPerson = (saved: unknown): Person | undefined => {
+  const { name, city } = (saved ?? {}) as Partial<Person>
+  return typeof name === 'string' && typeof city === 'string' ? { name, city } : undefined
+}
+
 /** What the browser remembers, or nothing if it does not let us, as in some private windows. */
 function load(): Data | undefined {
   try {
     const was = JSON.parse(localStorage.getItem(KEY) ?? '{}')
-    const saved: Data = { ...EMPTY, ...was, taken: savedSpots(was?.taken), history: savedHistory(was?.history), trips: savedTrips(was?.trips) }
+    const saved: Data = { ...EMPTY, ...was, taken: savedSpots(was?.taken), history: savedHistory(was?.history), trips: savedTrips(was?.trips), makings: savedMakings(was?.makings), groupOrders: savedGroupOrders(was?.groupOrders), materials: savedMaterials(was?.materials), person: savedPerson(was?.person) }
     // The demo was published again: its purchase is of no use, and the account still is.
     if (saved.visit && saved.visit.demo !== network?.demo) return { ...saved, step: 'none', visit: { ...saved.visit, demo: network?.demo ?? '', ...NOTHING } }
     return saved
@@ -99,7 +137,9 @@ export const forget = () => update({ history: [] })
 export const restart = () => {
   if (network) forgetOwn(network.nestra)
   dropDraft()
-  update((now) => ({ ...EMPTY, draft: undefined, ...noPurchase(now) }))
+  dropTable()
+  dropKept()
+  update((now) => ({ ...EMPTY, draft: undefined, materials: undefined, person: undefined, ...noPurchase(now) }))
 }
 
 if (typeof window !== 'undefined') {

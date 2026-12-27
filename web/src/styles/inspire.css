@@ -1,0 +1,165 @@
+/* Inspire: a worktable. What the person has on one side and, large on the other, what can be made with it. */
+.worktable { max-width: none; margin: 0 auto; }
+.worktable .section-top { padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 22px; }
+.worktable .saved { min-height: 38px; padding: 9px 11px; border: 1px solid var(--border); border-radius: var(--radius); color: var(--brand); font-size: 0.875rem; }
+.worktable :is(h2, h3) { margin: 0; letter-spacing: -.04em; overflow-wrap: anywhere; }
+.worktable h2 { font: 600 1.5625rem/1.2 var(--title); }
+.worktable .dims { font: 0.8125rem/1.4 var(--sizes); letter-spacing: -.02em; color: var(--soft-ink); }
+.worktable summary { width: fit-content; color: var(--brand); font-weight: bold; font-size: 0.9375rem; }
+.worktable .link { color: var(--ink); font-size: 0.9375rem; text-align: left; }
+.worktable .studio { display: grid; grid-template-columns: minmax(0, 29fr) minmax(0, 68fr); gap: 3%; }
+.worktable .hand { padding-right: 9%; border-right: 1px solid var(--border); }
+.worktable .hand h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 4px 0 12px; }
+.worktable .hand h2 small { padding: 2px 7px; border-radius: var(--radius); background: var(--chip); color: var(--soft-ink); font: 0.75rem/1.4 var(--text); letter-spacing: 0; }
+.worktable .hand h3, .worktable .others h3 { font: bold 1rem/1.3 var(--text); letter-spacing: 0; }
+
+/* A piece on the table. The chosen ones say so with the mark too, and not only with the colour. */
+.worktable .piece-of { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; margin-bottom: 10px; padding: 7px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--box); text-align: left; }
+.worktable .piece-of img { width: 72px; height: 54px; object-fit: cover; border-radius: 3px; }
+.worktable .piece-of small { display: block; margin-top: 2px; }
+.worktable .piece-of > span:last-child { padding: 0 6px; font-size: 1.125rem; }
+.worktable .piece-of[aria-pressed='true'] { border-color: var(--brand); background: var(--tint); color: var(--brand); }
+.worktable .hand .actions { gap: 8px 14px; }
+.worktable .hand .actions select { width: auto; max-width: 100%; margin: 0; padding: 10px 12px; border-color: var(--border); font-size: 0.875rem; }
+.worktable .hand .add { padding: 8px 0; color: var(--brand); font-size: 0.875rem; }
+.worktable .editor { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 8px; align-items: end; margin-top: 12px; }
+.worktable .editor :is(input, select) { padding: 9px 8px; margin-top: 5px; font-size: 0.9375rem; }
+.worktable .editor label { font-size: 0.8125rem; }
+.worktable .editor :is(.which, .link) { grid-column: 1 / -1; }
+.worktable .editor .link { justify-self: start; font-size: 0.875rem; }
+.worktable .hand form { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
+.worktable .pills { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 18px; }
+.worktable .pills button { min-height: 36px; padding: 8px 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--box); font-size: 0.875rem; }
+.worktable .pills [aria-pressed='true'] { border-color: var(--brand); background: var(--tint); color: var(--brand); }
+.worktable .custom { padding: 14px 0; border-top: 1px solid var(--border); }
+.worktable .custom[open] summary { margin-bottom: 14px; }
+.worktable .custom small, .worktable .talk small { display: block; margin-top: 6px; color: var(--soft-ink); font-size: 0.8125rem; }
+.worktable .limits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.25rem), 1fr)); gap: 12px 10px; margin-top: 14px; }
+.worktable .limits label { font-size: 0.8125rem; }
+.worktable .limits select { padding: 10px; margin-top: 5px; font-size: 0.875rem; }
+.worktable .hand .ask { width: 100%; padding: 11px 14px; border-color: var(--field); color: var(--brand); font-weight: bold; }
+
+/* What was asked to the AI about this piece. */
+.worktable .talk { display: grid; gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+.worktable .talk .mine { margin: 0; padding-left: 10px; border-left: 2px solid var(--brand); color: var(--ink); font-size: 0.9375rem; line-height: 1.4; overflow-wrap: anywhere; }
+.worktable .talk small { margin-top: 4px; }
+.worktable .typing { animation: thinks 1s ease-in-out infinite alternate; }
+@keyframes thinks { to { opacity: .45; } }
+
+.worktable .made { min-width: 0; scroll-margin-top: 16px; }
+.worktable .why { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 18px; padding: 12px 16px; border-left: 3px solid var(--brand); background: var(--panel); line-height: 1.5; }
+.worktable .why span { flex: 1 1 16rem; }
+.worktable .project .top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+.worktable .eyebrow { color: var(--brand); font-weight: bold; font-size: 0.6875rem; letter-spacing: .11em; text-transform: uppercase; overflow-wrap: anywhere; }
+.worktable .project .top small { color: var(--soft-ink); font-size: 0.875rem; }
+.worktable .project .tabs { justify-content: flex-start; gap: 4px; margin: 13px 0 14px; border: 0; }
+.worktable .project .tabs button { min-height: 36px; margin: 0; padding: 8px 11px; border: 1px solid transparent; border-radius: var(--radius); font-size: 0.875rem; }
+.worktable .project .tabs [aria-selected='true'] { border-color: var(--brand); background: var(--tint); }
+
+/* Finished, and what it is next to it. */
+.worktable .focus { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); gap: 3%; align-items: center; }
+.worktable .finished { margin: 0; }
+.worktable .finished .seen { position: relative; display: grid; place-items: center; aspect-ratio: 1.18; overflow: hidden; border-radius: 6px; background: var(--panel); }
+.worktable .finished img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.worktable .finished img[hidden] { display: none; }
+.worktable .finished .plan { width: 80%; }
+.worktable .finished .plan .piece { border: 1px solid #fff; background: #6a152899; }
+.worktable .finished .is { position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 20px); padding: 3px 9px; border-radius: var(--radius); background: #ffffffe6; font-size: 0.75rem; line-height: 1.4; }
+.worktable .finished figcaption { margin-top: 10px; }
+.worktable .about { display: grid; justify-items: start; gap: 14px; margin: 0; text-align: left; }
+.worktable .about p { margin: 0; color: var(--ink); font-size: 1rem; line-height: 1.45; }
+.worktable .about > small, .worktable .about [role='status'] small { color: var(--soft-ink); font-size: 0.875rem; }
+.worktable .about :is(.cta, .kept) { min-width: 160px; padding: 12px 20px; font-size: 1rem; font-weight: normal; }
+.worktable .about .kept { border-color: var(--brand); color: var(--brand); }
+.worktable .about [role='status']:empty { display: none; }
+.worktable .about .link { min-height: 24px; font-size: 0.875rem; }
+.worktable .about ol { display: grid; gap: 8px; margin: 10px 0; padding-left: 20px; font-size: 0.9375rem; line-height: 1.45; }
+.worktable .tools p { margin: 0 0 8px; color: var(--soft-ink); font-size: 0.8125rem; }
+.worktable .never-laser { margin-top: 14px; font-size: 0.875rem; line-height: 1.5; }
+.worktable .never-laser summary { color: #952e17; font-size: 0.875rem; }
+
+.worktable .shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.worktable .shelf > * { min-width: 0; text-align: left; }
+.worktable .shelf img { display: block; width: 100%; height: auto; border-radius: 6px; object-fit: cover; }
+.worktable .shelf > div { display: grid; justify-items: start; align-content: start; }
+.worktable .shelf > div h3 { margin: 14px 0 6px; font: 600 1.25rem/1.2 var(--title); }
+.worktable .shelf .more { min-height: 32px; color: var(--brand); font-size: 0.875rem; text-decoration: underline; }
+.worktable .others { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border); }
+.worktable .others .shelf { margin: 16px 0; }
+.worktable .others .shelf button { display: grid; align-content: start; }
+.worktable .others .shelf img { aspect-ratio: 1.55; }
+.worktable .others .shelf b { display: block; margin-top: 9px; font-size: 0.9375rem; line-height: 1.3; }
+
+.worktable .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 9px; margin: 14px 0 6px; }
+.worktable .plans > div { display: grid; align-content: start; gap: 4px; padding: 12px 15px; border-radius: 6px; background: var(--panel); }
+.worktable .plans .plan { margin: 4px auto; border-radius: 0; background: #e6ddd3; box-shadow: inset 0 0 0 1px #958878; }
+.worktable .plans .plan .piece { background: var(--brand); }
+.worktable .plans .dims { color: var(--ink); }
+.worktable .project [role='tabpanel'] > small, .worktable .plans small { color: var(--soft-ink); font-size: 0.8125rem; }
+
+.worktable .assembly { margin-top: 10px; border-radius: 6px; background: var(--panel); overflow: hidden; }
+.worktable .assembly svg { display: block; width: 100%; max-height: 445px; }
+.worktable .block { cursor: pointer; }
+.worktable .block:hover { filter: brightness(1.12); }
+.worktable .apart { display: flex; align-items: center; gap: 13px; padding: 4px 20px 14px; }
+.worktable .apart button { flex: none; color: var(--brand); font-size: 0.875rem; }
+.worktable .apart input { flex: 1; min-width: 42px; margin: 0; border: 0; background: none; }
+.worktable .parts { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+.worktable .parts button { display: flex; align-items: center; min-height: 34px; padding: 7px 10px; border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.875rem; }
+.worktable .parts [aria-pressed='true'] { border-color: var(--brand); background: var(--tint); color: var(--brand); }
+.worktable .parts i { flex: none; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; }
+.worktable .part-told { margin: 12px 0 8px; color: var(--ink); font-size: 0.9375rem; }
+
+.worktable .none { display: grid; justify-items: start; gap: 12px; }
+.worktable .none p { margin: 0; }
+.worktable .made > .link { margin-top: 14px; }
+.worktable .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--border); }
+.worktable .foot small { color: var(--soft-ink); font-size: 0.875rem; }
+.worktable .foot .actions { gap: 8px 24px; }
+
+/* Its windows. */
+.worktable .window .open-materials button { border: 1px solid var(--border); border-radius: var(--radius); }
+.worktable .care { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 32px; font-size: 0.9375rem; line-height: 1.5; }
+.worktable .care > :is(.like, details, .outline) { grid-column: 1 / -1; }
+.worktable .care > .outline { justify-self: start; }
+.worktable .care .like { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px; align-items: center; }
+.worktable .care img { width: 100%; height: auto; border-radius: 6px; }
+.worktable .care p { margin: 0; font-size: 0.9375rem; line-height: 1.5; }
+.worktable .care h3 { margin-bottom: 8px; font: 600 1.125rem/1.25 var(--title); }
+.worktable .care ul { display: grid; gap: 6px; margin: 8px 0 0; padding-left: 18px; }
+.worktable .library { display: grid; justify-items: start; gap: 12px; }
+.worktable .library > .line { width: 100%; }
+.worktable .library > .line b { flex: none; }
+.worktable .library p { margin: 0; font-size: 0.9375rem; }
+.worktable .care .library { margin-top: 12px; }
+.worktable .saved-list { display: grid; gap: 10px; justify-items: start; }
+.worktable .saved-list p { margin: 0; }
+.worktable .saved-list button:not(.outline) { display: flex; align-items: center; gap: 14px; width: 100%; padding: 6px; border: 1px solid var(--border); border-radius: var(--radius); text-align: left; }
+.worktable .saved-list img { width: 84px; height: 62px; object-fit: cover; border-radius: 3px; }
+
+@media (max-width: 1100px) {
+  .worktable .focus { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .worktable .finished .seen { aspect-ratio: 1.3; }
+}
+@media (max-width: 850px) {
+  .worktable .studio { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .worktable .hand { padding: 0; border: 0; }
+  .worktable .section-top { padding-bottom: 14px; margin-bottom: 16px; }
+  .worktable h2 { font-size: 1.5rem; }
+  .worktable .piece-of { grid-template-columns: 64px minmax(0, 1fr) auto; margin-bottom: 6px; padding: 5px; }
+  .worktable .piece-of img { width: 64px; height: 42px; }
+  .worktable .finished .seen { aspect-ratio: 1.1; }
+  .worktable :is(.link, .shelf .more, .pills button, .parts button, .project .tabs button, .saved, .apart button, .about .link, .limits select, .editor input, .custom summary) { min-height: 44px; }
+  .worktable .project .top small { font-size: 0.8125rem; }
+  .worktable .made { scroll-margin-top: 66px; }
+}
+@media (max-width: 600px) {
+  .worktable .project .tabs { justify-content: space-between; gap: 2px; }
+  .worktable .project .tabs button { padding: 8px 4px; font-size: 0.8125rem; }
+  .worktable .shelf { grid-template-columns: repeat(auto-fill, minmax(min(100%, 5.5rem), 1fr)); gap: 8px; } /* three in a row, and one with the letters at twice the size */
+  .worktable .shelf > div h3 { margin-top: 10px; font-size: clamp(.95rem, 5vw, 1.25rem); }
+  .worktable .others .shelf img { aspect-ratio: 1; }
+  .worktable .others .shelf b { font-size: 0.8125rem; }
+  .worktable .apart { gap: 6px; padding: 4px 10px 10px; }
+  .worktable .care, .worktable .care .like { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,5 +1,5 @@
 import type { Go } from '../App'
-import { Page } from '../components/Basics'
+import { Path } from '../components/Board'
 import { WORDS } from '../data/words'
 import { useLanguage } from '../i18n'
 
@@ -7,7 +7,7 @@ import { useLanguage } from '../i18n'
 export function Glossary({ go }: { go: Go }) {
   const { t, pick } = useLanguage()
   return (
-    <Page title={t('glossary')} back={() => go('home')}>
+    <Path title={t('glossary')} name="glossary" back={() => go('home')}>
       <p>{t('glossaryLead')}</p>
       <div className="words">
         {WORDS.map(({ title, words }) => (
@@ -17,6 +17,6 @@ export function Glossary({ go }: { go: Go }) {
           </section>
         ))}
       </div>
-    </Page>
+    </Path>
   )
 }

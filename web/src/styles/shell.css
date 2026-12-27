@@ -1,0 +1,76 @@
+/* The header, the five sections and the windows that open over a screen. The same on every page. */
+header { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 76px; border-bottom: 1px solid var(--border); background: var(--paper); }
+.brand { display: flex; align-items: center; gap: 8px; color: var(--brand); font: 500 1.8125rem/1 Jost; letter-spacing: .02em; }
+.mark { flex: none; width: 36px; height: 32px; background: url(/icon.svg) center/contain no-repeat; }
+nav { display: flex; align-items: stretch; gap: clamp(2px, 1vw, 14px); }
+nav button { position: relative; display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 8px 6px; font-size: 1rem; }
+nav img { width: 24px; height: 24px; }
+/* Where the person is: the colour of the brand and a line under the name, never only the colour. */
+nav .active { color: var(--brand); font-weight: bold; }
+nav .active::after { content: ''; position: absolute; left: 6px; right: 6px; bottom: 0; height: 2px; background: var(--brand); }
+.access { display: flex; align-items: center; gap: 14px; }
+.access a, .access button { font-size: 0.875rem; }
+.access a { color: var(--brand); text-decoration: none; }
+.access a:hover { text-decoration: underline; }
+.access .mine { padding: 9px 12px; border: 1px solid var(--field); border-radius: var(--radius); font-weight: bold; white-space: nowrap; }
+.access .mine[aria-current] { border-color: var(--brand); color: var(--brand); }
+.access .face { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--field); border-radius: 50%; }
+.access .face.named { border-color: var(--brand); background: var(--brand); color: #fff; font-size: 0.8125rem; }
+.access .face svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.access .face[aria-current] { border-color: var(--brand); color: var(--brand); }
+@media (min-width: 851px) and (max-width: 1160px) {
+  header { gap: 10px; }
+  .brand { font-size: 1.375rem; }
+  .mark { width: 28px; height: 25px; }
+  nav { gap: 0; }
+  nav button { padding-inline: 5px; gap: 4px; font-size: 0.875rem; }
+  nav img { width: 20px; height: 20px; }
+  .access { gap: 8px; }
+}
+/* On a computer the letters at twice the size take a second line, and nothing leaves the page. */
+@media (min-width: 851px) { header { flex-wrap: wrap; } }
+/* On a phone the sections go under the name, and that line stays at hand while the page moves. */
+@media (max-width: 850px) {
+  header { position: sticky; top: calc(-1 * var(--name-row)); z-index: 5; --name-row: 56px; flex-wrap: wrap; gap: 0 8px; min-height: 0; margin-inline: -5vw; padding-inline: 5vw; }
+  html { scroll-padding-top: 66px; }
+  .brand { min-height: var(--name-row); gap: 6px; font-size: 1.25rem; }
+  .mark { width: 24px; height: 21px; }
+  .access { gap: 8px; }
+  .access a, .access button { min-height: 44px; font-size: 0.8125rem; }
+  .access a { display: grid; align-content: center; }
+  .access .mine { min-height: 44px; padding: 6px 9px; }
+  .access .face { display: none; }
+  nav { order: 3; flex: 1 0 100%; justify-content: space-between; gap: 0; }
+  nav button { flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: center; gap: 2px; min-height: 50px; padding: 4px 0 7px; font-size: min(0.75rem, 3.4vw); overflow-wrap: anywhere; }
+  nav img { width: 22px; height: 22px; }
+  nav .active::after { left: 12%; right: 12%; }
+}
+/* With less room than this the name and the buttons would take two lines. */
+@media (max-width: 375px) {
+  .brand { font-size: 1.0625rem; gap: 4px; }
+  .mark { width: 20px; height: 18px; }
+  .access { gap: 2px; }
+  .access a, .access button { font-size: 0.75rem; }
+  header { column-gap: 2px; }
+  .access .mine { padding-inline: 4px; }
+}
+
+/* A window over the screen. The page behind keeps its place. */
+.window { width: min(960px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 0; border-radius: 12px; background: var(--paper); color: var(--ink); overflow: auto; overscroll-behavior: contain; box-shadow: 0 18px 50px #1b1b1d33; }
+.window.narrow { width: min(520px, calc(100vw - 32px)); }
+.window::backdrop { background: #1b1b1d73; backdrop-filter: blur(5px); }
+.window > .window-top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px; border-bottom: 1px solid var(--border); background: var(--paper); }
+.window > .window-top h2 { font: 600 1.25rem/1.25 var(--title); letter-spacing: -.02em; }
+.window > .window-top button { flex: none; width: 44px; height: 44px; font-size: 1.5rem; line-height: 1; }
+.window > .window-in { padding: 20px; }
+@media (prefers-reduced-motion: no-preference) { .window[open] { animation: window .16s ease-out; } }
+@keyframes window { from { opacity: 0; transform: translateY(8px); } }
+@media (max-width: 600px) {
+  .window, .window.narrow { width: 100vw; max-height: 100dvh; margin: auto 0 0; border-radius: 6px 6px 0 0; }
+  .window > .window-in { padding: 16px; }
+}
+
+/* The title of a section, with what goes beside it. */
+.section-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin: 28px 0 20px; }
+.section-top h1 { margin: 0; font: 600 clamp(1.75rem, 2.6vw, 2.25rem)/1.1 var(--title); letter-spacing: -.045em; }
+@media (max-width: 850px) { .section-top { margin: 18px 0 14px; } }

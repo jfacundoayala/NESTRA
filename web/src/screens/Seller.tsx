@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { back } from '../address'
 import type { Go } from '../App'
-import { Line, Page, sizeText, Steps } from '../components/Basics'
+import { Line, sizeText, Steps, useOnSheet } from '../components/Basics'
+import { Path } from '../components/Board'
 import { useCutPlace } from '../components/Trip'
 import { useProgress } from '../components/Progress'
 import { Trouble } from '../components/Trouble'
@@ -30,7 +31,6 @@ const MOMENTS: Record<Moment, { done: number; text: TextKey }> = {
 /** In the simulation no money is on Stellar, so it says what the program would hold. */
 const WOULD: Partial<Record<Moment, TextKey>> = { open: 'sellerWouldOpen', full: 'sellerWouldFull', closed: 'sellerWouldClosed', ready: 'sellerWouldReady' }
 const PARTS = [['shop', 'shop'], ['workshop', 'workshop'], ['nestra', 'sellerService']] as const
-const NAMES = ['Sarah', 'Mike']
 const PROOFS: [Step, TextKey][] = [['deposited', 'proofDeposited'], ['closed', 'proofClosed'], ['ready', 'proofReady'], ['reported', 'proofReported'], ['picked', 'proofPicked']]
 /** What the shop collects once the last spot is taken. */
 const FULL = sellerSide(simulatedSeen('deposited')).shop.due
@@ -63,6 +63,7 @@ function useChain(step: Step, purchase?: number) {
 /** The same purchase seen by who sells: what was published, who is in, the money held and who collects it. */
 export function Seller({ go }: { go: Go }) {
   const { t, amount, english } = useLanguage()
+  const names = useOnSheet()
   const { step, visit } = useStore()
   const cutPlace = useCutPlace()
   const { real, busy, doing, problem, advance } = useVisit()
@@ -92,37 +93,37 @@ export function Seller({ go }: { go: Go }) {
   const undone = side?.moment === 'undone'
   const toPurchase = () => go(step === 'none' ? 'last-spot' : 'purchase')
   return (
-    <Page title={t('sellerTitle')} back={() => back(toPurchase)}>
-      <div className="seller">
-        <p>{t('sellerLead')}</p>
-        <small className="notice">{t('sellerMadeUp')}.{real && ` ${t('onStellar')}.`}</small>
-        {side && MOMENTS[side.moment].done > 0 && <Steps steps={STEPS} done={MOMENTS[side.moment].done} />}
-        <div className="panel" aria-live="polite">
-          {side && <p className="say" ref={say} tabIndex={-1}>{t((!network && WOULD[side.moment]) || MOMENTS[side.moment].text, { n: side.units, held: amount(side.held) })}</p>}
-          {(reading || (!side && !trouble)) && <p>{t('sellerReading')}</p>}
-          {/* Before the details, so that on a phone it is above the bar of sections. */}
-          {step === 'none' && <button className="outline wide" onClick={toPurchase}>{t('seeLastSpot')}</button>}
-          {side?.moment === 'open' && <small>{t('sellerIfFull', { now: amount(whole(side.shop)), full: amount(FULL) })}</small>}
-          {side && ['full', 'closed', 'ready', 'part'].includes(side.moment) && side.change > 0n && <small>{t('sellerHeldSplit', { sale: amount(side.held - side.change), change: amount(side.change) })}</small>}
-          {side?.moment === 'reported' && <small>{t('sellerArbiter')}</small>}
-          {real && purchase === undefined && <small>{t('sellerNoPurchase')}</small>}
-          {trouble && <p role="alert">{t(trouble)}</p>}
-          <Trouble problem={problem} busy={busy} />
-          {step === 'refunded' && !undone ? (
-            <>
-              <button className="cta wide" disabled={busy} onClick={() => advance('ready')}>{busy ? progress(doing) : t('simulateReady')}</button>
-              <small>{t('sellerPlays')}</small>
-            </>
-          ) : step !== 'none' && (
-            <>
-              {step !== 'picked' && <small>{t('sellerFromPurchase')}</small>}
-              <button className="outline wide" onClick={toPurchase}>{t('seeMyPurchase')}</button>
-            </>
-          )}
-          {purchase !== undefined && <div className="actions"><button className="small" aria-disabled={reading} onClick={() => reading || again()}>{t('sellerRefresh')}</button></div>}
-        </div>
-        {side && (
+    <Path title={t('sellerTitle')} name="seller" back={() => back(toPurchase)}>
+      <p>{t('sellerLead')}</p>
+      <small className="notice">{t('sellerMadeUp')}.{real && ` ${t('onStellar')}.`}</small>
+      {side && MOMENTS[side.moment].done > 0 && <Steps steps={STEPS} done={MOMENTS[side.moment].done} />}
+      <div className="panel" aria-live="polite">
+        {side && <p className="say" ref={say} tabIndex={-1}>{t((!network && WOULD[side.moment]) || MOMENTS[side.moment].text, { n: side.units, held: amount(side.held) })}</p>}
+        {(reading || (!side && !trouble)) && <p>{t('sellerReading')}</p>}
+        {/* Before the details, so that on a phone it is above the bar of sections. */}
+        {step === 'none' && <button className="outline wide" onClick={toPurchase}>{t('seeLastSpot')}</button>}
+        {side?.moment === 'open' && <small>{t('sellerIfFull', { now: amount(whole(side.shop)), full: amount(FULL) })}</small>}
+        {side && ['full', 'closed', 'ready', 'part'].includes(side.moment) && side.change > 0n && <small>{t('sellerHeldSplit', { sale: amount(side.held - side.change), change: amount(side.change) })}</small>}
+        {side?.moment === 'reported' && <small>{t('sellerArbiter')}</small>}
+        {real && purchase === undefined && <small>{t('sellerNoPurchase')}</small>}
+        {trouble && <p role="alert">{t(trouble)}</p>}
+        <Trouble problem={problem} busy={busy} />
+        {step === 'refunded' && !undone ? (
           <>
+            <button className="cta wide" disabled={busy} onClick={() => advance('ready')}>{busy ? progress(doing) : t('simulateReady')}</button>
+            <small>{t('sellerPlays')}</small>
+          </>
+        ) : step !== 'none' && (
+          <>
+            {step !== 'picked' && <small>{t('sellerFromPurchase')}</small>}
+            <button className="outline wide" onClick={toPurchase}>{t('seeMyPurchase')}</button>
+          </>
+        )}
+        {purchase !== undefined && <div className="actions"><button className="small" aria-disabled={reading} onClick={() => reading || again()}>{t('sellerRefresh')}</button></div>}
+      </div>
+      {side && (
+        <div className="halves">
+          <div>
             {/* When it came undone nobody collects, and the lines above already say so. */}
             {!undone && (
               <>
@@ -154,6 +155,8 @@ export function Seller({ go }: { go: Go }) {
                 <Line label={t('sellerService')}>{amount(mine.nestra)}</Line>
               </div>
             )}
+          </div>
+          <div>
             <h2>{t('sellerBuyers')}</h2>
             <table role="table">
               <caption>{t('sellerBuyersNote')}, {t('testMoney')}</caption>
@@ -162,7 +165,7 @@ export function Seller({ go }: { go: Go }) {
                   const seat = i - (side.positions.length - PIECES.length)
                   return (
                     <tr role="row" key={one.who} data-testid={`buyer-${one.who}`}>
-                      <th role="rowheader" scope="row">{seat < 0 ? t(one.who as TextKey) : `${NAMES[seat] ?? t(one.deposit ? 'you' : 'freeSpot')} · ${sizeText(PIECES[seat]!)}`}</th>
+                      <th role="rowheader" scope="row">{seat < 0 ? t(one.who as TextKey) : `${names[seat] ?? t(one.deposit ? 'you' : 'freeSpot')} · ${sizeText(PIECES[seat]!)}`}</th>
                       <td role="cell">{one.deposit ? <><b>{amount(one.deposit)}</b><small>{stateOf(one)}</small></> : <span>{t('sellerMissing')}</span>}</td>
                     </tr>
                   )
@@ -170,32 +173,32 @@ export function Seller({ go }: { go: Go }) {
               </tbody>
             </table>
             <small className="notice">{t('thisSheet')}</small>
-          </>
-        )}
-        <div className="box">
-          <h2>{t('sellerPosted')}</h2>
-          <dl className="facts">
-            <div><dt>{t('sheets')}</dt><dd>{STOCK}</dd></div>
-            {TIERS.map(({ minUnits, price }) => <div key={minUnits}><dt>{t('sellerPriceFrom', { n: minUnits })}</dt><dd>{amount(price)}</dd></div>)}
-            <div><dt>{t('sellerMost')}</dt><dd>{t('sellerSheetsOf', { n: MOST_EACH })}</dd></div>
-            <div><dt>{t('sellerOpenFor')}</dt><dd>{t('sellerOpenDays', { n: OPEN_DAYS })}</dd></div>
-            <div><dt>{t('sellerDelivers')}</dt><dd>{t('sellerWithin', { n: DELIVERY_DAYS })}</dd></div>
-            <div><dt>{t('workshop')}</dt><dd>{t('sellerPicks')}</dd></div>
-            <div><dt>{t('sellerService')}</dt><dd>{t('sellerFeeSide', { n: Number(SELLER_FEE_BPS) / 100 })}</dd></div>
-          </dl>
-          <small className="notice">{t('sellerPlusFee', { first: amount(withFee(TIERS[0]!.price)), next: amount(withFee(TIERS[1]!.price)), n: Number(BUYER_FEE_BPS) / 100 })}</small>
-          <small className="notice">{SHOPS[0]!.name} · {cutPlace(SHOPS[0]!)}</small>
-        </div>
-        {network?.explorer && purchase !== undefined && (
-          <div className="proofs">
-            <b>{t('proof')}</b>
-            <TxLink hash={visit!.opened}>{t('proofOpened')}</TxLink>
-            {PROOFS.filter(([step]) => visit!.links[step]).map(([step, name]) => <TxLink key={step} hash={visit!.links[step]}>{t(name)}</TxLink>)}
-            {chain && [['shop', chain.shop] as const, ['workshop', chain.workshop] as const].map(([name, address]) => <a key={name} href={link(`contract/${address}`)} target="_blank" rel="noreferrer">{t(name)} {short(address)} ↗</a>)}
           </div>
-        )}
-        <small className="notice">{t('automatic')}. {t('sellerAutomatic')}{real && ` ${t('sellerMoneyBack')}`}</small>
+        </div>
+      )}
+      <div className="posted">
+        <h2>{t('sellerPosted')}</h2>
+        <dl className="facts">
+          <div><dt>{t('sheets')}</dt><dd>{STOCK}</dd></div>
+          {TIERS.map(({ minUnits, price }) => <div key={minUnits}><dt>{t('sellerPriceFrom', { n: minUnits })}</dt><dd>{amount(price)}</dd></div>)}
+          <div><dt>{t('sellerMost')}</dt><dd>{t('sellerSheetsOf', { n: MOST_EACH })}</dd></div>
+          <div><dt>{t('sellerOpenFor')}</dt><dd>{t('sellerOpenDays', { n: OPEN_DAYS })}</dd></div>
+          <div><dt>{t('sellerDelivers')}</dt><dd>{t('sellerWithin', { n: DELIVERY_DAYS })}</dd></div>
+          <div><dt>{t('workshop')}</dt><dd>{t('sellerPicks')}</dd></div>
+          <div><dt>{t('sellerService')}</dt><dd>{t('sellerFeeSide', { n: Number(SELLER_FEE_BPS) / 100 })}</dd></div>
+        </dl>
+        <small className="notice">{t('sellerPlusFee', { first: amount(withFee(TIERS[0]!.price)), next: amount(withFee(TIERS[1]!.price)), n: Number(BUYER_FEE_BPS) / 100 })}</small>
+        <small className="notice">{SHOPS[0]!.name} · {cutPlace(SHOPS[0]!)}</small>
       </div>
-    </Page>
+      {network?.explorer && purchase !== undefined && (
+        <div className="proofs">
+          <b>{t('proof')}</b>
+          <TxLink hash={visit!.opened}>{t('proofOpened')}</TxLink>
+          {PROOFS.filter(([step]) => visit!.links[step]).map(([step, name]) => <TxLink key={step} hash={visit!.links[step]}>{t(name)}</TxLink>)}
+          {chain && [['shop', chain.shop] as const, ['workshop', chain.workshop] as const].map(([name, address]) => <a key={name} href={link(`contract/${address}`)} target="_blank" rel="noreferrer">{t(name)} {short(address)} ↗</a>)}
+        </div>
+      )}
+      <small className="notice">{t('automatic')}. {t('sellerAutomatic')}{real && ` ${t('sellerMoneyBack')}`}</small>
+    </Path>
   )
 }

@@ -30,12 +30,12 @@ With a database each of these would be a promise of ours. Here anyone can check 
 
 ## What it costs
 
-These are the fees that Stellar's test network charged in one run of each. They are not fixed prices. Another run of Emily's five steps cost 0.015 XLM. `node scripts/fees.mjs` asks Stellar for them again. The account has its own link.
+These are the fees that Stellar's test network charged in one run of each. They are not fixed prices. Another run of Mary's five steps cost 0.015 XLM. `node scripts/fees.mjs` asks Stellar for them again. The account has its own link.
 
 | What | Network fee | In US cents |
 |---|---:|---:|
 | [Opening the fingerprint account](https://stellar.expert/explorer/testnet/tx/b8e1647486bce93bc6af07de4583fc9f3529dc58d262a6cfce6fc5469848bcdc) of that order | 0.011 XLM | 0.1 |
-| [Emily's five steps](transactions.md#a-whole-purchase), from the deposit to the pickup | 0.035 XLM | 0.4 |
+| [Mary's five steps](transactions.md#a-whole-purchase), from the deposit to the pickup | 0.035 XLM | 0.4 |
 | [Publishing a group order](transactions.md#nobody-answers-a-complaint) | 0.096 XLM | 1.1 |
 | [An agent's order with x402](transactions.md#an-ai-agent-buys-with-x402), four transactions | 0.127 XLM | 1.5 |
 
@@ -53,7 +53,7 @@ The cents use XLM at 0.115 dollars (CoinGecko, 23 December 2026). The main netwo
 
 Almost everything we pay is storage. Stellar charges rent for keeping data, and each step that changes a purchase pays to keep it for 110 days or more. The work itself is small. The heaviest step, preparing the demo, asks for about 13 million instructions, and [the limit of the main network](https://developers.stellar.org/docs/networks/resource-limits-fees) is 400 million for one transaction. So a cheaper version would store less, not calculate less.
 
-**Is it efficient?** On Emily's piece NESTRA charges 1.13 and in that run the network charged about 0.004 dollars. So the network costs around 0.4% of what we earn on that order. That is why a purchase of 14.68 can be split among three recipients, with the change sent back, and still make sense.
+**Is it efficient?** On Mary's piece NESTRA charges 1.13 and in that run the network charged about 0.004 dollars. So the network costs around 0.4% of what we earn on that order. That is why a purchase of 14.68 can be split among three recipients, with the change sent back, and still make sense.
 
 ## Who pays the network
 

@@ -1,0 +1,184 @@
+/* My Projects and the profile. */
+.mine-page { max-width: none; margin: 0; }
+.mine-page p { margin: 0; font-size: 1rem; }
+.mine-page > .notice { margin-top: 28px; }
+.mine-page h2, .mine-page h3 { margin: 0; letter-spacing: -.035em; }
+.mine-page h2:focus { outline: none; }
+.mine-page h2 { font: 600 1.625rem/1.2 var(--title); }
+.mine-page h3 { font: 600 1.3125rem/1.2 var(--title); overflow-wrap: anywhere; }
+.mine-page .outline { border-color: var(--border); padding: 10px 14px; font-size: 0.9375rem; background: var(--box); }
+.mine-page .outline:hover { border-color: var(--brand); color: var(--brand); opacity: 1; }
+.mine-page .link { color: var(--brand); font-size: 0.875rem; }
+.mine-page .cta { font-weight: normal; }
+.mine-page .does { display: flex; align-items: center; gap: 8px; }
+.mine-page .to-profile { display: none; }
+.mine-page .mono { font-family: var(--sizes); font-size: 0.875rem; letter-spacing: -.02em; }
+.mine-page .said { color: var(--good); font-size: 0.875rem; }
+
+.mine-page > div > [role='tabpanel']:not([hidden]) { gap: 0; }
+/* One line of tabs. On a phone it moves sideways and the last one is seen in part. */
+.mine-page .tabs { flex-wrap: nowrap; justify-content: flex-start; gap: 30px; position: relative; overflow: auto hidden; scrollbar-width: none; margin-bottom: 0; }
+.mine-page .tabs button { flex: none; margin: 0; padding: 12px 0 10px; white-space: nowrap; }
+.mine-page .tabs button:focus-visible { outline-offset: -3px; }
+.mine-page .tabs .n { margin-left: 3px; color: var(--soft-ink); font-size: 0.75rem; font-weight: normal; }
+.mine-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; min-height: 40px; margin: 24px 0 18px; }
+.mine-head .choice, .mine-head .aside { margin-left: auto; }
+.mine-head .aside { color: var(--soft-ink); }
+.mine-page .choice { gap: 6px; margin-top: 0; margin-bottom: 0; padding: 0; background: none; }
+.mine-page .choice button { flex: none; min-height: 40px; padding: 8px 14px; border: 1px solid var(--border); background: var(--box); font-size: 0.9375rem; }
+.mine-page .choice button:hover { border-color: var(--brand); color: var(--brand); opacity: 1; }
+.mine-page .choice [aria-pressed='true'], .mine-page .chips [aria-pressed='true'] { background: var(--tint); border-color: var(--brand); color: var(--brand); }
+
+.mine-page .photo { position: relative; display: block; aspect-ratio: 1.36; border-radius: 6px; background: var(--panel); overflow: hidden; }
+.mine-page .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mine-page .badge { position: absolute; left: 13px; top: 13px; max-width: calc(100% - 26px); padding: 6px 10px; border-radius: var(--radius); background: var(--box); color: var(--brand); font-size: 0.75rem; }
+
+/* The projects as a board, and the favourites and the posts with it. */
+.mine-page ul { list-style: none; margin: 0; padding: 0; }
+.makings.wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 26px; }
+.makings > li { min-width: 0; }
+.makings > li > button { display: block; width: 100%; text-align: left; }
+.makings > li > button:hover { opacity: 1; }
+.makings > li > button:hover h3 { color: var(--brand); }
+.makings.wall h3 { margin: 14px 0 5px; }
+.makings .of, .records .of { display: block; color: var(--soft-ink); font-size: 0.875rem; line-height: 1.45; overflow-wrap: anywhere; }
+.makings .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; font-size: 0.875rem; }
+.makings.wall .foot { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+.makings:not(.kept) .foot b { color: var(--brand); }
+.kept .heart { min-width: 44px; min-height: 40px; border: 1px solid var(--border); border-radius: var(--radius); color: var(--brand); font-size: 1.25rem; }
+
+/* The same projects, one on each line, and everything else that is a list. */
+.makings.list > li, .records > li { border-bottom: 1px solid var(--border); }
+.makings.list > li > button, .records > li { display: grid; grid-template-columns: 105px minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; gap: 22px; padding: 14px 0; }
+.makings.list .badge { display: none; }
+.records > li { grid-template-columns: 105px minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, .8fr) 104px; }
+.records h3 small { color: var(--soft-ink); font: 0.8125rem var(--sizes); letter-spacing: 0; white-space: nowrap; }
+.records .of small { display: block; }
+.records .money { color: var(--brand); white-space: nowrap; }
+.records .outline { justify-self: start; white-space: nowrap; }
+.records > li > .outline + .outline, .records .money + .outline, .records span + span + .outline:last-child { justify-self: end; grid-column: 5; }
+.mine-page .none { padding: 24px 0; border-block: 1px solid var(--border); max-width: none; }
+
+.mine-page .mine-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 30px; padding: 14px 21px; border-radius: 6px; background: var(--panel); line-height: 1.5; }
+.mine-page .mine-strip b, .mine-page .mine-strip > button:not(.outline) { color: var(--brand); }
+.mine-page .mine-strip span b { margin-right: 10px; }
+.mine-page .mine-strip > button:not(.outline) { font-weight: bold; font-size: 0.9375rem; }
+.mine-page .mine-strip:not(.few, .to, .ask) > button { margin-left: auto; }
+.mine-page .told { margin-top: 18px; }
+
+/* A part with nothing yet: what goes in it, and how to start. */
+.mine-empty { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 48px; margin-top: 28px; }
+.mine-empty .photo { max-height: 380px; width: 100%; }
+.mine-empty p { margin: 12px 0 24px; max-width: 420px; }
+
+.mine-page .window p { font-size: 0.9375rem; }
+.mine-page .fields { display: grid; gap: 14px; }
+.mine-page .fields label { display: block; }
+.mine-page .fields :is(input, select, textarea) { width: 100%; margin-top: 6px; padding: 10px 13px; border: 1px solid var(--field); border-radius: var(--radius); background: var(--box); color: inherit; font: 0.9375rem/1.35 var(--text); }
+.mine-page .fields textarea { display: block; resize: vertical; }
+.mine-page .ends { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 6px; }
+.mine-page .ends > :is(.cta, .outline) { padding: 12px 18px; font-size: 0.9375rem; font-weight: normal; }
+.mine-page .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: end; }
+.mine-page .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.mine-page .chips button { min-height: 40px; padding: 8px 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--box); font-size: 0.9375rem; }
+.mine-page .fields .chips select { flex: 0 1 11.5rem; width: auto; margin: 0; padding: 8px 10px; border-color: var(--border); }
+.mine-page .sizes li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 0.875rem; }
+.mine-page .fields summary { font-size: 0.875rem; }
+.mine-page .unsaved { color: var(--soft-ink); }
+.mine-page .more { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+.mine-page .more:focus { outline: none; }
+.mine-page .more p { flex: 1 0 100%; }
+
+/* The window of a project has its picture on one side, from top to bottom. */
+.duo { display: grid; grid-template-columns: 44% 56%; }
+/* Its parts are placed by the window itself: the picture, the title with its cross, and the fields. */
+.window[open]:has(.duo) { display: grid; grid-template: 200px auto auto / minmax(0, 1fr); }
+.window:has(.duo) > .window-in, .duo { display: contents; }
+.window:has(.duo) > .window-top { grid-area: 2 / 1; padding: 12px 16px 0; border: 0; }
+.window:has(.duo) > .window-top h2 { font-size: 1.625rem; overflow-wrap: anywhere; }
+.mine-page .duo .photo { grid-area: 1 / 1; aspect-ratio: auto; height: 100%; border-radius: 0; }
+.duo .photo img { position: absolute; inset: 0; }
+.duo .fields { grid-area: 3 / 1; padding: 10px 16px 24px; align-content: start; }
+.duo .ends > * { flex: 1; text-align: center; }
+@media (min-width: 601px) { .window:has(.duo) { width: min(870px, calc(100vw - 32px)); } }
+@media (min-width: 701px) {
+  .window[open]:has(.duo) { grid-template: auto 1fr / 44% 56%; }
+  .window:has(.duo) > .window-top { grid-area: 1 / 2; padding: 20px 20px 0 28px; }
+  .mine-page .duo .photo { grid-area: 1 / 1 / 3 / 2; min-height: 320px; }
+  .duo .fields { grid-area: 2 / 2; padding: 16px 28px 24px; }
+}
+
+.receipt { display: grid; gap: 12px; }
+.receipt > small { color: var(--soft-ink); }
+.receipt .line { padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.receipt .line b { text-align: right; }
+.receipt a { padding: 6px 0; }
+
+.person section { display: block; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+.mine-page .person h3 { font-size: 1.125rem; margin-bottom: 8px; }
+.account { display: grid; gap: 12px; justify-items: start; }
+.account :is(.outline, .notice, .known) { margin-top: 0; }
+.account .is-open { color: var(--good); font-weight: bold; font-size: 0.9375rem; }
+.account summary { font-size: 0.875rem; }
+.account details a { display: inline-block; padding: 8px 0; }
+
+@media (max-width: 1100px) {
+  .records > li { grid-template-columns: 105px minmax(0, 1fr) minmax(0, 1fr) auto 104px; gap: 16px; }
+}
+@media (max-width: 850px) {
+  .makings.wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mine-page .to-profile { display: grid; place-items: center; width: 44px; height: 44px; margin-left: auto; border: 1px solid var(--field); border-radius: 50%; }
+  .to-profile svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+  .mine-page .section-top h1 { font-size: 1.625rem; }
+  .mine-page .section-top { gap: 10px 6px; }
+  .mine-page .section-top h1 { margin-right: auto; }
+  .mine-page .section-top .cta { padding: 12px; font-size: 0.8125rem; }
+  .mine-page .section-top .does { display: contents; }
+  .mine-page .tabs { gap: 24px; }
+  .mine-page .tabs button { font-size: 0.875rem; }
+  .mine-head { margin: 14px 0; }
+  .mine-page h2 { font-size: 1.375rem; }
+  .mine-page h3 { font-size: 1.1875rem; }
+  .kept .heart { min-height: 44px; }
+  .mine-page :is(.choice, .chips) button { min-width: 44px; min-height: 44px; padding: 8px 10px; font-size: 0.8125rem; }
+  .mine-page .outline { font-size: 0.8125rem; padding: 8px 12px; }
+  .mine-page .mine-strip { padding: 12px 15px; margin-top: 24px; }
+  .mine-page a { display: inline-block; min-height: 44px; align-content: center; }
+  .mine-empty { gap: 28px; }
+}
+@media (max-width: 700px) {
+  .mine-page .tabs .n { display: none; }
+  .makings.wall { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .makings.wall h3 { margin-top: 10px; }
+  .makings.wall .foot { margin-top: 8px; padding-top: 8px; }
+  .mine-page .mine-strip:not(.few, .to, .ask) > button { margin-left: 0; }
+  .mine-page .mine-strip > button:not(.outline, .link) { font-size: 0.8125rem; }
+  .makings.list > li > button, .records > li { grid-template-columns: 78px minmax(0, 1fr) auto; gap: 4px 12px; padding: 14px 0; }
+  .makings.list .photo, .records .photo { grid-area: 1 / 1 / 4 / 2; align-self: center; }
+  .makings.list > li > button > :not(.photo) { grid-column: 2 / -1; }
+  .records > li > :is(h3, .of) { grid-column: 2 / -1; }
+  .records > li > :is(.money, .outline, span:empty) { grid-column: 2; }
+  .records > li > .outline + .outline, .records > li > .money + .outline, .records > li > span:empty + .outline { grid-column: 3; }
+  .records span:empty { display: none; }
+  /* With large letters the button takes two lines before the amount is cut. */
+  .records > li { grid-template-columns: 78px minmax(min-content, 1fr) auto; }
+  .records .money { white-space: normal; }
+  .records .outline { min-width: 0; white-space: normal; }
+  .mine-empty { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 18px; }
+  .mine-empty .photo { aspect-ratio: 1.75; }
+  .mine-empty p { margin: 8px 0 16px; }
+}
+/* The title and the way to the profile share the first line, and the button takes the next one. */
+@media (max-width: 385px) {
+  .mine-page .section-top .to-profile { order: 1; }
+  .mine-page .section-top .cta { order: 2; flex: 1 0 100%; }
+}
+@media (max-width: 440px) {
+  .mine-page .section-top.at-purchases .to-profile { order: 1; }
+  .mine-page .section-top.at-purchases .cta { order: 2; flex: 1 0 100%; }
+}
+@media (max-width: 420px) { .mine-page .three { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: no-preference) {
+  .makings .photo img { transition: transform .25s ease-out; }
+  .makings > li > button:hover img { transform: scale(1.03); }
+}
