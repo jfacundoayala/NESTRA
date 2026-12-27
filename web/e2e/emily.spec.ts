@@ -4,6 +4,18 @@ import { readableAmounts } from './seen'
 
 /** Cut has three parts, one at a time. */
 const part = (page: Page, name: string) => page.getByRole('tab', { name, exact: true }).click()
+/** The part that shares has three ways of buying. */
+const way = (page: Page, name: 'Sumarme' | 'Crear compra' | 'Individual') => page.getByRole('group', { name: 'Cómo lo comprás' }).getByRole('button', { name }).click()
+/** The material of Cut is a button with its picture, which opens all of them. */
+const materialOf = (page: Page, name: string) => page.getByRole('button', { name: `Material: ${name}`, exact: true })
+const chooseMaterial = async (page: Page, name: string) => {
+  await page.getByRole('button', { name: /^Material: / }).click()
+  await page.getByLabel('Buscar material').fill(name)
+  await page.getByRole('region', { name: 'Elegí un material' }).getByRole('button').filter({ has: page.getByText(name, { exact: true }) }).click()
+  await page.getByRole('button', { name: 'Usar material' }).click()
+}
+/** Turning the pieces and the spare one are one tap away. */
+const more = (page: Page) => page.getByText('Giro y repuesto').click()
 
 /** The demo, step by step, on the smallest phone (docs/test-guide.md). */
 test('A1: Emily takes the last spot, the price drops for everyone and she picks up her piece', async ({ page }) => {
@@ -371,9 +383,9 @@ test('I9: wherever PVC is cut, the page says never with a laser and why, in both
   // It comes and goes with the material chosen, without loading the page again.
   await page.goto('/?lang=es#/cut')
   await expect(told).toHaveCount(0)
-  await page.getByLabel('Material').selectOption('pvc')
+  await chooseMaterial(page, 'PVC espumado')
   await expect(told).toHaveText(spanish)
-  await page.getByLabel('Material').selectOption('mdf')
+  await chooseMaterial(page, 'MDF')
   await expect(told).toHaveCount(0)
 })
 
@@ -822,9 +834,10 @@ test('W10: a cut plan travels in its link', async ({ page, context, browserName 
   test.skip(browserName === 'webkit', 'Safari does not let a test read the clipboard')
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await page.goto('/#/cut')
-  await page.getByLabel('Material').selectOption('acrylic')
+  await chooseMaterial(page, 'Acrílico')
   await page.getByLabel('Ancho').first().fill('300')
   await page.getByLabel('Cant.').last().fill('2')
+  await more(page)
   await page.getByLabel('Permitir giro').check()
   await part(page, 'Compartir placa')
   await page.getByRole('button', { name: 'Copiar un link a este dibujo' }).click()
@@ -837,8 +850,10 @@ test('W10: a cut plan travels in its link', async ({ page, context, browserName 
   await expect(page.getByRole('status')).toHaveText('')
   const other = await context.newPage()
   await other.goto(link)
-  await expect(other.getByLabel('Material')).toHaveValue('acrylic')
+  await expect(materialOf(other, 'Acrílico')).toBeVisible()
   await expect(other.getByLabel('Ancho').first()).toHaveValue('300')
+  // What the plan has is in sight, without opening anything.
+  await expect(other.getByLabel('Permitir giro')).toBeVisible()
   await expect(other.getByLabel('Permitir giro')).toBeChecked()
   // It came from somebody else, so it says that nothing was reserved or paid.
   const sent = other.getByTestId('from-link')
@@ -858,59 +873,69 @@ test('W10: a cut plan travels in its link', async ({ page, context, browserName 
 })
 
 test('the cut plan follows the sheet somebody chooses, and its link too', async ({ page, context }) => {
+  const size = page.getByLabel('Medida de la placa')
+  const thickness = page.getByLabel('Espesor')
   await page.goto('/#/cut')
   // Nothing changed: the sheet of the demo, as before.
-  await expect(page.getByLabel('Medida de la placa')).toHaveValue('demo')
+  await expect(size).toHaveValue('demo')
   await expect(page.getByText('Es la placa de ejemplo de la demo. No sale de un comercio.')).toBeVisible()
   await expect(page.getByText('Cotas en mm · Margen y separación de 10 mm')).toBeVisible()
   await expect(page.getByTestId('cut-by-shop')).toHaveCount(0)
   await expect(page.locator('.preview .big')).toHaveText('91,0 %')
   await part(page, 'Compartir placa')
+  await way(page, 'Sumarme')
   await expect(page.getByRole('button', { name: 'Ver el último lugar' })).toBeVisible()
   await part(page, 'Piezas')
-  // A published sheet is larger, so the same pieces cover less of it.
-  await page.getByLabel('Medida de la placa').selectOption({ label: 'MDF 5,5 mm · 1830 × 2600 mm' })
-  await expect(page.getByText('Medida que publica Sodimac en su web para MDF 5,5 mm. El material que elegiste no es ese. Confirmá con tu comercio que venga en esta medida.')).toBeVisible()
-  // A size published for a material of the list brings that material. One for another product never changes it.
-  await expect(page.getByLabel('Material')).toHaveValue('mdf')
-  await page.getByLabel('Medida de la placa').selectOption('acrylic')
-  await expect(page.getByLabel('Material')).toHaveValue('acrylic')
+  // MDF is offered in the thicknesses we know it is sold in, and each one brings the sheet that is published in it.
+  await expect(thickness.locator('option')).toHaveText(['3\u00a0mm', '5,5\u00a0mm', '18\u00a0mm'])
+  await thickness.selectOption('5.5')
+  await expect(size.locator('option')).toHaveText(['1830 × 2600 mm · MDF 5,5 mm', 'Otra medida'])
+  await expect(page.getByText('Medida que publica Sodimac en su web para MDF 5,5 mm.')).toBeVisible()
+  // A size published for one material is never offered for another. Changing the material brings its own.
+  await expect(materialOf(page, 'MDF')).toBeVisible()
+  await chooseMaterial(page, 'Acrílico')
+  await expect(thickness.locator('option')).toHaveText(['3\u00a0mm'])
+  await expect(size).toHaveValue('demo')
+  await size.selectOption('acrylic')
   await expect(page.getByText('Medida que publica Mayorista de Acrílicos en su web para Acrílico 3 mm.')).toBeVisible()
-  await expect(page.getByText('El material que elegiste no es ese.')).toHaveCount(0)
-  await page.getByLabel('Medida de la placa').selectOption('board-18')
-  await expect(page.getByLabel('Material')).toHaveValue('melamine')
-  await expect(page.getByText('El material que elegiste no es ese.')).toHaveCount(0)
-  await page.getByLabel('Material').selectOption('mdf')
-  await expect(page.getByText('El material que elegiste no es ese.')).toBeVisible()
+  await chooseMaterial(page, 'Melamina blanca')
+  await size.selectOption('board-18')
+  await expect(thickness).toHaveValue('18')
+  // MDF is sold in that size too, in that thickness, so the sheet stays.
+  await chooseMaterial(page, 'MDF')
+  await expect(size).toHaveValue('board-18')
+  await expect(thickness).toHaveValue('18')
   // Aluminium and PVC come in the sheets two other shops publish.
-  await page.getByLabel('Medida de la placa').selectOption({ label: 'Chapa de aluminio 1 mm · 1000 × 2000 mm' })
-  await expect(page.getByLabel('Material')).toHaveValue('aluminium')
+  await chooseMaterial(page, 'Chapa de aluminio')
+  await size.selectOption({ label: '1000 × 2000 mm · Chapa de aluminio 1 mm' })
   await expect(page.getByText('Medida que publica Alumina Argentina en su web para Chapa de aluminio 1 mm.')).toBeVisible()
   // The sheet is drawn as the metal it is, and who cuts it is said.
   await expect(page.locator('.preview .plan')).toHaveClass(/\baluminium\b/)
   await expect(page.getByTestId('cut-by-shop')).toContainText('Los cortes los hace el taller con guillotina. Los bordes quedan filosos.')
-  await page.getByLabel('Medida de la placa').selectOption({ label: 'PVC espumado 3 mm · 1220 × 2440 mm' })
-  await expect(page.getByLabel('Material')).toHaveValue('pvc')
+  await chooseMaterial(page, 'PVC espumado')
+  await size.selectOption({ label: '1220 × 2440 mm · PVC espumado 3 mm' })
   await expect(page.getByText('Medida que publica Polgraf en su web para PVC espumado 3 mm.')).toBeVisible()
   await expect(page.locator('.preview .plan')).toHaveClass(/\bpvc\b/)
   await expect(page.getByTestId('cut-by-shop')).toHaveCount(0)
   // Acrylic measures the same, so changing the material changes the shop and not the sheet.
-  await page.getByLabel('Material').selectOption('acrylic')
-  await expect(page.getByLabel('Medida de la placa')).toHaveValue('acrylic')
-  await expect(page.getByText('El material que elegiste no es ese.')).toHaveCount(0)
-  await page.getByLabel('Material').selectOption('mdf')
-  await page.getByLabel('Medida de la placa').selectOption('mdf-5')
-  await expect(page.getByLabel('Material')).toHaveValue('mdf')
+  await chooseMaterial(page, 'Acrílico')
+  await expect(size).toHaveValue('acrylic')
+  await expect(page.getByText('Medida que publica Mayorista de Acrílicos en su web para Acrílico 3 mm.')).toBeVisible()
+  await chooseMaterial(page, 'MDF')
+  await thickness.selectOption('5.5')
+  await expect(size).toHaveValue('mdf-5')
   await expect(page.locator('.preview .big')).toHaveText('18,4 %')
   await part(page, 'Compartir placa')
+  await way(page, 'Sumarme')
   await expect(page.getByRole('button', { name: 'Ver el último lugar' })).toHaveCount(0)
   await part(page, 'Piezas')
   await expect(page.locator('.preview .plan')).toHaveAttribute('style', /aspect-ratio: 0\.70/)
   // Any other sheet, typed. The largest piece fits in it only when turned.
-  await page.getByLabel('Medida de la placa').selectOption('other')
+  await size.selectOption('other')
   await page.getByLabel('Ancho de la placa').fill('2000')
   await page.getByLabel('Alto de la placa').fill('720')
   await expect(page.getByText('Entra si permitís girar las piezas.')).toBeVisible()
+  await more(page)
   await page.getByLabel('Permitir giro').check()
   await expect(page.locator('.preview .big')).toHaveText('60,7 %')
   // The fields carry the real limits, and what is wrong is said next to them.
@@ -940,6 +965,7 @@ test('the cut plan follows the sheet somebody chooses, and its link too', async 
   const other = await context.newPage()
   await other.goto('/#/cut/mdf/900x1285x4/1830x2750')
   await expect(other.getByLabel('Medida de la placa')).toHaveValue('board-18')
+  await expect(other.getByLabel('Espesor')).toHaveValue('18')
   await expect(other.locator('.preview .plan').locator('.piece')).toHaveCount(4)
   await other.goto('/#/cut/pvc/400x300x2/1220x2440')
   await expect(other.getByLabel('Medida de la placa')).toHaveValue('pvc')
@@ -1542,9 +1568,9 @@ test('M2: from Cut the guide puts the material in the plan or looks for it in Ex
   await expect(guide.locator('.box b')).toHaveText(['Cerámico · 8 mm'])
   const tile = guide.locator('.box').filter({ hasText: 'Cerámico' })
   await expect(tile).toContainText('No le hace nada el agua.')
-  await expect(page.getByLabel('Material')).toHaveValue('mdf')
+  await expect(materialOf(page, 'MDF')).toBeVisible()
   await tile.getByRole('button', { name: 'Usar en mi plan' }).click()
-  await expect(page.getByLabel('Material')).toHaveValue('ceramic')
+  await expect(materialOf(page, 'Cerámico')).toBeVisible()
   await expect(guide).toContainText('Tu plan ahora usa Cerámico · 8 mm.')
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
   await tile.getByRole('button', { name: 'Buscar este material' }).click()
@@ -1808,9 +1834,11 @@ test('N2: a spare piece is added only when somebody asks for it, and the plan sa
   await expect(page.getByRole('group', { name: 'Repuesto' })).toHaveCount(0)
   await expect(page.locator('.shares .line')).toHaveCount(3)
   // The sheet of the demo is full, so one more piece does not fit, and the page says which piece is in the way.
+  await more(page)
   await spare.check()
   await expect(page.getByText('Con el repuesto no entra. Achicalo o sacalo.')).toBeVisible()
   await part(page, 'Compartir placa')
+  await way(page, 'Sumarme')
   for (const name of ['Guardar', 'Copiar un link a este dibujo', 'Buscar una placa abierta donde entren']) await expect(page.getByRole('button', { name })).toBeDisabled()
   await part(page, 'Piezas')
   const row = page.getByRole('group', { name: 'Repuesto' })
@@ -1818,7 +1846,7 @@ test('N2: a spare piece is added only when somebody asks for it, and the plan sa
   await expect(row.getByLabel('Alto')).toHaveValue('760')
   await expect(row.getByLabel('Ancho')).toHaveAccessibleDescription('Empieza con la medida de la pieza A. Cambiala si querés.')
   // On a larger sheet it fits, and both figures are said.
-  await page.getByLabel('Medida de la placa').selectOption('mdf-5')
+  await page.getByLabel('Espesor').selectOption('5.5')
   await expect(page.getByText('Con el repuesto usás 29,4 % de la placa. Sin él 18,4 %.')).toBeVisible()
   await expect(big).toHaveText('29,4 %')
   await expect(page.locator('.shares .line').filter({ hasText: 'Repuesto' })).toContainText('37,5 %')
@@ -1917,7 +1945,8 @@ test('N4: the cut plan says in one line what cutting costs, and the price behind
   await expect(plans.locator('.line b')).toHaveText('3,64 USDC (ejemplo)')
   // With a spare piece the two plans are side by side: more of the sheet used, or fewer cuts.
   await part(page, 'Piezas')
-  await page.getByLabel('Medida de la placa').selectOption('mdf-5')
+  await page.getByLabel('Espesor').selectOption('5.5')
+  await more(page)
   await page.getByLabel('Sumar una pieza de repuesto por si algo sale mal').check()
   await part(page, 'Costos')
   await expect(plans).toHaveCount(2)
@@ -2129,6 +2158,7 @@ test('N3: the pieces of Cut go along to Explore, and each open place of that mat
   // The plan Cut opens with on its own is the whole sheet of three people, and it says so next to the search.
   await page.goto('/#/cut')
   await part(page, 'Compartir placa')
+  await way(page, 'Sumarme')
   await expect(page.getByText('Estas son las tres piezas del ejemplo. Cargá la tuya antes de buscar.')).toBeVisible()
   await part(page, 'Piezas')
   await page.getByLabel('Ancho').first().fill('600')
@@ -2137,6 +2167,7 @@ test('N3: the pieces of Cut go along to Explore, and each open place of that mat
     await page.goto('/#/explore')
     await page.goto(`/#/cut/${plan}`)
     await part(page, 'Compartir placa')
+    await way(page, 'Sumarme')
     await page.getByRole('button', { name: 'Buscar una placa abierta donde entren' }).click()
     await expect(page).toHaveURL(/#\/explore$/)
   }
@@ -2759,6 +2790,7 @@ test('Audit: the plan of Cut becomes a shared sheet that somebody else can join,
   await expect(own.getByText('Compartí esta placa con otra persona')).toBeVisible()
   // Said before anything is tapped: it is a simulation, and whose prices these are.
   await expect(own.getByText('En esta simulación no se manda nada. En la versión que usa Stellar estos mismos números van al contrato de NESTRA. El contrato es el programa que guarda la plata.', { exact: true })).toBeVisible()
+  await own.getByText('Cómo funciona y de dónde salen los precios').click()
   await expect(own.getByText('El comercio de ejemplo vende 2 placas. Con una vendida cada placa cuesta 43,68 USDC y con las dos baja a 40,56 USDC para todos.', { exact: true })).toBeVisible()
   await expect(own.getByText('Es un precio de ejemplo. Es el mismo para cualquier material y medida. En Explorar cada comercio inventado tiene su propio precio.', { exact: true })).toBeVisible()
   // Whoever opens the sheet chooses how long it stays open. A day is marked, and a quarter of an hour is there to try the closing.
@@ -2828,6 +2860,7 @@ test('Audit: the plan of Cut becomes a shared sheet that somebody else can join,
   await fits()
   await own.getByRole('button', { name: 'Try another plan' }).click()
   await expect(own.getByRole('button', { name: 'Simulate this sheet' })).toBeVisible()
+  await own.getByText('How it works and where the prices come from').click()
   await expect(own.getByText('The example shop sells 2 sheets. With one sold each sheet costs 43.68 USDC and with both it drops to 40.56 USDC for everyone.', { exact: true })).toBeVisible()
   await expect(own.getByText('It is an example price. It is the same for any material and size. In Explore each made-up shop has its own price.', { exact: true })).toBeVisible()
   // What was chosen is still chosen for the next plan.
@@ -2860,13 +2893,14 @@ test('Cut: a piece is duplicated without moving the others, and the sums say the
   const own = page.getByTestId('own')
   const pick = (label: string) => own.getByLabel(label)
   await page.goto('/#/cut')
-  // The cutting is the one of Costs, with the same service, and nobody has to count cuts.
-  await expect(page.locator('.sums dt')).toHaveText(['Aprovechamiento', 'Ubicadas', 'Corte estimado'])
-  await expect(sum('Corte estimado')).toHaveText('3,64 USDC')
+  // While they set the pieces, how many went in. Nobody has to share anything yet.
+  await expect(page.locator('.sums dt')).toHaveText(['Aprovechamiento', 'Ubicadas', 'Distribución'])
+  await expect(sum('Distribución')).toHaveText('Completa')
   await expect(sum('Personas')).toHaveCount(0)
+  // The cutting is in Costs, with the service in it, and nobody has to count cuts. The people there are an example.
   await part(page, 'Costos')
   await expect(page.getByTestId('passes').locator('.pass-plan').first()).toHaveText('Corte del taller3,64 USDC (ejemplo)')
-  await expect(sum('Personas')).toHaveCount(0)
+  await expect(page.locator('.sums dt')).toHaveText(['Aprovechamiento', 'Personas', 'Tu parte estimada'])
   // In the part that shares, how many people and what theirs costs, which is what the form says.
   await part(page, 'Compartir placa')
   await expect(page.locator('.sums dt')).toHaveText(['Aprovechamiento', 'Personas', 'Tu parte si se completa'])
@@ -2898,7 +2932,7 @@ test('Cut: a piece is duplicated without moving the others, and the sums say the
 
   // On a larger sheet the copy fits. It goes last, with its own letter, and only it changes.
   await part(page, 'Piezas')
-  await page.getByLabel('Medida de la placa').selectOption('mdf-5')
+  await page.getByLabel('Espesor').selectOption('5.5')
   await page.getByLabel('Cant.').nth(1).fill('2')
   await page.getByRole('button', { name: 'Duplicar la pieza B' }).click()
   const copy = page.getByRole('group', { name: 'Pieza D' })
@@ -2910,6 +2944,7 @@ test('Cut: a piece is duplicated without moving the others, and the sums say the
   await expect(page.getByRole('group', { name: 'Pieza B' }).getByLabel('Ancho')).toHaveValue('460')
   await expect(page.locator('.preview .plan .piece')).toHaveText(['A', 'B', 'B', 'C', 'D', 'D'])
   // The spare one is drawn after the copy, and it is still theirs.
+  await more(page)
   await page.getByLabel('Sumar una pieza de repuesto por si algo sale mal').check()
   await part(page, 'Compartir placa')
   await pick('R · 600 × 760 mm').check()
@@ -2939,11 +2974,184 @@ test('Cut: a piece is duplicated without moving the others, and the sums say the
     expect(new Set([...buttons!, ...fields!].map(({ bottom }) => bottom)).size, `one line at ${width}`).toBe(1)
     for (const { least } of [...buttons!, ...fields!]) expect(least).toBeGreaterThanOrEqual(44)
     for (const { cut } of fields!) expect(cut, `a whole number at ${width}`).toBe(false)
-    expect((await page.locator('header').boundingBox())!.height, `the header at ${width}`).toBeLessThan(80)
+    // The header is two lines, and only the one with the sections stays while the page moves.
+    expect((await page.locator('header').boundingBox())!.height, `the header at ${width}`).toBeLessThan(115)
+    await page.evaluate(() => scrollTo(0, 500))
+    expect(await page.locator('header').evaluate((one) => one.getBoundingClientRect().bottom), `the header at ${width}, further down`).toBeLessThan(80)
   }
   await page.getByRole('button', { name: 'View in English' }).click()
   await expect(page.getByRole('button', { name: 'Duplicate piece A' })).toBeVisible()
-  await expect(sum('Estimated cutting')).toHaveCount(1)
+  await expect(sum('Layout')).toHaveText('Complete')
+})
+
+test('Cut: a tap on a material shows it on the drawing at once, and it stays only when they say so', async ({ page }) => {
+  const opener = page.getByRole('button', { name: /^Material: / })
+  const list = page.getByRole('region', { name: 'Elegí un material' })
+  const drawing = () => page.locator('.preview .plan .piece').first().evaluate((one) => getComputedStyle(one).backgroundImage)
+  const places = () => page.locator('.preview .plan .piece').evaluateAll((all) => all.map((one) => one.getAttribute('style')!.replace(/background[^;]*;/g, '')))
+  await page.goto('/#/cut')
+  const [before, spots] = [await drawing(), await places()]
+  await opener.click()
+  // The first ones have a picture of the whole surface, and the list has every material and its two finishes.
+  await expect(list.getByRole('heading')).toBeFocused()
+  await expect(list.locator('.looks-list button b')).toHaveText(['Eucalipto', 'MDF', 'Acrílico bordó', 'Cuero vacuno', 'Tela floral', 'Cartón gris'])
+  await expect(list.getByText('1 a 6 de 20')).toBeVisible()
+  await expect(list.getByRole('button', { name: /^MDF/ })).toHaveAttribute('aria-pressed', 'true')
+  await list.getByRole('button', { name: /^Tela floral/ }).click()
+  await expect(page.locator('.preview h2')).toHaveText('Tela floral')
+  expect(await drawing()).toContain('surface-floral')
+  // Escape gives the one from before back, with the keyboard where it was.
+  await page.keyboard.press('Escape')
+  await expect(list).toHaveCount(0)
+  await expect(opener).toBeFocused()
+  expect(await drawing()).toBe(before)
+  // All of them are there, a page at a time or by family, and a word nobody uses finds nothing.
+  await opener.click()
+  for (let n = 0; n < 3; n++) await list.getByRole('button', { name: 'Más materiales' }).click()
+  await expect(list.getByText('19 a 20 de 20')).toBeVisible()
+  await expect(list.getByRole('button', { name: 'Más materiales' })).toBeDisabled()
+  await list.getByLabel('Familia').selectOption({ label: 'Plásticos' })
+  await expect(list.locator('.looks-list button b')).toHaveText(['Acrílico bordó', 'Acrílico', 'PVC espumado'])
+  await list.getByLabel('Buscar material').fill('zzz')
+  await expect(list.getByRole('status')).toHaveText('No encontramos ese material. Probá con otra palabra.')
+  await list.getByLabel('Buscar material').fill('bordo')
+  await list.getByRole('button', { name: /^Acrílico bordó/ }).click()
+  await list.getByRole('button', { name: 'Usar material' }).click()
+  await expect(opener).toHaveAccessibleName('Material: Acrílico bordó')
+  expect(await drawing()).toContain('surface-acrylic-red')
+  // The technical drawing has every piece in the very same place.
+  await page.getByRole('button', { name: 'Técnica' }).click()
+  expect(await places()).toEqual(spots)
+  // The finish is in the plan: going away and coming back keeps it, and so does a link.
+  await page.evaluate(() => { location.hash = '#/explore' })
+  await expect(page.locator('main h1')).toHaveText('Explorá materiales')
+  await page.evaluate(() => { location.hash = '#/cut' })
+  await expect(opener).toHaveAccessibleName('Material: Acrílico bordó')
+  await page.goto('/#/cut/floral/300x200')
+  await expect(opener).toHaveAccessibleName('Material: Tela floral')
+  await part(page, 'Compartir paño')
+  await way(page, 'Sumarme')
+  await expect(page.getByText('Las compras abiertas son de Denim · 1\u00a0mm. Tu plano usa otro acabado u otro espesor.')).toBeVisible()
+})
+
+test('Cut: centimetres change what is read and typed and not the size of anything', async ({ page }) => {
+  const width = page.getByRole('group', { name: 'Pieza A' }).getByLabel('Ancho')
+  const plan = () => page.evaluate(() => JSON.parse(sessionStorage.getItem('nestra-cut') ?? '{}').plan)
+  await page.goto('/#/cut')
+  await page.getByLabel('Unidad de medida').selectOption('cm')
+  await expect(width).toHaveValue('69')
+  await expect(page.getByLabel('Medida de la placa').locator('option').first()).toHaveText(/^120 × 80 cm/)
+  await expect(page.locator('.preview')).toContainText('A · 69 × 76 cm')
+  await expect(page.locator('.measure.top').first()).toHaveText('120')
+  await expect(page.getByText('Cotas en cm · Margen y separación de 1 cm')).toBeVisible()
+  await expect(page.locator('.preview .big')).toHaveText('91,0 %')
+  expect(await plan()).toBe('mdf/690x760,460x456,460x304')
+  await width.fill('45.5')
+  await expect(page.locator('.preview')).toContainText('A · 45,5 × 76 cm')
+  expect(await plan()).toBe('mdf/455x760,460x456,460x304')
+  await page.reload()
+  await expect(width).toHaveValue('45.5')
+  await page.getByLabel('Unidad de medida').selectOption('mm')
+  await expect(width).toHaveValue('455')
+})
+
+test('Cut: in Costs the example people come and go, and every number is worked out again', async ({ page }) => {
+  const sum = (name: string) => page.locator('.sums > div').filter({ has: page.getByText(name, { exact: true }) }).locator('dd')
+  const mine = page.getByTestId('your-part')
+  const [ana, juan] = [page.getByRole('button', { name: /^Ana/ }), page.getByRole('button', { name: /^Juan/ })]
+  await page.goto('/#/cut/eucalyptus/300x700')
+  await page.getByRole('button', { name: 'Comparar costos' }).click()
+  await expect(page.getByRole('tab', { name: 'Costos' })).toBeFocused()
+  // The price of a whole sheet is the one of a made-up shop, and it says so.
+  const whole = page.getByLabel('Placa completa · USDC')
+  await expect(whole).toHaveValue('68')
+  await expect(page.getByText('Es un precio de ejemplo. Cambialo por el de tu comercio.')).toBeVisible()
+  for (const one of [ana, juan]) await expect(one).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('.preview .plan .piece')).toHaveText(['A', 'Ana', 'Juan'])
+  await expect(sum('Personas')).toHaveText('3')
+  const three = (await mine.locator('.big').textContent())!
+  await expect(sum('Tu parte estimada')).toHaveText(three)
+  await expect(mine).toContainText(/Ahorrás [\d,]+\sUSDC · \d+ %/)
+  await juan.click()
+  await expect(juan).toHaveAttribute('aria-pressed', 'false')
+  await expect(sum('Personas')).toHaveText('2')
+  const two = (await mine.locator('.big').textContent())!
+  const number = (text: string) => Number(text.replace(/[^\d,]/g, '').replace(',', '.'))
+  expect(number(two)).toBeGreaterThan(number(three))
+  // Alone they pay the whole sheet and their cutting, and nobody calls it a saving.
+  await ana.click()
+  await expect(sum('Personas')).toHaveText('1')
+  await expect(mine.locator('.big')).toHaveText('70,00 USDC')
+  await expect(mine).toContainText('Es lo que pagás si comprás todo sin compartir.')
+  await expect(mine).not.toContainText('Ahorrás')
+  // The three ways of buying keep that price, and going back keeps the people.
+  await page.getByRole('button', { name: 'Ver cómo compartir' }).click()
+  await way(page, 'Individual')
+  await expect(page.getByTestId('alone').locator('.big')).toHaveText('70,00 USDC')
+  await part(page, 'Costos')
+  await ana.click()
+  await whole.fill('100')
+  await expect(page.getByText('Es el precio que escribiste.')).toBeVisible()
+  await page.goto('/#/explore')
+  await page.goto('/#/cut')
+  await part(page, 'Costos')
+  await expect(whole).toHaveValue('100')
+  await expect(sum('Personas')).toHaveText('2')
+  for (const bad of ['', '0', '5000.01']) {
+    await whole.fill(bad)
+    await expect(page.getByText('Escribí un precio de hasta 5000.')).toBeVisible()
+    await expect(mine.locator('.big')).toHaveText('Sin calcular')
+    await expect(sum('Tu parte estimada')).toHaveText('Sin calcular')
+  }
+  // The sheet of the demo is full, so the others have pieces of the plan, the ones they did not mark as theirs.
+  await page.goto('/#/cut/mdf/690x760,460x456,460x304')
+  await page.reload()
+  await part(page, 'Costos')
+  await expect(ana).toContainText('460 × 456 mm')
+  await expect(juan).toContainText('460 × 304 mm')
+  await expect(mine.locator('.big')).toHaveText('28,39 USDC')
+  await part(page, 'Compartir placa')
+  await expect(page.getByTestId('own').locator('.line b').nth(1)).toHaveText('28,39 USDC')
+})
+
+test('Cut: joining shows a real open order where the pieces go in, and starting one can leave the rest for somebody else', async ({ page }) => {
+  await page.goto('/#/cut/eucalyptus/300x200,200x150')
+  await part(page, 'Compartir placa')
+  // There is an order with room, so that is the way it opens in: who is there, the spot and its price.
+  const room = page.getByTestId('room')
+  await expect(room).toContainText('Eucalipto · 15\u00a0mm · 1200 × 800 mm · Dos Tablas')
+  await expect(room.locator('.line').last()).toHaveText('Vos2 piezas')
+  await expect(room).toContainText('El comercio, las personas y el precio son de ejemplo.')
+  const cost = (await room.locator('.big').textContent())!
+  await expect(page.locator('.preview .plan .piece.other')).not.toHaveCount(0)
+  await expect(page.locator('.sums .yours dd')).toHaveText(cost)
+  await expect(page.locator('#part-share .cta:visible')).toHaveCount(1)
+  await page.getByRole('button', { name: 'Ver esta compra y sumarme' }).click()
+  await expect(page).toHaveURL(/#\/sheet\/wood-/)
+  await expect(page.locator('main')).toContainText(cost)
+  // An order of their own: what is left on the sheet becomes a piece for whoever comes, and theirs stay theirs.
+  await page.goto('/#/cut/eucalyptus/300x200,200x150')
+  await part(page, 'Compartir placa')
+  await way(page, 'Crear compra')
+  await page.getByRole('button', { name: 'Dejar el espacio que sobra para otra persona' }).click()
+  const own = page.getByTestId('own')
+  await expect(own.locator('.own-pick label')).toHaveCount(3)
+  for (const [n, on] of [true, true, false].entries()) expect(await own.locator('.own-pick input').nth(n).isChecked()).toBe(on)
+  await expect(own.getByRole('button', { name: 'Simular esta placa' })).toBeEnabled()
+  await expect(page.getByRole('button', { name: 'Dejar el espacio que sobra para otra persona' })).toHaveCount(0)
+})
+
+test('Cut: a plan that is saved goes to My Projects once, with its link', async ({ page }) => {
+  const kept = () => page.evaluate(() => JSON.parse(localStorage.getItem('nestra-simulation') ?? '{}').makings ?? [])
+  await page.goto('/#/cut/acrylic-red/300x200x2')
+  await page.getByRole('button', { name: 'Guardar' }).click()
+  await expect(page.locator('.preview [role=status]')).toHaveText('Guardado en Mis proyectos')
+  expect(await kept()).toMatchObject([{ name: 'Plano de Acrílico bordó', state: 'idea', plan: 'acrylic-red/300x200x2', picture: '/photos/sample-acrylic-red.webp', materials: [{ material: 'acrylic', w: 300, h: 200, mm: 3, count: 2 }] }])
+  // Buying alone has its own button for the same, and the same plan is not kept twice.
+  await part(page, 'Compartir placa')
+  await way(page, 'Individual')
+  await page.getByRole('button', { name: 'Guardar este plano' }).click()
+  expect(await kept()).toHaveLength(1)
 })
 
 test('Cut: going to another section and back keeps the pieces, whose they are and the price of the workshop', async ({ page }) => {

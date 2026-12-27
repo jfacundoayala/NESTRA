@@ -128,6 +128,31 @@ test('on a low window the price of the last spot is seen whole above the button 
   }
 })
 
+for (const [width, height] of [[390, 844], [320, 640], [1440, 900]] as const) {
+  test(`every part of Cut fits and complains of nothing at ${width} x ${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    const fits = async (what: string) => expect(await page.evaluate(faults, width < 700), what).toEqual([])
+    await page.goto('/#/cut/eucalyptus/300x200,1100x150x2/spare100x80')
+    await expect(page.locator('main h1')).toBeVisible()
+    // On a phone the drawing goes before the fields, and on a computer the fields are on its left.
+    const [fields, drawing] = [(await page.locator('.cut-panel').boundingBox())!, (await page.locator('.preview').boundingBox())!]
+    if (width < 700) expect(drawing.y + drawing.height).toBeLessThanOrEqual(fields.y)
+    else expect(fields.x + fields.width).toBeLessThanOrEqual(drawing.x)
+    await page.getByRole('button', { name: /^Material: / }).click()
+    await fits('the materials')
+    await page.keyboard.press('Escape')
+    await page.getByRole('tab', { name: 'Costos' }).click()
+    await page.getByText('¿Cómo se reparte?').click()
+    await fits('the costs')
+    await page.getByRole('tab', { name: 'Compartir placa' }).click()
+    for (const name of ['Sumarme', 'Crear compra', 'Individual']) {
+      await page.getByRole('button', { name, exact: true }).click()
+      await fits(name)
+      await expect(page.locator('.cut-screen .cta:visible'), `one main button in ${name}`).toHaveCount(1)
+    }
+  })
+}
+
 test('the tab says which screen it shows, also when its title changes and at an address nobody knows', async ({ page }) => {
   await page.goto('/#/cut')
   await expect(page).toHaveTitle('Plan de corte · NESTRA')

@@ -37,19 +37,21 @@ nav .active::after { content: ''; position: absolute; left: 6px; right: 6px; bot
   .access { gap: 8px; }
   .access a, .access button { min-height: 44px; font-size: 0.8125rem; }
   .access a { display: grid; align-content: center; }
-  .access .mine { min-height: 38px; padding: 6px 9px; }
+  .access .mine { padding: 6px 9px; }
   .access .face { display: none; }
   nav { order: 3; flex: 1 0 100%; justify-content: space-between; gap: 0; }
   nav button { flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: center; gap: 2px; min-height: 50px; padding: 4px 0 7px; font-size: min(0.75rem, 3.4vw); overflow-wrap: anywhere; }
   nav img { width: 22px; height: 22px; }
   nav .active::after { left: 12%; right: 12%; }
 }
-@media (max-width: 351px) {
+/* With less room than this the name and the buttons would take two lines. */
+@media (max-width: 375px) {
   .brand { font-size: 1.0625rem; gap: 4px; }
   .mark { width: 20px; height: 18px; }
   .access { gap: 2px; }
   .access a, .access button { font-size: 0.75rem; }
-  .access .mine { padding-inline: 6px; }
+  header { column-gap: 2px; }
+  .access .mine { padding-inline: 4px; }
 }
 
 /* A window over the screen. The page behind keeps its place. */

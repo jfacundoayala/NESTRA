@@ -85,7 +85,7 @@ export function useMaterialName() {
 }
 
 const SOFT = {
-  partShare: 'partShareSoft', partShareGo: 'partShareGoSoft', sheetSize: 'sheetSizeSoft', sheetDemo: 'sheetDemoSoft', sheetFromDemo: 'sheetFromDemoSoft', sheetWidth: 'sheetWidthSoft', sheetHeight: 'sheetHeightSoft',
+  partShare: 'partShareSoft', sheetSize: 'sheetSizeSoft', sheetDemo: 'sheetDemoSoft', sheetFromDemo: 'sheetFromDemoSoft', sheetWidth: 'sheetWidthSoft', sheetHeight: 'sheetHeightSoft',
   sheetBad: 'sheetBadSoft', sheetFix: 'sheetFixSoft', onSheet: 'onSheetSoft', costShare: 'costShareSoft', passesLine: 'passesLineSoft', passesOne: 'passesOneSoft',
   fitFind: 'fitFindSoft', ownTitle: 'ownTitleSoft', ownPrices: 'ownPricesSoft', ownSpots: 'ownSpotsSoft', ownOpen: 'ownOpenSoft', ownOpenSim: 'ownOpenSimSoft',
 } as const satisfies Partial<Record<TextKey, TextKey>>

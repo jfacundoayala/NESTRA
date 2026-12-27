@@ -820,101 +820,16 @@ main { overflow-wrap: anywhere; }
   .hero > .seek { order: 2; margin-top: 10px; padding: 16px 0; }
   .seek form { flex-basis: 100%; }
 }
-/* Cut: what the person sets on the left, in three parts, and the drawing always at its side. */
-.cut-screen article { max-width: none; margin: 24px auto; }
-.cut-screen h1 { margin: 8px 0 14px; }
-.cut-parts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
-.cut-parts > * { min-width: 0; }
+/* One part of a screen at a time (components/Tabs.tsx). */
 .tabs { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 14px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
 .tabs button { padding: 12px 4px; margin-bottom: -1px; border-bottom: 3px solid transparent; font-size: 0.9375rem; }
 .tabs [aria-selected='true'] { color: var(--brand); border-color: var(--brand); font-weight: bold; }
 [role='tabpanel']:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 [role='tabpanel'] h2 { margin: 10px 0 0; font-size: 1.25rem; }
 [role='tabpanel'] > * { margin: 0; }
-.cut-parts label { font-weight: bold; }
-.cut-parts :is(.check, .piece-row label, .box label) { font-weight: normal; }
-.cut-parts :is(input, select) { font-weight: normal; padding: 10px; }
-.with-sample { display: flex; align-items: end; gap: 10px; }
-.with-sample img { flex: none; width: 66px; height: 44px; object-fit: cover; border-radius: var(--radius); }
-.cut-parts .piece-row { gap: 8px; align-items: end; }
-.cut-parts .piece-row :is(.letter, .off) { width: 32px; min-width: 32px; min-height: 42px; border-radius: var(--radius); color: var(--brand); font-weight: bold; }
-.cut-parts .piece-row.chosen .letter { background: var(--brand); color: #fff; }
-.cut-parts .piece-row.chosen input { background: var(--tint); border-color: var(--brand); }
 .text { color: var(--brand); font-weight: bold; font-size: 0.9375rem; }
 .guide.panel { background: none; --pad: 0px; }
 .guide > summary { color: var(--brand); font-weight: bold; font-size: 0.9375rem; }
-.shares { display: grid; gap: 8px; margin: 0; }
-.shares .line { padding-top: 8px; border-top: 1px solid var(--border); }
-.cut-parts :is(.passes, .own) { padding: 0; }
-.view-head { flex-wrap: wrap; margin-bottom: 12px; }
-.view-head .choice { flex: none; margin: 0; }
-.view-head .choice button { flex: none; min-height: 36px; padding: 6px 14px; }
-.canvas { padding: 58px 62px; background: radial-gradient(#d9d9d9 1px, transparent 1.2px) 0 0 / 22px 22px, var(--panel); }
-.measured { position: relative; width: 100%; margin: auto; }
-.measured .plan { max-width: none; overflow: visible; }
-.plan.textured { background: none; box-shadow: none; outline: 1px dashed #77777c; outline-offset: 0; border-radius: 0; }
-.textured .piece { overflow: visible; background-color: var(--box); box-shadow: 0 0 0 1px #0000004d; cursor: pointer; }
-.textured .piece.chosen { z-index: 1; box-shadow: 0 0 0 3px var(--brand); }
-.textured .piece > span { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--ink); border-radius: 50%; background: #fff; color: var(--ink); font: 600 1.125rem var(--title); }
-.textured .piece.chosen > span { background: var(--brand); border: 2px solid #fff; color: #fff; }
-.textured .piece { container-type: size; }
-@container (max-width: 40px) or (max-height: 40px) { .textured .piece > span { width: 18px; height: 18px; font-size: 0.6875rem; } }
-.lines .textured .piece { background-image: none !important; background-color: #fff; }
-.lines .textured .piece.chosen { background-color: var(--tint); }
-/* A measure: a line as long as the side, with a mark at each end and the number in the middle. */
-.measure { position: absolute; display: grid; place-items: center; font: 0.8125rem var(--sizes); color: var(--soft-ink); }
-.measure::before { content: ''; position: absolute; background: #8a8a90; }
-.measure::after { content: ''; position: absolute; border: solid #8a8a90; }
-.measure i { position: relative; padding: 0 6px; background: var(--panel); font-style: normal; line-height: 1.2; }
-.measure:is(.top, .bottom) { left: var(--from); width: var(--long); height: 18px; }
-.measure:is(.top, .bottom)::before { left: 0; right: 0; height: 1px; }
-.measure:is(.top, .bottom)::after { inset: 3px 0; border-width: 0 1px; }
-.measure.top { bottom: calc(100% + 12px); }
-.measure.bottom { top: calc(100% + 12px); }
-.measure:is(.left, .right) { top: var(--from); height: var(--long); width: 18px; }
-.measure:is(.left, .right)::before { top: 0; bottom: 0; width: 1px; }
-.measure:is(.left, .right)::after { inset: 0 3px; border-width: 1px 0; }
-.measure:is(.left, .right) i { padding: 6px 0; writing-mode: vertical-rl; rotate: 180deg; }
-.measure.left { right: calc(100% + 12px); }
-.measure.right { left: calc(100% + 12px); }
-.view-foot { flex-wrap: wrap; padding: 12px 0; border-bottom: 1px solid var(--border); color: var(--soft-ink); }
-.view-foot b { color: var(--brand); }
-.view-foot .outline { padding: 10px 14px; color: var(--brand); border-color: var(--field); }
-.sums { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin: 14px 0; }
-.sums dt { margin-bottom: 4px; font-size: 0.875rem; color: var(--soft-ink); }
-.sums dd { margin: 0; font: 600 1.5rem var(--title); letter-spacing: -.03em; }
-.preview .cta { font-weight: normal; }
-.view-end { flex-wrap: wrap; }
-.view-end small { color: var(--soft-ink); }
-@media (min-width: 851px) {
-  .cut-parts { grid-template-columns: minmax(300px, 430px) minmax(0, 1fr); gap: 0; }
-  .cut-parts > :first-child { padding-right: 28px; border-right: 1px solid var(--border); }
-  .cut-parts > .preview { padding-left: 40px; align-self: start; position: sticky; top: 16px; }
-}
-@media (max-width: 850px) {
-  .canvas { margin: 0 -5vw; padding: 50px 48px; }
-  .cut-parts .piece-row { gap: 6px; }
-  /* With large letters the row takes two lines, so its words stay whole. */
-  .cut-parts .piece-row label { flex: 1 1 3.2rem; }
-  .cut-parts .piece-row input { padding-inline: 8px; min-height: 44px; }
-  .cut-parts .piece-row :is(.letter, .off) { width: 44px; min-width: 44px; min-height: 44px; }
-  .view-head .choice button { min-height: 44px; }
-}
-/* A measure of four figures is read whole. */
-@media (max-width: 389px) { .cut-parts .piece-row input { padding-inline: 5px; } }
-/* On the smallest phones a row of pieces and the header still take one line. */
-@media (max-width: 351px) {
-  .cut-parts .piece-row { gap: 3px; }
-  .cut-parts .piece-row label { flex-basis: 2.6rem; }
-  .cut-parts .piece-row label:nth-of-type(3) { flex: 0 1 max(44px, 2.3rem); }
-  .cut-parts .piece-row input { padding-inline: 3px; }
-}
-/* The name of each measure is read once, over the first row. The fields of the others keep it for who cannot see them. */
-.cut-parts .piece-row ~ .piece-row:not([aria-label='Repuesto'], [aria-label='Spare']) > label { font-size: 0; }
-.cut-parts .piece-row input { font-size: 1rem; margin-top: 7px; appearance: textfield; }
-.cut-parts .piece-row input::-webkit-inner-spin-button { appearance: none; margin: 0; }
-.cut-parts .piece-row ~ .piece-row:not([aria-label='Repuesto'], [aria-label='Spare']) input { margin-top: 0; }
-.cut-parts .piece-row .warn { font-size: 0.75rem; }
 /* Trying to cheat: the small line goes under the answer, and the link under both. */
 .cheats .box small { display: block; margin-top: 8px; overflow-wrap: anywhere; }
 .cheats .proofs { margin: 8px 0 0; }
