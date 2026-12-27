@@ -2948,6 +2948,9 @@ test('On a phone nothing of the first view is behind the buttons: the prices of 
 test('Judges: the example shows the problem and what the person pays, then the real purchase and the gains, in both languages', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 })
   await page.goto('/?lang=es#/judge')
+  // The three are read one at a time: the real purchase first, then the saving and the gains.
+  await expect(page.getByRole('tab')).toHaveText(['El caso real', 'El ahorro', 'Lo que ganás'])
+  await part(page, 'El ahorro')
   const problem = page.getByTestId('problem')
   await expect(problem.getByRole('heading')).toHaveText('66 % menos que comprar la tabla entera')
   // Against the loose piece she saves less, and it is said in the same place.
@@ -2971,6 +2974,7 @@ test('Judges: the example shows the problem and what the person pays, then the r
   await expect(problem).toContainText('Los 14,68 USDC incluyen el corte y el 4 % de servicio y valen si la tabla se completa. Los 22,00 USDC de la pieza suelta son un precio de ejemplo que pusimos nosotros y no sale de un comercio. Los 43,68 USDC son una tabla entera de MDF 3 mm comprada por NESTRA al primer precio de la demo, que vale desde 3 tablas. Tienen el 4 % de servicio de NESTRA y no tienen corte. Sin ese servicio serían 42,00 USDC y la diferencia sería 27,32 USDC, un 65 %.')
 
   const gains = page.getByTestId('gains')
+  await part(page, 'Lo que ganás')
   await expect(gains.getByRole('heading')).toHaveText('Lo que ganás es más que el descuento')
   await expect(gains.locator('li')).toHaveCount(6)
   for (const text of ['Plata', 'Plata inmovilizada', 'Espacio', 'Traslado', 'Tiempo', 'Desperdicio']) await expect(gains.locator('li b').getByText(text, { exact: true })).toBeVisible()
@@ -2988,19 +2992,20 @@ test('Judges: the example shows the problem and what the person pays, then the r
   await expect(page.getByText('¿Qué gana cada parte?')).toHaveCount(0)
 
   const real = page.getByTestId('case')
+  await part(page, 'El caso real')
   await expect(real.getByRole('heading')).toHaveText('El caso real que originó NESTRA')
   for (const text of ['tenía que hacer con su equipo VÉRTICE', 'Compró una tabla de eucalipto de 0,90 × 2,40 m. Pagó unos $ 70.000.', 'Un lugar vendía la madera y otro la cortaba. Los dos quedaban muy lejos. Gastó unos $ 50.000 en traslado, un 71 % más sobre lo que costó la madera.', 'Pagó cerca del doble de madera de la que usó.', 'Con NESTRA esa tabla se compra entre varios.']) await expect(real).toContainText(text)
   await expect(real.getByRole('img', { name: /VÉRTICE terminada/ })).toBeVisible()
   await expect(real).toContainText('Son los números que recordamos.')
   await expect(real).toContainText('Las cuatro le dijeron que usarían NESTRA.')
   await expect(real.getByRole('link', { name: 'Leer las notas de campo, en inglés' })).toHaveAttribute('href', 'https://github.com/jfacundoayala/nestra/blob/main/docs/field-notes.md')
-  // The order a visitor meets them in: the example, the real purchase and then the six gains.
-  const tops: number[] = []
-  for (const part of ['[data-testid=problem]', '[data-testid=case]', '[data-testid=gains]']) tops.push((await page.locator(part).first().boundingBox())!.y)
-  expect(tops).toEqual([...tops].sort((a, b) => a - b))
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+  for (const name of ['El ahorro', 'Lo que ganás', 'El caso real']) {
+    await part(page, name)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), name).toBeLessThanOrEqual(0)
+  }
 
   await page.getByRole('button', { name: 'View in English' }).click()
+  await part(page, 'The saving')
   await expect(problem.getByRole('heading')).toHaveText('66% less than buying the whole board')
   await expect(problem.locator('.saves p')).toHaveText('And 33% less than the same piece cut on its own')
   for (const text of ['On your own', '85% unused', '43.68 USDC', 'You pay for the whole board, uncut', '85% of it stays at your home', 'You carry a 120 × 80 cm board']) await expect(alone).toContainText(text)
@@ -3010,16 +3015,19 @@ test('Judges: the example shows the problem and what the person pays, then the r
   await expect(problem).toContainText('With test USDC and made-up people.')
   await expect(problem).toContainText('The 22.00 USDC for the piece on its own is an example price we set and it does not come from a shop.')
   await expect(problem).toContainText('Without that fee it would be 42.00 USDC and the difference would be 27.32 USDC, or 65%.')
+  await part(page, 'What you gain')
   await expect(gains.getByRole('heading')).toHaveText('What you gain is more than the discount')
   for (const text of ['Money', 'Money tied up', 'Space', 'Transport', 'Time', 'Waste']) await expect(gains.locator('li b').getByText(text, { exact: true })).toBeVisible()
   await expect(gains).toContainText('Later a delivery to your home could cost less depending on what is agreed with each shop.')
   await expect(gains).toContainText('A leftover can end up thrown away or be ruined by time, humidity, rain or heat. That is money invested that ends in the bin.')
   await expect(gains).toContainText('Transport, time and waste are what we want to avoid.')
+  await part(page, 'The real case')
   await expect(real.getByRole('heading')).toHaveText('The real case behind NESTRA')
   for (const text of ['She paid about ARS 70,000.', 'She spent about ARS 50,000 on transport, which added about 71% to the price of the wood.', 'She paid for about twice the wood she used.']) await expect(real).toContainText(text)
   await expect(real).toContainText('All four told her they would use NESTRA.')
   await expect(real.getByRole('link', { name: 'Read the field notes' })).toBeVisible()
   // With the letters at twice the size the two sides go one under the other and nothing is cut.
+  await part(page, 'The saving')
   await page.addStyleTag({ content: 'html { font-size: 200% }' })
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
   expect((await shared.boundingBox())!.y).toBeGreaterThan((await alone.boundingBox())!.y)
