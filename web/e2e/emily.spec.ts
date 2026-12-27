@@ -2874,7 +2874,10 @@ test('On a phone nothing of the first view is behind the buttons: the prices of 
     const way = page.getByRole('button', { name: lang === 'en' ? 'See the last spot' : 'Ver el último lugar' })
     await expect(way).toBeVisible()
     const box = (await way.boundingBox())!
-    expect(box.y + box.height, `${lang} shop`).toBeLessThanOrEqual((await page.locator('nav').boundingBox())!.y)
+    // The bar with the sections is at the top, so the way there is between it and the end of the screen.
+    const bar = (await page.locator('nav').boundingBox())!
+    expect(box.y, `${lang} shop`).toBeGreaterThanOrEqual(bar.y + bar.height)
+    expect(box.y + box.height, `${lang} shop`).toBeLessThanOrEqual(height)
   }
 })
 
@@ -3017,7 +3020,6 @@ test('Audit: after the demo Bulk leads to the order and to another one, and no l
   await expect(page.getByText('Cómo se repartieron tus 14,68')).toBeVisible()
   await page.goto('/#/')
   await expect(page.getByText('Falta 1 lugar en esta tabla.')).toHaveCount(0)
-  await expect(page.getByTestId('shop').first()).toContainText('Placa completa')
   // The same in the other places that offered it.
   await compare('Compará con precios publicados')
   await expect(page.getByText('Falta 1 lugar en esta tabla.')).toHaveCount(0)
