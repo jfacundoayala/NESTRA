@@ -40,6 +40,8 @@ const hits = (words: string[], list: string) => {
 const has = (words: string[], list: string) => hits(words, list) > 0
 
 const FOR: Record<Purpose, string> = {
+  // The ideas themselves already name the desk, so only its button asks for all of them.
+  desk: '',
   study: 'facultad facu escuela colegio universidad estudi clase tarea entrega college university school student homework',
   gift: 'regal cumple aniversario navidad mama papa novi amig abuel madre padre boda casamiento gift present birthday wedding christmas mother father mom dad friend',
   home: 'casa hogar cocina living dormitorio cuarto pared mesa home house kitchen room bedroom wall table',
@@ -95,7 +97,7 @@ const WHOLE = /sin (hacer )?cort|no (puedo|quiero|se) cort|(no|without) cut/
  * Ideas for this material, what was asked for first. One that needs cuts only
  * appears if its parts really fit (rule I1), and what cannot be made is said.
  */
-export function answer(material: string, sheet: Size, noCuts: boolean, { purpose, question = '' }: Wish = {}, first: Idea[] = []): Answer {
+export function answer(material: string, sheet: Size & { mm?: number }, noCuts: boolean, { purpose, question = '' }: Wish = {}, first: Idea[] = []): Answer {
   const said = named(plain(question))
   const words = wordsOf(said)
   // "Something for the table" is not a table, and neither is "something to protect the table" or "something next to the table".
@@ -114,11 +116,11 @@ export function answer(material: string, sheet: Size, noCuts: boolean, { purpose
   const wanted = [closest(alike), keeps, closest(WRITTEN)].find((ideas) => ideas.length) ?? []
   // "A house for my cat" is not something for the house.
   const aHouse = /\b(una|a) (\w+ )?(casa|casita|house)\b/.test(said)
-  const purposes = (Object.keys(FOR) as Purpose[]).filter((one) => one === purpose || (has(words, FOR[one]) && !(one === 'home' && aHouse)))
+  const purposes = (Object.keys(FOR) as Purpose[]).filter((one) => one === purpose || (!!FOR[one] && has(words, FOR[one]) && !(one === 'home' && aHouse)))
   // In "a box for letters", the box goes before the letters.
   const score = (idea: (typeof WRITTEN)[number]) => (wanted.includes(idea) ? (has(things, idea.words) ? 2.5 : 2) : 0) + (idea.purposes.some((one) => purposes.includes(one)) ? 1 : 0)
   const fitting = WRITTEN.filter((idea) => suits(idea, material))
-    .map((idea) => ({ points: score(idea), found: fitIn(forMaterial(idea, material), sheet, whole) }))
+    .map((idea) => ({ points: score(idea), found: fitIn(forMaterial(idea, material, sheet.mm), sheet, whole) }))
     .filter((one): one is { points: number; found: Proposal } => !!one.found)
   const parts = ({ pieces }: Proposal) => pieces.reduce((sum, piece) => sum + piece.count, 0)
   const turn = turnOf(material)
@@ -174,11 +176,13 @@ export function answer(material: string, sheet: Size, noCuts: boolean, { purpose
   }
 
   function whyNot(written: (typeof WRITTEN)[number]): Note {
-    const idea = forMaterial(written, material)
+    const idea = forMaterial(written, material, sheet.mm)
     if (!suits(written, material)) return { why: 'material', idea, materials: written.only }
     return whole && (idea.versions.length || idea.cuts) ? { why: 'cuts', idea } : { why: 'small', idea, size: needs(idea)! }
   }
 }
+/** Whether a question names something of this list of words. */
+export const asksFor = (question: string, list: string) => has(wordsOf(named(plain(question))), list)
 /** The names of two or three words, in one that the lists know. */
 const named = (question: string) => question
   // "Una luz para el escritorio" is a lamp. "Que pase la luz" is not.

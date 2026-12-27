@@ -104,21 +104,9 @@ article h1 { margin: 20px 0; }
 /* Our materials by family, in Explore and where Inspire starts. A family is as wide as the materials it has, so the short ones share a row. */
 .families { display: flex; flex-wrap: wrap; gap: 20px 8px; }
 .families > div { flex: var(--n) 1 calc(var(--n) * 6rem + (var(--n) - 1) * 8px); max-width: 100%; }
-.families :is(h2, h3), .care h2 { margin: 0 0 8px; font: bold 1rem var(--text); }
+.families :is(h2, h3) { margin: 0 0 8px; font: bold 1rem var(--text); }
 .families .open-materials { grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr)); }
 .families b { font-size: 0.875rem; line-height: 1.25; }
-.chosen-one { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; }
-.chosen-one img { flex: 1 1 7rem; min-width: 0; max-width: 260px; height: auto; }
-.chosen-one > div { flex: 1 1 9rem; display: grid; gap: 10px; justify-items: start; }
-.chosen-one h2 { font-size: 1.375rem; }
-.chosen-one p { flex: 1 1 100%; margin: 0; }
-.care { margin: 18px 0; }
-.care .box { font-size: 0.9375rem; line-height: 1.45; }
-.care ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; }
-.which { display: flex; flex-wrap: wrap; margin-top: 14px; }
-label.which { display: block; }
-.library { background: var(--tint); }
-.library .cta { justify-self: start; }
 .actions + .two { margin-top: 18px; }
 .publish, .see-found { margin-top: 12px; }
 .see-found { display: block; }
@@ -322,12 +310,6 @@ progress { accent-color: var(--wood); }
 .piece.others { opacity: .4; }
 .panel .steps { margin: 4px 0; }
 
-/* Inspire: each idea is shown finished, and then drawn on the material it comes out of. */
-.inspire form { display: grid; gap: 14px; }
-.inspire .actions { margin: 0; }
-.note { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; border-left: 5px solid var(--wood); }
-.note span { flex: 1 1 220px; }
-.inspire .note .small:not(.chosen) { background: var(--panel); }
 .plan.greyboard { background: #c9c5bb; }
 /* Small, because the material and its price come first. */
 .uses { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 10px; margin-top: 24px; padding: 16px; border-radius: var(--radius); background: var(--panel); font-size: 0.875rem; line-height: 1.45; }
@@ -356,15 +338,6 @@ progress { accent-color: var(--wood); }
 .plan.tarp { background: repeating-linear-gradient(0deg, #ffffff24 0 1px, transparent 1px 5px), repeating-linear-gradient(90deg, #7a570029 0 1px, transparent 1px 5px), #d9a11e; }
 .plan.leather { background: radial-gradient(ellipse 5px 3px at 30% 40%, #5b331640 90%, transparent) 0 0 / 23px 17px, radial-gradient(ellipse 3px 4px at 65% 60%, #ffffff1f 90%, transparent) 0 0 / 19px 29px, #a96f40; }
 .plan.marble { background: linear-gradient(118deg, #ffffff00 22%, #9c999544 23% 24%, #ffffff00 26% 58%, #9c999533 59% 60%, #ffffff00 63%), #eceae6; }
-/* The chat: what Inspire says on the left, and what the person says on the right. */
-.says { justify-self: start; max-width: min(100%, 520px); padding: 12px 16px; border-radius: var(--radius); background: var(--box); font-size: 0.9375rem; line-height: 1.45; color: var(--ink); animation: rise .3s backwards; }
-.says.mine { justify-self: end; max-width: 85%; background: var(--button); color: #fff; }
-.says small { color: var(--soft-ink); }
-.says:has(> .plan) { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; align-items: center; }
-.says .plan { width: 100%; }
-.typing { animation: wait 1s ease-in-out infinite alternate; }
-@keyframes wait { to { opacity: .45; } }
-.inspire .line small { flex: 1 1 8rem; }
 /* The shops and the people waiting on each sheet. */
 .shop { display: grid; grid-template-columns: repeat(var(--columns, 1), minmax(0, 1fr)); gap: 10px 18px; align-content: start; padding: 18px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--box); text-align: left; }
 .shop > button { text-align: left; }
@@ -390,7 +363,6 @@ progress { accent-color: var(--wood); }
 .plan { container-type: inline-size; }
 .plan .piece { font-size: 0.875rem; font-size: clamp(14px, 7cqw, 0.875rem); }
 .less { color: var(--brand); }
-.ideas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .idea { display: grid; align-content: start; gap: 10px; padding: 12px; border-radius: var(--radius); background: var(--box); font-size: 0.875rem; line-height: 1.4; animation: rise .45s backwards; }
 .idea figure:not(.concept) { position: relative; margin: -12px -12px 2px; }
 .idea figure:not(.concept) img { display: block; width: 100%; height: auto; border-radius: var(--radius); background: #e6e4e0; }
@@ -403,8 +375,6 @@ progress { accent-color: var(--wood); }
 @keyframes rise { from { transform: translateY(14px); opacity: 0; } }
 .idea .piece { border: 1px solid #fff; }
 .idea .name { font: 600 clamp(.9rem, 5.6vw, 1.25rem)/1.2 var(--title); }
-.idea .state { background: none; padding: 0; color: var(--soft-ink); }
-.panel .idea .small { background: var(--panel); }
 article > [role='group'], article > label { display: block; margin-bottom: 14px; }
 
 /* The glossary. */
@@ -437,7 +407,6 @@ article > [role='group'], article > label { display: block; margin-bottom: 14px;
   .panel.other { --pad: 16px; }
   .picture { height: 160px; }
   article { margin: 24px auto; }
-  .ideas { grid-template-columns: minmax(0, 1fr); }
   /* What to do next is always at hand, before and after paying. */
   .last-spot > .side > :is(.cta, .ways) { position: sticky; bottom: env(safe-area-inset-bottom); z-index: 1; box-shadow: 0 0 0 9px var(--paper), -33px 0 0 9px var(--paper), 33px 0 0 9px var(--paper); }
   .last-spot .plan { max-width: 236px; }
@@ -487,11 +456,6 @@ article > [role='group'], article > label { display: block; margin-bottom: 14px;
 @media (min-width: 601px) and (max-width: 850px) { .families b { font-size: 0.8125rem; } }
 @media (min-width: 851px) {
   .families > div { flex-basis: calc(var(--n) * 8.5rem + (var(--n) - 1) * 8px); }
-  .chosen-one { display: grid; grid-template-columns: 260px 1fr; }
-  .chosen-one img { grid-row: 1 / 3; }
-  .chosen-one > div { align-self: end; }
-  .chosen-one h2 { font-size: 1.875rem; }
-  .chosen-one p { align-self: start; }
   .panel.agent, .panel.other { max-width: 560px; }
   article:not(.last-spot) > .uses { grid-template: repeat(5, auto) 1fr / 1fr 1fr; column-gap: 24px; }
   article:not(.last-spot) > .uses .idea { grid-area: 1 / 2 / span 6; }
@@ -519,10 +483,6 @@ article > [role='group'], article > label { display: block; margin-bottom: 14px;
 }
 /* Showing a wait only after a while is not movement, so it stays. */
 @media (prefers-reduced-motion: reduce) { *:not(.wait, .late), ::before, ::after { animation: none !important; transition: none !important; } }
-.concept { margin: 10px 0 0; }
-.concept img { display: block; width: 100%; border-radius: var(--radius); }
-.concept img[hidden] { display: none; }
-.concept figcaption { font-size: 0.8rem; margin-top: 6px; }
 .piece.moves { cursor: grab; touch-action: none; user-select: none; opacity: .88; }
 
 h1, h2 { overflow-wrap: anywhere; }

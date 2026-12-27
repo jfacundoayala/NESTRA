@@ -2,7 +2,7 @@ import { pack, type Piece, type Placed, type Size } from '../layout/pack'
 import { MATERIALS } from './offers'
 
 type Both = [string, string]
-export const PURPOSES = ['study', 'gift', 'home', 'sell', 'play'] as const
+export const PURPOSES = ['desk', 'home', 'study', 'gift', 'sell', 'play'] as const
 export type Purpose = (typeof PURPOSES)[number]
 
 /** Something to make. The written ones, several by Lucía Paz, are also the answer when the AI gives none. */
@@ -85,7 +85,7 @@ export const WRITTEN: Written[] = [
     versions: () => [6, 4, 2].map((count) => [one(90, 90, count)]),
   },
   {
-    slug: 'organizer', only: [...THIN, ...PVC], purposes: ['study', 'home', 'gift'], words: 'organiza organize escritorio oficina office lapic portalapic birome utiles orden desk pencil pen stationery tidy', holds: 'cuaderno libreta agenda apunte notebook notepad journal planner',
+    slug: 'organizer', only: [...THIN, ...PVC], purposes: ['desk', 'study', 'home', 'gift'], words: 'organiza organize escritorio oficina office lapic portalapic birome utiles orden desk pencil pen stationery tidy', holds: 'cuaderno libreta agenda apunte notebook notepad journal planner',
     title: ['Organizador de escritorio', 'Desk organizer'], how: ['Lápices de un lado y cuadernos del otro.', 'Pencils on one side and notebooks on the other.'],
     steps: [['Cortá la base, el fondo, el frente y los tres lados cortos.', 'Probá todo sin pegar.', 'Pegá primero el fondo y después los lados. El frente va al final.'], ['Cut the base, the back, the front and the three short sides.', 'Check that everything fits before you glue it.', 'Glue the back first and then the sides. The front goes last.']],
     own: {
@@ -155,7 +155,7 @@ export const WRITTEN: Written[] = [
     versions: () => [[one(250, 250)], [one(200, 200)], [one(150, 150)]],
   },
   {
-    slug: 'phone-stand', only: THIN, purposes: ['study', 'home', 'gift'], words: 'celular telefono movil soporte atril phone mobile stand escritorio desk oficina office',
+    slug: 'phone-stand', only: THIN, purposes: ['desk', 'study', 'home', 'gift'], words: 'celular telefono movil soporte atril phone mobile stand escritorio desk oficina office',
     title: ['Soporte para el celular', 'Phone stand'], how: ['Lo sostiene inclinado mientras estudiás o cocinás.', 'It holds your phone at an angle while you study or cook.'],
     steps: [['Cortá las cuatro partes. La de 110 × 40 mm se parte en diagonal y de ahí salen los dos apoyos.', 'Pegá los apoyos a la base y el respaldo encima.', 'Pegá el tope adelante para que no se resbale.'], ['Cut the four parts. Cut the 110 × 40 mm one in half from corner to corner to make the two supports.', 'Glue the supports to the base. Then glue the back panel onto them.', 'Glue the small strip in front so that the phone does not slip.']],
     own: {
@@ -208,13 +208,13 @@ export const WRITTEN: Written[] = [
     versions: () => [[one(300, 200, 2)], [one(180, 130, 2)], [one(120, 90, 2)]],
   },
   {
-    slug: 'riser', only: ['plywood', 'melamine', 'osb'], purposes: ['study', 'home'], words: 'compu monitor elevador alzador riser soporte stand escritorio desk oficina office', holds: 'notebook laptop',
+    slug: 'riser', only: ['plywood', 'melamine', 'osb'], purposes: ['desk', 'study', 'home'], words: 'compu monitor elevador alzador riser soporte stand escritorio desk oficina office', holds: 'notebook laptop',
     title: ['Elevador para la notebook', 'Laptop riser'], how: ['Un banquito bajo que levanta la pantalla. No es para sentarse ni para pararse encima.', 'A low bench that raises the screen. Do not sit or stand on it.'],
     steps: [['Cortá la tapa y las dos patas. Lijá los cantos o tapalos con tapacanto.', 'Poné las patas debajo de la tapa y hacé un agujero fino para cada tornillo.', 'Pegá las patas y atornillalas desde arriba.'], ['Cut the top and the two legs. Sand the edges or cover them with edge banding.', 'Put the legs under the top and drill a thin hole for each screw.', 'Glue the legs and screw them on from above.']],
     versions: () => [[one(460, 240), one(240, 110, 2)], [one(380, 220), one(220, 100, 2)], [one(300, 200), one(200, 90, 2)]],
   },
   {
-    slug: 'bookends', only: ['eucalyptus', 'plywood', 'marble', 'granite'], purposes: ['study', 'home', 'gift'], words: 'libro sujetalibro biblioteca book bookend library escritorio desk',
+    slug: 'bookends', only: ['eucalyptus', 'plywood', 'marble', 'granite'], purposes: ['desk', 'study', 'home', 'gift'], words: 'libro sujetalibro biblioteca book bookend library escritorio desk',
     title: ['Sujetalibros', 'Bookends'], how: ['Dos escuadras para que los libros no se caigan.', 'Two L-shaped supports that keep the books from falling over.'],
     steps: [['Cortá las cuatro partes.', 'Hacé un agujero fino para cada tornillo. Uní cada par en L con cola y dos tornillos.', 'Pegá fieltro debajo para que no se corran.'], ['Cut the four parts.', 'Drill a thin hole for each screw. Join each pair in an L shape with glue and two screws.', 'Stick felt underneath so that they do not slide.']],
     own: { marble: STONE_BOOKENDS, granite: STONE_BOOKENDS },
@@ -305,7 +305,7 @@ export const WRITTEN: Written[] = [
     versions: (mm) => [[300, 150, 150], [200, 120, 120], [150, 100, 100]].map(([w, d, h]) => [one(w!, d!), one(w!, h!, 2), one(d! - 2 * mm, h!, 2)]),
   },
   {
-    slug: 'memo-board', only: GLASS, purposes: ['study', 'home', 'gift'], words: 'pizarr anotar notas recordatorio whiteboard notes memo reminder',
+    slug: 'memo-board', only: GLASS, purposes: ['desk', 'study', 'home', 'gift'], words: 'pizarr anotar notas recordatorio whiteboard notes memo reminder',
     title: ['Pizarra de vidrio', 'Glass memo board'], how: ['Un vidrio con el dorso pintado. Escribís adelante con marcador y lo borrás con un paño.', 'A piece of glass with its back painted. Write on the front with a marker and wipe it with a cloth.'],
     steps: [['Pedí en la vidriería que corten el vidrio y pulan los bordes.', 'Pintá el dorso de un color liso y esperá a que seque.', 'Ponela en un atril firme y escribí con marcador para pizarra.'], ['Ask the glass shop to cut the glass and polish the edges.', 'Paint the back a plain color and let it dry.', 'Put it on a sturdy easel and write with a whiteboard marker.']],
     versions: () => [[one(400, 300)], [one(300, 200)], [one(200, 150)]],
@@ -338,7 +338,7 @@ export const WRITTEN: Written[] = [
     versions: () => [[one(250, 120)], [one(200, 100)], [one(150, 90)]],
   },
   {
-    slug: 'pouch', only: SOFT, purposes: ['gift', 'study', 'sell'], words: 'estuche cartuchera neceser monedero pouch case', holds: 'lapic birome pencil pen maquillaje makeup',
+    slug: 'pouch', only: SOFT, purposes: ['desk', 'gift', 'study', 'sell'], words: 'estuche cartuchera neceser monedero pouch case', holds: 'lapic birome pencil pen maquillaje makeup',
     title: ['Estuche', 'Pouch'], how: ['Una sola pieza doblada que cierra con un broche. El grande y el mediano son para lápices y el chico para monedas o cables.', 'A single folded piece that closes with a snap. The big and the medium one hold pencils and the small one holds coins or cables.'],
     steps: [['Cortá el rectángulo y redondeá las dos esquinas de la solapa.', 'Doblá la parte de abajo hacia arriba para formar el bolsillo y dejá arriba una solapa más corta. Marcá dónde se tocan y poné ahí el broche a presión.', `Cosé los dos lados a 5 mm del borde. ${CLIPS[0]}`], ['Cut the rectangle and round the two corners of the flap.', 'Fold the bottom part up to make the pocket and leave a shorter flap at the top. Mark where they meet and put the snap there.', `Sew the two sides 5 mm from the edge. ${CLIPS[1]}`]],
     own: {
@@ -348,7 +348,7 @@ export const WRITTEN: Written[] = [
     versions: () => [[one(220, 290)], [one(220, 230)], [one(140, 180)]],
   },
   {
-    slug: 'tool-roll', only: SOFT, purposes: ['home', 'gift', 'sell'], words: 'toolroll portaherramienta portapincel', holds: 'herramienta tool pincel brush gubia chisel',
+    slug: 'tool-roll', only: SOFT, purposes: ['desk', 'home', 'gift', 'sell'], words: 'toolroll portaherramienta portapincel', holds: 'herramienta tool pincel brush gubia chisel',
     title: ['Rollo para herramientas', 'Tool roll'], how: ['Cada herramienta va en su bolsillo y todo se enrolla. También sirve para pinceles.', 'Each tool goes in its own pocket and it all rolls up. It works for brushes too.'],
     steps: [['Cortá la pieza grande, la tira del bolsillo y la tira para atar.', `Apoyá el bolsillo sobre la parte de abajo de la pieza grande. Cosé los lados y el borde de abajo a 5 mm del borde. ${CLIPS[0]}`, 'Cosé líneas de arriba abajo en el bolsillo según el ancho de cada herramienta. Cosé una punta de la tira a un costado. Para cerrarlo rodeá el rollo con la tira y pasá la punta por debajo.'], ['Cut the big piece, the strip for the pocket and the strip to tie it.', `Lay the pocket on the bottom part of the big piece. Sew the sides and the bottom 5 mm from the edge. ${CLIPS[1]}`, 'Sew lines from top to bottom of the pocket to fit the width of each tool. Sew one end of the strip to one side. To close it, wrap the strip around the roll and tuck the end under.']],
     own: {
@@ -369,7 +369,7 @@ export const WRITTEN: Written[] = [
     versions: (mm) => [[380, 420, 600], [300, 340, 500], [220, 260, 400]].map(([w, h, strap]) => [one(w!, h!, 2), one(strap!, mm > 1 ? 30 : 60, 2)]),
   },
   {
-    slug: 'laptop-sleeve', only: SOFT, purposes: ['study', 'gift', 'sell'], words: 'funda sleeve case', holds: 'notebook laptop compu tablet',
+    slug: 'laptop-sleeve', only: SOFT, purposes: ['desk', 'study', 'gift', 'sell'], words: 'funda sleeve case', holds: 'notebook laptop compu tablet',
     title: ['Funda para notebook', 'Laptop sleeve'], how: ['Para una notebook de 15 o de 14 pulgadas o para una tablet. Cuida de los rayones pero no de los golpes.', 'For a 15 or 14 inch laptop or for a tablet. It protects from scratches but not from knocks.'],
     steps: [['Medí tu notebook. Cada rectángulo tiene que ser 5 cm más largo y 5 cm más ancho. Cortá los dos.', 'Ponelos con la cara buena hacia afuera y dejá abierto uno de los lados cortos.', `Cosé los otros tres lados a 1 cm del borde. ${CLIPS[0]}`], ['Measure your laptop. Each rectangle has to be 5 cm longer and 5 cm wider. Cut the two.', 'Put them together with the good sides out and leave one of the short sides open.', `Sew the other three sides 1 cm from the edge. ${CLIPS[1]}`]],
     own: {
@@ -379,7 +379,7 @@ export const WRITTEN: Written[] = [
     versions: () => [[one(410, 295, 2)], [one(375, 275, 2)], [one(310, 235, 2)]],
   },
   {
-    slug: 'notebook-cover', only: SOFT, purposes: ['study', 'gift', 'sell'], words: 'notebookcover forro', holds: 'cuaderno libreta agenda apunte notebook notepad journal planner',
+    slug: 'notebook-cover', only: SOFT, purposes: ['desk', 'study', 'gift', 'sell'], words: 'notebookcover forro', holds: 'cuaderno libreta agenda apunte notebook notepad journal planner',
     title: ['Tapa para cuaderno', 'Notebook cover'], how: ['Para un cuaderno A4, A5 o A6. Se saca y se usa en el próximo.', 'For an A4, A5 or A6 notebook. You can take it off and use it on the next one.'],
     steps: [['Cortá el rectángulo y apoyale encima el cuaderno abierto.', 'Doblá hacia adentro lo que sobra a los costados. Esas dos solapas sostienen las tapas.', `Sacá el cuaderno y cosé las solapas arriba y abajo a 5 mm del borde. ${CLIPS[0]}`], ['Cut the rectangle and lay the open notebook on it.', 'Fold in what is left over at the sides. Those two flaps hold the covers.', `Take the notebook out and sew the flaps at the top and the bottom 5 mm from the edge. ${CLIPS[1]}`]],
     own: {
@@ -390,7 +390,7 @@ export const WRITTEN: Written[] = [
     versions: () => [[one(590, 330)], [one(440, 240)], [one(330, 180)]],
   },
   {
-    slug: 'cable-wraps', only: SOFT, purposes: ['gift', 'home', 'sell'], words: 'sujetacable cable cargador auricular charger headphone earphone earbud',
+    slug: 'cable-wraps', only: SOFT, purposes: ['desk', 'gift', 'home', 'sell'], words: 'sujetacable cable cargador auricular charger headphone earphone earbud',
     title: ['Sujetacables', 'Cable wraps'], how: ['Una tira con broche para cada cable enrollado.', 'A strip with a snap for each coiled cable.'],
     steps: [['Cortá las tiras con tijera o con trincheta y regla de metal. Redondeá las puntas.', 'Cerrá cada tira alrededor del cable y marcá dónde se tocan las puntas.', 'Hacé un agujero en cada marca con un sacabocados y poné las dos partes del broche a presión. Probalo en un recorte primero.'], ['Cut the strips with scissors or with a craft knife and a metal ruler. Round the ends.', 'Close each strip around the cable and mark where the ends meet.', 'Make a hole at each mark with a hole punch and put on the two parts of the snap. Try it on a scrap first.']],
     own: {
@@ -399,7 +399,7 @@ export const WRITTEN: Written[] = [
     versions: () => [10, 6, 4].map((count) => [one(160, 40, count)]),
   },
   {
-    slug: 'desk-mat', only: ['fauxleather', 'tarp', 'leather'], purposes: ['study', 'home', 'gift'], words: 'escritorio desk oficina office mousepad mat', holds: 'mesa mesita table',
+    slug: 'desk-mat', only: ['fauxleather', 'tarp', 'leather'], purposes: ['desk', 'study', 'home', 'gift'], words: 'escritorio desk oficina office mousepad mat', holds: 'mesa mesita table',
     title: ['Protector de escritorio', 'Desk mat'], how: ['Cuida la mesa de los rayones. Los grandes van debajo del teclado y del mouse y el chico debajo del mouse o de un cuaderno.', 'It protects the table from scratches. The big ones go under the keyboard and the mouse and the small one under the mouse or a notebook.'],
     steps: [['Cortá el rectángulo con trincheta y regla de metal y redondeá las esquinas.', 'Si querés cosé una vuelta a 5 mm del borde como adorno con puntada larga.', 'Apoyalo con la cara buena hacia arriba. No le pongas nada caliente encima.'], ['Cut the rectangle with a craft knife and a metal ruler and round the corners.', 'If you like, sew all the way round 5 mm from the edge as a decoration with long stitches.', 'Lay it with the good side up. Do not put anything hot on it.']],
     own: {
@@ -539,8 +539,8 @@ const joined = (pieces: Piece[]) => pieces.reduce<Piece[]>((list, piece) => {
   const same = list.find((other) => other.w === piece.w && other.h === piece.h)
   return same ? list.map((other) => (other === same ? { ...same, count: same.count + piece.count } : other)) : [...list, piece]
 }, [])
-/** One of ours, for this material. */
-export const forMaterial = ({ slug, title, how, steps, own, cuts, versions }: Written, material: string): Idea => ({ slug, title, how, steps: own?.[material] ?? steps, cuts, versions: versions(thickness(material)).map(joined) })
+/** One of ours, for this material. `mm` is how thick their piece is, when it is not the thickness we list. */
+export const forMaterial = ({ slug, title, how, steps, own, cuts, versions }: Written, material: string, mm: number = thickness(material)): Idea => ({ slug, title, how, steps: own?.[material] ?? steps, cuts, versions: versions(mm).map(joined) })
 
 /** What the AI answers, or what our server passes on. Anything with another shape is left out. */
 export function readIdeas(answer: unknown, fromTheAI = false): Idea[] {

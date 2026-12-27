@@ -160,6 +160,8 @@ test('I4: Gemini gets only the material, the size and the wish, does not keep it
   expect(sent[0]!.url).toMatch(/^https:\/\/generativelanguage\.googleapis\.com\//)
   await askGemini({ ...question, purpose: 'gift', question: 'una "caja"' }, ai)
   expect(sent[1]!.body.input).toBe('Material: MDF · 3 mm. Piece: 300 × 200 mm. It is for a gift. What they want: "una \\"caja\\""')
+  await askGemini({ ...question, purpose: 'desk' }, ai)
+  expect(sent[2]!.body.input).toBe('Material: MDF · 3 mm. Piece: 300 × 200 mm. It is for a desk or a place to work.')
   expect(sent[0]!.body).toMatchObject({ input: 'Material: MDF · 3 mm. Piece: 300 × 200 mm.', store: false, response_format: { mime_type: 'application/json' } })
 })
 

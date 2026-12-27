@@ -83,7 +83,8 @@ In **Explore**, open a sheet at any shop and tap **Take this spot**. The shops a
 | Do this | You should see |
 |---|---|
 | Open any material | Below the price, in small text, what it is for and three finished things. **See all 7 ideas**, with the number for that piece, shows the rest |
-| Open **Inspire** and tap a material | What it is like, how to work with it safely and how not to waste it. Below, three things you could make, each one finished, with its cutting plan. Every part fits |
+| Open **Inspire** | A table with three materials as an example, and a desk organizer made with them. See its materials, its pieces, the result and how it comes apart. Every part fits |
+| Tap **Add material** and choose another one | What you could make with it, each thing finished and with its cutting plan. In **Material**, **Care** says how to work with it safely and how not to waste it |
 | Open **How to make it** | The steps and the tools for that material |
 | Tap a purpose, such as **Business** | It answers in the chat, and its ideas come first |
 | Write *a box*, or *algo para mi escritorio* | It understands the question in both languages |
