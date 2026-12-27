@@ -40,7 +40,7 @@ Tap what it is for or ask in your own words, and it remembers what you asked abo
 
 The published site uses the 42 ideas we wrote for one material, four that combine several and an AI. There are at least six for every material, and each piece in the market has a button that says how many fit in it. The AI adds its own ideas and the same code checks that they fit. It works with one piece at a time, so with several materials it gets the first one and the page says so. Without an API key in the server only the written ideas appear.
 
-![Inspire shows three things you could make with a piece of MDF, each one with a picture of the finished object and its cutting plan](images/inspire.webp)
+![Inspire with three materials on the table, a desk organizer made of them and more ideas below](images/inspire.webp)
 
 Inspire needs no key for the written ideas. For ideas made by AI set `GEMINI_API_KEY` or `GROQ_API_KEY` in the environment or in `web/.env.local`, which git ignores. [Publishing](publishing.md) has the other settings. Each server asks the AI at most 40 new questions an hour. Past that, or if the provider has no room, the page shows the ideas we wrote.
 

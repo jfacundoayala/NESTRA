@@ -59,7 +59,7 @@ With more time ([full guide](docs/test-guide.md)):
 | Deposits, refunds and payments in the last spot, **Cut**, **Watch it run by itself** and **What if something goes wrong?** | People, shops, workshops, demo prices and the notice that the goods are ready |
 | The limit you give an agent | **Bulk** and **Explore**, except the last spot at Taller Norte |
 
-All the money is test money. No shop has agreed to anything yet. **Inspire** is a specialised assistant. It suggests what to make with your material from the 42 ideas we wrote and from an AI. It only shows what fits in your piece. Its pictures of materials and finished objects are 3D renders. The photo of VÉRTICE below is real. [Known limits](docs/technical-overview.md#known-limits).
+All the money is test money. No shop has agreed to anything yet. **Inspire** is a specialised assistant. It suggests what to make with your material from the 42 ideas we wrote and from an AI. It only shows what fits in your piece. Its pictures of materials and finished objects are illustrations and not photos of real products. The photo of VÉRTICE below is real. [Known limits](docs/technical-overview.md#known-limits).
 
 ## Verify the evidence
 
@@ -224,7 +224,7 @@ The web tests need Node 24 and the contract tests need Rust 1.99.1.
 (cd contracts/nestra && cargo test --locked)
 ```
 
-The main contract has 81 tests and all the contracts have 114 passing tests, plus 1 ignored. The web has 1,186 unit tests and 111 simulated browser tests. CI repeats them on every push. The 33 tests of the other contracts need `sh contracts/build.sh` first, with Stellar CLI 30.0.1. [All the commands](docs/testing.md) · [Every claim with its proof](docs/claims.md)
+The main contract has 81 tests and all the contracts have 114 passing tests, plus 1 ignored. The web has 1,245 unit tests and 139 simulated browser tests. CI repeats them on every push. The 33 tests of the other contracts need `sh contracts/build.sh` first, with Stellar CLI 30.0.1. [All the commands](docs/testing.md) · [Every claim with its proof](docs/claims.md)
 
 ## AI and prior work
 
@@ -234,7 +234,7 @@ Lucía Paz and Juan Facundo Ayala made NESTRA with the help of AI tools. We used
 
 **What Raven changed in NESTRA.** It helped us check what already existed on Stellar before choosing the idea. It answered how long a USDC allowance lasts, which became the limit you give an agent. It showed how to find a returning fingerprint account without depending on an indexer. It is also where our plan to [pay in pesos](docs/roadmap.md#from-pesos-to-usdc-and-back) started.
 
-NESTRA follows a web prototype Lucía made, whose code is not here. She designed the logo, colors, type and screens and composed the picture of materials of the home page. The picture itself is a 3D render. [Brand files](docs/brand).
+NESTRA follows a web prototype Lucía made, whose code is not here. She designed the logo, colors, type and screens and composed the picture of materials of the home page. [Brand files](docs/brand).
 
 ## Team
 

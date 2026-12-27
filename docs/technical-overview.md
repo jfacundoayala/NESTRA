@@ -226,7 +226,7 @@ If the agent names its user as the owner, only that person can confirm the picku
 | Your own plan in Cut, shared by link on testnet. Two people deposit from their own accounts and each one pays for their part | The example shop of that sheet and the buyer of the other one. Whoever opens the sheet plays the shop |
 | The web page's check that the pieces fit | The shops with open sheets in Explore, except the last spot at Taller Norte, the offers in Explore and Bulk and the selling or passing on of leftover pieces |
 | The limit that you give an agent. The USDC token's allowance enforces the amount and the date | The practice agent. The web page runs it and it signs with its own key |
-| The sizes, parts and steps of each idea in Inspire | The pictures of the finished objects. They are 3D examples we made and not photos. The samples of the materials, also the ones you can turn, are 3D material renders made by [`scripts/material_samples.py`](../scripts/material_samples.py) and not photos either. For twelve surfaces the render uses photographs of real ones that are free to use (CC0). The ideas made of denim and leather use two of them too. The only photo of a real object is VÉRTICE, the table Lucía's team built |
+| The sizes, parts and steps of each idea in Inspire | The pictures of the finished objects. They are illustrations and not photos of real products. The pictures of materials on the home page, in Cut and in Explore only show what each material looks like, and not the piece on offer. The samples of the materials you can turn are 3D renders made by [`scripts/material_samples.py`](../scripts/material_samples.py) and not photos either. For twelve surfaces the render uses photographs of real ones that are free to use (CC0). The ideas made of denim and leather use two of them too. The only photo of a real object is VÉRTICE, the table Lucía's team built |
 
 | We know | How |
 |---|---|
@@ -255,4 +255,4 @@ If the agent names its user as the owner, only that person can confirm the picku
 
 ## Tests
 
-81 tests pass in `nestra`. That makes 114 contract tests. The web has 1,186 unit tests. [CI](https://github.com/jfacundoayala/nestra/actions/workflows/ci.yml) repeats them on every pull request and every push to main. Commands, Safari counts and the claim map are in [Testing](testing.md). Every public claim and its proof is in [claims](claims.md).
+81 tests pass in `nestra`. That makes 114 contract tests. The web has 1,245 unit tests. [CI](https://github.com/jfacundoayala/nestra/actions/workflows/ci.yml) repeats them on every pull request and every push to main. Commands, Safari counts and the claim map are in [Testing](testing.md). Every public claim and its proof is in [claims](claims.md).

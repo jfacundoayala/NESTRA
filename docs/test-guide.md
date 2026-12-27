@@ -91,7 +91,7 @@ In **Explore**, open a sheet at any shop and tap **Take this spot**. The shops a
 | Tap **Post in the Material library** | The form to post a leftover, with that material filled in. Whoever picks it up contributes 2.00 USDC, all of it for NESTRA |
 | Write *a plate for food* or *a shelf for books* | It says no, says why, and offers what that piece is good for |
 
-The pictures are 3D examples we made. They show the idea, not a photo of the result. More in [Inspire](inspire.md) and [Shops](shops.md).
+The pictures are illustrations. They show the idea, not a photo of the result. More in [Inspire](inspire.md) and [Shops](shops.md).
 
 ## 6. An extra: let an agent buy for you
 
@@ -120,7 +120,7 @@ These commands are for a machine with Node 24. Contract commands also need Rust 
 | `(cd web && npm ci && npm test)` | `Test Files  95 passed (95)` and `Tests  1185 passed (1185)` |
 | `(cd contracts/nestra && cargo test --locked)` from the repository root | `test result: ok. 81 passed; 0 failed; 1 ignored` |
 | `(cd web && npx playwright install chromium)` | Chromium downloads. Only the first time |
-| `(cd web && CI=1 VITE_NETWORK=none npm run e2e)` | `111 passed` and `44 skipped` for the simulated demo. The 44 need a deployment. CI runs 29 of them on a network of its own and we run the other 15 by hand on testnet |
+| `(cd web && CI=1 VITE_NETWORK=none npm run e2e)` | `139 passed` and `45 skipped` for the simulated demo. The 45 need a deployment. CI runs 30 of them on a network of its own and we run the other 15 by hand on testnet |
 
 The ten refusals of `judge.mjs` run on Stellar's simulator. Nothing is signed or sent. A `??` means that a server did not answer or that the spot was just taken. Run it again.
 

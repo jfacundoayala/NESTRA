@@ -108,7 +108,7 @@ Tested in [`contracts/gate/src/test.rs`](../contracts/gate/src/test.rs), [`contr
 | I3 | If the AI does not answer, the ideas we wrote are shown |
 | I4 | The AI gets the material, the size, what it is for and, if someone writes one, a question of up to 120 characters. Emails, links and long numbers are taken out first. Nothing else about the person |
 | I5 | A picture made by AI is made only when asked, and says it is a concept |
-| I6 | Each idea we wrote shows what it could look like once finished, and says it is a 3D example |
+| I6 | Each idea we wrote shows what it could look like once finished, and says it is an example |
 | I7 | If something cannot be made well or safely with that material, the page says so and why |
 | I8 | Every material in the market says, in small text, what it is for and how it behaves, and shows up to three finished things that fit in it. For a small piece, the text names only the things that fit. Every material has at least six ideas that fit in what the market publishes of it, and the button that leads to them says how many there are |
 | I9 | Foamed PVC, faux leather, vinyl tarpaulin and leather are never offered for a laser. Every order, leftover piece, cutting plan and idea of them says never to use a laser and how to cut them instead. An idea of the AI that names a laser for one of them is left out. Inspire also refuses to heat PVC, faux leather and tarpaulin. For denim we recommend scissors, and a laser only with its extractor on. [Why](shops.md#never-with-a-laser) |
