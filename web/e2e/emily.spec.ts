@@ -57,7 +57,7 @@ test('A12: no screen is wider than a 360 px phone, in both languages', async ({ 
   page.on('pageerror', (error) => errors.push(error.message))
   await page.goto('/')
   for (const language of ['es', 'en']) {
-    for (const screen of ['home', 'cut', 'bulk', 'explore', 'inspire', 'last-spot', 'purchase', 'seller', 'project', 'post', 'what-if', 'judge', 'cheat', 'agent', 'glossary', 'compare', 'happened', 'offer/eucalyptus', 'shop/dos-tablas', 'sheet/tiles-three', 'sheet/fibercement-four', 'sheet/glass-four', 'sheet/aluminium-four', 'sheet/pvc-four', 'offer/pvc', 'inspire/pvc-four', 'cut/pvc/400x300x2/1220x2440']) {
+    for (const screen of ['home', 'cut', 'bulk', 'explore', 'inspire', 'last-spot', 'purchase', 'seller', 'project', 'project/materials', 'project/purchases', 'project/favourites', 'project/posts', 'project/profile', 'post', 'what-if', 'judge', 'cheat', 'agent', 'glossary', 'compare', 'happened', 'offer/eucalyptus', 'shop/dos-tablas', 'sheet/tiles-three', 'sheet/fibercement-four', 'sheet/glass-four', 'sheet/aluminium-four', 'sheet/pvc-four', 'offer/pvc', 'inspire/pvc-four', 'cut/pvc/400x300x2/1220x2440']) {
       await page.evaluate((to) => { location.hash = `/${to}` }, screen)
       await expect(page.locator('main h1')).toBeVisible()
       const extra = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
@@ -71,7 +71,7 @@ test('A12: no screen is wider than a 360 px phone, in both languages', async ({ 
 test('A12: with the letters at twice the size, everything still fits', async ({ page }) => {
   await page.goto('/')
   await page.addStyleTag({ content: 'html { font-size: 200% }' })
-  for (const screen of ['home', 'cut', 'bulk', 'explore', 'inspire', 'last-spot', 'purchase', 'seller', 'project', 'post', 'what-if', 'judge', 'cheat', 'agent', 'glossary', 'compare', 'happened', 'offer/eucalyptus', 'shop/dos-tablas', 'sheet/tiles-three', 'sheet/fibercement-four', 'sheet/glass-four', 'sheet/aluminium-four', 'sheet/pvc-four', 'offer/pvc', 'inspire/pvc-four', 'cut/pvc/400x300x2/1220x2440']) {
+  for (const screen of ['home', 'cut', 'bulk', 'explore', 'inspire', 'last-spot', 'purchase', 'seller', 'project', 'project/materials', 'project/purchases', 'project/favourites', 'project/posts', 'project/profile', 'post', 'what-if', 'judge', 'cheat', 'agent', 'glossary', 'compare', 'happened', 'offer/eucalyptus', 'shop/dos-tablas', 'sheet/tiles-three', 'sheet/fibercement-four', 'sheet/glass-four', 'sheet/aluminium-four', 'sheet/pvc-four', 'offer/pvc', 'inspire/pvc-four', 'cut/pvc/400x300x2/1220x2440']) {
     await page.evaluate((to) => { location.hash = `/${to}` }, screen)
     await expect(page.locator('main h1')).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), screen).toBeLessThanOrEqual(0)
@@ -103,7 +103,7 @@ test('A12: with the letters at twice the size, titles, prices and options keep t
     ['home', '.three-ways h2', 'Una placa. Tres proyectos.'], ['cut', 'main h1', 'Plan de corte'], ['explore', 'main h1', 'Explorá materiales'],
     ['bulk', 'main h1', 'En grupo'], ['inspire', '.hand', 'Personalizar sugerencias'], ['inspire', '.project', 'Organizador de escritorio'], ['inspire/marble-two', '.project', 'Guardar idea'], ['purchase', '.steps', 'Depositado'],
     ['last-spot', '[data-testid=signShop] b', '81,12 USDC'], ['offer/eucalyptus', '.big', '2,00 USDC'], ['offer/eucalyptus', '.minis', 'Sujetalibros'],
-    ['sheet/tiles-three', '.big', '9,36 USDC'], ['project', '.choice', 'Completadas'],
+    ['sheet/tiles-three', '.big', '9,36 USDC'], ['project/purchases', '#part-purchases .choice', 'Completadas'],
   ]
   for (const [screen, where, text] of SEEN) {
     await page.evaluate((to) => { location.hash = `/${to}` }, screen)
@@ -1573,13 +1573,21 @@ test('H1: My Projects is at hand on the phone and starts with an empty history',
   expect((await entry.boundingBox())!.height).toBeGreaterThanOrEqual(44)
   await expect(page.getByRole('navigation').getByRole('button')).toHaveCount(5)
   await entry.click()
-  for (const name of ['Compras', 'Cortes y listas guardadas', 'Favoritos', 'Mis sobrantes publicados']) await expect(page.getByRole('heading', { name, exact: true })).toBeVisible()
-  // Nothing is made up: without purchases there is one line and the way to the demo.
-  await expect(page.getByText('Todavía no hay compras acá. Probá la demo y tu compra va a aparecer en esta lista.')).toBeVisible()
-  await expect(page.getByTestId('history')).toHaveCount(0)
+  // Nothing is made up: each part says what goes in it and has one way to start.
+  for (const [name, says, start] of [
+    ['Proyectos', 'Empezá tu primer proyecto', '+ Nuevo proyecto'], ['Materiales', 'Guardá lo que tenés', '+ Agregar material'], ['Favoritos', 'Todavía no guardaste favoritos', 'Explorar'],
+    ['Publicaciones', 'Ofrecé lo que te sobra', '+ Publicar'], ['Compras', 'Todavía no hay compras acá', 'Probá la demo'],
+  ] as const) {
+    await page.getByRole('tab', { name }).click()
+    await expect(page.getByRole('heading', { name: says })).toBeVisible()
+    await expect(page.locator('main .cta:visible')).toHaveText([start])
+    await expect(page.locator('main .badge:visible')).toHaveText(['Ejemplo'])
+    if (name === 'Materiales') await expect(page.getByRole('button', { name: 'Comprar con tu agente de IA' })).toBeVisible()
+  }
+  for (const list of ['makings', 'materials', 'history', 'favourites', 'posts']) await expect(page.getByTestId(list)).toHaveCount(0)
+  await expect(page.getByText('Probá la demo y tu compra va a aparecer en esta lista.')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Borrar historial' })).toHaveCount(0)
-  for (const name of ['Agregar material', 'Ofrecer un sobrante', 'Comprar con tu agente de IA']) await expect(page.getByRole('button', { name })).toBeVisible()
-  await page.getByRole('button', { name: 'Probá la demo' }).click()
+  await page.locator('main').getByRole('button', { name: 'Probá la demo' }).click()
   await expect(page.getByRole('button', { name: 'Depositar 20,00' })).toBeVisible()
 })
 
@@ -1587,34 +1595,44 @@ test('H2: the history tells what happened here, can be seen by state and cleared
   const press = async (name: string) => { await page.getByRole('button', { name }).focus(); await page.keyboard.press('Enter') }
   await page.goto('/#/last-spot')
   await page.getByRole('button', { name: 'Depositar 20,00' }).click()
+  // The purchase under way is said with the projects, and it is a line of the purchases.
   await page.goto('/#/project')
+  await expect(page.getByTestId('under-way')).toContainText('MDF · 3 mm · 20,00 USDC')
+  await page.getByRole('tab', { name: 'Compras' }).click()
+  await expect(page).toHaveURL(/#\/project\/purchases$/)
   const lines = page.getByTestId('history').getByRole('listitem')
   await expect(lines).toHaveCount(1)
-  for (const text of ['MDF · 3 mm', 'En curso', '20,00 USDC', 'Simulación. No se movió dinero.']) await expect(lines.first()).toContainText(text)
-  await expect(lines.getByRole('link')).toHaveCount(0) // a simulation has no transaction to show
-  await expect(page.getByRole('group', { name: 'Ver por estado' })).toHaveCount(0)
-  await page.getByRole('button', { name: 'Mi compra · MDF 3 mm' }).click()
+  for (const text of ['MDF 3 mm', 'Pendiente', '20,00 USDC', 'Simulación']) await expect(lines.first()).toContainText(text)
+  await lines.first().getByRole('button', { name: 'Ver detalle' }).click()
+  const receipt = page.getByRole('dialog', { name: 'MDF' })
+  await expect(receipt).toContainText('Simulación. No se movió dinero.')
+  await expect(receipt.getByRole('link')).toHaveCount(0) // a simulation has no transaction to show
+  await receipt.getByRole('button', { name: 'Ir a mi compra' }).click()
   for (const name of VISIT.slice(2)) await page.getByRole('button', { name }).click()
-  // A spot in a simulated sheet is a second line, and with two there is a filter.
+  // A spot in a simulated sheet is a second line.
   await page.goto('/#/sheet/mdf-three')
   await page.getByRole('button', { name: 'Tomar este lugar' }).click()
-  await page.goto('/#/project')
+  await page.goto('/#/project/purchases')
   await expect(lines).toHaveCount(2)
   await expect(lines.nth(1)).toContainText('Completada')
   await expect(lines.nth(1)).toContainText('14,68 USDC')
   await press('Completadas')
   await expect(lines).toHaveCount(1)
   await expect(page.getByRole('button', { name: 'Completadas' })).toHaveAttribute('aria-pressed', 'true')
-  await press('Devueltas')
-  await expect(page.getByText('No hay compras en ese estado.')).toBeVisible()
-  await press('Devueltas')
+  // A state without purchases says so and never fills in with examples.
+  for (const state of ['Canceladas', 'Reembolsadas', 'En reclamo']) {
+    await press(state)
+    await expect(page.getByText('No hay compras en ese estado.')).toBeVisible()
+    await expect(lines).toHaveCount(0)
+  }
+  await press('Ver todas')
   await expect(lines).toHaveCount(2)
   await page.addStyleTag({ content: 'html { font-size: 200% }' })
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
   // Clearing asks first, in the page, and the keyboard is taken to the question.
   page.on('dialog', () => { throw new Error('the page asks, not the browser') })
   await press('Borrar historial')
-  await expect(page.getByText('¿Borrar el historial? Tu compra en curso no se toca.')).toBeVisible()
+  await expect(page.getByText('¿Borrar el historial?', { exact: true })).toBeVisible()
   await expect(page.locator('.told:focus')).toHaveCount(1)
   await press('No, dejarlo')
   await expect(lines).toHaveCount(2)
@@ -1622,27 +1640,187 @@ test('H2: the history tells what happened here, can be seen by state and cleared
   await press('Sí, borrar')
   // The keyboard lands on a place that says what happened.
   await expect(page.locator('.told:focus')).toHaveText('Borraste el historial.')
-  // Her purchase is still there, so nothing says there are none.
-  await expect(page.getByText('Todavía no hay compras acá.')).toHaveCount(0)
-  await expect(page.getByRole('button', { name: 'Probá la demo' })).toHaveCount(0)
   await page.reload()
   await expect(page.getByTestId('history')).toHaveCount(0)
-  await expect(page.getByRole('button', { name: 'Mi compra · MDF 3 mm' })).toBeVisible()
-  await expect(page.getByText('Todavía no hay compras acá.')).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Todavía no hay compras acá' })).toBeVisible()
+})
+
+test('H2: clearing the history does not touch the purchase under way, and a problem she reported is seen as one', async ({ page }) => {
+  await page.goto('/#/last-spot')
+  for (const name of VISIT.slice(0, 5)) await page.getByRole('button', { name }).click()
+  page.on('dialog', (dialog) => dialog.accept())
+  await page.getByRole('button', { name: 'Hay un problema' }).click()
+  await page.goto('/#/project/purchases')
+  const lines = page.getByTestId('history').getByRole('listitem')
+  await page.getByRole('button', { name: 'En reclamo', exact: true }).click()
+  await expect(lines).toHaveCount(1)
+  await expect(lines).toContainText('14,68 USDC')
+  await page.getByRole('button', { name: 'Borrar historial' }).click()
+  await expect(page.getByText('¿Borrar el historial? Tu compra en curso no se toca.')).toBeVisible()
+  await page.getByRole('button', { name: 'Sí, borrar' }).click()
+  await expect(page.getByText('Borraste el historial.')).toBeVisible()
+  // It is still there, so nothing says there are none, and there is nothing else to clear.
+  await page.reload()
+  await expect(lines).toHaveCount(1)
+  await expect(lines).toContainText('En reclamo')
+  await expect(page.getByRole('heading', { name: 'Todavía no hay compras acá' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Borrar historial' })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Ver compra pendiente' }).click()
+  await expect(page.getByText('Avisaste un problema.')).toBeVisible()
 })
 
 test('H2: without a purchase under way, clearing the history does not speak of one', async ({ page }) => {
   await page.goto('/#/sheet/mdf-three')
   await page.getByRole('button', { name: 'Tomar este lugar' }).click()
-  await page.goto('/#/project')
+  await page.goto('/#/project/purchases')
   await expect(page.getByTestId('history').getByRole('listitem')).toHaveCount(1)
-  await expect(page.getByRole('button', { name: 'Mi compra · MDF 3 mm' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Ver compra pendiente' })).toHaveCount(0)
   await page.getByRole('button', { name: 'Borrar historial' }).click()
   await expect(page.locator('.told p')).toHaveText('¿Borrar el historial?')
   await page.getByRole('button', { name: 'Sí, borrar' }).click()
   await expect(page.getByText('Borraste el historial.')).toBeVisible()
-  await expect(page.getByText('Todavía no hay compras acá. Probá la demo y tu compra va a aparecer en esta lista.')).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Probá la demo' })).toBeVisible()
+  await expect(page.getByText('Todavía no hay compras acá')).toBeVisible()
+  await expect(page.getByText('Probá la demo y tu compra va a aparecer en esta lista.')).toBeVisible()
+  await expect(page.locator('main').getByRole('button', { name: 'Probá la demo' })).toBeVisible()
+})
+
+test('H6: a project is made by hand, seen as a board and as a list, changed and deleted only after asking', async ({ page }) => {
+  await page.goto('/#/project')
+  await page.getByRole('button', { name: '+ Nuevo proyecto' }).click()
+  const box = page.getByRole('dialog', { name: 'Nuevo proyecto' })
+  // Without a name it says what is missing and keeps the rest.
+  await box.getByRole('button', { name: 'Denim' }).click()
+  await box.getByRole('button', { name: 'Guardar' }).click()
+  await expect(box.getByLabel('Nombre')).toBeFocused()
+  await expect(box.getByLabel('Nombre')).toHaveAccessibleDescription('Escribí un nombre')
+  await box.getByLabel('Nombre').fill('Bolso')
+  // Closed without saving, what was typed waits for her.
+  await page.keyboard.press('Escape')
+  await expect(box).toHaveCount(0)
+  await expect(page.getByTestId('makings')).toHaveCount(0)
+  await page.getByRole('button', { name: '+ Nuevo proyecto' }).click()
+  await expect(box.getByLabel('Nombre')).toHaveValue('Bolso')
+  await expect(box.getByRole('button', { name: 'Denim' })).toHaveAttribute('aria-pressed', 'true')
+  await box.getByLabel('Otro material').selectOption('tarp')
+  await box.getByLabel('Próximo paso').fill('Coser el cierre')
+  await box.getByRole('button', { name: 'Guardar' }).click()
+  const lines = page.getByTestId('makings').getByRole('listitem')
+  await expect(lines).toHaveCount(1)
+  for (const text of ['Bolso', 'Idea', 'Denim · Lona vinílica', '2 materiales']) await expect(lines).toContainText(text)
+  await page.getByRole('button', { name: 'Lista', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Lista', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(lines).toHaveCount(1)
+
+  await lines.getByRole('button').click()
+  const one = page.getByRole('dialog', { name: 'Bolso' })
+  await one.getByLabel('Estado').selectOption({ label: 'Terminado' })
+  await one.getByRole('button', { name: 'Guardar' }).click()
+  await page.reload()
+  await expect(lines).toContainText('Terminado')
+  // Its materials are in Materials, with the project that uses them.
+  await page.getByRole('tab', { name: 'Materiales' }).click()
+  await expect(page.getByTestId('materials').getByRole('listitem')).toHaveCount(2)
+  await expect(page.getByTestId('materials').getByRole('listitem').first()).toContainText('En Bolso')
+  await page.getByRole('tab', { name: 'Proyectos' }).click()
+  await lines.getByRole('button').click()
+  await one.getByRole('button', { name: 'Borrar proyecto' }).click()
+  await one.getByRole('button', { name: 'No, dejarlo' }).click()
+  await one.getByRole('button', { name: 'Borrar proyecto' }).click()
+  await one.getByRole('button', { name: 'Sí, borrar' }).click()
+  await expect(page.getByRole('heading', { name: 'Empezá tu primer proyecto' })).toBeVisible()
+})
+
+test('H6: a project opens its cut plan and its idea, and what was changed goes along', async ({ page }) => {
+  await page.goto('/#/')
+  await page.evaluate(() => localStorage.setItem('nestra-simulation', JSON.stringify({ makings: [
+    { id: 'a', name: 'Caja', state: 'doing', at: 1, plan: 'mdf/200x100x2', idea: 'eucalyptus', materials: [{ material: 'mdf', w: 200, h: 100, mm: 3, count: 2 }] },
+    { id: 'broken', name: 5, state: 'lost', at: 1, materials: [] },
+  ] })))
+  await page.reload()
+  await page.goto('/#/project')
+  await page.getByTestId('makings').getByRole('button').click()
+  const one = page.getByRole('dialog', { name: 'Caja' })
+  await one.getByText('Medidas (1)').click()
+  await expect(one.getByText('200 × 100 × 3 mm')).toBeVisible()
+  await one.getByLabel('Próximo paso').fill('Lijar')
+  await one.getByRole('button', { name: 'Ver plan de corte' }).click()
+  await expect(page).toHaveURL(/#\/cut\/mdf\/200x100x2$/)
+  await page.goBack()
+  await page.getByTestId('makings').getByRole('button').click()
+  await expect(one.getByLabel('Próximo paso')).toHaveValue('Lijar')
+  await one.getByRole('button', { name: 'Ver la idea' }).click()
+  await expect(page).toHaveURL(/#\/inspire\/eucalyptus$/)
+})
+
+test('H7: her own materials, the lists saved in Cut, her favourites and her posts are kept, and each one can be taken away', async ({ page }) => {
+  await page.goto('/#/')
+  await page.evaluate(() => localStorage.setItem('nestra-simulation', JSON.stringify({
+    list: ['Cut · MDF · 3 mm · 690 × 760 mm × 1, 460 × 456 mm × 2'], favourites: ['acrylic', 'mdf-three', 'gone'],
+    posts: [{ id: 'own-1', material: 'denim', w: 850, h: 600, sale: true, price: '4.80', place: 'Centro' }],
+  })))
+  await page.reload()
+  await page.goto('/#/project/materials')
+  const kept = page.getByTestId('materials').getByRole('listitem')
+  await expect(kept).toHaveText([/Acrílico.*En tus favoritos/, /MDF.*690 × 760 mm × 1/])
+  await page.getByRole('button', { name: '+ Agregar material' }).click()
+  const box = page.getByRole('dialog', { name: 'Agregar material' })
+  await box.getByLabel('Material').selectOption('leather')
+  await expect(box.getByLabel('Espesor (mm)')).toHaveValue('2') // the one of that material
+  await box.getByLabel('Ancho (mm)').fill('')
+  await box.getByRole('button', { name: 'Guardar' }).click()
+  await expect(box.getByLabel('Ancho (mm)')).toBeFocused()
+  await box.getByLabel('Ancho (mm)').fill('450')
+  await box.getByRole('button', { name: 'Guardar' }).click()
+  await expect(kept.first()).toContainText('450 × 250 × 2 mm')
+  await page.reload()
+  await expect(kept).toHaveCount(3)
+  await page.getByRole('button', { name: 'Quitar: Cuero vacuno, 450 × 250 × 2 mm' }).click()
+  await expect(kept).toHaveCount(2)
+  await page.getByRole('button', { name: /^Quitar: Cut/ }).click()
+  await expect(kept).toHaveCount(1)
+
+  // The same favourites as Explore. One that is not there any more is not counted.
+  await page.getByRole('tab', { name: 'Favoritos' }).click()
+  const liked = page.getByTestId('favourites').getByRole('listitem')
+  await expect(liked).toHaveCount(2)
+  await liked.first().getByRole('button', { name: /^Favorito: / }).click()
+  await expect(liked).toHaveCount(1)
+
+  // A post says that nobody else sees it, and it goes only after asking.
+  await page.getByRole('tab', { name: 'Publicaciones' }).click()
+  await expect(page.getByText('Se ven solo en este navegador.')).toBeVisible()
+  const posts = page.getByTestId('posts').getByRole('listitem')
+  await posts.getByRole('button', { name: /^Quitar: / }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'No, dejarlo' }).click()
+  await expect(posts).toHaveCount(1)
+  await posts.getByRole('button', { name: /^Quitar: / }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Sí, quitar' }).click()
+  await expect(page.getByRole('heading', { name: 'Ofrecé lo que te sobra' })).toBeVisible()
+})
+
+test('H8: the profile opens over the part she was in, keeps what she writes and changes the language', async ({ page }) => {
+  await page.goto('/#/project')
+  await page.getByRole('tab', { name: 'Favoritos' }).click()
+  await page.locator('main').getByRole('button', { name: 'Perfil' }).click()
+  await expect(page).toHaveURL(/#\/project\/profile$/)
+  const box = page.getByRole('dialog', { name: 'Mi perfil' })
+  await box.getByLabel('Nombre visible').fill('Ana')
+  // Another language does not lose what she was writing.
+  await box.getByRole('button', { name: 'English' }).click()
+  const english = page.getByRole('dialog', { name: 'My profile' })
+  await expect(english.getByLabel('Display name')).toHaveValue('Ana')
+  await english.getByLabel('City').fill('Resistencia')
+  await english.getByRole('button', { name: 'Save' }).click()
+  await expect(english.getByText('Saved in this browser')).toBeVisible()
+  // The simulation has no account and says so. Nothing in it speaks of an address.
+  await expect(english.getByText('This simulation does not need an account.')).toBeVisible()
+  await expect(english.getByTestId('account')).toHaveCount(0)
+  await english.getByRole('button', { name: 'Close' }).click()
+  await expect(page).toHaveURL(/#\/project\/favourites$/)
+  await expect(page.getByRole('tab', { name: 'Favorites' })).toHaveAttribute('aria-selected', 'true')
+  await page.goto('/#/project/profile')
+  await page.reload()
+  await expect(english.getByLabel('City')).toHaveValue('Resistencia')
 })
 
 test('M1: somebody who does not know which material answers four questions and gets one or two of ours', async ({ page }) => {
@@ -3109,8 +3287,9 @@ test('What happened: after the pickup the purchase is told step by step, as a si
   // The way back, and the other way in: the finished purchase in My Projects.
   await page.getByRole('button', { name: '← Volver' }).click()
   await expect(page.locator('main h1')).toHaveText('Mi compra')
-  await page.goto('/#/project')
-  await page.getByTestId('history').getByRole('button', { name: 'Qué pasó en esta compra' }).click()
+  await page.goto('/#/project/purchases')
+  await page.getByTestId('history').getByRole('button', { name: 'Ver detalle' }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Qué pasó en esta compra' }).click()
   await expect(page.getByTestId('story').locator('li')).toHaveCount(21)
   // The finished order of the team is on Stellar. The simulation has only theirs, and does not pass it off as that one.
   await page.goto('/#/happened/reference')

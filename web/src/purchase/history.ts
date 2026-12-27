@@ -16,12 +16,12 @@ interface Seen { step: Step; visit?: Visit; taken: Record<string, number[]>; his
 
 /** Enough for a phone, and the browser does not fill up. */
 const MOST = 50
-const DEMO_MATERIAL = 'mdf'
+export const DEMO_MATERIAL = 'mdf'
 const OUTCOME: Record<Exclude<Step, 'none'>, Outcome> = {
   deposited: 'open', closed: 'open', refunded: 'open', ready: 'open', reported: 'open', undone: 'open', picked: 'done', returned: 'back',
 }
 /** The money in play at each moment: all she put in until her change comes back, and then her piece. */
-const inPlay = (step: Exclude<Step, 'none'>) => (['deposited', 'closed', 'undone', 'returned'].includes(step) ? EMILY_DEPOSIT : EMILY_DEAL.cost)
+export const inPlay = (step: Exclude<Step, 'none'>) => (['deposited', 'closed', 'undone', 'returned'].includes(step) ? EMILY_DEPOSIT : EMILY_DEAL.cost)
 
 /** What the browser had saved, without anything this page could not have written. */
 export function savedHistory(saved: unknown): Bought[] {

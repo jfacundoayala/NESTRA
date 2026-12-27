@@ -63,7 +63,7 @@ function Current({ screen, go }: { screen: Screen; go: Go }) {
   if (screen.startsWith('cut/')) return <Cut from={screen.slice(4)} go={go} />
   if (screen.startsWith('join/')) return <Join from={screen.slice(5)} go={go} />
   if (screen.startsWith('inspire/')) return <Inspire key={screen} from={screen.slice(8)} go={go} />
-  if (screen.startsWith('project/')) return <Project go={go} />
+  if (screen.startsWith('project/')) return <Project which={screen.slice(8)} go={go} />
   if (screen.startsWith('order/')) return <Agent order={screen.slice(6)} go={go} />
   if (screen.startsWith('happened/')) return <Happened which={screen.slice(9)} go={go} />
   switch (screen) {

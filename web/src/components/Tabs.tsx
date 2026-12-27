@@ -4,7 +4,7 @@ import type { KeyboardEvent, ReactNode } from 'react'
  * One part of a screen at a time. All of them stay in the page, so what was typed or is under way in one goes on while another is seen.
  * With the keyboard, the arrows go from one to the next.
  */
-export function Tabs<T extends string>({ label, tabs, now, onChange }: { label: string; tabs: readonly (readonly [id: T, name: string, content: ReactNode])[]; now: T; onChange: (id: T) => void }) {
+export function Tabs<T extends string>({ label, tabs, now, onChange }: { label: string; tabs: readonly (readonly [id: T, name: ReactNode, content: ReactNode])[]; now: T; onChange: (id: T) => void }) {
   function move(event: KeyboardEvent<HTMLDivElement>) {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key]
     if (!step) return

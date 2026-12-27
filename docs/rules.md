@@ -87,10 +87,13 @@ Tested in [`contracts/gate/src/test.rs`](../contracts/gate/src/test.rs), [`contr
 | W12 | One tap plays a whole purchase and one that fails. Each amount is read from Stellar and each transaction has its link. The page says first that a program does it |
 | W13 | A visitor asks the live contract to break six of its rules and reads its answers. A network that fails is never shown as a refusal, and if the contract accepts one the page says so |
 | H1 | **My Projects** is at hand on the phone and starts with an empty history. What was saved before there was a history still opens |
-| H2 | The history says what happened in each group order, can be filtered by state and is cleared only after asking |
+| H2 | The history says what happened in each group order, can be filtered by state and is cleared only after asking. A state without purchases says so |
 | H3 | On Stellar each group order is known by its number and keeps the transaction of its last step |
 | H4 | A simulated sheet is written in the history when a spot is taken, when it fills up and when the spot is left |
 | H5 | Clearing the history leaves the rest of what is saved |
+| H6 | A project can be made by hand, seen as a board or as a list, changed, opened in Cut or Inspire and deleted only after asking |
+| H7 | My Projects keeps materials, favorites and posts in this browser only, and each one can be taken away |
+| H8 | The profile keeps the name and the city in this browser, opens the account and changes the language |
 | M1 | Somebody who does not know which material to use answers four questions and gets one or two of ours |
 | M2 | That guide can be opened from Cut, and takes the material to the plan or to Explore |
 | N1 | With a budget, only what the guide admits for that use is offered, never another material to reach the price |
