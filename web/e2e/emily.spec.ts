@@ -768,6 +768,9 @@ test('E5: she can report a problem instead of confirming, and then solve it', as
   await expect(page.getByTestId('holds')).toContainText('El árbitro solo podría pagarle al comercio o devolverte el dinero')
   await page.getByRole('button', { name: 'Se resolvió y ya lo retiré' }).click()
   await expect(page.getByText('Cómo se repartieron tus 14,68')).toBeVisible()
+  // The buyer comes first: their piece and what they paid. Then who got paid.
+  await expect(page.locator('.say')).toHaveText('Listo, el material es tuyo. Pagaste 14,68 USDC por tu pieza en vez de 43,68 USDC por el material entero.')
+  await expect(page.locator('.split')).toContainText('Cobraron el comercio y el taller.')
 })
 
 test('W4: the sheet has a link, a WhatsApp message and a QR', async ({ page }) => {
@@ -2163,7 +2166,8 @@ test('Bulk can be searched and sorted, and an order that closes leaves the list 
   await expect(page.getByRole('dialog', { name: 'OSB' })).toBeVisible()
   await page.getByRole('dialog').getByRole('button', { name: 'Cerrar' }).click()
   await expect(osb).toBeFocused()
-  expect(Math.abs((await top()) - was)).toBeLessThanOrEqual(2)
+  // The focus comes back a moment before the page is at its place again.
+  await expect.poll(async () => Math.abs((await top()) - was), { timeout: 2000 }).toBeLessThanOrEqual(2)
   await expect(page.getByLabel('Orden')).toHaveValue('closest')
 })
 

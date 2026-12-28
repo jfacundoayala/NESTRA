@@ -240,6 +240,10 @@ test('from the home page the demo offers to enter with a fingerprint, and her pr
   const { kept } = await phone(page)
   await page.goto('/')
   await expect(page.locator('.hero .notice')).toHaveText('Red de prueba de Stellar · Sin dinero real')
+  // Whoever already has an account enters from the first screen.
+  await page.getByRole('link', { name: 'Entrar con mi cuenta' }).click()
+  await expect(page.getByTestId('my-account').getByRole('button', { name: 'Ya tengo una cuenta' })).toBeVisible()
+  await page.goto('/#/')
   await page.getByRole('button', { name: 'Probá la demo' }).click()
   const touch = page.getByRole('button', { name: 'Creá tu cuenta de Stellar con tu huella o tu cara' })
   await expect(touch).toBeVisible()

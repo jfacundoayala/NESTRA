@@ -11,6 +11,8 @@
 .home .hero .actions { gap: 14px; }
 .home .hero .cta { padding: 18px 23px; }
 .home .hero .outline { padding: 17px 22px; font-size: 0.9375rem; font-weight: bold; }
+.home .hero .enter { display: inline-grid; align-content: center; min-height: 44px; margin-top: 8px; color: var(--ink); font-size: 0.9375rem; text-decoration: underline; text-underline-offset: 3px; }
+.home .hero .enter + .notice { margin-top: 4px; }
 .home .hero .notice { margin-top: 16px; font-size: 0.875rem; }
 
 .materials { position: relative; width: 100%; max-width: 700px; margin: auto; }
