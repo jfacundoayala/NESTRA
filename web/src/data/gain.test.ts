@@ -3,7 +3,7 @@ import { expect, test } from 'vitest'
 import { TEXTS } from '../i18n/texts'
 import { EMILY, PIECES } from '../purchase/demo'
 import { money, show } from '../purchase/money'
-import { LESS_THAN_BARE, LESS_THAN_LOOSE, LESS_THAN_WHOLE, LOOSE, SHARED, SHEET_CM, STEP, UNUSED, USED, WHOLE, WHOLE_BARE } from './gain'
+import { ANNA_COST, ANNA_WORK, LESS_THAN_BARE, LESS_THAN_LOOSE, LESS_THAN_WHOLE, LOOSE, SHARED, SHEET_CM, STEP, UNUSED, USED, WHOLE, WHOLE_BARE, WHOLE_WORKED } from './gain'
 
 const said = (amount: bigint) => show(amount, '.')
 
@@ -28,6 +28,13 @@ test('what she pays less is recomputed from those prices', () => {
   // The note says where each of the three prices comes from, in both languages.
   for (const text of TEXTS.problemNoteMore) for (const part of ['{loose}', '{whole}', '{bare}', '{lessBare}', '{percentBare}']) expect(text).toContain(part)
   expect(TEXTS.problemNoteMore[1]).toContain('is an example price we set and it does not come from a shop')
+})
+
+test('the largest piece costs more than the bare sheet only because of its preparation and cutting', () => {
+  expect([said(ANNA_COST), said(ANNA_WORK), said(WHOLE_WORKED)]).toEqual(['44.93', '20.59', '64.27'])
+  expect(ANNA_COST).toBeGreaterThan(WHOLE)
+  expect(ANNA_COST - ANNA_WORK).toBeLessThan(WHOLE)
+  expect(ANNA_COST).toBeLessThan(WHOLE_WORKED)
 })
 
 test('her piece is about 15% of the sheet, so alone about 85% stays unused', () => {

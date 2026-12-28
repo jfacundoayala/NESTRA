@@ -281,6 +281,10 @@ export const TEXTS = {
   droppedForAll: ['Bajó el precio de todos', 'The price dropped for everyone'],
   seeMyPurchase: ['Ver mi compra', 'See my order'],
   priceFromContract: ['Le preguntamos el precio al programa de Stellar que guarda el dinero y contestó {price} por placa.', 'We asked the Stellar program that holds the money for the price and it answered {price} per sheet.'],
+  largestPiece: [
+    'Ana paga {cost}, y {work} de eso son preparación y corte. La placa entera cuesta {whole} sin cortar. Con ese mismo trabajo costaría {worked}.',
+    'Anna pays {cost}, and {work} of that is preparation and cutting. The whole sheet costs {whole} uncut. With that same work it would cost {worked}.',
+  ],
   priceFromPage: ['Este precio lo calculó la página. En la simulación nada pasa por Stellar.', 'This page worked out the price. In the simulation nothing goes through Stellar.'],
 
   // My purchase

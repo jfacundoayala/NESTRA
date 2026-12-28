@@ -15,7 +15,7 @@ import { Tell, Viewer } from '../components/Viewer'
 import { WhoHolds } from '../components/WhoHolds'
 import { TxLink } from '../components/TxLink'
 import { fitFor, letterOf } from '../data/fit'
-import { LESS_THAN_LOOSE, LESS_THAN_WHOLE, WHOLE } from '../data/gain'
+import { ANNA_COST, ANNA_WORK, LESS_THAN_LOOSE, LESS_THAN_WHOLE, WHOLE, WHOLE_WORKED } from '../data/gain'
 import { allOffers } from '../data/offers'
 import { carried } from '../data/plan'
 import { SHOPS } from '../data/shops'
@@ -102,6 +102,7 @@ export function LastSpot({ go }: { go: Go }) {
             {' '}<TxLink hash={visit?.links.deposited}>{t('proofDeposited')}</TxLink>
           </p>
         )}
+        {joined && <p className="terms" data-testid="largest">{t('largestPiece', { cost: amount(ANNA_COST), work: amount(ANNA_WORK), whole: amount(WHOLE), worked: amount(WHOLE_WORKED) })}</p>}
         {/* The cause of the drop, after the prices. */}
         {!joined && <p className="terms" data-testid="step">{t('lastSpotStep', { now: amount(withFee(BEFORE.price)), next: amount(withFee(AFTER.price)), two: amount(BEFORE.orders[0]!.deal.cost), twoNext: amount(AFTER.orders[0]!.deal.cost) })}</p>}
         {joined ? (
