@@ -21,7 +21,21 @@ function Seek({ go }: { go: Go }) {
   )
 }
 
-/** Two compositions with the search between them, and nothing else. What explains more is one tap away. */
+const STEPS = ['homeHow1', 'homeHow2', 'homeHow3', 'homeHow4'] as const
+
+/** The whole purchase in four steps, for who it is and what happens if it does not fill up. */
+function How() {
+  const { t } = useLanguage()
+  return (
+    <div className="how-it-works" data-testid="how">
+      <h2>{t('homeHow')}</h2>
+      <ol>{STEPS.map((step) => <li key={step}>{t(step)}</li>)}</ol>
+      <p><b>{t('homeHowBack')}</b> {t('homeFor')}</p>
+    </div>
+  )
+}
+
+/** Two compositions with the search and the four steps between them. What explains more is one tap away. */
 export function Home({ go }: { go: Go }) {
   const { t } = useLanguage()
   const { step } = useStore()
@@ -40,6 +54,7 @@ export function Home({ go }: { go: Go }) {
         <StackArt />
       </div>
       <Seek go={go} />
+      <How />
       <ThreeWays go={go} />
     </div>
   )

@@ -11,8 +11,6 @@ interface Language {
   /** From what comes with both languages, the one in use. */
   pick: <T>(both: readonly [T, T]) => T
   amount: (value: Money) => string
-  /** Argentine pesos, for the prices of real shops and Lucía's own purchase. */
-  pesos: (value: number) => string
   percent: (value: number) => string
   /** The time of day of a moment of the contract, which counts in seconds. */
   clock: (seconds: number) => string
@@ -69,7 +67,6 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         TEXTS[key][english ? 1 : 0].replace(/\{(\w+)\}/g, (_, name: string) => String(values[name] ?? '')),
       pick: (both) => both[english ? 1 : 0],
       amount: (value) => `${show(value, mark)}\u00a0USDC`,
-      pesos: (value) => (english ? `ARS\u00a0${value.toLocaleString('en-US')}` : `$\u00a0${value.toLocaleString('es-AR')}`),
       percent: (value) => `${value.toFixed(1).replace('.', mark)}${english ? '%' : ' %'}`,
       clock: (seconds) => clockOf(seconds, english),
       link: (hash, simulation = simulated) => linkTo(location.origin, hash, english, simulation),

@@ -1,8 +1,16 @@
 /** The demo and what the judges see: the last spot, the run, the attempts to cheat. As [Spanish, English]. */
 export const JUDGE = {
+  pathFor: ['¿Para quién es?', 'Who is it for?'],
+  pathForText: [
+    'Estudiantes, talleres, artistas independientes, autodidactas, emprendedores y pymes. Queremos empezar por estudiantes de diseño y arquitectura de Resistencia.',
+    'Students, workshops, independent artists, self-taught makers, entrepreneurs and small businesses. We want to start with design and architecture students in Resistencia, Argentina.',
+  ],
+  /** Next to the deposit. Who holds it, and what happens if nobody else comes. */
+  pathSafe: ['Tu dinero lo guarda un contrato, no NESTRA. Si no se completa, recuperás los {deposit}.', 'A contract holds your money, not NESTRA. If it does not fill up, you get the {deposit} back.'],
+  pathSafeSim: ['En Stellar tu dinero lo guardaría un contrato, no NESTRA. Si no se completa, recuperarías los {deposit}.', 'On Stellar a contract would hold your money, not NESTRA. If it did not fill up, you would get the {deposit} back.'],
   /** What her piece costs is read first, and then against what. The step per sheet is the reason and goes with the counter. */
   pathPiece: ['Tu pieza ya cortada', 'Your piece, already cut'],
-  pathLessWhole: ['{percent}\u00a0% menos que la placa entera de {whole}.', '{percent}% less than the whole sheet at {whole}.'],
+  pathLessWhole: ['{percent}\u00a0% menos que el material entero de {whole}.', '{percent}% less than buying it whole at {whole}.'],
   pathLessLoose: ['{percent}\u00a0% menos que la misma pieza suelta a {alone}.', '{percent}% less than the same piece on its own at {alone}.'],
   pathBoard: ['MDF 3 mm / 1200 × 800 mm', 'MDF 3 mm / 1200 × 800 mm'],
   pathDeposit: ['Depositás', 'You deposit'],

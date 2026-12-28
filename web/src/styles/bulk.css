@@ -94,36 +94,6 @@
 .by-hand li { display: grid; grid-template-rows: auto 1fr auto; gap: 4px; justify-items: start; font-size: 0.875rem; line-height: 1.45; }
 @media (min-width: 851px) { .by-hand .link { min-height: 24px; line-height: 24px; } }
 
-/* The same piece, bought loose or with others, with the prices of real shops. */
-.savings { margin-top: 32px; }
-.savings .box { flex-wrap: wrap; }
-.savings .cta { flex: none; max-width: 100%; }
-.savings .small { display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px 6px; }
-.savings .small img { width: 54px; height: 36px; object-fit: cover; border-radius: var(--radius); }
-.savings .shown { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 20px; align-items: center; margin: 14px 0; }
-.savings .shown > img { width: 100%; height: auto; border-radius: var(--radius); }
-.savings .box > span { flex: 1 1 8rem; }
-.savings .box .plan { flex: none; width: 96px; margin: 0; }
-.savings .big { margin: 14px 0 0; color: var(--brand); }
-.savings details small { display: block; margin-top: 6px; }
-.savings summary { min-height: 44px; align-content: center; }
-.bar { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin-bottom: 14px; font-size: 0.875rem; }
-.bar i { grid-column: 1 / -1; height: 16px; border-radius: var(--radius); background: var(--wood); }
-.bar.with i { background: var(--brand); transition: width .3s; }
-.bulk .savings { margin: 0 0 24px; padding: 0; background: none; }
-.bulk .savings h2 { font-size: 1.375rem; }
-.bulk .savings .bar i { height: 6px; }
-.bulk .savings .box.line { padding: 16px 0 0; border-top: 1px solid var(--border); border-radius: 0; }
-@media (max-width: 850px) {
-  .savings { margin-top: 18px; }
-  /* On a phone the materials go two by two, and the picture above the sums, wide and low. */
-  .savings > .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); }
-  .savings > .actions .small { text-align: left; gap: 8px; padding-right: 6px; }
-  .savings > .actions img { width: 46px; }
-  .savings .shown { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .savings .shown > img { aspect-ratio: 2.2; object-fit: cover; }
-}
-
 /* One order: the material on the left and what is asked for on the right. The name goes over the picture. */
 .bulk .window { width: min(900px, calc(100vw - 32px)); }
 /* The button that closes it stays at hand while the rest moves. */

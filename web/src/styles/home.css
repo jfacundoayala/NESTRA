@@ -33,6 +33,13 @@
 .seek input { min-width: 0; margin: 0; padding: 0 14px; border: 0; background: none; outline: none; }
 .seek button { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--button); color: #fff; font-size: 24px; line-height: 1; }
 
+.how-it-works { padding: 34px 0 38px; }
+.how-it-works h2 { font-size: clamp(1.375rem, 2vw, 2rem); }
+.how-it-works ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 28px; margin: 18px 0; padding: 0; list-style: none; counter-reset: how; }
+.how-it-works li { display: flex; gap: 10px; line-height: 1.4; counter-increment: how; }
+.how-it-works li::before { content: counter(how); color: var(--brand); font: 600 1.375rem/1 var(--title); }
+.how-it-works p { max-width: 760px; margin: 0; }
+
 .three-ways { display: grid; grid-template: 'drawn first' auto 'drawn told' 1fr / minmax(0, 1fr) minmax(0, 1fr); column-gap: 9%; padding: 56px 2.2%; }
 .three-ways .told-first { grid-area: first; }
 .three-ways .drawn { grid-area: drawn; margin-top: 40px; }
@@ -100,6 +107,8 @@ footer a:hover, footer button:hover { color: var(--brand); opacity: 1; text-deco
   .materials { max-width: 380px; margin-top: 20px; }
   .seek { display: block; padding: 22px 0; }
   .seek .field { margin-top: 12px; }
+  .how-it-works { padding: 24px 0; }
+  .how-it-works ol { grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 14px 0; }
   .three-ways { display: block; padding: 28px 0; }
   .three-ways h2 { font-size: min(1.875rem, 7.7vw); line-height: 1.1; }
   .three-ways h2 span { display: inline; }

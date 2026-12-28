@@ -1,6 +1,7 @@
 import type { TextKey } from '../i18n/texts'
 
 /**
+ * What docs/business-model.md compares. The page shows only USDC, so no screen reads these figures.
  * Prices published by Argentine shops, read on 23 December 2026, in pesos.
  * We start with sheets for 4 people: fewer spots fill up sooner.
  * The sums are in scripts/prices.py, which stops if a number here is not the

@@ -5,7 +5,8 @@ export const WORDS: readonly { title: Both; words: readonly { word: Both; means:
   {
     title: ['La compra', 'The order'],
     words: [
-      { word: ['Compra en grupo', 'Group order'], means: ['La abre un comercio y se suman varias personas. Cada placa puede costar menos cuando se venden más.', 'A shop opens it and several people join. Each sheet can cost less when more are sold.'] },
+      { word: ['Compra en grupo', 'Group order'], means: ['La abre un comercio y se suman varias personas. Cada unidad puede costar menos cuando se venden más.', 'A shop opens it and several people join. Each unit can cost less when more are sold.'] },
+      { word: ['Unidad', 'Unit'], means: ['Un material entero como lo vende el comercio. Puede ser una placa, un paño o una caja.', 'A whole material as the shop sells it. It can be a sheet, a length or a box.'] },
       { word: ['Mi compra', 'My order'], means: ['Tu parte de la compra en grupo desde el depósito hasta el retiro.', 'Your part of the group order from the deposit to the pickup.'] },
       { word: ['Cerrar la compra', 'Close the group order'], means: ['Fijar el precio final. Todos recuperan su dinero si no se llegó al mínimo.', 'Fix the final price. Everyone gets their money back if the group order did not reach the minimum.'] },
       { word: ['Árbitro', 'Arbiter'], means: ['Quien decide cuando avisás un problema. Solo puede pagar al comercio y al taller o devolverte el dinero.', 'Who decides when you report a problem. All they can do is either pay the shop and the workshop or give you your money back.'] },
