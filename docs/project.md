@@ -36,7 +36,7 @@ You need a piece of wood the size of a tray. The board in the shop is bigger tha
 
 It happened to Lucía in her first year of Industrial Design. Her team built VÉRTICE, a workstation you can carry with one hand. The leftover pieces she found were too small, so she bought a whole 0.90 × 2.40 m board of 15 mm eucalyptus. She also bought a can of paint for the front of one drawer. A lot of both was left over.
 
-As she recalls it, with no receipts, the wood cost about ARS 70,000 and the trip to the lumberyard about ARS 20,000. The 12 cuts were at no charge that time. Close to half of the board was left over. [Field notes](field-notes.md).
+As she recalls it, with no receipts, the wood cost about ARS 70,000 and transport about ARS 35,000. The same lumberyard made the 12 cuts, at no charge that time. Close to half of the board was left over. [Field notes](field-notes.md).
 
 The hard part is not the discount. It is finding people who need the same material, making their parts fit together, collecting the money and deciding who holds it. That is the work NESTRA does.
 

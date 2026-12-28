@@ -14,11 +14,11 @@ This is the case NESTRA started from. Lucía's team built VÉRTICE in the first 
 |---|---|
 | The board | 0.90 × 2.40 m of 15 mm eucalyptus. That is 2.16 m² |
 | The wood | About ARS 70,000 |
-| Transport to the lumberyard | About ARS 20,000 |
-| Cuts | 12, at no charge that time |
+| Transport | About ARS 35,000 in all. About ARS 20,000 of it was the trip from one point to the lumberyard, and that point was far from her home |
+| Cuts | 12, in the same lumberyard, at no charge that time |
 | Left over | Close to half of the board. It is still at her home |
 
-The leftover has not been measured. Transport added about 29% to the price of the wood. The ARS 90,000 is wood and transport only. It leaves out hardware, aluminum, paint and the rest of the project. Earlier versions of this page said that the board was about three meters long, that transport was about ARS 50,000 and that the wood was cut in a second place. Lucía corrected the board on 24 December and the other two on 28 December.
+The leftover has not been measured. Transport added about 50% to the price of the wood. Wood and transport come to about ARS 105,000. That leaves out hardware, aluminum, paint and the rest of the project. Earlier versions of this page said that the board was about three meters long, that transport was about ARS 50,000 and that the wood was cut in a second place. Lucía corrected the board on 24 December and the other two on 28 December.
 
 Cuts at no charge happened once. We do not count on that. Our price tables charge every cut.
 
