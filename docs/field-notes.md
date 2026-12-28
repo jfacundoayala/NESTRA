@@ -20,7 +20,7 @@ This is the case NESTRA started from. Lucía's team built VÉRTICE in the first 
 
 The leftover has not been measured. Transport added about 50% to the price of the wood. Wood and transport come to about ARS 105,000. That leaves out hardware, aluminum, paint and the rest of the project. Earlier versions of this page said that the board was about three meters long, that transport was about ARS 50,000 and that the wood was cut in a second place. Lucía corrected the board on 24 December and the other two on 28 December.
 
-Cuts at no charge happened once. We do not count on that. Our price tables charge every cut.
+Cuts at no charge happened once, in one shop. Lucía explains that she bought a large board and that a small piece pays for its cutting. We do not count on cuts at no charge. Our price tables charge every cut.
 
 ## What Lucía asked other students
 

@@ -8,6 +8,7 @@
 | Know what a word means | [Glossary](glossary.md) |
 | Try it, and try to break it, in five minutes | [Judge's Guide](test-guide.md) |
 | Read the hard questions and our answers | [Hard questions](questions.md) |
+| See all the evidence on one page | [Evidence](evidence.md) |
 | Check that what we say is true | [Our claims, each with its proof](claims.md) |
 | Check real transactions on Stellar | [Transactions](transactions.md) |
 | See how the pieces fit together | [Architecture](architecture.md) |
