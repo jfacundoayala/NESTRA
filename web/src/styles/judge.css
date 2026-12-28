@@ -125,7 +125,8 @@ html:has(.last-spot) { scroll-padding-bottom: 90px; }
   /* Here the button may stay in view along the whole screen, also with big letters. */
   .last-spot > .side { display: contents; }
   /* What to do next is always at hand, before and after paying. */
-  .last-spot > .side > :is(.cta, .ways) { position: sticky; bottom: env(safe-area-inset-bottom); z-index: 1; box-shadow: 0 0 0 9px var(--paper), -33px 0 0 9px var(--paper), 33px 0 0 9px var(--paper); }
+  /* One pixel in, so that rounding never leaves its edge outside the screen. */
+  .last-spot > .side > :is(.cta, .ways) { position: sticky; bottom: max(1px, env(safe-area-inset-bottom)); z-index: 1; box-shadow: 0 0 0 9px var(--paper), -33px 0 0 9px var(--paper), 33px 0 0 9px var(--paper); }
   .last-spot > .board { margin: 10px 0 18px; }
   .last-spot .board figcaption { margin-bottom: 8px; font-size: 0.75rem; }
   /* The drawing gives way so that the row of the person is above the button, also with the line that says it is a demo. */

@@ -829,7 +829,7 @@ test('W12: one tap plays a whole purchase and one that fails, line by line, and 
   const who = page.getByText('La demo simula al comercio, al taller y a los demás compradores.')
   expect((await who.boundingBox())!.y).toBeLessThan((await start.boundingBox())!.y)
   await expect(start).toBeInViewport({ ratio: 1 })
-  await expect(page.getByText('Tarda más o menos un minuto')).toHaveCount(0)
+  await expect(page.getByText('Dura alrededor de un minuto')).toHaveCount(0)
   const lines = page.getByTestId('run').locator('li')
   await expect(lines).toHaveCount(0)
 

@@ -491,7 +491,7 @@ test('W12 on Stellar: one tap makes a whole purchase and one that fails, and the
   const before = await saved()
 
   await page.getByTestId('on-testnet').getByRole('link', { name: 'Para el jurado' }).click()
-  await expect(page.getByText('Tarda más o menos un minuto.')).toBeVisible()
+  await expect(page.getByText('Dura alrededor de un minuto.')).toBeVisible()
   await expect(page.locator('main')).toContainText('Red de prueba de Stellar con USDC de prueba. No es dinero real.')
   await page.evaluate(() => new MutationObserver(() => { const alert = document.querySelector('main [role=alert]'); if (alert) document.body.dataset.alarm ??= alert.textContent ?? '' }).observe(document.body, { childList: true, subtree: true }))
   const from = Date.now()
@@ -748,7 +748,7 @@ test('Cut: two people in two browsers share a sheet through its link, and each o
   // Whoever has a spot is not told that somebody else took it, and whoever comes late is.
   await second.getByRole('button', { name: 'Terminar con esta placa' }).click()
   await second.getByRole('tab', { name: 'Compartir material' }).click()
-  await expect(second.getByText('¿Qué piezas necesitás para tu proyecto?')).toBeVisible()
+  await expect(second.getByTestId('own').getByText('¿Qué piezas necesitás para tu proyecto?')).toBeVisible()
   await second.goto(link)
   await expect(second.getByText('Ya tenés un lugar en esta placa')).toBeVisible()
   const third = await (await browser.newContext({ baseURL, locale: 'es-AR' })).newPage()
@@ -756,7 +756,7 @@ test('Cut: two people in two browsers share a sheet through its link, and each o
   await expect(third.getByRole('alert')).toContainText('Otra persona ya tomó este lugar')
   await third.context().close()
   await another.click()
-  await expect(page.getByText('¿Qué piezas necesitás para tu proyecto?')).toBeVisible()
+  await expect(page.getByTestId('own').getByText('¿Qué piezas necesitás para tu proyecto?')).toBeVisible()
   await second.context().close()
 })
 
