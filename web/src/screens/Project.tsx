@@ -10,6 +10,7 @@ import { allOffers } from '../data/offers'
 import { useLanguage } from '../i18n'
 import type { TextKey } from '../i18n/texts'
 import { dealsOf, underWay } from '../purchase/standing'
+import { network } from '../stellar/network'
 import { useStore } from '../store'
 
 const PARTS = ['projects', 'materials', 'purchases', 'favourites', 'posts'] as const
@@ -74,7 +75,7 @@ export function Project({ which, go }: { which?: string; go: Go }) {
         <Tabs label={t('mineParts')} now={part} onChange={show} tabs={PARTS.map((id) => [id, <>{t(NAME[id])} <span className="n">{count[id]}</span></>, content[id]] as const)} />
       </div>
       {/* The posts say it next to their title. */}
-      {part !== 'posts' && <small className="notice">{t('mineHere')}</small>}
+      {part !== 'posts' && <small className="notice">{t('mineHere')}{network && ` ${t('mineOnStellar')}`}</small>}
       {which === 'profile' && <Profile onClose={() => go(pathOf(part))} />}
     </article>
   )

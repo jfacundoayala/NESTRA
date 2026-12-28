@@ -7,7 +7,7 @@ import { CutView, type Other } from '../components/CutView'
 import { BuyAlone, JoinRoom, useOthersOn } from '../components/CutWays'
 import { Guide } from '../components/Guide'
 import { MaterialPicker, photoOf, surfaceOf, useLookName, useThickness, type Look } from '../components/MaterialPicker'
-import { nameOf, OwnSheet, useSplit } from '../components/OwnSheet'
+import { nameOf, OwnSheet, PickMine, useSplit } from '../components/OwnSheet'
 import { Passes, useCuttingCost } from '../components/Passes'
 import { SEARCH } from '../components/StackArt'
 import { Tabs } from '../components/Tabs'
@@ -29,6 +29,8 @@ import { network } from '../stellar/network'
 import { useStore } from '../store'
 
 const DEMO = { material: 'mdf', pieces: PIECES.map(({ w, h }): Piece => ({ w, h, count: 1 })), turn: false }
+/** The three pieces of the demo, in any order and on any sheet. With another size they are already theirs. */
+const sorted = (pieces: Piece[]) => pieces.map(({ w, h, count }) => `${w}x${h}x${count}`).sort().join()
 const area = (p: Piece) => p.w * p.h * p.count
 /** With more pieces than these, trying other orders would make the page wait. */
 const MOST_TO_REORDER = 40
@@ -103,16 +105,17 @@ export function Cut({ from, go }: { from?: string; go: Go }) {
   }, [placed, base, spare, pieces, turn, sheet])
   const cutting = cost.of(cuts?.mine)
   const labels = labelsOf(placed ?? [], { pieces, spare })
-  const split = useSplit({ plan, placed, labels, cutting, start: left?.picked })
+  const example = sorted(pieces) === sorted(DEMO.pieces)
+  const split = useSplit({ plan, placed, labels, cutting, example, start: left?.picked })
 
   // Costs: the same plan with the example people on it.
-  const example = examplePrice(material, sheet)
-  const price = wholePrice(whole ?? `${Number(example) / 1e7}`)
+  const usual = examplePrice(material, sheet)
+  const price = wholePrice(whole ?? `${Number(usual) / 1e7}`)
   const { room: leftOver, others: could } = companyOf(placed ?? [], split.mine, sheet)
   const there = could.flatMap((places, index) => (people[index] ? [{ name: names[index]!, placed: places }] : []))
   /** With no space left, what the others do not take is theirs. */
   const theirs = (placed ?? []).filter((one) => leftOver || !there.some((other) => other.placed.includes(one)))
-  const told = placed && theirs.length && price !== undefined ? tell(theirs, there.map((one) => one.placed), sheet, price, cost.of) : undefined
+  const told = placed && split.mine.length && price !== undefined ? tell(theirs, there.map((one) => one.placed), sheet, price, cost.of) : undefined
   const alone = placed && price !== undefined ? tell(placed, [], sheet, price, cost.of) : undefined
 
   // Share: the way they asked for, or the one that can be done with these pieces.
@@ -121,7 +124,7 @@ export function Cut({ from, go }: { from?: string; go: Go }) {
   const room = part === 'share' && way === 'join' ? rooms[0] : undefined
   const strip = placed && !split.mineNow.own && pieces.length < LETTERS.length ? freeStrip(placed, sheet) : undefined
 
-  const draft = JSON.stringify({ plan, picked: split.picked, price: cost.price, fixed: cost.fixed, whole, people: people.map(Number).join(''), unit: unit === 'cm' ? unit : undefined })
+  const draft = JSON.stringify({ plan, picked: split.chosen, price: cost.price, fixed: cost.fixed, whole, people: people.map(Number).join(''), unit: unit === 'cm' ? unit : undefined })
   /** Opening a plan is not working on it, so a link somebody only looks at does not replace what they had. */
   const opened = useRef(draft)
   useEffect(() => {
@@ -232,7 +235,7 @@ export function Cut({ from, go }: { from?: string; go: Go }) {
         {!listed ? t('sheetOwn', SIDE) : listed.shop ? t('sheetFromShop', { shop: listed.shop, name: t(listed.name) }) : say('sheetFromDemo')}
       </small>
       <div className="line your-pieces">
-        <h2>{t('yourPieces')}</h2>
+        <h2>{t(example ? 'cutExample' : 'yourPieces')}</h2>
         <select aria-label={t('cutUnit')} value={unit} onChange={(e) => setUnit(e.target.value as Length)}><option>mm</option><option>cm</option></select>
       </div>
       {plan === FIT_START && <small className="sheet-from">{t('fitStartPiece')}</small>}
@@ -269,14 +272,15 @@ export function Cut({ from, go }: { from?: string; go: Go }) {
         )}
       </details>
       <Guide onSearch={find} onUse={(id) => use({ material: id })} />
+      <PickMine split={split} />
       <button className="cta wide" disabled={!placed} onClick={() => forward('costs')}>{t('cutCompare')}</button>
     </>
   )
   const costs = !placed || !cuts ? <p>{t('costsNone')}</p> : (
     <>
       <CutCosts
-        material={material} told={told} others={could} room={leftOver} on={people} unit={unit} onPeople={setPeople}
-        price={{ value: whole ?? `${Number(example) / 1e7}`, typed: whole !== undefined, onChange: setWhole }}
+        material={material} split={split} told={told} others={could} room={leftOver} on={people} unit={unit} onPeople={setPeople}
+        price={{ value: whole ?? `${Number(usual) / 1e7}`, typed: whole !== undefined, onChange: setWhole }}
       >
         <div className="shares">
           <h3>{say('costShare')}</h3>
@@ -304,7 +308,7 @@ export function Cut({ from, go }: { from?: string; go: Go }) {
       )}
       {/* An order under way stays in the page while they look at another way of buying. */}
       <div hidden={way !== 'create'} className="way">
-        <OwnSheet split={split} plan={plan} material={material} surface={surfaceOf(look)} sheet={sheet} placed={placed} labels={labels} cutting={cutting} />
+        <OwnSheet split={split} room={!!strip} plan={plan} material={material} surface={surfaceOf(look)} sheet={sheet} placed={placed} labels={labels} cutting={cutting} />
         {strip && <><button className="outline wide" aria-describedby="leave-note" onClick={() => leave(strip)}>{t('cutLeave')}</button><small id="leave-note">{t('cutLeaveNote', { size: inUnit(strip) })}</small></>}
       </div>
       {way === 'alone' && <BuyAlone told={alone} price={price} onSave={placed ? save : undefined} onPost={() => go('post')} />}
@@ -345,7 +349,7 @@ export function Cut({ from, go }: { from?: string; go: Go }) {
                       </>
                     ) : (
                       <>
-                        <div><dt>{t('sumPlaced')}</dt><dd>{placed.length} / {units}</dd></div>
+                        <div><dt>{t('sumPlaced')}</dt><dd>{t('cutPlacedOf', { n: placed.length, all: units })}</dd></div>
                         <div className="yours"><dt>{t('cutLayout')}</dt><dd>{t('cutLayoutDone')}</dd></div>
                       </>
                     )}

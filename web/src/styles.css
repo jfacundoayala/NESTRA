@@ -486,6 +486,8 @@ main { overflow-wrap: anywhere; }
 /* What getting there takes: each figure under its name before either is cut, and the options one under another on a phone. */
 .trip { display: grid; gap: 8px; }
 .trip .line { flex-wrap: wrap; gap: 2px 14px; }
+.gift .line { flex-wrap: wrap; gap: 2px 14px; }
+.facts-of .gift .line b { overflow-wrap: normal; }
 .trip .line b { min-width: 0; overflow-wrap: anywhere; text-align: right; }
 .trip p { margin: 0; }
 .option { display: grid; gap: 10px; align-content: start; }
@@ -571,8 +573,7 @@ main { overflow-wrap: anywhere; }
 .case figcaption { margin-top: 6px; font-size: 0.75rem; }
 .case .lived > div { display: grid; gap: 16px; max-width: 760px; }
 .case .lived p { margin: 0; }
-.case ol { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
-.case li b { display: block; font: 600 1.15rem var(--title); letter-spacing: -.03em; }
+.case h3 { margin: 0; font: 600 1.15rem var(--title); letter-spacing: -.03em; }
 .case .lived .big { font: 600 1.15rem/1.35 var(--title); letter-spacing: -.02em; color: var(--brand); }
 @media (max-width: 850px) {
   .gains { margin-top: 18px; }

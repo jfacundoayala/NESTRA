@@ -7,7 +7,6 @@ Each stage starts only if the one before it worked. The limits we already know a
 | What | What is missing |
 |---|---|
 | Fingerprint account on real phones | Tested so far with a fingerprint simulated by the browser. A real Android phone and an iPhone come first, and then getting the account back on a new one |
-| Inspire with real AI answers | An API key on the server. Until then it shows the ideas we wrote |
 | A limit that also says what to buy | Today it says how much, in which shop and until when. The agent chooses the spot |
 | A relayer that pays the network fees | Today a test account in the browser pays them with test XLM, which exists only on testnet. [Who pays the network](why-stellar.md#who-pays-the-network) |
 | Agents that need no XLM when they buy with a limit | Today they pay the network fee. With x402 they do not |

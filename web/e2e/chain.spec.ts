@@ -262,7 +262,7 @@ test('from the home page the demo offers to enter with a fingerprint, and her pr
 
   // The demo goes on from the home page with that same account, and offers no other one.
   await page.goto('/#/')
-  await page.getByRole('button', { name: 'Probar en Stellar' }).click()
+  await page.getByRole('button', { name: 'Probar la compra en Stellar' }).click()
   await expect(page.getByRole('button', { name: 'Depositar 20,00' })).toBeEnabled()
   await expect(touch).toHaveCount(0)
   expect((await savedVisit(page)).account.address).toBe(account.address)
@@ -648,7 +648,7 @@ test('Cut: two people in two browsers share a sheet through its link, and each o
   test.setTimeout(480_000)
   await page.goto('/#/cut')
   await page.getByRole('tab', { name: 'Compartir material' }).click()
-  await page.getByRole('button', { name: 'Abrir esta placa en la red de prueba de Stellar' }).click()
+  await page.getByRole('button', { name: 'Crear compra compartida' }).click()
   const another = page.getByRole('button', { name: 'Probar con otro plano' })
   // Leaving the screen does not stop it. On coming back, and in another tab, it goes on step by step and cannot be forgotten.
   await expect(page.locator('.own-steps .done')).not.toHaveCount(0, { timeout: 60_000 })
@@ -748,7 +748,7 @@ test('Cut: two people in two browsers share a sheet through its link, and each o
   // Whoever has a spot is not told that somebody else took it, and whoever comes late is.
   await second.getByRole('button', { name: 'Terminar con esta placa' }).click()
   await second.getByRole('tab', { name: 'Compartir material' }).click()
-  await expect(second.getByText('¿Cuáles son tuyas?')).toBeVisible()
+  await expect(second.getByText('¿Qué piezas necesitás para tu proyecto?')).toBeVisible()
   await second.goto(link)
   await expect(second.getByText('Ya tenés un lugar en esta placa')).toBeVisible()
   const third = await (await browser.newContext({ baseURL, locale: 'es-AR' })).newPage()
@@ -756,7 +756,7 @@ test('Cut: two people in two browsers share a sheet through its link, and each o
   await expect(third.getByRole('alert')).toContainText('Otra persona ya tomó este lugar')
   await third.context().close()
   await another.click()
-  await expect(page.getByText('¿Cuáles son tuyas?')).toBeVisible()
+  await expect(page.getByText('¿Qué piezas necesitás para tu proyecto?')).toBeVisible()
   await second.context().close()
 })
 
@@ -792,7 +792,7 @@ test('Cut: if nobody opens the link, the whole deposit comes back', async ({ pag
   test.setTimeout(480_000)
   await page.goto('/#/cut')
   await page.getByRole('tab', { name: 'Compartir material' }).click()
-  await page.getByRole('button', { name: 'Abrir esta placa en la red de prueba de Stellar' }).click()
+  await page.getByRole('button', { name: 'Crear compra compartida' }).click()
   const says = page.getByTestId('own-now')
   await expect(says).toContainText('Falta que la otra persona', { timeout: 200_000 })
   const { buyer, deposit } = await keptSheet(page)

@@ -238,7 +238,7 @@ The step from 43.68 to 40.56 per sheet explains part of it. Without that step he
 | **Money** | Outlay | 43.68 for an uncut sheet | 14.68 with cutting and our fee | **Calculated.** 29.00 less, 66% |
 | **Money tied up** | Opportunity cost, tied-up capital | 29.00 more goes into material you may never use. That money cannot pay for another material, a tool or the next project | You keep the 29.00 | **Calculated** as an amount. What a buyer would do with it is **not measured** |
 | **Space** | Storage cost | About 85% of the sheet stays at home. In the demo that is 0.82 m². In the [MDF 5.5 mm case](#if-the-shop-sells-only-whole-sheets) it is 3.60 m² | You take only your piece | The area is **calculated.** What storing it costs is **not measured** |
-| **Transport** | Transport cost | A whole sheet can be 1.83 × 2.75 m. It is bigger than a door and does not fit in a car | A cut piece is carried by hand | **Not measured.** In Lucía's purchase transport added about 71% to the wood |
+| **Transport** | Transport cost | A whole sheet can be 1.83 × 2.75 m. It is bigger than a door and does not fit in a car | A cut piece is carried by hand | **Not measured.** In Lucía's purchase transport added about 29% to the wood |
 | **Time** | Search and logistics cost | You look for a shop that cuts or for a workshop, and you make more than one trip | One pickup at one place | **Not measured.** The pickup in the demo is simulated |
 | **Waste** | Depreciation of the leftover, capital that is lost | The leftover can end up thrown away. Time, humidity, rain or heat can ruin it until it cannot be used. That is money invested that ends in the bin | You have no leftover | **Not measured.** Nobody has checked a leftover over time |
 
@@ -249,9 +249,9 @@ The step from 43.68 to 40.56 per sheet explains part of it. Without that step he
 - Sharing has a cost of its own. The wait can be up to 11 days and a sheet may not fill. [The weak points](#the-weak-points).
 - Delivery to your home at a lower cost is a possibility. It depends on an agreement with a shop. There is no shop agreement and no delivery today.
 
-**The real case.** Lucía bought a 0.90 × 2.40 m board of 15 mm eucalyptus for VÉRTICE, her team's first-year project. As we recall it, without receipts, the wood cost about ARS 70,000 and transport about ARS 50,000. One place sold it and another cut it, both far from home. So transport added about 71% to the price of the wood. Close to half of the board was left over and it is still at her home. Nobody has measured it. Split by area, about ARS 35,000 of the wood is in the part she did not use. That is not money lost, because the leftover can still be used.
+**The real case.** Lucía bought a 0.90 × 2.40 m board of 15 mm eucalyptus for VÉRTICE, her team's first-year project. As she recalls it, without receipts, the wood cost about ARS 70,000 and the trip to the lumberyard about ARS 20,000. So transport added about 29% to the price of the wood. Close to half of the board was left over and it is still at her home. Nobody has measured it. Split by area, about ARS 35,000 of the wood is in the part she did not use. That is not money lost, because the leftover can still be used.
 
-**What four people said.** Lucía talked with her three teammates and one person outside the team about buying materials. We keep three of the answers in writing. One had to buy the whole board and has the rest at home with no use, one threw away small pieces of cardboard and one ran short of material. The four told her that they would use NESTRA. That is a stated intention and not a purchase. [Field notes](field-notes.md#what-they-said-about-nestra).
+**What three classmates said.** Lucía asked three first-year classmates about buying materials. One had to buy the whole board and has the rest at home with no use, one threw away small pieces of cardboard and one ran short of material. [Field notes](field-notes.md#what-lucía-asked-other-students).
 
 ### How much of a board is wasted
 
@@ -312,7 +312,7 @@ Before NESTRA existed Lucía asked sellers of online listings by chat as a buyer
 
 **Our decision for now.** NESTRA starts only with shops that sell and cut in the same place, or with a workshop very near. That keeps transport, cost and time low.
 
-The reason is Lucía's own purchase. As we recall it, transport was about ARS 50,000 on top of about ARS 70,000 of wood. Our savings tables leave delivery out. A sheet that travels far between a shop and a workshop could cost more than what sharing saves.
+The reason is Lucía's own purchase. As she recalls it, transport was about ARS 20,000 on top of about ARS 70,000 of wood. Our savings tables leave delivery out. A sheet that travels far between a shop and a workshop could cost more than what sharing saves.
 
 A shop that sells whole sheets and does not cut can still be a first shop if a workshop is very near. This is a decision of ours. It is not an agreement with any shop.
 

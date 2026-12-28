@@ -25,7 +25,7 @@ test('while a line has not arrived the page has a step to name, and the purchase
   expect(RUN.filter(({ back }) => back).map(({ text }) => text)).toEqual(['judgeBack', 'judgeFailBack'])
 })
 
-test('before the tap the page says who taps and whose the others are', () => {
-  expect(TEXTS.judgeHow[0]).toMatch(/un programa y no una persona.+nuestros y automáticos/)
-  expect(TEXTS.judgeHow[1]).toMatch(/A program does the tapping, not a person.+ours and automated/)
+test('before the tap the page says that it runs by itself and that the others are simulated', () => {
+  expect([TEXTS.judgeTitle[0], TEXTS.judgeHow[0]].join(' ')).toMatch(/automática.+simula al comercio, al taller y a los demás compradores/)
+  expect([TEXTS.judgeTitle[1], TEXTS.judgeHow[1]].join(' ')).toMatch(/automatic.+simulates the shop, the workshop and the other buyers/)
 })

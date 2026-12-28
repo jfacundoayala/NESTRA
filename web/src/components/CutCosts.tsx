@@ -1,9 +1,10 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { WHOLE_MAX, wholePrice, type Told } from '../data/company'
 import { isSoft } from '../data/offers'
 import { useLanguage } from '../i18n'
 import type { Placed } from '../layout/pack'
-import { Line, useOnSheet } from './Basics'
+import { Line, useOnSheet, useSheetText } from './Basics'
+import { PickMine, useNamed, type useSplit } from './OwnSheet'
 import { useLength, type Length } from './units'
 
 /** The price of a whole sheet at their shop. Until they type it, it is an example and says so. */
@@ -21,8 +22,10 @@ export function WholePrice({ material, value, typed, onChange }: { material: str
 }
 
 /** What a plan would cost with other people on the sheet. The people are an example and can come and go. */
-export function CutCosts({ material, told, others, room, on, unit, price, onPeople, children }: {
+export function CutCosts({ material, split, told, others, room, on, unit, price, onPeople, children }: {
   material: string
+  /** Which pieces are theirs. */
+  split: ReturnType<typeof useSplit>
   /** Nothing while the price is not one. */
   told?: Told
   /** What each example person would have, whether they are on the sheet or not. */
@@ -38,25 +41,44 @@ export function CutCosts({ material, told, others, room, on, unit, price, onPeop
   const { t, amount, percent } = useLanguage()
   const { size } = useLength(unit)
   const names = useOnSheet()
+  const say = useSheetText(material)
+  const named = useNamed()
+  const [changing, change] = useState(false)
+  const { pieces: all, mine } = split
+  const yours = named(mine.map((index) => all[index]!.label))
+  const taken = others.map((places) => named(all.flatMap(({ label }, index) => (places.includes(split.placed[index]!) ? [label] : []))))
+  const guests = names.flatMap((name, index) => (!room && taken[index] && on[index] ? [t('cutGuest', { name, pieces: taken[index] })] : []))
+  const untaken = room ? [] : taken.filter((_, index) => !on[index])
   const there = others.flatMap((_, index) => (on[index] ? [names[index]!] : []))
   return (
     <>
+      {/* Whose each piece is goes before what it costs. */}
+      {all.length > 1 && (
+        <div className="whose" data-testid="whose">
+          <p aria-live="polite">
+            {!mine.length ? t('cutPickOne') : t(mine.length > 1 ? 'cutYoursMany' : 'cutYours', { pieces: yours })}
+            {guests.length > 0 && ` ${t('cutGuests', { who: named(guests) })}`}
+            {untaken.length > 0 && ` ${t(untaken.length > 1 ? 'cutUntakenMany' : 'cutUntaken', { pieces: named(untaken) })}`}
+          </p>
+          <button className="text" aria-expanded={changing} onClick={() => change(!changing)}>{t(changing ? 'cutChangeDone' : 'cutChange')}</button>
+          {changing && <PickMine split={split} />}
+        </div>
+      )}
       <WholePrice material={material} {...price} />
       <div className="your-part" data-testid="your-part" aria-live="polite">
         <span>{t('cutPart')}</span>
         <b className="big">{told ? amount(told.part) : t('sumNoCutting')}</b>
-        {told && told.less > 0 && <strong>{t('cutLess', { saved: amount(told.alone - told.part), less: told.less })}</strong>}
+        {told && told.less > 0 && <strong>{t('cutLess', { pieces: t(mine.length + untaken.length > 1 ? 'cutThePieces' : 'cutThePiece', { pieces: named([...mine.map((index) => all[index]!.label), ...untaken]) }), saved: amount(told.alone - told.part), less: told.less })}</strong>}
         {told && <small>{told.people > 1 ? t('cutLessWhat', { alone: amount(told.alone) }) : t('cutAloneNow')}</small>}
       </div>
-      <h3>{t('cutSimulate')}</h3>
+      {others.length > 0 && <h3>{t('cutSimulate')}</h3>}
       {others.map((pieces, index) => (
         <button key={index} className="guest" aria-pressed={!!on[index]} onClick={() => onPeople(names.map((_, one) => (one === index ? !on[one] : !!on[one])))}>
           <b>{names[index]}</b><span>{pieces.map(size).join(' + ')}</span><i>{t(on[index] ? 'cutTake' : 'cutAdd')}</i>
         </button>
       ))}
       <small className="soft">
-        {!others.length ? t('cutNobody') : t(told && !told.cutting ? 'cutPeopleNoCut' : 'cutPeople', { names: names.slice(0, others.length).join(t('cutAnd')) })}
-        {others.length > 0 && !room && ` ${t('cutTheirs')}`}
+        {!others.length ? mine.length > 0 && say('cutNobody') : t(told && !told.cutting ? 'cutPeopleNoCut' : 'cutPeople', { names: names.slice(0, others.length).join(t('cutAnd')) })}
       </small>
       <details>
         <summary>{t('cutSplit')}</summary>

@@ -9,6 +9,7 @@ import { dealsOf, STANDINGS, underWay, type Deal, type Standing } from '../purch
 import { forget, useStore } from '../store'
 import { Line } from './Basics'
 import { Head, lookOf, Nothing, Photo, Switch, useShortName } from './Mine'
+import { unitsOf } from './OfferCard'
 import { TxLink } from './TxLink'
 import { Window } from './Window'
 
@@ -88,7 +89,7 @@ function Detail({ deal: { material, amount: money, standing, now, bought, order 
         <Line label={t(order ? 'mineDeposit' : 'historyAmount')}>{amount(money)}</Line>
         {real && <Line label={t('mineNumber')}>{bought.purchase}</Line>}
         {group && <Line label={t('mineGroup')}>{pick(group.title)}</Line>}
-        {group && <Line label={t('mineUnits')}>{order.units === 1 ? t('mineUnitsOne') : t('mineUnitsMany', { n: order.units })}</Line>}
+        {group && <Line label={t('mineUnits')}>{order.units === 1 ? t('mineUnitsOne', { one: t(unitsOf(group)[1]) }) : t('mineUnitsMany', { n: order.units, units: t(unitsOf(group)[0]) })}</Line>}
         {now && step === 'undone' && <p>{t('mineCancelledWaits')}</p>}
         <TxLink hash={bought?.hash}>{t('historyTx')}</TxLink>
         <div className="ends">

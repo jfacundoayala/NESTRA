@@ -89,11 +89,11 @@ After `npm ci` in `web` it also compares what the contract holds with what it ow
 
 ## The problem
 
-Our cofounder Lucía needed wood for a university project and had to buy a whole board. Close to half was left over and is still at her home. One place sold it, another cut it and both were far away. We recall about 70,000 Argentine pesos (ARS) for the wood and 50,000 for transport. Her team built this with it.
+Our cofounder Lucía needed wood for a university project and had to buy a whole board. Close to half was left over and is still at her home. She also paid for the trip to the lumberyard. Her team built this with it.
 
 <img src="docs/images/vertice.jpg" width="220" alt="VÉRTICE, a small wooden work table with a green drawer and green legs">
 
-She asked four people, three of them her teammates. One [wrote](docs/field-notes.md#what-lucía-asked-other-students) "I had to buy the whole board" (translated). Makers already split sheets by hand in [Austin](https://yo.asmbly.org/t/14462), [Vancouver](https://talk.vanhack.ca/t/acrylic-sheet-group-buy/11538) and [London](https://discourse.southlondonmakerspace.org/t/buying-wood-gang-up/24887/11). One attempt [found nobody](https://community.glowforge.com/t/split-cost-of-gold-mirror-cast-acrylic-1-8/90736).
+She asked three first-year classmates about their last purchase. One [wrote](docs/field-notes.md#what-lucía-asked-other-students) "I had to buy the whole board" (translated). Makers already split sheets by hand in [Austin](https://yo.asmbly.org/t/14462), [Vancouver](https://talk.vanhack.ca/t/acrylic-sheet-group-buy/11538) and [London](https://discourse.southlondonmakerspace.org/t/buying-wood-gang-up/24887/11). One attempt [found nobody](https://community.glowforge.com/t/split-cost-of-gold-mirror-cast-acrylic-1-8/90736).
 
 In one furniture factory in Ecuador [19% of the chipboard](docs/business-model.md#how-much-of-a-board-is-wasted) did not become a part, counting reusable offcuts.
 
@@ -190,7 +190,7 @@ On the test network our team is the arbiter. That [has to change before mainnet]
 
 Anyone who needs less than shops sell at a time. The same contract works for wood, acrylic (a hard plastic), stone, glass, metal, fabric and leather. We want to start with the students of Industrial Design, Graphic Design and Architecture at UNNE in Resistencia, Argentina. Their school has [5,453 students](https://www.unne.edu.ar/wp-content/uploads/Estudiantes2025.pdf), 364 of them in Industrial Design. Small workshops come next.
 
-**Our first pilot.** It brings together 12 of those students for 30 days, enough for three sheets of 4. It is planned for after the hackathon. [How it would work](docs/pilot.md). Lucía's three teammates and one person outside the team told her they would use NESTRA. [Field notes](docs/field-notes.md#what-they-said-about-nestra).
+**Our first pilot.** It brings together 12 of those students for 30 days, enough for three sheets of 4. It is planned for after the hackathon. [How it would work](docs/pilot.md). It starts from what three classmates told Lucía. [Field notes](docs/field-notes.md#what-lucía-asked-other-students).
 
 **Why a shop would join.** It sells a full sheet to people who today would not buy one. The money is deposited before it cuts, no leftover stays in the shop and it gets paid at the pickup. [The reasons and the limits](docs/business-model.md#why-would-a-shop-say-yes).
 
@@ -224,7 +224,7 @@ The web tests need Node 24 and the contract tests need Rust 1.99.1.
 (cd contracts/nestra && cargo test --locked)
 ```
 
-The main contract has 81 tests and all the contracts have 114 passing tests, plus 1 ignored. The web has 1,245 unit tests and 140 simulated browser tests. CI repeats them on every push. The 33 tests of the other contracts need `sh contracts/build.sh` first, with Stellar CLI 30.0.1. [All the commands](docs/testing.md) · [Every claim with its proof](docs/claims.md)
+The main contract has 81 tests and all the contracts have 114 passing tests, plus 1 ignored. The web has 1,244 unit tests and 142 simulated browser tests. CI repeats them on every push. The 33 tests of the other contracts need `sh contracts/build.sh` first, with Stellar CLI 30.0.1. [All the commands](docs/testing.md) · [Every claim with its proof](docs/claims.md)
 
 ## AI and prior work
 

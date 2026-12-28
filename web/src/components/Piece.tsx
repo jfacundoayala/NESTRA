@@ -15,6 +15,19 @@ import { Window } from './Window'
 
 export const HANDOVER = { pickup: 'piecePickup', delivery: 'pieceDelivery', both: 'pieceBoth' } as const
 
+/** What a piece that is given away costs, line by line. All of it is for NESTRA. */
+export function Gift() {
+  const { t, amount } = useLanguage()
+  return (
+    <div className="gift" data-testid="gift">
+      <Line label={t('giftMaterial')}>{t('giftNoCost')}</Line>
+      <Line label={t('libraryFee')}>{amount(HAND_OVER.pays)}</Line>
+      <Line label={t('giftTotal')}><b>{amount(HAND_OVER.pays)}</b></Line>
+      <Line label={t('giftOwner')}>{amount(HAND_OVER.owner)}</Line>
+    </div>
+  )
+}
+
 /** The tab says what window is open. The screen under it writes its own name there each time it is drawn, so this goes after it. */
 export function useWindowTitle(title: string) {
   useEffect(() => { const later = setTimeout(() => { document.title = `${title} · NESTRA` }); return () => clearTimeout(later) })
@@ -78,7 +91,7 @@ export function Piece({ offer, go, onClose, posted }: { offer: Offer; go: Go; on
             {about.handover && <Line label={t('pieceHandover')}>{t(HANDOVER[about.handover])}</Line>}
           </div>
           {about.flaws && <p>{pick(about.flaws)}</p>}
-          {offer.split === HAND_OVER ? <p>{t('libraryGiven')} {t('libraryFor')}</p> : (
+          {offer.split === HAND_OVER ? <><Gift /><p>{t('libraryGiven')} {t('libraryFor')}</p></> : (
             <details>
               <summary>{t('pieceSplit')}</summary>
               <Line label={t('owner')}>{amount(offer.split!.owner)}</Line>

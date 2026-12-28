@@ -38,10 +38,5 @@ export const SHEET_CM = `${SHEET.w / 10} × ${SHEET.h / 10} cm`
 /** The price of each sheet before and after the last spot, service included. The reason the group pays less. */
 export const STEP = [withFee(snapshot(false).price), withFee(snapshot(true).price)] as const
 
-/**
- * The purchase NESTRA started from, as Lucía Paz and Juan Facundo Ayala recall it (docs/field-notes.md).
- * Pesos. There are no receipts and the leftover was not measured.
- */
-const [WOOD, TRANSPORT] = [70_000, 50_000]
-export const CASE = { wood: WOOD, transport: TRANSPORT, extra: Math.round((TRANSPORT / WOOD) * 100) }
+/** The purchase NESTRA started from and what each part of it does not show. */
 export const FIELD_NOTES = 'https://github.com/jfacundoayala/nestra/blob/main/docs/field-notes.md'

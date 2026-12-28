@@ -232,7 +232,7 @@ If the agent names its user as the owner, only that person can confirm the picku
 |---|---|
 | A quarter of a full shared sheet would cost 17.5% to 41% less than the same piece cut alone in the three cases we calculated. It is a calculation | [Published shop prices](business-model.md#what-people-really-save), read on 23 December 2026 |
 | One fixed order works from deposit to pickup on Stellar testnet | [Transactions](transactions.md) and [CI run 51842942887](https://github.com/jfacundoayala/nestra/actions/runs/51842942887) |
-| On 24 December 2026 Lucía talked with her three teammates and one person outside the team. The four told her they would use NESTRA. The pilot starts after the hackathon | [Field notes](field-notes.md) and [what we know and what we assume](project.md#11-what-we-know-and-what-we-assume) |
+| On 24 December 2026 Lucía asked three first-year classmates about their last purchase of materials. The pilot starts after the hackathon | [Field notes](field-notes.md) and [what we know and what we assume](project.md#11-what-we-know-and-what-we-assume) |
 
 ## Known limits
 
@@ -249,10 +249,10 @@ If the agent names its user as the owner, only that person can confirm the picku
 - Inspire suggests ideas of an AI that fit your piece. If the AI does not answer, it matches your question by keywords against the 42 ideas we wrote. If it has no idea to suggest, it says so.
 - The limit for an agent controls how much it spends and in which shop. [Agents](agents.md#with-a-limit).
 - The published demo depends on the public test network, which can be slow or get reset. Then the page offers [the same demo as a simulation](https://nestramarket.vercel.app/?simulation&lang=en#/last-spot).
-- Lucía's three teammates and one person outside the team told her they would use NESTRA. The pilot starts after the hackathon. [Field notes](field-notes.md).
+- Three first-year classmates told Lucía about their last purchase of materials. The pilot starts after the hackathon. [Field notes](field-notes.md).
 - The pilot starts with shops that sell and cut in the same place, or with a workshop very near. Bringing shops on board comes after the hackathon. [Where we start](business-model.md#where-we-start).
 - The minimum saving of 4% is our listing rule. CI checks it for everything the page lists. For acrylic it uses the cutting rate for ordinary board.
 
 ## Tests
 
-81 tests pass in `nestra`. That makes 114 contract tests. The web has 1,245 unit tests. [CI](https://github.com/jfacundoayala/nestra/actions/workflows/ci.yml) repeats them on every pull request and every push to main. Commands, Safari counts and the claim map are in [Testing](testing.md). Every public claim and its proof is in [claims](claims.md).
+81 tests pass in `nestra`. That makes 114 contract tests. The web has 1,244 unit tests. [CI](https://github.com/jfacundoayala/nestra/actions/workflows/ci.yml) repeats them on every pull request and every push to main. Commands, Safari counts and the claim map are in [Testing](testing.md). Every public claim and its proof is in [claims](claims.md).

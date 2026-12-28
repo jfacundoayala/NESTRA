@@ -3,7 +3,7 @@ import { expect, test } from 'vitest'
 import { TEXTS } from '../i18n/texts'
 import { EMILY, PIECES } from '../purchase/demo'
 import { money, show } from '../purchase/money'
-import { CASE, LESS_THAN_BARE, LESS_THAN_LOOSE, LESS_THAN_WHOLE, LOOSE, SHARED, SHEET_CM, STEP, UNUSED, USED, WHOLE, WHOLE_BARE } from './gain'
+import { LESS_THAN_BARE, LESS_THAN_LOOSE, LESS_THAN_WHOLE, LOOSE, SHARED, SHEET_CM, STEP, UNUSED, USED, WHOLE, WHOLE_BARE } from './gain'
 
 const said = (amount: bigint) => show(amount, '.')
 
@@ -43,11 +43,13 @@ test('the step per sheet is the reason and not the saving of the person', () => 
 })
 
 test('the real case says what the field notes say', () => {
-  expect(CASE).toEqual({ wood: 70_000, transport: 50_000, extra: 71 })
-  for (const text of TEXTS.caseWoodText) expect(text).toMatch(/0[.,]90 × 2[.,]40 m/)
-  // Three of the four are her own team, and it says so. What it does not show is in the field notes, one link away.
-  expect(TEXTS.caseMates[0]).toContain('sus tres compañeros de equipo y con una persona de afuera')
-  expect(TEXTS.caseMates[1]).toContain('her three teammates and with one person outside the team')
+  for (const text of TEXTS.caseText) expect(text).toMatch(/0[.,]90 × 2[.,]40 m/)
+  for (const text of TEXTS.caseLeftText) expect(text).toMatch(/12 (cortes|cuts)/)
+  // Three classmates and nobody else. What it does not show is in the field notes, one link away.
+  expect(TEXTS.caseMates[0]).toContain('tres compañeros de primer año')
+  expect(TEXTS.caseMates[1]).toContain('three first-year Industrial Design classmates')
+  // No amount in pesos and no saving that nobody measured.
+  for (const text of [TEXTS.caseText, TEXTS.caseLeftText, TEXTS.caseWith, TEXTS.caseMates].flat()) expect(text).not.toMatch(/\$|%|ARS|pesos/)
 })
 
 test('delivery is a possibility and the gains nobody measured are told as that', () => {

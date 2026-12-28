@@ -33,7 +33,7 @@ export const MIXES: Mix[] = [
   {
     slug: 'organizer-set', thing: 'organizer', purposes: ['desk', 'gift', 'study'], minutes: 120, tool: 'shop',
     words: 'organiza organize escritorio oficina office lapic portalapic birome lapicera tarjeta postal desk pencil pen card tidy',
-    title: ['Organizador de escritorio', 'Desk organizer'], how: ['Dos divisores para tarjetas y un apoyo de cuero para tu lapicera.', 'Two acrylic dividers hold cards. A leather pad protects the pen area.'],
+    title: ['Organizador de escritorio', 'Desk organizer'], how: ['Una base de eucalipto con dos divisores de acrílico para tarjetas y un apoyo de cuero para la lapicera.', 'A eucalyptus base with two acrylic dividers for cards and a leather pad for the pen.'],
     steps: [
       ['Pedí en el taller la base con dos ranuras del grosor de tu acrílico. Que las prueben antes con un recorte.', PEEL[0], LINING[0], 'Encastrá los dos divisores en las ranuras.'],
       ['Ask the workshop for the base with two slots as wide as your acrylic is thick. Have them try a scrap first.', PEEL[1], LINING[1], 'Fit the two dividers into the slots.'],

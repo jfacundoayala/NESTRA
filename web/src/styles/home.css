@@ -48,7 +48,7 @@
 .three-ways h2 span { display: block; }
 .three-ways p { margin: 0; color: var(--ink); }
 .three-ways .told-first p { max-width: 420px; margin: 16px 0 22px; font-size: 1.1875rem; line-height: 1.5; }
-.three-ways .label { color: var(--soft-ink); font: 0.8125rem/1.4 var(--sizes); letter-spacing: .08em; text-transform: uppercase; }
+.three-ways .label { color: var(--soft-ink); font: 0.8125rem/1.4 var(--sizes); letter-spacing: .04em; }
 .three-ways .label i { margin: 0 1.6em; font-style: normal; }
 
 /* The sheet, tilted, with each piece a little lifted from it. */

@@ -12,7 +12,7 @@ import { useLanguage } from '../i18n'
 import { money } from '../purchase/money'
 import { useStore, type Post } from '../store'
 import { Line, MaterialField, NumberField, sizeText, useMaterialName } from './Basics'
-import { HANDOVER, useWindowTitle } from './Piece'
+import { Gift, HANDOVER, useWindowTitle } from './Piece'
 import { Window } from './Window'
 
 const STEPS = ['postStep1', 'postStep2', 'postStep3'] as const
@@ -146,8 +146,7 @@ export function PostSteps({ onClose, onPosted }: { onClose: () => void; onPosted
             </label>
             {now.sale && <NumberField cents label={`${t('basePrice')} (USDC)`} value={now.price} min={0.01} onChange={(price) => change({ price })} />}
             <div className="sums">
-              <Line label={t(now.sale ? 'buyerPays' : 'libraryFee')}>{amount(split.pays)}</Line>
-              {now.sale && <><Line label={t('youReceive')}>{amount(split.owner)}</Line><Line label={t('feeSale')}>{amount(split.pays - split.owner)}</Line></>}
+              {!now.sale ? <Gift /> : <><Line label={t('buyerPays')}>{amount(split.pays)}</Line><Line label={t('youReceive')}>{amount(split.owner)}</Line><Line label={t('feeSale')}>{amount(split.pays - split.owner)}</Line></>}
             </div>
             {!now.sale && <small>{t('libraryPost')} {t('libraryFor')}</small>}
             <label>{t('postCity')}

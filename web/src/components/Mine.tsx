@@ -39,7 +39,7 @@ export function Nothing({ src, title, text, children }: { src: string; title: st
   const { t } = useLanguage()
   return (
     <div className="mine-empty">
-      <Photo src={src} badge={t('example')} />
+      <Photo src={src} badge={t('minePicture')} />
       <div><h2>{title}</h2><p>{text}</p><div className="actions">{children}</div></div>
     </div>
   )

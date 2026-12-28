@@ -94,7 +94,7 @@ export function useMaterialName() {
 const SOFT = {
   partShare: 'partShareSoft', sheetSize: 'sheetSizeSoft', sheetDemo: 'sheetDemoSoft', sheetFromDemo: 'sheetFromDemoSoft', sheetWidth: 'sheetWidthSoft', sheetHeight: 'sheetHeightSoft',
   sheetBad: 'sheetBadSoft', sheetFix: 'sheetFixSoft', onSheet: 'onSheetSoft', costShare: 'costShareSoft', passesLine: 'passesLineSoft', passesOne: 'passesOneSoft',
-  fitFind: 'fitFindSoft', ownTitle: 'ownTitleSoft', ownPrices: 'ownPricesSoft', ownSpots: 'ownSpotsSoft', ownOpen: 'ownOpenSoft', ownOpenSim: 'ownOpenSimSoft',
+  fitFind: 'fitFindSoft', ownTitle: 'ownTitleSoft', ownPrices: 'ownPricesSoft', ownSpots: 'ownSpotsSoft', ownOpen: 'ownOpenSoft', ownOpenSim: 'ownOpenSimSoft', cutNobody: 'cutNobodySoft', cutBackWhy: 'cutBackWhySoft',
 } as const satisfies Partial<Record<TextKey, TextKey>>
 /** What Cut says of the thing that is cut: a sheet, or a length of fabric or the useful rectangle of a hide. */
 export function useSheetText(material: string) {

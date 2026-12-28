@@ -100,7 +100,7 @@ export function Bulk({ which, go }: { which?: string; go: Go }) {
               {search}
               <div>
                 <div className="line lead">
-                  <p>{t('bulkVolumeLead', { n: ENOUGH, percent: percent(lessInGroup(GROUPS[0]!.group!)) })}<small>{t('bulkMadeUp')}</small></p>
+                  <p>{t('bulkVolumeIs')} {t('bulkVolumeLead', { n: ENOUGH, percent: percent(lessInGroup(GROUPS[0]!.group!)) })}<small>{t('bulkMadeUp')}</small></p>
                   <select aria-label={t('bulkSort')} value={sort} onChange={(event) => change({ sort: event.target.value as Sort })}>
                     {SORTS.map((one) => <option key={one} value={one}>{t(SORT_NAMES[one])}</option>)}
                   </select>
@@ -162,13 +162,14 @@ function Lot({ offer, tag, note, price, under, action, onOpen, children }: {
 function GroupLot({ offer, group, mine, onOpen }: { offer: Offer; group: Group; mine?: number; onOpen: (offer: Offer, card: HTMLElement) => void }) {
   const { t, pick, amount } = useLanguage()
   const { total, missing } = gathered(group, mine)
+  const [units, one] = [t(unitsOf(group)[0]), t(unitsOf(group)[1])]
   return (
     <Lot
       offer={offer} note={pick(group.title)} price={amount(groupPrice(group))} action={t('bulkSee')} onOpen={onOpen}
-      tag={missing === 0 ? t('bulkReached') : missing === 1 ? t('bulkMissingOne') : t('bulkMissing', { n: missing })}
+      tag={missing === 0 ? t('bulkReached') : missing === 1 ? t('bulkMissingOne', { one }) : t('bulkMissing', { n: missing, units })}
     >
       <span className="filled" aria-hidden="true"><i style={{ width: `${Math.min(total / ENOUGH, 1) * 100}%` }} /></span>
-      <span className="line"><span>{t('bulkCount', { n: total, all: ENOUGH })}</span><small>{t('bulkAlone', { price: amount(group.alone) })}</small></span>
+      <span className="line"><span>{t('bulkCount', { n: total, all: ENOUGH, units })}</span><small>{t('bulkAlone', { one, price: amount(group.alone) })}</small></span>
       {mine && <b className="ordered">✓ {t('bulkMine', { n: mine })}</b>}
     </Lot>
   )
@@ -228,7 +229,7 @@ function Order({ offer, group, go, onClose }: { offer: Offer; group: Group; go: 
   const { without, goods, service, total, saved: less } = quote(group, mine)
   const enough = deposit >= total
   const { missing } = gathered(group, mine)
-  const one = t(unitsOf(group)[1])
+  const [many, one] = [t(unitsOf(group)[0]), t(unitsOf(group)[1])]
   const written = (count: number, paid: bigint) => `${t('bulkSaid')} · ${material} × ${count} · ${amount(paid)}`
   const save = () => {
     // One order in each group: changing it takes the place of the one before.
@@ -249,33 +250,34 @@ function Order({ offer, group, go, onClose }: { offer: Offer; group: Group; go: 
           <div className="line"><small>{pick(group.title)}</small><Heart id={offer.id} of={pick(group.title)} /></div>
           <LotPhoto offer={offer} />
           <div className="goal">
-            <b>{missing === 0 ? t('bulkMeets') : missing === 1 ? t('bulkToGoalOne', { all: ENOUGH }) : t('bulkToGoal', { n: missing, all: ENOUGH })}</b>
+            <b>{missing === 0 ? t('bulkMeets') : missing === 1 ? t('bulkToGoalOne', { one, all: ENOUGH }) : t('bulkToGoal', { n: missing, units: many, all: ENOUGH })}</b>
             <span className="track" aria-hidden="true">{Array.from({ length: Math.max(ENOUGH, group.joined + mine) }, (_, i) => <i key={i} className={i < group.joined ? 'theirs' : i < group.joined + mine ? 'mine' : ''} />)}</span>
-            <small>{t('bulkLegend', { n: group.joined, mine })}</small>
+            <small>{t('bulkLegend', { n: group.joined, units: many, total: group.joined + mine })}</small>
           </div>
         </div>
         {editing ? (
           <form className="order" onSubmit={(event) => { event.preventDefault(); if (enough) save() }}>
             <h3>{t('bulkOrder')}</h3>
             <div className="line">
-              <span>{t('bulkUnits')}<small>{t('bulkMost', { n: MAX_MINE })}</small></span>
-              <div className="step" role="group" aria-label={t('bulkUnits')}>
-                <button type="button" aria-label={t('bulkLess')} aria-disabled={units <= 1} onClick={() => { if (units > 1) choose({ units: units - 1 }) }}>−</button>
+              <span>{t('bulkUnits', { units: many })}<small>{t('bulkMost', { n: MAX_MINE })}</small></span>
+              <div className="step" role="group" aria-label={t('bulkUnits', { units: many })}>
+                <button type="button" aria-label={t('bulkLess', { one })} aria-disabled={units <= 1} onClick={() => { if (units > 1) choose({ units: units - 1 }) }}>−</button>
                 <output aria-live="polite">{units}</output>
-                <button type="button" aria-label={t('bulkMore')} aria-disabled={units >= MAX_MINE} onClick={() => { if (units < MAX_MINE) choose({ units: units + 1 }) }}>+</button>
+                <button type="button" aria-label={t('bulkMore', { one })} aria-disabled={units >= MAX_MINE} onClick={() => { if (units < MAX_MINE) choose({ units: units + 1 }) }}>+</button>
               </div>
             </div>
-            <label className="line"><span>{t('bulkLimit')}</span>
+            <label className="line"><span>{t('bulkLimit')}<small>{t('bulkLimitNote')}</small></span>
               <input type="number" inputMode="decimal" min={0} step="any" value={limit} aria-invalid={!enough || undefined} aria-describedby="order-back" onChange={(event) => choose({ limit: event.target.value })} />
             </label>
             <dl aria-live="polite">
               <div><dt>{t('bulkWithout')}</dt><dd>{amount(without)}</dd></div>
               <div><dt>{t('bulkWith')}</dt><dd>{amount(goods)}</dd></div>
               <div><dt>{t('bulkService')}</dt><dd>{amount(service)}</dd></div>
-              <div className="total"><dt>{t('bulkTotal')}</dt><dd>{amount(total)}</dd></div>
+              <div className="total"><dt>{t('bulkTotal', { n: ENOUGH, units: many })}</dt><dd>{amount(total)}</dd></div>
               <div className="less"><dt>{t('bulkSaved')}</dt><dd>{amount(less)}</dd></div>
+              <div className="total now"><dt>{t('bulkNow')}</dt><dd>{amount(deposit)}</dd></div>
             </dl>
-            <p id="order-back" className={enough ? '' : 'warn'}>{enough ? t('bulkBack', { n: ENOUGH, back: amount(deposit - total) }) : t('bulkLow')} <small>{t('bulkBackAll', { n: ENOUGH })}</small></p>
+            <p id="order-back" className={enough ? '' : 'warn'}>{enough ? t('bulkBack', { n: ENOUGH, units: many, back: amount(deposit - total) }) : t('bulkLow')} <small>{t('bulkBackAll', { n: ENOUGH })}</small></p>
             <button className="cta wide" disabled={!enough}>{t('bulkDeposit')}</button>
             <small className="pretends">{t('bulkPretend')}</small>
           </form>
@@ -286,10 +288,10 @@ function Order({ offer, group, go, onClose }: { offer: Offer; group: Group; go: 
             <dl>
               <div><dt>{t('bulkYouOrdered')}</dt><dd>{mine} × {short}</dd></div>
               <div><dt>{t('bulkYouPut')}</dt><dd>{amount(deposit)}</dd></div>
-              <div className="total"><dt>{t('bulkIfReached', { n: ENOUGH })}</dt><dd>{amount(total)}</dd></div>
+              <div className="total"><dt>{t('bulkIfReached', { n: ENOUGH, units: many })}</dt><dd>{amount(total)}</dd></div>
               <div className="less"><dt>{t('bulkSaved')}</dt><dd>{amount(less)}</dd></div>
             </dl>
-            <p>{t('bulkBack', { n: ENOUGH, back: amount(deposit - total) })} <small>{t('bulkBackAll', { n: ENOUGH })}</small></p>
+            <p>{t('bulkBack', { n: ENOUGH, units: many, back: amount(deposit - total) })} <small>{t('bulkBackAll', { n: ENOUGH })}</small></p>
             <button className="cta wide" onClick={() => go('project')}>{t('bulkProjects')}</button>
             <button className="outline wide" onClick={() => { edit(true); confirm(false); choose({ units: saved!.units, limit: show(BigInt(saved!.deposit), '.') === enoughFor(saved!.units) ? undefined : show(BigInt(saved!.deposit), '.') }) }}>{t('bulkChange')}</button>
           </div>

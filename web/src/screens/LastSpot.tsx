@@ -103,7 +103,7 @@ export function LastSpot({ go }: { go: Go }) {
           </p>
         )}
         {/* The cause of the drop, after the prices. */}
-        {!joined && <p className="terms" data-testid="step">{t('lastSpotStep', { now: amount(withFee(BEFORE.price)), next: amount(withFee(AFTER.price)) })}</p>}
+        {!joined && <p className="terms" data-testid="step">{t('lastSpotStep', { now: amount(withFee(BEFORE.price)), next: amount(withFee(AFTER.price)), two: amount(BEFORE.orders[0]!.deal.cost), twoNext: amount(AFTER.orders[0]!.deal.cost) })}</p>}
         {joined ? (
           <>
             <button className="cta wide" onClick={() => go('purchase')}>{t('seeMyPurchase')}</button>

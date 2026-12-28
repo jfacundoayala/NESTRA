@@ -41,6 +41,9 @@ test('with space left the others take it, and without it they take the pieces th
   expect(companyOf(alone, [0], SHEET)).toMatchObject({ room: true, others: [[{}], [{}]] })
   expect(companyOf(PIECES, [0], SHEET)).toEqual({ room: false, others: [[PIECES[1]], [PIECES[2]]] })
   expect(companyOf(PIECES, [0, 1], SHEET)).toEqual({ room: false, others: [[PIECES[2]]] })
+  // On a larger sheet there is room left, but the pieces that are not theirs go to the others first.
+  expect(companyOf(PIECES, [0], { w: 2400, h: 1200 })).toEqual({ room: false, others: [[PIECES[1]], [PIECES[2]]] })
+  expect(companyOf(PIECES, [0, 1, 2], { w: 2400, h: 1200 }).room).toBe(true)
   // Nobody else, or nobody who is them.
   expect(companyOf(PIECES, [0, 1, 2], SHEET)).toEqual({ room: false, others: [] })
   expect(companyOf(PIECES, [], SHEET)).toEqual({ room: false, others: [] })

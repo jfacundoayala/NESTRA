@@ -223,7 +223,7 @@ test('the language can change while the judge mode runs, and the run ends once',
   await expect(page.getByRole('button', { name: 'In progress…' })).toBeVisible()
   await expect(lines).toHaveCount(10)
   await expect(page.getByRole('heading', { level: 2, name: 'Now one that fails' })).toBeVisible()
-  await expect(lines.nth(2)).toHaveText('The group filled up. The price per unit went from 43.68 USDC to 40.56 USDC for everyone.')
+  await expect(lines.nth(2)).toHaveText('The group filled up. The price per sheet went from 43.68 USDC to 40.56 USDC for everyone.')
   await expect(page.locator('main')).not.toContainText('El grupo se completó')
   await expect(page.getByRole('button', { name: 'Watch it again' })).toBeEnabled()
   expect(heard).toEqual([])

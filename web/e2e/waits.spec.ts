@@ -101,7 +101,7 @@ test('Cut: opening a sheet says which of its eight steps goes on', async ({ page
   await page.goto('/#/cut')
   await listen(page)
   await page.getByRole('tab', { name: 'Compartir material' }).click()
-  await page.getByRole('button', { name: 'Abrir esta placa en la red de prueba de Stellar' }).click()
+  await page.getByRole('button', { name: 'Crear compra compartida' }).click()
   await expect(page.getByTestId('own-now')).toContainText('Falta que la otra persona tome su lugar', { timeout: 200_000 })
   const steps = await said(page)
   expect(steps.map((one) => one.split(' · ')[0])).toEqual([1, 2, 3, 4, 5, 6, 7, 8].map((n) => `Paso ${n} de 8`))
