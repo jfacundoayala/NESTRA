@@ -4,7 +4,6 @@ import { Heart, NoLaser, sizeText, useMaterialName } from '../components/Basics'
 import { ByHand } from '../components/ByHand'
 import { unitsOf } from '../components/OfferCard'
 import { LastPlan, LastQueue, Queue, RowPlan, usePiece } from '../components/Rows'
-import { Savings } from '../components/Savings'
 import { Tabs } from '../components/Tabs'
 import { Uses } from '../components/Uses'
 import { Tell, Viewer } from '../components/Viewer'
@@ -123,19 +122,18 @@ export function Bulk({ which, go }: { which?: string; go: Go }) {
           ]}
         />
       </div>
-      <Ends how={way === 'volume' ? t('bulkVolumeHow', { n: ENOUGH }) : t('bulkShareHow')} go={go} />
+      <Ends how={way === 'volume' ? t('bulkVolumeHow', { n: ENOUGH }) : t('bulkShareHow')} />
       {order?.group && <Order key={order.id} offer={order} group={order.group} go={go} onClose={close} />}
     </article>
   )
 }
 
 /** What explains it, for who asks. */
-function Ends({ how, go }: { how: string; go: Go }) {
+function Ends({ how }: { how: string }) {
   const { t } = useLanguage()
   return (
     <div className="ends">
       <details><summary>{t('bulkHow')}</summary><p>{how}</p></details>
-      <details data-testid="compare-prices"><summary>{t('bulkCompare')}</summary><Savings go={go} /></details>
       <ByHand />
     </div>
   )

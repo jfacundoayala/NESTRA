@@ -50,7 +50,7 @@ With more time ([full guide](docs/test-guide.md)):
 - **[Watch it run by itself](https://nestramarket.vercel.app/?lang=en#/judge)** and tap **Start**. A program plays one order that works and one that fails.
 - **[What if something goes wrong?](https://nestramarket.vercel.app/?lang=en#/what-if)** Tap **Let the shop miss the deadline**. Mary gets her 20.00 back and the shop is not paid.
 - **[Try to cheat](https://nestramarket.vercel.app/?lang=en#/cheat)** and tap **Try the six**. The live contract refuses each one and says why.
-- **[Cut](https://nestramarket.vercel.app/?lang=en#/cut).** Enter your pieces, go to **Share sheet** and tap **Open this sheet on Stellar testnet**. A second account takes the rest if you open your link in a private window.
+- **[Cut](https://nestramarket.vercel.app/?lang=en#/cut).** Enter your pieces, go to **Share material** and tap **Open this sheet on Stellar testnet**. A second account takes the rest if you open your link in a private window.
 
 ## What is real and what is simulated
 
@@ -224,7 +224,7 @@ The web tests need Node 24 and the contract tests need Rust 1.99.1.
 (cd contracts/nestra && cargo test --locked)
 ```
 
-The main contract has 81 tests and all the contracts have 114 passing tests, plus 1 ignored. The web has 1,245 unit tests and 139 simulated browser tests. CI repeats them on every push. The 33 tests of the other contracts need `sh contracts/build.sh` first, with Stellar CLI 30.0.1. [All the commands](docs/testing.md) · [Every claim with its proof](docs/claims.md)
+The main contract has 81 tests and all the contracts have 114 passing tests, plus 1 ignored. The web has 1,245 unit tests and 140 simulated browser tests. CI repeats them on every push. The 33 tests of the other contracts need `sh contracts/build.sh` first, with Stellar CLI 30.0.1. [All the commands](docs/testing.md) · [Every claim with its proof](docs/claims.md)
 
 ## AI and prior work
 

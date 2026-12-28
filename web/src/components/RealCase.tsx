@@ -8,8 +8,7 @@ const COSTS: [TextKey, TextKey][] = [['caseWood', 'caseWoodText'], ['caseTrips',
 
 /** The purchase NESTRA started from and what four people told her. The field notes say what each part does not show (docs/field-notes.md). */
 export function RealCase() {
-  const { t, pesos } = useLanguage()
-  const values = { wood: pesos(CASE.wood), transport: pesos(CASE.transport), extra: CASE.extra }
+  const { t } = useLanguage()
   return (
     <div className="panel case" data-testid="case">
       <h2>{t('caseTitle')}</h2>
@@ -20,7 +19,7 @@ export function RealCase() {
         </figure>
         <div>
           <p>{t('caseText')}</p>
-          <ol>{COSTS.map(([title, text]) => <li key={title}><b>{t(title)}</b> {t(text, values)}</li>)}</ol>
+          <ol>{COSTS.map(([title, text]) => <li key={title}><b>{t(title)}</b> {t(text, { extra: CASE.extra })}</li>)}</ol>
           <p className="big">{t('caseWith')}</p>
           <small>{t('caseMemory')}</small>
         </div>
@@ -35,6 +34,7 @@ export function RealCase() {
         </table>
         <small>{t('pathAskedNote')}</small>
       </div>
+      <p><b>{t('pathFor')}</b> {t('pathForText')}</p>
       <a className="link" href={FIELD_NOTES} target="_blank" rel="noreferrer">{t('caseLink')} ↗</a>
     </div>
   )

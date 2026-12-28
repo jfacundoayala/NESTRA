@@ -2,7 +2,7 @@
 export const BULK = {
   bulkWays: ['Cómo comprar en grupo', 'Ways to buy together'],
   bulkVolume: ['Por volumen', 'Whole units'],
-  bulkShare: ['Compartir placa', 'Share a sheet'],
+  bulkShare: ['Compartir material', 'Share material'],
   bulkPretend: ['Simulación · Sin dinero real', 'Simulation · No real money'],
   bulkSearch: ['Buscar material', 'Search materials'],
   bulkSearchHint: ['Buscar material…', 'Search materials…'],
@@ -27,8 +27,8 @@ export const BULK = {
   bulkSee: ['Ver pedido', 'View order'],
   bulkMine: ['Pediste {n}', 'You ordered {n}'],
   bulkVolumeHow: [
-    'Varias personas piden placas, paños o cajas enteras del mismo material. Cuando el grupo llega a {n} el comercio cobra menos por cada una. Si no se llega podés recuperar todo lo que pusiste.',
-    'Several people order whole sheets, lengths or boxes of the same material. When the group reaches {n} the shop charges less for each one. If it falls short you can take back all you put in.',
+    'Varias personas piden unidades enteras del mismo material. Cuando el grupo llega a {n} el comercio cobra menos por cada una. Si no se llega podés recuperar todo lo que pusiste.',
+    'Several people order whole units of the same material. When the group reaches {n} the shop charges less for each one. If it falls short you can take back all you put in.',
   ],
 
   // One order
@@ -66,16 +66,15 @@ export const BULK = {
   bulkProjects: ['Ver en Mis proyectos', 'See it in My Projects'],
 
   // Sheets that people share
-  bulkShareLead: ['Elegí una placa y mirá el lugar disponible.', 'Choose a sheet to check available space.'],
+  bulkShareLead: ['Elegí un material y mirá el lugar disponible.', 'Choose a material to check available space.'],
   bulkOnStellar: ['Usa Stellar', 'Uses Stellar'],
   bulkOnlyOne: ['La de Taller Norte marcada usa la red de prueba de Stellar. Las demás son de ejemplo.', 'The marked one at Taller Norte uses the Stellar test network. The rest are examples.'],
-  bulkSeeSheet: ['Ver placa', 'View sheet'],
+  bulkSeeSheet: ['Ver material', 'View material'],
   bulkIfFull: ['si se completa', 'if it fills up'],
   bulkRest: ['Ver las {n} compras', 'See all {n} orders'],
   bulkShareAll: ['Buscar por medidas en Explorar', 'Search by size in Explore'],
-  bulkShareHow: ['Varias personas comparten una placa. Cada una se lleva la medida que necesita y paga solo esa pieza.', 'Several people share one sheet. Each one takes the size they need and pays only for that piece.'],
+  bulkShareHow: ['Varias personas comparten un material. Cada una se lleva la medida que necesita y paga solo esa pieza.', 'Several people share one material. Each one takes the size they need and pays only for that piece.'],
 
   // At the end, for who wants to know more
   bulkHow: ['Cómo funciona', 'How it works'],
-  bulkCompare: ['Compará con precios publicados', 'Compare with published prices'],
 } satisfies Record<string, [string, string]>

@@ -15,6 +15,9 @@ import { useLanguage } from '../i18n'
 import type { TextKey } from '../i18n/texts'
 import { useStore } from '../store'
 
+/** How many are seen before asking for the rest: whole rows of the gallery, and a short page on a phone. */
+const FIRST = 6
+
 /** A sample of the material. Its name is right under it. */
 const Seen = ({ material }: { material: string }) => <img className="seen" src={sampleOf(material)} alt="" width={480} height={320} loading="lazy" />
 
@@ -30,6 +33,7 @@ export function Compare({ go }: { go: Go }) {
   const cutPlace = useCutPlace()
   const [material, setMaterial] = useState('')
   const [budget, setBudget] = useState('')
+  const [whole, setWhole] = useState(false)
   // What was answered in the guide of Explore or Cut is already answered here.
   const [answers, setAnswers] = useState<Partial<Answers>>(keptAnswers)
   const answer = (now: Partial<Answers>) => { setAnswers(now); keepAnswers(now) }
@@ -41,6 +45,7 @@ export function Compare({ go }: { go: Go }) {
   const use = QUESTIONS.every((one) => answers[one.id]) ? (answers as Answers) : undefined
   const found = typeof max === 'bigint' && use ? within(choices(posts, taken, step), max, use) : undefined
   const all = found?.shown ?? options(posts, taken, step).filter(({ offer }) => !material || offer.material === material)
+  const seen = whole ? all : all.slice(0, FIRST)
   const materials = [...new Set(options(posts, taken, step).map(({ offer }) => offer.material))]
   return (
     <Path title={t('compareTitle')} name="compare" back={() => back(() => go('explore'))}>
@@ -84,7 +89,7 @@ export function Compare({ go }: { go: Go }) {
         </label>
       )}
       <div className="gallery">
-        {all.map(({ offer, cost, missing, shop }) => (!shop || missing === undefined ? (
+        {seen.map(({ offer, cost, missing, shop }) => (!shop || missing === undefined ? (
           // An offcut has no shop, no wait and no trip of ours to add: its final price and where to see it.
           <div key={offer.id} className="box option" data-testid="option" role="group" aria-labelledby={`option-${offer.id}`}>
             <Seen material={offer.material} />
@@ -108,8 +113,9 @@ export function Compare({ go }: { go: Go }) {
           </div>
         )))}
       </div>
+      {seen.length < all.length && <button className="outline wide" onClick={() => setWhole(true)}>{t('compareRest', { n: all.length })}</button>}
       {/* A piece passed on for a contribution has a fixed difference, not the 4 %, so the sentence is only said when it is true of every price listed. */}
-      <small className="notice">{t('compareOrder')}{!all.some(({ offer }) => offer.split === HAND_OVER) && ` ${t('serviceIncluded')}`}</small>
+      <small className="notice">{t('compareOrder')}{!seen.some(({ offer }) => offer.split === HAND_OVER) && ` ${t('serviceIncluded')}`}</small>
       <small className="notice">{t('shopsMadeUp')} {t('farHidden')}</small>
     </Path>
   )

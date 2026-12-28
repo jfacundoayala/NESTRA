@@ -39,7 +39,7 @@ export const CUT = {
   cutPeopleNoCut: ['Personas de ejemplo: {names}. Tu parte incluye el 4 % de servicio. No incluye corte porque no hay un costo de corte calculado.', 'Example people: {names}. Your part includes the 4% service fee. It includes no cutting because no cutting cost is worked out.'],
   /** Between two names. */
   cutAnd: [' y ', ' and '],
-  cutTheirs: ['No queda espacio para nadie más, así que estas piezas del plano serían de ellos. En Compartir placa elegís cuáles son tuyas.', 'There is no space left for anyone else, so these pieces of the plan would be theirs. In Share sheet you choose which ones are yours.'],
+  cutTheirs: ['No queda espacio para nadie más, así que estas piezas del plano serían de ellos. En Compartir material elegís cuáles son tuyas.', 'There is no space left for anyone else, so these pieces of the plan would be theirs. In Share material you choose which ones are yours.'],
   cutNobody: ['Marcaste todas las piezas como tuyas y no queda espacio para otra persona.', 'You marked every piece as yours and there is no space left for anyone else.'],
   cutSplit: ['¿Cómo se reparte?', 'How is it split?'],
   cutSplitWhat: ['Cada persona paga según la superficie de sus piezas. El corte se reparte igual.', 'Each person pays for the area of their pieces. The cutting is split the same way.'],

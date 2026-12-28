@@ -73,7 +73,7 @@ Tested in [`contracts/gate/src/test.rs`](../contracts/gate/src/test.rs), [`contr
 
 | Rule | What it says |
 |---|---|
-| W1 | Savings are shown with published prices and their date, everything included |
+| W1 | Every price on the page is in USDC. The comparison with published prices is in pesos, with its date and everything included, in [the business model](business-model.md#what-people-really-save) |
 | W2 | At every moment the page says who has the money and who can move it |
 | W3 | Before the fingerprint, what will be signed is compared with what was tapped |
 | W4 | A sheet can be shared by link, WhatsApp and QR code |

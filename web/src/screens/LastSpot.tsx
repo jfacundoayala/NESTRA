@@ -135,6 +135,7 @@ export function LastSpot({ go }: { go: Go }) {
             )}
           </>
         )}
+        {!joined && <p className="terms" data-testid="safe">{t(network ? 'pathSafe' : 'pathSafeSim', { deposit: amount(EMILY_DEPOSIT) })}</p>}
         {account && <small className="notice">{t('approveHelp')}</small>}
         <WhoHolds />
         <Fold title={t('pathWhy')}>
