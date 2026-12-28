@@ -1929,20 +1929,15 @@ test('H7: her own materials, the lists saved in Cut, her favourites and her post
   await expect(page.getByRole('heading', { name: 'Ofrecé lo que te sobra' })).toBeVisible()
 })
 
-test('H8: the profile opens over the part she was in, keeps what she writes and changes the language', async ({ page }) => {
+test('H8: the profile opens over the part she was in, asks for nothing but the account and changes the language', async ({ page }) => {
   await page.goto('/#/project')
   await page.getByRole('tab', { name: 'Favoritos' }).click()
   await page.locator('main').getByRole('button', { name: 'Perfil' }).click()
   await expect(page).toHaveURL(/#\/project\/profile$/)
   const box = page.getByRole('dialog', { name: 'Mi perfil' })
-  await box.getByLabel('Nombre visible').fill('Ana')
-  // Another language does not lose what she was writing.
+  await expect(box.getByRole('textbox')).toHaveCount(0)
   await box.getByRole('button', { name: 'English' }).click()
   const english = page.getByRole('dialog', { name: 'My profile' })
-  await expect(english.getByLabel('Display name')).toHaveValue('Ana')
-  await english.getByLabel('City').fill('Resistencia')
-  await english.getByRole('button', { name: 'Save' }).click()
-  await expect(english.getByText('Saved in this browser')).toBeVisible()
   // The simulation has no account and says so. Nothing in it speaks of an address.
   await expect(english.getByText('This simulation does not need an account.')).toBeVisible()
   await expect(english.getByTestId('account')).toHaveCount(0)
@@ -1951,7 +1946,7 @@ test('H8: the profile opens over the part she was in, keeps what she writes and 
   await expect(page.getByRole('tab', { name: 'Favorites' })).toHaveAttribute('aria-selected', 'true')
   await page.goto('/#/project/profile')
   await page.reload()
-  await expect(english.getByLabel('City')).toHaveValue('Resistencia')
+  await expect(english.getByRole('heading', { name: 'Your account' })).toBeVisible()
 })
 
 test('M1: somebody who does not know which material answers four questions and gets one or two of ours', async ({ page }) => {

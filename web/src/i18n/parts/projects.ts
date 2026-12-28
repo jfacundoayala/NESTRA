@@ -111,9 +111,6 @@ export const PROJECTS = {
 
   // Profile
   mineProfile: ['Mi perfil', 'My profile'],
-  minePerson: ['Nombre visible', 'Display name'],
-  mineCity: ['Localidad', 'City'],
-  minePersonSaved: ['Guardado en este navegador', 'Saved in this browser'],
   mineAccount: ['Tu cuenta', 'Your account'],
   mineAccountFor: ['Con tu cuenta podés hacer depósitos de prueba y confirmar el retiro. Si usás un agente de IA, también podés limitar cuánto puede gastar.', 'With your account you can make test deposits and confirm the pickup. If you use an AI agent, you can also limit how much it can spend.'],
   mineAccountSim: ['En esta simulación no hace falta una cuenta. En la versión que usa Stellar entrás con tu huella o tu cara.', 'This simulation does not need an account. In the version that uses Stellar you sign in with your fingerprint or face.'],

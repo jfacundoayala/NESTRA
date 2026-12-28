@@ -119,8 +119,7 @@ const rememberTold = () => { try { localStorage.setItem(TOLD, '1') } catch { /* 
 
 export function App() {
   const { t, english, link, switchLanguage } = useLanguage()
-  const { restart, person } = useStore()
-  const initials = person?.name.trim().split(/\s+/).slice(0, 2).map((word) => word.slice(0, 1).toUpperCase()).join('')
+  const { restart } = useStore()
   /** Writing the sheet of Cut can fail in a browser that kept everything until then. */
   const keeps = useSyncExternalStore(watchOwn, remembers)
   const { real, busy } = useVisit()
@@ -148,8 +147,8 @@ export function App() {
           <a href="#/judge" aria-current={screen === 'judge' ? 'page' : undefined}>{t('judgeShort')} ↗</a>
           <button lang={english ? 'es' : 'en'} aria-label={t('otherLanguageLabel')} onClick={switchLanguage}>{t('otherLanguage')}</button>
           <button className="mine" aria-current={screen.split('/')[0] === 'project' && screen !== 'project/profile' ? 'page' : undefined} onClick={() => go('project')}>{t('myProject')}</button>
-          <button className={initials ? 'face named' : 'face'} aria-label={t('profile')} title={t('profile')} aria-current={screen === 'project/profile' ? 'page' : undefined} onClick={() => go('project/profile')}>
-            {initials || <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3.2" /><path d="M3.8 17a6.2 6.2 0 0 1 12.4 0" /></svg>}
+          <button className="face" aria-label={t('profile')} title={t('profile')} aria-current={screen === 'project/profile' ? 'page' : undefined} onClick={() => go('project/profile')}>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3.2" /><path d="M3.8 17a6.2 6.2 0 0 1 12.4 0" /></svg>
           </button>
         </div>
       </header>
