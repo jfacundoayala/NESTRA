@@ -51,7 +51,9 @@ On 24 December 2026 Lucía asked three first-year Industrial Design classmates a
 
 ## What they said about NESTRA
 
-We keep no written record of what they think of NESTRA, so we claim nothing about it. Earlier versions of this page said that four people would use it. We took that out on 28 December 2026 because the notes do not show it.
+They told Lucía that they would use it. That is her account of those talks. We have no written answer about it, and saying so is not the same as buying. Earlier versions of this page said that four people would use it. We corrected the number on 28 December 2026.
+
+Lucía needed it herself. NESTRA started from that purchase, and she would use it for the next one.
 
 What would show interest is a written answer from each person and then a first real purchase.
 
@@ -68,7 +70,7 @@ These were pine and MDF boards. The answers are chat messages and not written qu
 ## What this does not show
 
 - **It is not a study.** Three classmates answered five questions by chat and nobody picked them at random.
-- **They are not users.** None of them has bought through NESTRA and we do not know if they would.
+- **They are not users.** None of them has bought through NESTRA and what they told Lucía is an intention and not a purchase.
 - We do not know when each of them heard about our idea. It may have changed an answer.
 - The amounts are what each person remembered. The ARS 13,000 may be a whole project and not one material.
 - It was the first project of this size for the class. So "once" does not say how often it happens in a year.

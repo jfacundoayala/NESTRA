@@ -89,7 +89,7 @@ After `npm ci` in `web` it also compares what the contract holds with what it ow
 
 ## The problem
 
-Our cofounder Lucía needed wood for a university project and had to buy a whole board. Close to half was left over and is still at her home. She also paid for the trip to the lumberyard. Her team built this with it.
+Our cofounder Lucía needed wood for a university project and had to buy a whole board. Close to half was left over and is still at her home. She also paid for the trip to the lumberyard. NESTRA started from that need. Her team built this with the wood.
 
 <img src="docs/images/vertice.jpg" width="220" alt="VÉRTICE, a small wooden work table with a green drawer and green legs">
 
