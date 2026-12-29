@@ -1,6 +1,6 @@
 # NESTRA documentation
 
-NESTRA is group buying for materials that shops sell in big sizes. Several people share one order, the price drops for everyone as it fills, and a Soroban contract on Stellar testnet holds the money until each buyer picks up their piece. Juan Facundo Ayala and Lucía Paz build it together in Resistencia, Chaco, Argentina. [The team](../README.md#team). Try the [live site](https://nestramarket.vercel.app) or the [Judge's Guide](test-guide.md).
+NESTRA is group buying for materials that shops sell in big sizes. A shop sells a whole sheet, and a project often needs only a piece, so one person pays for material they will not use. Several people share one order, each takes and pays only for their part, and the price can drop for everyone as the order fills. A Soroban contract on Stellar testnet holds the money until each buyer picks up their piece. NESTRA earns 4% from the buyer and 4% from the seller, only when an order is paid. [Business model](business-model.md). Try the [live site](https://nestramarket.vercel.app) or the [Judge's Guide](test-guide.md).
 
 ## Start here
 
@@ -11,12 +11,12 @@ NESTRA is group buying for materials that shops sell in big sizes. Several peopl
 
 ## Business
 
-Who pays, who it is for and how we test it with real people.
+Who pays, who it is for and why Resistencia is the first market.
 
 | I want to… | Read |
 |---|---|
 | Know who pays, how much and why | [Business model](business-model.md) |
-| Know how a real pilot would work, with whom and why in our region | [A real pilot](pilot.md) |
+| Know why Resistencia and UNNE students are the first market | [First market: Resistencia and UNNE](pilot.md) |
 | See what comes next | [Roadmap](roadmap.md) |
 | See the simulated shops with open sheets | [Shops](shops.md) |
 | Read what shops in Resistencia answered about one combined order | [Supplier inquiry](supplier-inquiry.md) |
@@ -58,3 +58,5 @@ How it is built and how to check it.
 | See what to make with a piece of material | [Inspire](inspire.md) |
 | Contribute, report a security problem or read the license | [Contributing](../CONTRIBUTING.md), [Security policy](../SECURITY.md), [License](../LICENSE) |
 | Publish my own copy | [Publishing](publishing.md) |
+
+Juan Facundo Ayala and Lucía Paz build NESTRA together. [The team](../README.md#team).

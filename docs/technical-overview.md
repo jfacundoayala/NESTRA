@@ -62,7 +62,7 @@ flowchart LR
 
 Money never moves by itself. Anyone can ask the contract for a refund, and it only goes to its owner.
 
-You can cause several of these yourself in the demo, and report a problem from **My order**. The arbiter has no screen yet. See the [judge's guide](test-guide.md). In this prototype the arbiter is our own team. Who pays for the material when a cut is wrong is something the shop and the workshop have to agree on before a real pilot.
+You can cause several of these yourself in the demo, and report a problem from **My order**. The arbiter has no screen yet. See the [judge's guide](test-guide.md). In this prototype the arbiter is our own team. Who pays for the material when a cut is wrong is something the shop and the workshop have to agree on before real orders.
 
 ## What is new
 
@@ -133,7 +133,7 @@ NESTRA takes 4% from the buyer and 4% from the seller, only when an order is pai
 
 Those fee figures are also printed by `scripts/prices.py` and listed in [what NESTRA keeps](business-model.md#what-nestra-keeps). They are sums from published prices.
 
-Who it is for, in three steps, is in [the business model](business-model.md#who-it-is-for-and-what-each-group-brings). First goal: 12 students of Industrial Design, Graphic Design and Architecture at UNNE, in [a pilot](pilot.md) after the hackathon.
+Who it is for, in three steps, is in [the business model](business-model.md#who-it-is-for-and-what-each-group-brings). First market: students of Industrial Design, Graphic Design and Architecture at UNNE in Resistencia. [First market](pilot.md).
 
 ## Architecture
 
@@ -232,13 +232,13 @@ If the agent names its user as the owner, only that person can confirm the picku
 |---|---|
 | A quarter of a full shared sheet would cost 17.5% to 41% less than the same piece cut alone in the three cases we calculated. It is a calculation | [Published shop prices](business-model.md#what-people-really-save), read on December 23, 2026 |
 | One fixed order works from deposit to pickup on Stellar testnet | [Transactions](transactions.md) and [CI run 51842942887](https://github.com/jfacundoayala/nestra/actions/runs/51842942887) |
-| On December 24, 2026 Lucía asked three first-year classmates about their last purchase of materials. The pilot starts after the hackathon | [Field notes](field-notes.md) and [what we know and what we assume](project.md#11-what-we-know-and-what-we-assume) |
+| On December 24, 2026 Lucía asked three first-year classmates about their last purchase of materials | [Field notes](field-notes.md) and [what we know and what we assume](project.md#11-what-we-know-and-what-we-assume) |
 
 ## Known limits
 
 - **Testnet.** NESTRA runs on Stellar testnet with test USDC. An external security audit comes before real money.
 - The web page checks that the pieces fit on the sheet, and the contract checks the same plan with `check_layout` when you open your own sheet. The workshop approves the spots by signing `open_shared`, which has their areas and not the plan. Tying the plan to the purchase needs a new contract. It is on the [roadmap](roadmap.md#finish-what-is-open).
-- Passkeys were tested in desktop browsers. Phone testing is part of the pilot.
+- Passkeys were tested in desktop browsers. Real phones are still to be tested.
 - Stellar archives the data that nobody renews. Every deadline of a purchase ends before its data can be archived, because every step that changes one renews it for 110 days or more and the longest one lasts 104. Those 110 days assume [a ledger about every 5 seconds](https://developers.stellar.org/docs/networks/resource-limits-fees), the network's target today. Validators can vote to change it. The 110 days cover the 104 as long as ledgers take 4.73 seconds or more on average. Money that nobody claims for months after that needs its data restored first and we have not tested it. A new fingerprint account lasts less. On testnet it is archived after about 7 days without use and the record of its key after about 30. Archived is not deleted, and a later transaction can [restore it](https://developers.stellar.org/docs/learn/fundamentals/contract-development/storage/state-archival). We have not tested restoring one of our accounts.
 - If the answer to a payment gets lost, the page keeps the public number of that transaction in the browser and asks for it before it sends anything else, also after a reload. A browser that does not keep data forgets it when the page closes. The steps that prepare a demo purchase are not kept, because they move no money of yours.
 - `/api/agents` prepares one purchase at a time in each server and writes how long each part took. Two servers that start together can still prepare one each.
@@ -249,8 +249,8 @@ If the agent names its user as the owner, only that person can confirm the picku
 - Inspire suggests ideas of an AI that fit your piece. If the AI does not answer, it matches your question by keywords against the 42 ideas we wrote. If it has no idea to suggest, it says so.
 - The limit for an agent controls how much it spends and in which shop. [Agents](agents.md#with-a-limit).
 - The published demo depends on the public test network, which can be slow or get reset. Then the page offers [the same demo as a simulation](https://nestramarket.vercel.app/?simulation&lang=en#/last-spot).
-- Three first-year classmates told Lucía about their last purchase of materials. The pilot starts after the hackathon. [Field notes](field-notes.md).
-- The pilot starts with shops that sell and cut in the same place, or with a workshop very near. Bringing shops on board comes after the hackathon. [Where we start](business-model.md#where-we-start).
+- Three first-year classmates told Lucía about their last purchase of materials. [Field notes](field-notes.md).
+- The first market starts with shops that sell and cut in the same place, or with a workshop very near. [Where we start](business-model.md#where-we-start).
 - The minimum saving of 4% is our listing rule. CI checks it for everything the page lists. For acrylic it uses the cutting rate for ordinary board.
 
 ## Tests

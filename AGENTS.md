@@ -29,7 +29,7 @@ Needs Node 22 or newer and internet. Nothing to install and no keys. It compares
 cd web && npm ci && npm run dev
 ```
 
-Open the address it prints. It uses the contracts already deployed on Stellar testnet, and needs Node 24 and an internet connection. No environment variables and no keys. Add `?simulation` to the address, or start it with `VITE_NETWORK=none`, for a simulation that needs no network.
+Open the address it prints. It uses the contracts already deployed on Stellar testnet, and needs Node 24 and an internet connection. The demo needs no keys. These names are optional and have no secret values in the repository: `VITE_NETWORK` (`testnet` by default, `none` for a simulation), `VITE_OPEN_MINUTES`, `GEMINI_API_KEY`, `GROQ_API_KEY`, `INSPIRE_PROVIDER`, `INSPIRE_MODEL`, `INSPIRE_GROQ_MODEL`, `INSPIRE_PICTURE_MODEL`, `INSPIRE_PICTURES` and `SITE_URL`. Add `?simulation` to the address, or start it with `VITE_NETWORK=none`, for a simulation that needs no network.
 
 ## Test it
 

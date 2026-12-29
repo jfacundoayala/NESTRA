@@ -104,7 +104,7 @@ Anyone who needs less than a shop sells at a time. We would reach them in three 
 2. **Fill the sheets** with more classes of that school, technical schools, artists and makers.
 3. **Keep it going** with furniture workshops, sign shops and small businesses, which buy whole sheets.
 
-The first step is [the pilot](pilot.md). It would come after the hackathon.
+The first market is [Resistencia and UNNE](pilot.md).
 
 Students alone would not pay for the work, and workshops alone would not fill the shared sheets. [What each group brings](business-model.md#who-it-is-for-and-what-each-group-brings).
 
@@ -152,7 +152,7 @@ As an extra, your own AI agent can take that spot while you are not looking, wit
 | A workshop will cut pieces for several people from one sheet | Showing a real cutting plan to three workshops |
 | Strangers will deposit money together | The first real purchase |
 
-NESTRA is a prototype (MVP) on Stellar testnet with test money. [Supplier inquiry](supplier-inquiry.md). The pilot is how we would get the first ones.
+NESTRA is a prototype (MVP) on Stellar testnet with test money. [Supplier inquiry](supplier-inquiry.md). The first market is Resistencia and UNNE students.
 
 What we do have is small. On December 24, 2026 Lucía asked three first-year classmates about buying materials. One had bought MDF and wrote, in our translation, "I had to buy the whole board" and "The material is at my home, with no use." One ran short of material and one buys extra in case of mistakes. They told Lucía that they would use NESTRA. That is her account, with no written answer yet. [What was asked, what was answered and the limits](field-notes.md).
 

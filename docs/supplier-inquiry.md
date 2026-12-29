@@ -38,7 +38,7 @@ The board price is split by the area of each person's pieces. By our own layout,
 ## Next
 
 Today the inquiry continues by WhatsApp and phone.
-The pilot starts with shops that sell whole sheets and cut in the same place.
+The first market starts with shops that sell whole sheets and cut in the same place.
 
 How we asked: one city, WhatsApp on December 28, 2026. These are answers to a question, not sales or agreements.
 

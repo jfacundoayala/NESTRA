@@ -39,7 +39,7 @@ If the group does not fill up, the shop does not deliver or the money is returne
 | **2. Fill the sheets** | More classes of the same school. Then student unions, technical schools, artists and makers | **One full sheet a week** | Pieces and spots | Full sheets. About ARS 793 for each person on a sheet of MDF 5.5 mm and 1,772 on one of melamine |
 | **3. Keep it going** | Furniture workshops, sign shops, small businesses and people fixing their home | **One order of 10 sheets.** There were 93 registered furniture companies in Chaco, [2020 data](http://biblioteca.cfi.org.ar/wp-content/uploads/sites/2/2025/01/informe-final-obra-oferta-y-demanda-de-habilidades-digitales-ex-2022-00136476-cfi-gesdc-1.pdf) | Whole sheets, at the price for ten | Income. About ARS 54,391 for each order of 10 melamine sheets |
 
-**Why only 12 people at first.** Most of the people who hear about something new do not try it. Twelve people are enough for three sheets of 4. That is enough for us to learn whether people who did not plan it together share a sheet, whether they come back and what goes wrong. It proves the idea, it does not pay for it. If we cannot find 12 in a school of thousands, we should stop and change something. [How the pilot would work](pilot.md).
+**Why only 12 people at first.** Most of the people who hear about something new do not try it. Twelve people are enough for three sheets of 4. That is enough for us to learn whether people who did not plan it together share a sheet, whether they come back and what goes wrong. It proves the idea, it does not pay for it. If we cannot find 12 in a school of thousands, we should stop and change something. [First market](pilot.md).
 
 **Why they need each other.** Without the first two groups there is nobody to fill a sheet. Without the third there is not enough money. NESTRA keeps the same share of any purchase. It is about ARS 6,241 of every ARS 100,000 of material at the shop's price, after estimated sales taxes. To be left with ARS 406,400 a month, [the legal minimum wage](https://www.boletinoficial.gob.ar/detalleAviso/primera/346775/20260902) in December 2026, people would have to buy about ARS 6.5 million a month through NESTRA. One mix gets there with 4 orders of 10 melamine sheets, 12 shared sheets of melamine, 15 of MDF and 4 of acrylic. With cheap board alone it would take 129 sheets of MDF 5.5 mm, so the mix matters.
 
@@ -295,7 +295,7 @@ So the first shop is **not** the one that sells pieces. It is the one that sells
 - No leftover pieces to store and no single piece to price.
 - It does not chase anyone: if the group does not fill up, it has cut nothing.
 
-It is the first thing the pilot has to find out. [Supplier inquiry](supplier-inquiry.md).
+We have not asked a shop to take a real order yet. [Supplier inquiry](supplier-inquiry.md).
 
 ### What sellers answered by chat
 
@@ -341,9 +341,9 @@ Others needed one piece and the shop sold the whole sheet:
 
 And in Buenos Aires, [a lumberyard states it as a condition of sale](https://ventremaderas.com/producto/servicio-de-corte-hasta-20-piezas): it cuts what you ask for, but the sheet is sold whole, and you take the leftovers.
 
-In all of them somebody has to order, collect the money or cut. San Rafael says it openly: the municipality did not want to hold the money. That is the part NESTRA does. The contract holds each deposit until the pickup or gives it back and a workshop cuts the pieces. The site shows each open sheet and gives a link to share it. The pilot has to show if that is enough to fill it.
+In all of them somebody has to order, collect the money or cut. San Rafael says it openly: the municipality did not want to hold the money. That is the part NESTRA does. The contract holds each deposit until the pickup or gives it back and a workshop cuts the pieces. The site shows each open sheet and gives a link to share it. We have not shown yet that this is enough to fill a sheet with real buyers.
 
-They show that some people have the need, that somebody has to volunteer to organize it and that the hard part is finding enough people. They do **not** show that people would pay 4% for it, that they would do it with strangers, or that it would work with boards in Resistencia. That is for more conversations and the pilot. The first four conversations are in [the field notes](field-notes.md).
+They show that some people have the need, that somebody has to volunteer to organize it and that the hard part is finding enough people. They do **not** show that people would pay 4% for it, that they would do it with strangers, or that it would work with boards in Resistencia. That is still open. The first four conversations are in [the field notes](field-notes.md).
 
 ## Who brings the buyers
 

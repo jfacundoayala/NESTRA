@@ -15,7 +15,7 @@
 
 **Our cofounder Lucía needed part of a board for a university project and had to buy all of it.** Transport cost about half as much as the wood. Close to half of the board was left over and is still at her home. [Her account](docs/field-notes.md#lucías-own-purchase), without receipts.
 
-**NESTRA started there.** Several people buy that board together. Each one makes one trip, takes home only their piece and pays only for that.
+A shop sells boards bigger than a door and a project needs a piece the size of a tray. Several people buy that board together. Each one takes home only their piece and pays only for that. It is for anyone who needs less than shops sell at a time. We want to start in Resistencia with UNNE students. NESTRA earns 4% from the buyer and 4% from the seller, only when an order is paid. [Business model](docs/business-model.md).
 
 9 of the 17 shops that answered said they would accept one combined order with one payment. None refused.
 [Supplier inquiry](docs/supplier-inquiry.md).
@@ -165,21 +165,23 @@ On the test network our team is the arbiter. [Path to mainnet](docs/roadmap.md#p
 
 ## Why now, and why here
 
-We come from Chaco. With Corrientes, Formosa and Misiones it forms the northeast of Argentina. We want to start in Resistencia with UNNE students of Industrial Design, Graphic Design and Architecture. The region is young, and exports from the northeast grew 20.9% in 2025 while those of the whole country grew 9.3%. [The data and its limits](docs/pilot.md#why-here).
+We come from Chaco. With Corrientes, Formosa and Misiones it forms the northeast of Argentina. We want to start in Resistencia with UNNE students of Industrial Design, Graphic Design and Architecture as the first market. The region is young, and exports from the northeast grew 20.9% in 2025 while those of the whole country grew 9.3%. [The data and its limits](docs/pilot.md#why-here).
 
 ## Who it is for
 
-Anyone who needs less than shops sell at a time. The same contract works for wood, acrylic (a hard plastic), stone, glass, metal, fabric and leather. Their school has 5,453 students, 364 of them in Industrial Design. The first pilot is 12 of those students for 30 days, after the hackathon. [A real pilot](docs/pilot.md). Small workshops come next.
+Anyone who needs less than shops sell at a time. The same contract works for wood, acrylic (a hard plastic), stone, glass, metal, fabric and leather. Their school has 5,453 students, 364 of them in Industrial Design. [First market](docs/pilot.md). Small workshops come next.
 
-## How to run it
+## How to run
 
-You need Node 24 and no keys.
+<a id="how-to-run-it"></a>
+
+You need Node 24 and internet. No keys. Setup is `npm ci` in `web`. The demo starts with `npm run dev`.
 
 ```sh
 cd web && npm ci && npm run dev
 ```
 
-It prints a local address, usually `http://localhost:5173`. Open `http://localhost:5173/#/last-spot` and tap **Try it without an account**. The page talks to the contracts already on Stellar testnet, so it needs internet. Add `?simulation` before the `#` to use no network. There the first button is **Deposit 20.00 USDC**, because no account is needed.
+Open the address it prints, usually `http://localhost:5173/#/last-spot`, and tap **Try it without an account**. Optional names, with no values here: `VITE_NETWORK`, `VITE_OPEN_MINUTES`, `GEMINI_API_KEY`, `GROQ_API_KEY`, `INSPIRE_PROVIDER`, `INSPIRE_MODEL`, `INSPIRE_GROQ_MODEL`, `INSPIRE_PICTURE_MODEL`, `INSPIRE_PICTURES`, `SITE_URL`. [AGENTS.md](AGENTS.md) says what each one does. Add `?simulation` before the `#`, or set `VITE_NETWORK=none`, to use no network.
 
 ## Tests
 
@@ -196,7 +198,7 @@ The main contract has 81 tests and all the contracts have 114 passing tests, plu
 
 | Group | Read |
 |---|---|
-| **Business** | [Business model](docs/business-model.md), [pilot](docs/pilot.md), [roadmap](docs/roadmap.md), [supplier inquiry](docs/supplier-inquiry.md), [field notes](docs/field-notes.md) |
+| **Business** | [Business model](docs/business-model.md), [first market](docs/pilot.md), [roadmap](docs/roadmap.md), [supplier inquiry](docs/supplier-inquiry.md), [field notes](docs/field-notes.md) |
 | **Evidence** | [Evidence](docs/evidence.md), [claims](docs/claims.md), [transactions](docs/transactions.md), [hard questions](docs/questions.md) |
 | **Technical** | [Technical overview](docs/technical-overview.md), [contract](docs/contract.md), [why Stellar](docs/why-stellar.md), [testing](docs/testing.md), [security](docs/security.md) |
 

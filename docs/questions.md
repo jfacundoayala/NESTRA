@@ -33,7 +33,7 @@ On testnet the buyer has [5 minutes to report](contract.md#deadlines) after the 
 
 ## 4. Who in Argentina already has USDC on Stellar?
 
-In the first stage of [the pilot](pilot.md) each person pays the shop directly in pesos, once their sheet is full. It tests whether people who did not plan it together share a sheet.
+Paying in pesos is not built yet. Today the demo uses test USDC. [First market](pilot.md) and [from pesos to USDC](roadmap.md#from-pesos-to-usdc-and-back).
 
 For later we built an account that opens with a fingerprint or face. It is a contract, so [it can hold USDC](https://developers.stellar.org/docs/tokens/stellar-asset-contract) without a trustline. The way [from pesos to USDC](roadmap.md#from-pesos-to-usdc-and-back) and a service to pay the network fees are on the roadmap.
 
