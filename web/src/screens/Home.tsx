@@ -1,3 +1,4 @@
+import { LESS_THAN_LOOSE, LESS_THAN_WHOLE } from '../data/gain'
 import { useState } from 'react'
 import type { Go } from '../App'
 import { searchFor, StackArt } from '../components/StackArt'
@@ -47,6 +48,15 @@ export function Home({ go }: { go: Go }) {
         <div>
           <h1><span>{t('title')} </span><span>{t('titleEnd')} </span><em>{t('lessWaste')}</em></h1>
           <p>{t('lead')}</p>
+          <section className="hero-savings">
+            <span className="caption">{t('heroExample')}</span>
+            {([['heroPiece', LESS_THAN_LOOSE], ['heroSheet', LESS_THAN_WHOLE]] as const).map(([basis, saving]) => (
+              <div key={basis}>
+                <strong>{saving.percent}<sup>%</sup>{' '}<em>{t('heroLess')}</em></strong>
+                {t(basis)}
+              </div>
+            ))}
+          </section>
           <div className="actions">
             {step === 'none' ? <button className="cta" onClick={() => go('last-spot')}>{t('enterAsEmily')}</button> : <button className="cta" onClick={() => go('purchase')}>{t('seeMyPurchase')}</button>}
             <button className="outline" onClick={() => go('explore/open')}>{t('seeOpen')}</button>

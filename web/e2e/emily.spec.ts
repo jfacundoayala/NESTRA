@@ -723,7 +723,7 @@ test('W1: every price on the page is in USDC, also in what is folded', async ({ 
 
 test('Home tells the whole purchase in four steps, for who it is and what comes back', async ({ page }) => {
   await page.goto('/?lang=es')
-  await expect(page.getByText('¿Necesitás solo una parte? No compres el material entero. Lo que te sobra puede ser justo lo que alguien más busca.')).toBeVisible()
+  await expect(page.getByText('¿Por qué pagar por más de lo que necesitás? Compartí la compra con otras personas, conseguí mejores precios y pagá solo por tu parte.')).toBeVisible()
   const how = page.getByTestId('how')
   await expect(how.getByRole('listitem')).toHaveText(['Elegís tu pieza y otras personas se llevan el resto.', 'Reservás con un depósito.', 'Cuando se completa la compra, el taller corta el material.', 'Cuando retirás tu pieza, confirmás la entrega.'])
   await expect(how).toContainText('Si el pedido no llega al mínimo a tiempo, podés pedir la devolución total desde tu compra. Para estudiantes, talleres, artistas independientes, autodidactas, emprendedores y pymes.')
@@ -2950,8 +2950,8 @@ test('N1: with a budget only what the guide admits for the use is offered, never
 test('Audit: Explore says what is shared next to its shops, and the glossary has the sheet, the cut and the spot', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('.hero h1')).toHaveText('Comprá lo justo. Mejores precios. Menos desperdicio.')
-  await expect(page.locator('.hero')).toContainText('¿Necesitás solo una parte? No compres el material entero. Lo que te sobra puede ser justo lo que alguien más busca.')
-  await expect(page.locator('.hero')).not.toContainText('%')
+  await expect(page.locator('.hero')).toContainText('¿Por qué pagar por más de lo que necesitás? Compartí la compra con otras personas, conseguí mejores precios y pagá solo por tu parte.')
+  await expect(page.locator('.hero-savings strong')).toHaveText(['33% menos', '66% menos'])
   // Each section has a name in each language, and in Spanish it also says what it is.
   await expect(page.locator('nav').getByRole('button', { name: 'En grupo', exact: true })).toHaveAttribute('title', 'Comprar en grupo')
   await page.goto('/#/explore/shops')
@@ -2966,7 +2966,8 @@ test('Audit: Explore says what is shared next to its shops, and the glossary has
   // What a workshop does is "Cutting". "Cut" is only the section.
   for (const word of ['Sheet', 'Cutting', 'Cut', 'Spot']) await expect(page.locator('dt').getByText(word, { exact: true })).toHaveCount(1)
   await page.evaluate(() => { location.hash = '/' })
-  await expect(page.locator('.hero')).toContainText('Need just a part? Don’t buy the whole material. What you have left could be just what someone else needs.')
+  await expect(page.locator('.hero')).toContainText('Why pay for more than you need? Buy together, get better prices and pay only for your share.')
+  await expect(page.locator('.hero-savings strong')).toHaveText(['33% less', '66% less'])
   await expect(page.locator('nav').getByRole('button', { name: 'Bulk', exact: true })).not.toHaveAttribute('title')
   await page.evaluate(() => { location.hash = '/explore/shops' })
   await expect(page.getByRole('heading', { name: 'Shops with something to share' })).toBeVisible()
