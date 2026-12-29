@@ -1,6 +1,6 @@
 # Transactions
 
-Real transactions on Stellar **testnet**, made on the published site from December 23 to 25, 2026 (UTC), except where we say that they came from the command line or from a page on our computer. The money is Circle's test USDC. Four of the cases below are in the [video](https://nestramarket.vercel.app/video/nestra-demo-en.mp4): the whole purchase, the shop that does not deliver, and the two agents.
+Real transactions on Stellar **testnet**, made on the published site from December 23 to 25, 2026 (UTC), except where we say that they came from the command line or from a page on our computer. The money is Circle's test USDC. The [video](https://nestramarket.vercel.app/video/nestra-demo-en.mp4) lasts about 90 seconds. It shows a whole purchase and a group that does not fill up.
 
 Testnet is reset from time to time. If a link stops working, that is why. Making a new purchase on [nestramarket.vercel.app](https://nestramarket.vercel.app) gives you your own five links, under **Check it on Stellar**.
 

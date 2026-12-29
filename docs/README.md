@@ -16,7 +16,7 @@ Who pays, who it is for and why Resistencia is the first market.
 | I want to… | Read |
 |---|---|
 | Know who pays, how much and why | [Business model](business-model.md) |
-| Know why Resistencia and Universidad Nacional del Nordeste (UNNE) students are the first market | [First market: Resistencia and UNNE](pilot.md) |
+| Know why Resistencia and National University of the Northeast (Universidad Nacional del Nordeste, UNNE) students are the first market | [First market: Resistencia and UNNE](pilot.md) |
 | See what comes next | [Roadmap](roadmap.md) |
 | See the simulated shops with open sheets | [Shops](shops.md) |
 | Read what shops in Resistencia answered about one combined order | [Supplier inquiry](supplier-inquiry.md) |

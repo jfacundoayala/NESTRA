@@ -21,7 +21,7 @@ A shop sells boards bigger than a door and a project needs a piece the size of a
 
 ## Who it is for
 
-Anyone who needs less than shops sell at a time. We want to start in Resistencia with students of Universidad Nacional del Nordeste (UNNE), the public university in Resistencia, Chaco, Argentina. The same contract works for wood, acrylic, stone, glass, metal, fabric and leather. [First market](docs/pilot.md).
+Anyone who needs less than shops sell at a time. We want to start in Resistencia with students of National University of the Northeast (Universidad Nacional del Nordeste, UNNE), the public university in Resistencia, Chaco, Argentina. The same contract works for wood, acrylic, stone, glass, metal, fabric and leather. [First market](docs/pilot.md).
 
 **In our demo you play Mary. Her piece, already cut, costs 14.68.**
 

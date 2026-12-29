@@ -1,4 +1,4 @@
-# First market: Resistencia and Universidad Nacional del Nordeste (UNNE)
+# First market: Resistencia and National University of the Northeast (Universidad Nacional del Nordeste, UNNE)
 
 NESTRA starts with people in Resistencia who need part of a sheet, and with the shops that already sell that material. This page says who that first market is, why shops are the door, and why we start in this region.
 

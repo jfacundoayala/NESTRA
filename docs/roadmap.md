@@ -24,7 +24,7 @@ Each stage starts only if the one before it worked. The limits we already know a
 
 | Stage | What we do | We go on if |
 |---|---|---|
-| **1. First real orders in Resistencia** | Students of Universidad Nacional del Nordeste (UNNE) in Industrial Design, Graphic Design and Architecture, and a shop that sells whole sheets. [First market](pilot.md) | The first orders fill and the shop wants to continue |
+| **1. First real orders in Resistencia** | Students of National University of the Northeast (Universidad Nacional del Nordeste, UNNE) in Industrial Design, Graphic Design and Architecture, and a shop that sells whole sheets. [First market](pilot.md) | The first orders fill and the shop wants to continue |
 | **2. The shop runs it alone** | It publishes and marks orders as ready on testnet without our help. People still pay the shop in pesos | One shop publishes on its own |
 | **3. Getting ready for real money** | External audit, legal review and a new contract. It has an independent arbiter, more time to report a problem and a limit on small orders | No serious finding is left open |
 | **4. [Pay in pesos](#from-pesos-to-usdc-and-back)** | People pay in pesos and never see USDC. A licensed partner makes the exchange, or NESTRA does it once the law allows us to. The buyer sees the cost before paying. Leftover pieces are sold for real. USDC from other networks comes here too | One payment of each kind arrives correctly, and the saving is still at least 4% after the exchange |

@@ -126,7 +126,7 @@ The ten refusals of `judge.mjs` run on Stellar's simulator. Nothing is signed or
 
 These counts are for this commit. [CI](https://github.com/jfacundoayala/nestra/actions/workflows/ci.yml) repeats them on every pull request and every push to main. Full commands are in [Testing](testing.md).
 
-The [English](https://nestramarket.vercel.app/video/nestra-demo-en.mp4) and [Spanish](https://nestramarket.vercel.app/video/nestra-demo-es.mp4) videos and the [GIF](video/nestra-demo.gif) predate the current visual identity.
+The [English](https://nestramarket.vercel.app/video/nestra-demo-en.mp4) and [Spanish](https://nestramarket.vercel.app/video/nestra-demo-es.mp4) videos and the [GIF](video/nestra-demo.gif) show the current design. The English video lasts about 90 seconds.
 
 ## If something does not work
 
