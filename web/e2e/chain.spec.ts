@@ -651,6 +651,8 @@ const usdcOf = (who: string): Promise<bigint> => ask(net().usdc, 'balance', nati
 test('Cut: two people in two browsers share a sheet through its link, and each one pays only their part', async ({ page, context, browser, baseURL }) => {
   test.setTimeout(480_000)
   await page.goto('/#/cut')
+  await page.getByRole('checkbox', { name: 'C · 460 × 304 mm' }).uncheck()
+  await page.getByRole('checkbox', { name: 'A · 690 × 760 mm' }).check()
   await page.getByRole('tab', { name: 'Compartir material' }).click()
   await page.getByRole('group', { name: 'Cómo lo comprás' }).getByRole('button', { name: 'Crear compra' }).click()
   await page.getByRole('button', { name: 'Crear compra compartida' }).click()
@@ -753,6 +755,7 @@ test('Cut: two people in two browsers share a sheet through its link, and each o
   // Whoever has a spot is not told that somebody else took it, and whoever comes late is.
   await second.getByRole('button', { name: 'Terminar con esta placa' }).click()
   await second.getByRole('tab', { name: 'Compartir material' }).click()
+  await second.getByRole('group', { name: 'Cómo lo comprás' }).getByRole('button', { name: 'Crear compra' }).click()
   await expect(second.getByTestId('own').getByText('¿Qué piezas necesitás para tu proyecto?')).toBeVisible()
   await second.goto(link)
   await expect(second.getByText('Ya tenés un lugar en esta placa')).toBeVisible()
@@ -761,6 +764,7 @@ test('Cut: two people in two browsers share a sheet through its link, and each o
   await expect(third.getByRole('alert')).toContainText('Otra persona ya tomó este lugar')
   await third.context().close()
   await another.click()
+  await page.getByRole('group', { name: 'Cómo lo comprás' }).getByRole('button', { name: 'Crear compra' }).click()
   await expect(page.getByTestId('own').getByText('¿Qué piezas necesitás para tu proyecto?')).toBeVisible()
   await second.context().close()
 })
