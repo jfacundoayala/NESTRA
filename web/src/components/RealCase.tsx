@@ -14,13 +14,17 @@ export function RealCase() {
       <h2>{t('caseTitle')}</h2>
       <div className="lived">
         <figure>
-          <img src="/vertice.webp" alt={t('casePhoto')} width={624} height={824} loading="lazy" />
+          <img src="/vertice-estudio.webp" alt={t('casePhoto')} width={1122} height={1402} loading="lazy" />
           <figcaption>{t('casePhoto')}.</figcaption>
         </figure>
         <div>
+          <h3>{t('caseOrigin')}</h3>
           <p>{t('caseText')}</p>
+          <p>{t('caseChallenge')}</p>
           <ol>{COSTS.map(([title, text]) => <li key={title}><b>{t(title)}</b> {t(text, { extra: CASE.extra })}</li>)}</ol>
-          <p className="big">{t('caseWith')}</p>
+          <h3>{t('caseQuestion')}</h3>
+          <p><strong>{t('caseBorn')}</strong> {t('caseWith')}</p>
+          <p className="big">{t('caseTagline')}</p>
           <small>{t('caseMemory')}</small>
         </div>
       </div>
