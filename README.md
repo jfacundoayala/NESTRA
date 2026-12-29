@@ -23,6 +23,15 @@ A shop sells boards bigger than a door and a project needs a piece the size of a
 
 Anyone who needs less than shops sell at a time. We want to start in Resistencia with UNNE students. The same contract works for wood, acrylic, stone, glass, metal, fabric and leather. [First market](docs/pilot.md).
 
+**In our demo you play Mary. Her piece, already cut, costs 14.68.**
+
+| Instead of | It costs | Mary pays |
+|---|---:|---:|
+| The whole board | 43.68 | **66% less** |
+| The same piece cut on its own | 22.00 | **33% less** |
+
+*Test USDC and made-up prices. The 14.68 and the 43.68 include our 4% fee. The whole board comes uncut, at the group's price before it drops. The board of the demo is 1.20 × 0.80 m and her piece is about 15% of it. [All the conditions](docs/business-model.md#what-you-gain-is-more-than-the-discount).*
+
 ## How it works
 
 1. A person picks a piece and joins an open order.
@@ -33,10 +42,6 @@ Anyone who needs less than shops sell at a time. We want to start in Resistencia
 6. If the shop misses the deadline, each person can take their money back.
 
 [Architecture](docs/architecture.md) and [the contract](docs/contract.md).
-
-9 of the 17 shops that answered said they would accept one combined order with one payment. None refused. [Supplier inquiry](docs/supplier-inquiry.md).
-
-**In our demo you play Mary. Her piece, already cut, costs 14.68.** The whole board costs 43.68 and the same piece cut on its own costs 22.00. These are test USDC and made-up prices, and the 14.68 includes our 4% fee. [All the conditions](docs/business-model.md#what-you-gain-is-more-than-the-discount).
 
 ## Judge this in 60 seconds
 
@@ -63,6 +68,8 @@ With more time ([full guide](docs/test-guide.md)):
 - **One command.** `node scripts/judge.mjs` tries to cheat the live contract in ten ways and gets ten refusals. It needs only Node 22 or newer and nothing is signed or sent.
 
 ## Market validation
+
+9 of the 17 shops that answered said they would accept one combined order with one payment. None refused. [Supplier inquiry](docs/supplier-inquiry.md).
 
 On December 28, 2026 we asked material shops in Resistencia if they would accept one combined order with one payment.
 
