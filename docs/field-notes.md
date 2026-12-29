@@ -2,7 +2,7 @@
 
 What Lucía lived and what she asked other students, up to 28 December 2026. It is small. We write what was asked, what was answered and what it cannot show.
 
-**In short.** We have one purchase of our own and short conversations with three first-year classmates of Lucía. They are not users, not customers and not a study. Nobody has bought anything through NESTRA.
+**In short.** We have one purchase of our own and short conversations with three first-year classmates of Lucía.
 
 ## Lucía's own purchase
 
@@ -48,7 +48,6 @@ These were pine and MDF boards. The answers are chat messages and not written qu
 ## What this does not show
 
 - **It is not a study.** Three classmates answered five questions by chat and nobody picked them at random.
-- **They are not users.** None of them has bought through NESTRA and what they told Lucía is an intention and not a purchase.
 - We do not know when each of them heard about our idea. It may have changed an answer.
 - It was the first project of this size for the class. So "once" does not say how often it happens in a year.
 - **Leftover is not everyone's problem.** One student ran short of material. One buys extra on purpose in case of mistakes.
@@ -59,7 +58,7 @@ These were pine and MDF boards. The answers are chat messages and not written qu
 ## What we changed because of it
 
 - The board in the founding case is now 0.90 × 2.40 m in every document.
-- We stopped saying we had no interviews. We say what we have, which is short conversations with three classmates. We still have no users and no purchases.
+- We stopped saying we had no interviews. We say what we have, which is short conversations with three classmates.
 - We wrote down what a person gains besides the price. [What you gain is more than the discount](business-model.md#what-you-gain-is-more-than-the-discount).
 - We decided to start only with shops that sell and cut in the same place, or with a workshop very near. [Where we start](business-model.md#where-we-start).
 - We added what a cut at ARS 2,500 would do to our numbers. [The weak points](business-model.md#the-weak-points).

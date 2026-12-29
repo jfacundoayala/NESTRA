@@ -30,7 +30,7 @@ Each stage starts only if the one before it worked. The limits we already know a
 | **4. [Pay in pesos](#from-pesos-to-usdc-and-back)** | People pay in pesos and never see USDC. A licensed partner makes the exchange, or NESTRA does it once the law allows us to. The buyer sees the cost before paying. Leftover pieces are sold for real. USDC from other networks comes here too | One payment of each kind arrives correctly, and the saving is still at least 4% after the exchange |
 | **5. Growing** | More schools, materials with special cuts, more cities | |
 
-**Where the pilot starts.** We decided to start only with shops that sell and cut in the same place, or with a workshop very near. That keeps transport, cost and time low. It is our decision for now. No shop has agreed to anything. [Why](business-model.md#where-we-start).
+**Where the pilot starts.** We decided to start only with shops that sell and cut in the same place, or with a workshop very near. That keeps transport, cost and time low. It is our decision for now. [Why](business-model.md#where-we-start).
 
 **With whom, why with shops, why in our region and what we would measure.** [A real pilot](pilot.md).
 

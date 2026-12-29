@@ -152,7 +152,7 @@ As an extra, your own AI agent can take that spot while you are not looking, wit
 | A workshop will cut pieces for several people from one sheet | Showing a real cutting plan to three workshops |
 | Strangers will deposit money together | The first real purchase |
 
-**We have no users and no real purchases yet.** The pilot is how we would get the first ones.
+NESTRA is a prototype (MVP) on Stellar testnet with test money. [Supplier inquiry](supplier-inquiry.md). The pilot is how we would get the first ones.
 
 What we do have is small. On 24 December 2026 Lucía asked three first-year classmates about buying materials. One had bought MDF and wrote, in our translation, "I had to buy the whole board" and "The material is at my home, with no use." One ran short of material and one buys extra in case of mistakes. They told Lucía that they would use NESTRA. That is her account, with no written answer yet. [What was asked, what was answered and the limits](field-notes.md).
 

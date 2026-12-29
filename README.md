@@ -18,6 +18,10 @@
 
 **NESTRA started there.** Several people buy that board together. Each one makes one trip, takes home only their piece and pays only for that.
 
+On 28 December 2026 we asked 37 material shops in Resistencia if they would accept one joint order with one payment.
+17 replied in person. 9 said they would, and 0 refused.
+[Supplier inquiry](docs/supplier-inquiry.md).
+
 **In our demo you play Mary. Her piece, already cut, costs 14.68.**
 
 | Instead of | It costs | Mary pays |
@@ -61,7 +65,7 @@ With more time ([full guide](docs/test-guide.md)):
 | Deposits, refunds and payments in the last spot, **Cut**, **Watch it run by itself** and **What if something goes wrong?** | People, shops, workshops, demo prices and the notice that the goods are ready |
 | The limit you give an agent | **Bulk** and **Explore**, except the last spot at Taller Norte |
 
-All the money is test money. No shop has agreed to anything yet. **Inspire** is a specialised assistant. It suggests what to make with your material from the 42 ideas we wrote and from an AI. It only shows what fits in your piece. Its pictures of materials and finished objects are illustrations and not photos of real products. The photo of VÉRTICE below is real. [Known limits](docs/technical-overview.md#known-limits).
+All the money is test money. **Inspire** is a specialised assistant. It suggests what to make with your material from the 42 ideas we wrote and from an AI. It only shows what fits in your piece. Its pictures of materials and finished objects are illustrations and not photos of real products. The photo of VÉRTICE below is real. [Known limits](docs/technical-overview.md#known-limits).
 
 ## Verify the evidence
 
@@ -113,7 +117,7 @@ At prices Argentine shops publish a quarter of a full shared sheet would cost **
 - **New trades.** Board shops, cutting workshops, carpenters and design students can be part of decentralized finance. We want them inside the chain of value and not as an audience.
 - **A role for each one.** The shop sells a full sheet, the workshop cuts it and each buyer takes a part. The contract holds the money and pays each one for their work. Nobody has to learn what DeFi is.
 
-No shop has agreed yet. [The pilot](docs/pilot.md) is how we would find out if we are right.
+[The pilot](docs/pilot.md) is how we would find out if we are right.
 
 ### Why now, and why here
 

@@ -1,6 +1,6 @@
 # A real pilot with shops
 
-**This is the plan for our first 30 days with a real shop.** No shop has agreed to it yet and nobody has signed up.
+**This is the plan for our first 30 days with a real shop.**
 
 The pilot would come after the hackathon, if the project gets good feedback there. It would take NESTRA from testnet to a shop counter in Resistencia, Argentina. The stages and the reasons to stop are in the [roadmap](roadmap.md#stages). This page says with whom we would start, why with shops, why here and what we would measure.
 
