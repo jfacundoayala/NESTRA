@@ -94,7 +94,7 @@ A contract cannot see a piece of wood. It knows what each person signed and not 
 - **New trades.** Board shops, cutting workshops, carpenters and design students can be part of decentralized finance. We want them inside the chain of value and not as an audience.
 - **A role for each one.** The shop sells a full sheet, the workshop cuts it and each buyer takes a part. The contract holds the money and pays each one for their work. Nobody has to learn what DeFi is.
 
-[The first market](pilot.md) is Resistencia and the UNNE students who buy materials there.
+[The first market](pilot.md) is Resistencia and the students of Universidad Nacional del Nordeste (UNNE) who buy materials there.
 
 ## Why a blockchain, and why Stellar
 

@@ -35,7 +35,7 @@ If the group does not fill up, the shop does not deliver or the money is returne
 
 | Step | Who | Our first goal | What they need from us | What they bring |
 |---|---|---|---|---|
-| **1. Try it** | Students of Industrial Design, Graphic Design and Architecture at UNNE, Resistencia, from more than one class | **12 people**, out of [5,453](https://www.unne.edu.ar/wp-content/uploads/Estudiantes2025.pdf) in 2025 (364, 1,646 and 3,443) | One piece before a deadline | Proof. We assume a class has the same assignment on the same date |
+| **1. Try it** | Students of Industrial Design, Graphic Design and Architecture at Universidad Nacional del Nordeste (UNNE), Resistencia, from more than one class | **12 people**, out of [5,453](https://www.unne.edu.ar/wp-content/uploads/Estudiantes2025.pdf) in 2025 (364, 1,646 and 3,443) | One piece before a deadline | Proof. We assume a class has the same assignment on the same date |
 | **2. Fill the sheets** | More classes of the same school. Then student unions, technical schools, artists and makers | **One full sheet a week** | Pieces and spots | Full sheets. About ARS 793 for each person on a sheet of MDF 5.5 mm and 1,772 on one of melamine |
 | **3. Keep it going** | Furniture workshops, sign shops, small businesses and people fixing their home | **One order of 10 sheets.** There were 93 registered furniture companies in Chaco, [2020 data](http://biblioteca.cfi.org.ar/wp-content/uploads/sites/2/2025/01/informe-final-obra-oferta-y-demanda-de-habilidades-digitales-ex-2022-00136476-cfi-gesdc-1.pdf) | Whole sheets, at the price for ten | Income. About ARS 54,391 for each order of 10 melamine sheets |
 

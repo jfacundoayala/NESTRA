@@ -24,7 +24,7 @@ Cuts at no charge happened once, in one shop. Lucía explains that she bought a 
 
 ## What Lucía asked other students
 
-On December 24, 2026 Lucía asked three first-year Industrial Design classmates at FAU-UNNE about buying materials. They answered by chat, in a few lines, and Lucía copied the answers. We do not say which answer is from whom. We keep no names, phone numbers or screenshots here.
+On December 24, 2026 Lucía asked three first-year Industrial Design classmates at FAU of Universidad Nacional del Nordeste (UNNE) about buying materials. They answered by chat, in a few lines, and Lucía copied the answers. We do not say which answer is from whom. We keep no names, phone numbers or screenshots here.
 The questions covered the last material purchase, costs, cutting, travel and what happened to the unused material. The conversations highlighted different needs, including storing offcuts, finding the right size and allowing for mistakes. Individual spending is excluded from this summary.
 
 ## What they said about NESTRA

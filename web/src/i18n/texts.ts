@@ -167,8 +167,8 @@ export const TEXTS = {
   demoSaved: ["Ahorrás {saved}", "You save {saved}"],
   demoScope: ["Ejemplo en USDC de prueba, sin traslado. Tu pieza incluye preparación, corte y servicio. La placa se compara al precio previo al descuento grupal.", "Example in test USDC, excluding transport. Your piece includes setup, cutting and service fees. The sheet price is before the group discount."],
   caseMates: [
-    'Lucía les preguntó a tres compañeros de primer año de Diseño Industrial de la FAU-UNNE por su última compra. Uno todavía tiene MDF sin usar, otro guarda los recortes grandes de cartón gris y el tercero adaptó su trabajo al plástico corrugado que tenía.',
-    'Lucía asked three first-year Industrial Design classmates at FAU-UNNE about their last purchase. One still has unused MDF, another keeps the large gray cardboard offcuts and the third adapted the project to the corrugated plastic already at hand.',
+    'Lucía les preguntó a tres compañeros de primer año de Diseño Industrial de la FAU de la Universidad Nacional del Nordeste (UNNE) por su última compra. Uno todavía tiene MDF sin usar, otro guarda los recortes grandes de cartón gris y el tercero adaptó su trabajo al plástico corrugado que tenía.',
+    'Lucía asked three first-year Industrial Design classmates at FAU of Universidad Nacional del Nordeste (UNNE) about their last purchase. One still has unused MDF, another keeps the large gray cardboard offcuts and the third adapted the project to the corrugated plastic already at hand.',
   ],
   caseLink: ['Leer las notas de campo, en inglés', 'Read the field notes'],
   /** The measure is one word, so on a phone it goes to the next line whole. */

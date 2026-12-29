@@ -100,7 +100,7 @@ It works in Spanish and English and is designed for a phone 360 pixels wide. If 
 
 Anyone who needs less than a shop sells at a time. We would reach them in three steps.
 
-1. **Try it** with 12 students of Industrial Design, Graphic Design and Architecture at UNNE, in Resistencia, Argentina. They need a few pieces, and a class needs them by the same date.
+1. **Try it** with 12 students of Industrial Design, Graphic Design and Architecture at Universidad Nacional del Nordeste (UNNE), in Resistencia, Argentina. They need a few pieces, and a class needs them by the same date.
 2. **Fill the sheets** with more classes of that school, technical schools, artists and makers.
 3. **Keep it going** with furniture workshops, sign shops and small businesses, which buy whole sheets.
 
