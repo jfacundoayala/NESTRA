@@ -1,6 +1,6 @@
 # Transactions
 
-Real transactions on Stellar **testnet**, made on the published site from 23 to 25 December 2026 (UTC), except where we say that they came from the command line or from a page on our computer. The money is Circle's test USDC. Four of the cases below are in the [video](https://nestramarket.vercel.app/video/nestra-demo-en.mp4): the whole purchase, the shop that does not deliver, and the two agents.
+Real transactions on Stellar **testnet**, made on the published site from December 23 to 25, 2026 (UTC), except where we say that they came from the command line or from a page on our computer. The money is Circle's test USDC. Four of the cases below are in the [video](https://nestramarket.vercel.app/video/nestra-demo-en.mp4): the whole purchase, the shop that does not deliver, and the two agents.
 
 Testnet is reset from time to time. If a link stops working, that is why. Making a new purchase on [nestramarket.vercel.app](https://nestramarket.vercel.app) gives you your own five links, under **Check it on Stellar**.
 
@@ -18,7 +18,7 @@ Testnet is reset from time to time. If a link stops working, that is why. Making
 
 GitHub compared all six NESTRA contracts with this source in [verification run 51842942854](https://github.com/jfacundoayala/nestra/actions/runs/51842942854).
 
-The names of the people in the demo changed on 23 December, and with them its contract. "The group does not fill up" and "A buyer complains and the arbiter decides" were made with [the one before](https://stellar.expert/explorer/testnet/contract/CAEWCW2FORYCNOZDPLHDELKRZ6LR6BSFDGKJX7ZPMLUJTSK6P73JFR7R). The rest were made with the contracts in this table. The one that holds the money has always been the same.
+The names of the people in the demo changed on December 23, and with them its contract. "The group does not fill up" and "A buyer complains and the arbiter decides" were made with [the one before](https://stellar.expert/explorer/testnet/contract/CAEWCW2FORYCNOZDPLHDELKRZ6LR6BSFDGKJX7ZPMLUJTSK6P73JFR7R). The rest were made with the contracts in this table. The one that holds the money has always been the same.
 
 ## A whole purchase
 
@@ -36,13 +36,13 @@ Mary's account was opened with a fingerprint, simulated by the browser. We have 
 
 ## The example accounts were renewed
 
-Stellar archives what nobody renews. On 25 December 2026 we renewed the two fingerprint accounts of these examples, [Mary's](https://stellar.expert/explorer/testnet/tx/1b8ae37c19155e6ec2c24866cea121a73b78230b5637380a72dd446558416c77) and [the one of the agent's owner](https://stellar.expert/explorer/testnet/tx/63ce9f4c428cee26de90737628bbc888d18706201dd585a9ac1d56debebb6375). The contract of each account is renewed until late February 2027. The records of its key and its rules are renewed only until about 22 January 2027. Archived is not deleted, and a later transaction can [restore it](https://developers.stellar.org/docs/learn/fundamentals/contract-development/storage/state-archival). We have not tested that.
+Stellar archives what nobody renews. On December 25, 2026 we renewed the two fingerprint accounts of these examples, [Mary's](https://stellar.expert/explorer/testnet/tx/1b8ae37c19155e6ec2c24866cea121a73b78230b5637380a72dd446558416c77) and [the one of the agent's owner](https://stellar.expert/explorer/testnet/tx/63ce9f4c428cee26de90737628bbc888d18706201dd585a9ac1d56debebb6375). The contract of each account is renewed until late February 2027. The records of its key and its rules are renewed only until about January 22, 2027. Archived is not deleted, and a later transaction can [restore it](https://developers.stellar.org/docs/learn/fundamentals/contract-development/storage/state-archival). We have not tested that.
 
 ## Your own plan in Cut
 
 The Cut screen turns your pieces into a shared sheet in the same contract. One person marks their pieces, deposits and sends a link. Someone else opens it in another browser and takes the rest. The shop and the buyer of the other sheet are example accounts.
 
-**Two people share one sheet.** Our test opened both browsers on 25 December 2026, each with its own account. The page ran on our computer with the code of this repository, against the same testnet contract. A whole sheet was 43.68 USDC.
+**Two people share one sheet.** Our test opened both browsers on December 25, 2026, each with its own account. The page ran on our computer with the code of this repository, against the same testnet contract. A whole sheet was 43.68 USDC.
 
 | Step | Transaction |
 |---|---|

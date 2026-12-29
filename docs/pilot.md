@@ -25,7 +25,7 @@ People do not wake up wanting a blockchain. They need a piece of material for Fr
 
 ## Why here
 
-NESTRA comes from Chaco, in the northeast of Argentina. We think there is a lot of room for adoption here. This is what we could find about it. We opened each source on 25 and 26 December 2026.
+NESTRA comes from Chaco, in the northeast of Argentina. We think there is a lot of room for adoption here. This is what we could find about it. We opened each source on December 25 and 26, 2026.
 
 | What is known | What it does not say |
 |---|---|

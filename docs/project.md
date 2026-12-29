@@ -30,7 +30,7 @@ You need a piece of wood the size of a tray. The board in the shop is bigger tha
 
 | What people do | What they lose |
 |---|---|
-| Buy a single cut piece | They usually [pay more for each square metre](business-model.md#buying-only-a-part-costs-more-per-square-metre) |
+| Buy a single cut piece | They usually [pay more for each square meter](business-model.md#buying-only-a-part-costs-more-per-square-meter) |
 | Buy the whole board | They pay for all of it, and the rest ends up stored behind a door |
 | Organize a group chat | One person pays first and then chases the others for the money |
 
@@ -89,7 +89,7 @@ You can cause several of these yourself in the demo, and report a problem from *
 | **[Try to cheat](https://nestramarket.vercel.app/#/cheat)** | Ask the contract for six things that nobody should get, and read why it refuses | The live contract on testnet answers. Nothing is signed or sent |
 | **[Cut](https://nestramarket.vercel.app/#/cut)** | See how your pieces fit on a sheet, and share the plan with a link | Calculated by the page. If you ask, it opens your plan as a real shared sheet on testnet with an example shop |
 | **[Inspire](https://nestramarket.vercel.app/#/inspire)** | Choose one of our 18 materials by its picture. It tells you what it is like, how to work with it safely and how not to waste it. Then it shows what you could make, with the cuts and the steps | The page checks that every idea fits. The ideas come from our own list and from an AI and the pictures are examples. [More](inspire.md) |
-| **[Shops with open sheets](https://nestramarket.vercel.app/#/explore)** | Eight made-up shops that sell boards, ceramic tile, stone, acrylic, glass, aluminium sheet, foamed PVC, cardboard, fabric, faux leather, tarpaulin and leather. In each one 2, 3 or 4 people are filling a sheet, a slab, a length of fabric or a box. You take a spot, see your price and watch it fill up | Simulated, and it says so on the screen. The sums are the same as the contract's |
+| **[Shops with open sheets](https://nestramarket.vercel.app/#/explore)** | Eight made-up shops that sell boards, ceramic tile, stone, acrylic, glass, aluminum sheet, foamed PVC, cardboard, fabric, faux leather, tarpaulin and leather. In each one 2, 3 or 4 people are filling a sheet, a slab, a length of fabric or a box. You take a spot, see your price and watch it fill up | Simulated, and it says so on the screen. The sums are the same as the contract's |
 | **[Bulk](https://nestramarket.vercel.app/#/bulk)** | Sixteen example group orders, one for each of sixteen materials. A theater set, a tile mural at a school, bags for a design class. When the group reaches 10 units each one costs less. The screen ends with three purchases that other people made together without us | The orders are simulated, and it says so on the screen. The three purchases at the end are real and have no relation with NESTRA |
 | **[Explore](https://nestramarket.vercel.app/#/explore) and the Material library** | Open spots, shops and leftover pieces, searched by material, by size and by budget. You can post a leftover of your own | Simulated, and it says so on the screen |
 | An extra: **[buy with your AI agent](https://nestramarket.vercel.app/#/agent)** | Give your agent a limit and let it watch for the last spot. You find what it bought, and you confirm the pickup | Real transactions on testnet. The page runs the practice agent |
@@ -138,7 +138,7 @@ As an extra, your own AI agent can take that spot while you are not looking, wit
 
 | We know | How |
 |---|---|
-| A quarter of a full shared sheet would cost 17.5% to 41% less than the same piece cut alone in the three board cases we calculated, with the sheet 97% full. With the cut at ARS 2,500 that one seller quoted by chat the range is 15% to 37%. It is a calculation and not a measured saving. For acrylic, the cutting price is still to be confirmed | Prices published by Argentine shops, read on 23 December 2026 |
+| A quarter of a full shared sheet would cost 17.5% to 41% less than the same piece cut alone in the three board cases we calculated, with the sheet 97% full. With the cut at ARS 2,500 that one seller quoted by chat the range is 15% to 37%. It is a calculation and not a measured saving. For acrylic, the cutting price is still to be confirmed | Prices published by Argentine shops, read on December 23, 2026 |
 | It does not pay off for small pieces of cheap board, nor for large ones if the sheet is a quarter empty | The same calculation |
 | Some people already do this by hand: in Austin and Vancouver, members of shared workshops agreed to split sheets of acrylic. Other attempts found nobody | [Public threads](business-model.md#who-does-this-by-hand-today) |
 | In our own school, Industrial Design students already [pooled their money to buy leftover fabric](https://medios.unne.edu.ar/2025/09/19/con-insumos-locales-estudiantes-de-diseno-industrial-confeccionaron-sus-delantales-de-trabajo-y-suenan-con-una-cooperativa) ([saved copy](https://web.archive.org/web/20260819145805/https://medios.unne.edu.ar/2025/09/19/con-insumos-locales-estudiantes-de-diseno-industrial-confeccionaron-sus-delantales-de-trabajo-y-suenan-con-una-cooperativa/)). It was denim, not board, and they knew each other | The university's news site, September 2025 |
@@ -154,7 +154,7 @@ As an extra, your own AI agent can take that spot while you are not looking, wit
 
 NESTRA is a prototype (MVP) on Stellar testnet with test money. [Supplier inquiry](supplier-inquiry.md). The pilot is how we would get the first ones.
 
-What we do have is small. On 24 December 2026 Lucía asked three first-year classmates about buying materials. One had bought MDF and wrote, in our translation, "I had to buy the whole board" and "The material is at my home, with no use." One ran short of material and one buys extra in case of mistakes. They told Lucía that they would use NESTRA. That is her account, with no written answer yet. [What was asked, what was answered and the limits](field-notes.md).
+What we do have is small. On December 24, 2026 Lucía asked three first-year classmates about buying materials. One had bought MDF and wrote, in our translation, "I had to buy the whole board" and "The material is at my home, with no use." One ran short of material and one buys extra in case of mistakes. They told Lucía that they would use NESTRA. That is her account, with no written answer yet. [What was asked, what was answered and the limits](field-notes.md).
 
 ## 12. Where it stands today
 
@@ -171,4 +171,4 @@ What we do have is small. On 24 December 2026 Lucía asked three first-year clas
 
 **Why us.** One of us lived the problem and together we are building the solution. Industrial Design, Graphic Design and Architecture students buy materials for their projects, so the first people we want to reach study next to Lucía. We divide the work and talk about every decision. In December 2026 another project of ours was selected for an Instaward from the Stellar Argentina chapter. It is [UMBRAL](https://github.com/jfacundoayala/umbral).
 
-Lucía prepared the latest version of the identity and we adopted it on 24 December 2026.
+Lucía prepared the latest version of the identity and we adopted it on December 24, 2026.

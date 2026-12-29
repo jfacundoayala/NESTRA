@@ -27,7 +27,7 @@ If the group does not fill up, the shop does not deliver or the money is returne
 | Who holds the money | Usually the company | One of the friends | A contract that nobody can change |
 | Can one unit shared by several people lower the price of a bigger order | Not in the ones we read | Only among themselves | Yes, when it is full |
 
-**This is what we compared.** We searched the other entries of this hackathon on 25 and 26 December 2026 and the Stellar projects we could list. We did not search every shop or app in the world. Circuit board makers already put orders from several customers on one panel. [How we searched and what we found](technical-overview.md#what-is-new).
+**This is what we compared.** We searched the other entries of this hackathon on December 25 and 26, 2026 and the Stellar projects we could list. We did not search every shop or app in the world. Circuit board makers already put orders from several customers on one panel. [How we searched and what we found](technical-overview.md#what-is-new).
 
 ## Who it is for, and what each group brings
 
@@ -99,15 +99,15 @@ The tables above compare with shops that already sell cut pieces. The first shop
 | Acrylic 3 mm, 59 × 59 cm | ARS 213,750 | **ARS 32,026** | 85% less | 12% of the sheet | ARS 71,805 | ARS 92,002 |
 | Acrylic 3 mm, 119 × 59 cm | ARS 213,750 | **ARS 60,165** | 72% less | 24% of the sheet | ARS 71,805 | ARS 85,693 |
 
-**This is not a saving like the ones above.** You pay less because you take less. With MDF 5.5 mm you pay 61% less and you take one of the four pieces, about a quarter of the sheet. Per square metre your part costs more than the whole sheet, in every row. Your part includes its two cuts and our 4%, and the whole sheet comes uncut. What you gain is that you do not pay for the 3.60 m² you did not need, and you do not have to store them.
+**This is not a saving like the ones above.** You pay less because you take less. With MDF 5.5 mm you pay 61% less and you take one of the four pieces, about a quarter of the sheet. Per square meter your part costs more than the whole sheet, in every row. Your part includes its two cuts and our 4%, and the whole sheet comes uncut. What you gain is that you do not pay for the 3.60 m² you did not need, and you do not have to store them.
 
 These are the same published prices and the same made-up cutting plans. For acrylic the cutting price is still to be confirmed. `python scripts/prices.py` prints each number and stops if this table says something else.
 
-### Buying only a part costs more per square metre
+### Buying only a part costs more per square meter
 
-Some shops sell only whole sheets. Others sell a part and most of them charge more for each square metre of it. How much more depends on the material and on the shop.
+Some shops sell only whole sheets. Others sell a part and most of them charge more for each square meter of it. How much more depends on the material and on the shop.
 
-These are the first five shops we found that publish both prices, read from 23 to 25 December 2026 in pesos.
+These are the first five shops we found that publish both prices, read from December 23 to 25, 2026 in pesos.
 
 | Material and shop | Each m² of the whole sheet | Each m² bought as a part | More per m² | The parts cost as much as the whole sheet from |
 |---|---:|---:|---:|---:|
@@ -116,7 +116,7 @@ These are the first five shops we found that publish both prices, read from 23 t
 | Acrylic 3 mm in pieces of 60 × 60 cm, [Mayorista de Acrílicos](https://www.mayoristadeacrilicos.com/productos/acrilico-cristal-3mm) | 71,805 | 137,500 | **91%** | 52% |
 | MDF 18 mm, [Sodimac](#where-each-price-comes-from) | 17,659 | 27,199 | **54%** | 65% |
 | Melamine 18 mm, [Sodimac](#where-each-price-comes-from) | 19,243 | 29,639 | **54%** | 65% |
-| Aluminium 1 mm in pieces of 50 × 50 cm, Alumina Argentina, [sheet](https://www.alumina-argentina.com.ar/productos/chapa-aluminio-1-mm-x-1000-mm-x-2000-mm/) and [piece](https://www.alumina-argentina.com.ar/productos/chapa-aluminio-1-mm-x-500-mm-x-500-mm/) | 40,010 | 58,240 | **46%** | 69% |
+| Aluminum 1 mm in pieces of 50 × 50 cm, Alumina Argentina, [sheet](https://www.alumina-argentina.com.ar/productos/chapa-aluminio-1-mm-x-1000-mm-x-2000-mm/) and [piece](https://www.alumina-argentina.com.ar/productos/chapa-aluminio-1-mm-x-500-mm-x-500-mm/) | 40,010 | 58,240 | **46%** | 69% |
 | Acrylic 2 mm, half a sheet, [4AXYZ](https://4axyz.com.ar/producto/placa-de-acrilico-transparente-1200-x-2400-x-2mm/) | 43,862 | 56,599 | **29%** | 77% |
 | Acrylic 3 mm in pieces of 120 × 60 cm, [Mayorista de Acrílicos](https://www.mayoristadeacrilicos.com/productos/acrilico-cristal-3mm) | 71,805 | 88,125 | **23%** | 81% |
 | Foamed PVC 3 mm, a third of a sheet, [Polgraf](https://insumospolgraf.com.ar/productos/placa-pvc-espumado/) | 11,926 | 12,124 | **2%** | 98% |
@@ -125,12 +125,12 @@ Take MDF 5.5 mm. Someone who needs a bit more than a third of a sheet pays the s
 
 The part often comes cut and the whole sheet does not, and that explains some of the difference. The last row shows it is not always like this. Someone who needs one small piece still pays less in total by buying it loose.
 
-**The same question in 24 shops.** On 25 December 2026 we read 19 more Argentine shops that publish both prices. We also read more sizes in two of the first five. The table shows the smallest and the biggest gap we found in each shop. Both prices of a pair come from the same shop and the same thickness.
+**The same question in 24 shops.** On December 25, 2026 we read 19 more Argentine shops that publish both prices. We also read more sizes in two of the first five. The table shows the smallest and the biggest gap we found in each shop. Both prices of a pair come from the same shop and the same thickness.
 
 | Shop | What we compared | Smallest gap per m² | Biggest gap per m² |
 |---|---|---:|---:|
 | Mayorista de Acrílicos, in the table above | [Acrylic 3 mm](https://www.mayoristadeacrilicos.com/productos/acrilico-cristal-3mm). Half a sheet and 30 × 30 cm | 6% more | 165% more |
-| Alumina Argentina, in the table above | [Aluminium 1 mm](https://www.alumina-argentina.com.ar/search/?q=chapa+aluminio+1+mm). 100 × 100 cm and 50 × 50 cm | 30% more | 46% more |
+| Alumina Argentina, in the table above | [Aluminum 1 mm](https://www.alumina-argentina.com.ar/search/?q=chapa+aluminio+1+mm). 100 × 100 cm and 50 × 50 cm | 30% more | 46% more |
 | San Francisco | Raw MDF 18 mm, [sheet](https://sanfrancisco-tienda.ar/catalogue/category/placas/mdf-crudos/estandar_46/) and [half](https://sanfrancisco-tienda.ar/catalogue/category/placas/mdf-crudos/media-placa-12_66/) | 12% more | 12% more |
 | Maderas Baumann | White melamine 18 mm, [sheet](https://maderasbaumann.com.ar/product/mel-mdf-blanco-18mm-183x260/) and [half](https://maderasbaumann.com.ar/product/mel-mdf-blanco-18mm-183x130-1-2pl/). White Fibroplus 3 mm, [sheet](https://maderasbaumann.com.ar/product/fibroplus-blanco-3mm-183x260/) and [an eighth](https://maderasbaumann.com.ar/product/fibroplus-blanco-3mm-64x91-1-8-placa/) | 3% more | 37% more |
 | Sur Maderas | Raw MDF 9 mm, [sheet](https://surmaderas.com.ar/producto/placa-entera-fibro-facil-de-9mm/), [half](https://surmaderas.com.ar/producto/media-placa-fibro-facil-de-9mm/) and [cut to size](https://surmaderas.com.ar/cotizador-de-cortes/) with the cuts included | 30% more | 136% more |
@@ -151,7 +151,7 @@ The part often comes cut and the whole sheet does not, and that explains some of
 | Elea Serimarket | Polystyrene 1 mm, [sheet](https://www.eleaserimarket.com.ar/productos/placa-alto-impacto-blanco-200x100/) and [100 × 60 cm](https://www.eleaserimarket.com.ar/productos/placa-alto-impacto-blanco-100x60/) | the same | the same |
 | Mebac | Polystyrene 0.8 mm, [sheet](https://mebac.com.ar/salta/producto/alto-impacto-blanco-brillante-08mm-100x200cm/) and [100 × 60 cm](https://mebac.com.ar/salta/producto/alto-impacto-100x60-blanco-08/) | 27% more | 27% more |
 
-In 17 of the 24 shops every part we read costs more per square metre. In 4 shops no part does. In the other 3 it depends on the size or the thickness.
+In 17 of the 24 shops every part we read costs more per square meter. In 4 shops no part does. In the other 3 it depends on the size or the thickness.
 
 Both tables add up to 43 price pairs. The part costs more in 35 of them and the same in 5. It costs less in 3. We call it the same when the gap is under 1%.
 
@@ -161,22 +161,22 @@ This is not a survey. We found the shops with a web search and we looked for sho
 
 We also read 12 shops abroad with both prices. In 11 of the 12 shops abroad every part costs more, from 2% to 73%. In Sodimac Uruguay two sizes of a bamboo board cost up to 2% less and another costs 4% more.
 
-**What the shops say in writing.** On 25 December 2026 we read the websites of 52 Argentine shops. No shop was contacted. We found them with a web search, so this is not a share of the market.
+**What the shops say in writing.** On December 25, 2026 we read the websites of 52 Argentine shops. No shop was contacted. We found them with a web search, so this is not a share of the market.
 
 | What the shop says | Shops | Who |
 |---|---:|---|
 | Only whole sheets | 3 | [Multiplacas](https://multiplacas.com.ar/servicios/cortes-a-medida/), [Ventre Maderas](https://ventremaderas.com/producto/servicio-de-corte-hasta-20-piezas) and [Tauil](https://www.tauil.com.ar/preguntas-frecuentes/) for boards. Tauil sometimes has offcuts on offer |
 | Smaller fixed sizes, such as half or a quarter | 24 | [Juan B. Justo](https://mjbj.ar/placas/), [La Avenida](https://madereralaavenida.com.ar/placas-y-herrajes/), [Laminados PAI](https://laminadospai.com/placas/alto-impacto-3mm/), [Vagol](https://aserraderovagol.com.ar/producto/recortes-de-mdf-3-mm-40-x-40-cm-pack-x-10/) and 20 shops of the two tables above |
-| By the square metre or by the piece | 8 | [CristalFusion](https://cristalfusion.com.ar/vidrio-templado-6mm/) and [Grupo Tapia](https://grupotapia.com.ar/by-grupo-tapia/vidrios-y-espejos-oferta-por-volumen/) for glass, [Marmolería Gaona](https://www.marmoleriagaona.com/precios) for finished stone tops, [Adriel](https://madereraadriel.com/productos/placa-alistonada-pino-elliotis-18mm-x-m2/) for pine boards and Sodimac, [Sur Maderas](https://surmaderas.com.ar/cortes-a-medida-mar-del-plata), Bonpolyc and Acrimev from the tables above |
+| By the square meter or by the piece | 8 | [CristalFusion](https://cristalfusion.com.ar/vidrio-templado-6mm/) and [Grupo Tapia](https://grupotapia.com.ar/by-grupo-tapia/vidrios-y-espejos-oferta-por-volumen/) for glass, [Marmolería Gaona](https://www.marmoleriagaona.com/precios) for finished stone tops, [Adriel](https://madereraadriel.com/productos/placa-alistonada-pino-elliotis-18mm-x-m2/) for pine boards and Sodimac, [Sur Maderas](https://surmaderas.com.ar/cortes-a-medida-mar-del-plata), Bonpolyc and Acrimev from the tables above |
 | Nothing clear about it | 17 | The pages we read do not say if they sell a part |
 
 We found no pair of prices for glass or stone, so we promise no saving on them. We do not know yet how the shops of Resistencia charge. Two of them offer cutting to size and none publishes a price or a rule.
 
 ### Fabric, faux leather, tarpaulin and leather
 
-These materials do not come in sheets, so the question changes. These three shops that sell fabric by the metre charge less for each metre when you take more. We read these prices on 25 December 2026, in pesos. Each row is one product in one shop.
+These materials do not come in sheets, so the question changes. These three shops that sell fabric by the meter charge less for each meter when you take more. We read these prices on December 25, 2026, in pesos. Each row is one product in one shop.
 
-| Material and shop | One metre | Each metre when you take more | Less per metre |
+| Material and shop | One meter | Each meter when you take more | Less per meter |
 |---|---:|---:|---:|
 | Heavy cotton gabardine 10 oz, 1.60 m wide, [Telas.com.ar](https://www.telas.com.ar/productos/gabardina-bull-soft-10-oz-cruda-lavada/) | 11,900 | 9,520 from 40 m | **20%** |
 | Raw cotton canvas, 1.60 m wide, [Telas.com.ar](https://www.telas.com.ar/productos/lienzo-crudo-20-20-160-m/) | 4,300 | 3,700 from 100 m and 3,440 from 500 m | **14%** and **20%** |
@@ -186,22 +186,22 @@ These materials do not come in sheets, so the question changes. These three shop
 | PVC tarpaulin 800 g, 1.40 m wide, [Telas.com.ar](https://www.telas.com.ar/telas/lona/lona-zonda/) | 9,700 | 9,310 from 10 m and 8,540 from 50 m | **4%** and **12%** |
 | PVC tarpaulin, 1.50 m wide, [Teltap](https://www.teltapflorida.com.ar/productos/lona-cobertura-exterior-pvc-ancho-1-50mts/) | 12,420 on offer | 7% off from 40 m and 10% off from 90 m | **7%** and **10%** |
 
-The colours of the tarpaulin with those three prices at Telas.com.ar were out of stock that day. The only one in stock was on offer at 6,790 for any amount, with no discount for more. The page of Teltap calls its product PVC tarpaulin and also polyethylene.
+The colors of the tarpaulin with those three prices at Telas.com.ar were out of stock that day. The only one in stock was on offer at 6,790 for any amount, with no discount for more. The page of Teltap calls its product PVC tarpaulin and also polyethylene.
 
 **Shops that do not sell a small part.** They say it on their own pages, read on the same day:
 
 | Shop | What it says |
 |---|---|
-| [Textil CCB](https://textilccb.com.ar/), a fabric mill | It sells closed rolls of 50 to 90 m and does not divide them. Its [raw gabardine 8 oz](https://textilccb.com.ar/producto/gabardina-rigida-8oz-crudo/), 1.75 m wide, costs 3,450 per metre by bank transfer. The smallest roll in stock had 50 m, which is 172,500 |
+| [Textil CCB](https://textilccb.com.ar/), a fabric mill | It sells closed rolls of 50 to 90 m and does not divide them. Its [raw gabardine 8 oz](https://textilccb.com.ar/producto/gabardina-rigida-8oz-crudo/), 1.75 m wide, costs 3,450 per meter by bank transfer. The smallest roll in stock had 50 m, which is 172,500 |
 | [Génova Textil](https://genovatextil.com/) | Gabardine, denim and faux leather by the closed roll and no retail sale. Prices on request |
 | [Grevy](https://tienda.grevy.com.ar/productos/cuero-riviera-tapiceria), upholstery leather | The leather is not divided. The least you can buy is half a hide of about 2.50 m², at 189,275 |
-| [LEDER](https://lederhd.com/productos/cuero-vacuno-con-pelo-para-tapiceria-y-marroquineria/), cowhide with hair | Whole hides only, at 79,990 per m² on offer. The size and the total are known after you choose the colour |
+| [LEDER](https://lederhd.com/productos/cuero-vacuno-con-pelo-para-tapiceria-y-marroquineria/), cowhide with hair | Whole hides only, at 79,990 per m² on offer. The size and the total are known after you choose the color |
 
-**What this does not show.** These are published prices and not savings that somebody got through NESTRA. They leave out our 4%, the cutting and the delivery. Telas.com.ar and Trapitos sell from one metre, so there a group gains only the lower price and needs 10, 40 or 50 metres among all. The case is stronger where the shop sells only the roll or half a hide. A hide has an irregular outline and uneven quality, so people can share only the straight rectangle marked inside it. We found nobody who had split a hide or a roll of tarpaulin. This is not a survey.
+**What this does not show.** These are published prices and not savings that somebody got through NESTRA. They leave out our 4%, the cutting and the delivery. Telas.com.ar and Trapitos sell from one meter, so there a group gains only the lower price and needs 10, 40 or 50 meters among all. The case is stronger where the shop sells only the roll or half a hide. A hide has an irregular outline and uneven quality, so people can share only the straight rectangle marked inside it. We found nobody who had split a hide or a roll of tarpaulin. This is not a survey.
 
 ### Where each price comes from
 
-Published online and read on 23 December 2026, in pesos.
+Published online and read on December 23, 2026, in pesos.
 
 | What | Price | Source |
 |---|---:|---|
@@ -244,7 +244,7 @@ The step from 43.68 to 40.56 per sheet explains part of it. Without that step he
 
 **What we do not say.**
 
-- This is not a discount per square metre. Per square metre your part costs more than the whole sheet, in every case we calculated. You pay less because you take less. [The table](#if-the-shop-sells-only-whole-sheets).
+- This is not a discount per square meter. Per square meter your part costs more than the whole sheet, in every case we calculated. You pay less because you take less. [The table](#if-the-shop-sells-only-whole-sheets).
 - A leftover is not always lost. It can be used later, sold or given away. Someone with room, transport and a use for the rest does better with the whole sheet. NESTRA is [not for them](#who-it-is-for-and-what-each-group-brings).
 - Sharing has a cost of its own. The wait can be up to 11 days and a sheet may not fill. [The weak points](#the-weak-points).
 - Delivery to your home at a lower cost is a possibility. It depends on an agreement with a shop. There is no shop agreement and no delivery today.
@@ -262,7 +262,7 @@ NESTRA has not measured waste itself. These figures come from other people and n
 | A thesis at the University of Cuenca, Ecuador | Chipboard cut in one furniture factory in one month. It is boards in minus parts out, so offcuts that can be used again count as waste | 19% | Not measured | December 2009 | [Page 98](https://dspace-test.ucuenca.edu.ec/bitstream/123456789/800/1/tn190.pdf) |
 | The same thesis, in a computer simulation | The board type that improved the most, coded MDF/15. Offcuts that can be used again do not count | 14.75% | 8.28% | 2010 | [Page 90](https://dspace-test.ucuenca.edu.ec/bitstream/123456789/800/1/tn190.pdf) |
 | The same simulation | The board type that got worse the most, coded AGR/20 | 12.80% | 16.71% | 2010 | [Page 90](https://dspace-test.ucuenca.edu.ec/bitstream/123456789/800/1/tn190.pdf) |
-| A report of the University of Maryland, by calculation | 7 orders of aluminium parts from one manufacturer | 38% | 15% | 1998 | [Table 6](https://drum.lib.umd.edu/handle/1903/5941) |
+| A report of the University of Maryland, by calculation | 7 orders of aluminum parts from one manufacturer | 38% | 15% | 1998 | [Table 6](https://drum.lib.umd.edu/handle/1903/5941) |
 | The same report | 8 other orders, all together | 29% | 33% | 1998 | [Table 9](https://drum.lib.umd.edu/handle/1903/5941) |
 | The same report | The same 8 orders, with 7 together and one apart | 29% | 12% | 1998 | [Table 9](https://drum.lib.umd.edu/handle/1903/5941) |
 
@@ -360,7 +360,7 @@ If we had to pay to find buyers, we could not spend much: one sheet of MDF 5.5 m
 | Mary's whole purchase, five transactions | 0.035 XLM |
 | An agent's order with x402, four transactions | 0.127 XLM |
 
-These are the fees of the [transactions we published](transactions.md), not counting the cost of opening accounts, and `node scripts/fees.mjs` asks Stellar for them again. With XLM at 0.115 dollars (CoinGecko, 23 December 2026), Mary's purchase cost less than half a US cent. This is what that run cost and not a fixed price. On 25 December 2026 the same five steps without a fingerprint account cost 0.015 XLM, 0.0077 of it for [the deposit](https://stellar.expert/explorer/testnet/tx/a632354a192a70003b19570ff0f840af06a5a31d31332733d739946646c5a5ac). The real network may charge a different amount. Today a test account pays it and not the buyer. [Who pays the network](why-stellar.md#who-pays-the-network). Hosting, support, the arbiter and an audit have not been estimated yet.
+These are the fees of the [transactions we published](transactions.md), not counting the cost of opening accounts, and `node scripts/fees.mjs` asks Stellar for them again. With XLM at 0.115 dollars (CoinGecko, December 23, 2026), Mary's purchase cost less than half a US cent. This is what that run cost and not a fixed price. On December 25, 2026 the same five steps without a fingerprint account cost 0.015 XLM, 0.0077 of it for [the deposit](https://stellar.expert/explorer/testnet/tx/a632354a192a70003b19570ff0f840af06a5a31d31332733d739946646c5a5ac). The real network may charge a different amount. Today a test account pays it and not the buyer. [Who pays the network](why-stellar.md#who-pays-the-network). Hosting, support, the arbiter and an audit have not been estimated yet.
 
 ## What NESTRA keeps
 
@@ -394,7 +394,7 @@ The 4% + 4% pays for finding the people, planning the sheet, protecting the paym
 | Shops prefer to sell single pieces | They say no after seeing the numbers above | Start with shops that sell only whole sheets and that cut in the same place or have a workshop very near. [Where we start](#where-we-start) |
 | The shop raises its price to cover its 4% | The same sheet costs more on NESTRA. The savings on melamine would fall from 6.4% to 2.5% | Charge the shop less, and compare with its published price before listing |
 | In an order of 10 sheets the shop receives ARS 83,669 for a sheet that it lists at 96,839. That is 13.6% less. Of that, 10 points are the discount it already publishes for 10 or more sheets and 3.6 are our 4% | The shop says its price for 10 is for one buyer and not for a group | Ask before listing a group order. At the price for one sheet each buyer would pay our 4% on top and save nothing, so we would not list it |
-| A cut costs more than the published rate we use | One seller quoted ARS 2,500 per cut by chat, against the ARS 2,094.03 in our tables. At 2,500 MDF 5.5 mm would save 37.3% and not 41.0%. Melamine 18 mm would save 16.3% and not 18.6%. MDF 18 mm would save 15.0% and not 17.5%. All three stay over our 4% minimum | Ask each shop for its rate and apply the 4% rule with that rate before listing. The headline figures stay on published prices. `python scripts/prices.py` prints this as a labelled extra |
+| A cut costs more than the published rate we use | One seller quoted ARS 2,500 per cut by chat, against the ARS 2,094.03 in our tables. At 2,500 MDF 5.5 mm would save 37.3% and not 41.0%. Melamine 18 mm would save 16.3% and not 18.6%. MDF 18 mm would save 15.0% and not 17.5%. All three stay over our 4% minimum | Ask each shop for its rate and apply the 4% rule with that rate before listing. The headline figures stay on published prices. `python scripts/prices.py` prints this as a labeled extra |
 | Leftover is not everyone's problem | Of the three students whose answers we keep, one ran short of material and one buys extra in case of mistakes | Ask about the last purchase before explaining the idea. Do not assume every leftover can be avoided. [Field notes](field-notes.md) |
 | Turning pesos into USDC is expensive | [Anclap](https://api.anclap.com/transfer24/info) charges 1% to deposit and 2% to withdraw, and it delivers digital pesos, which still have to be exchanged | In this first version people pay in USDC, so nobody pays for an exchange inside NESTRA. Look for a better rate before [taking pesos](roadmap.md#stages) |
 

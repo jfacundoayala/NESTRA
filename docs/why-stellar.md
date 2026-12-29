@@ -39,9 +39,9 @@ These are the fees that Stellar's test network charged in one run of each. They 
 | [Publishing a group order](transactions.md#nobody-answers-a-complaint) | 0.096 XLM | 1.1 |
 | [An agent's order with x402](transactions.md#an-ai-agent-buys-with-x402), four transactions | 0.127 XLM | 1.5 |
 
-The cents use XLM at 0.115 dollars (CoinGecko, 23 December 2026). The main network may charge a different amount. Setting up the whole demo for one visitor costs more, [0.32 XLM](https://stellar.expert/explorer/testnet/tx/f134dcf841fca3bc76e32ee76ace656d769961edbfc5535f394a49e0ca35593a), because it also creates the made-up buyers.
+The cents use XLM at 0.115 dollars (CoinGecko, December 23, 2026). The main network may charge a different amount. Setting up the whole demo for one visitor costs more, [0.32 XLM](https://stellar.expert/explorer/testnet/tx/f134dcf841fca3bc76e32ee76ace656d769961edbfc5535f394a49e0ca35593a), because it also creates the made-up buyers.
 
-**The usual cost, not one lucky run.** `node scripts/costs.mjs`, after `npm ci` in `web`, reads the newest transactions of our contracts on testnet, up to 20 of each step from about two days, and takes the middle one. The totals for a shared sheet and for a whole visit below are sums of those middle fees, one per step, and not the cost of one single run. This is what it printed on 25 December 2026, with the same price of XLM.
+**The usual cost, not one lucky run.** `node scripts/costs.mjs`, after `npm ci` in `web`, reads the newest transactions of our contracts on testnet, up to 20 of each step from about two days, and takes the middle one. The totals for a shared sheet and for a whole visit below are sums of those middle fees, one per step, and not the cost of one single run. This is what it printed on December 25, 2026, with the same price of XLM.
 
 | What | Network fee | In US cents | Part of it that is storage |
 |---|---:|---:|---:|

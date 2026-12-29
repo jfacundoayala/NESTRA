@@ -1,6 +1,6 @@
 # Field notes
 
-What Lucía lived and what she asked other students, up to 28 December 2026. It is small. We write what was asked, what was answered and what it cannot show.
+What Lucía lived and what she asked other students, up to December 28, 2026. It is small. We write what was asked, what was answered and what it cannot show.
 
 **In short.** We have one purchase of our own and short conversations with three first-year classmates of Lucía.
 
@@ -24,12 +24,12 @@ Cuts at no charge happened once, in one shop. Lucía explains that she bought a 
 
 ## What Lucía asked other students
 
-On 24 December 2026 Lucía asked three first-year Industrial Design classmates at FAU-UNNE about buying materials. They answered by chat, in a few lines, and Lucía copied the answers. We do not say which answer is from whom. We keep no names, phone numbers or screenshots here.
+On December 24, 2026 Lucía asked three first-year Industrial Design classmates at FAU-UNNE about buying materials. They answered by chat, in a few lines, and Lucía copied the answers. We do not say which answer is from whom. We keep no names, phone numbers or screenshots here.
 The questions covered the last material purchase, costs, cutting, travel and what happened to the unused material. The conversations highlighted different needs, including storing offcuts, finding the right size and allowing for mistakes. Individual spending is excluded from this summary.
 
 ## What they said about NESTRA
 
-They told Lucía that they would use it. That is her account of those talks. We have no written answer about it, and saying so is not the same as buying. Earlier versions of this page said that four people would use it. We corrected the number on 28 December 2026.
+They told Lucía that they would use it. That is her account of those talks. We have no written answer about it, and saying so is not the same as buying. Earlier versions of this page said that four people would use it. We corrected the number on December 28, 2026.
 
 Lucía needed it herself. NESTRA started from that purchase, and she would use it for the next one.
 

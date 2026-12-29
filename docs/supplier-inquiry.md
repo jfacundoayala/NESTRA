@@ -1,12 +1,12 @@
-# Supplier inquiry, 28 December 2026
+# Supplier inquiry, December 28, 2026
 
-Shops in Resistencia said they would accept the way NESTRA buys: one joint order with one payment. Of the 17 shops that answered in person, 9 said yes and none refused. The pain is real where a shop sells only whole or half sheets, because a person who needs one piece pays for material they will not use.
+Shops in Resistencia said they would accept the way NESTRA buys: one combined order with one payment. Of the 17 shops that answered in person, 9 said yes and none refused. The pain is real where a shop sells only whole or half sheets, because a person who needs one piece pays for material they will not use.
 
 ## Key numbers
 
 - 37 shops contacted
 - 17 answered in person
-- 9 said yes to one joint order with one payment
+- 9 said yes to one combined order with one payment
 - 0 refused
 - 4 of the 9 sell nothing smaller than a whole or half sheet
 - Materials covered: boards, metal sheet, acrylic, glass, floor tiles, textiles
@@ -17,7 +17,7 @@ Whole or half-sheet minimums mean a person who needs one piece pays for material
 
 One shop that sells whole boards only already recommends combining several orders to use a full board. That is NESTRA's model.
 
-A textile shop gives a discount every 10 meters and said one joint order all together is much better. That matches NESTRA's price, which can drop for everyone as the order fills. No board shop confirmed a quantity discount in this inquiry. The saving we show for boards comes from sharing the sheet.
+A textile shop gives a discount every 10 meters and said one combined order all together is much better. That matches NESTRA's price, which can drop for everyone as the order fills. No board shop confirmed a quantity discount in this inquiry. The saving we show for boards comes from sharing the sheet.
 
 The scraps alternative is poor: ARS 9,000 per kg, with small and sometimes stained cuts that you have to dig through.
 
@@ -40,6 +40,6 @@ The board price is split by the area of each person's pieces. By our own layout,
 Today the inquiry continues by WhatsApp and phone.
 The pilot starts with shops that sell whole sheets and cut in the same place.
 
-How we asked: one city, WhatsApp on 28 December 2026. These are answers to a question, not sales or agreements.
+How we asked: one city, WhatsApp on December 28, 2026. These are answers to a question, not sales or agreements.
 
 Lucía Paz and Juan Facundo Ayala have built NESTRA together since day one.

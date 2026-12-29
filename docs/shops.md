@@ -4,7 +4,7 @@
 
 - **Wood and boards.** MDF, plywood, white melamine board, eucalyptus and OSB.
 - **Stone, ceramic and cement.** Marble, granite, ceramic tile and fiber cement board.
-- **Plastics, glass, metal and cardboard.** Acrylic, foamed PVC board, float glass, aluminium sheet and gray cardboard.
+- **Plastics, glass, metal and cardboard.** Acrylic, foamed PVC board, float glass, aluminum sheet and gray cardboard.
 - **Fabric and leather.** Denim, faux leather, vinyl tarpaulin and cow leather.
 
 Above the shops Explore counts what is open of each material, with how many orders there are and how many of their spots are taken. Tap a material to see only its orders.
@@ -13,7 +13,7 @@ The shops, the people and the prices are made up and nothing is sent to Stellar.
 
 Glass and marble shops also cut to measure, and some sell their leftover pieces. Sharing there is for whoever wants the rate of a whole sheet or slab and less left over. Nobody is made to buy it whole.
 
-Obra Seca also sells aluminium sheet of 1 mm, in sheets of 1000 × 2000 mm. The workshop cuts it with a guillotine. Papel y Punto also sells foamed PVC board of 3 mm, in sheets of 1220 × 2440 mm.
+Obra Seca also sells aluminum sheet of 1 mm, in sheets of 1000 × 2000 mm. The workshop cuts it with a guillotine. Papel y Punto also sells foamed PVC board of 3 mm, in sheets of 1220 × 2440 mm.
 
 ## Fabric and leather
 

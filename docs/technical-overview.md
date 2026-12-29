@@ -6,7 +6,7 @@ This page is for a judge who wants the depth behind the short README. It has the
 
 ## The problem
 
-You need a piece of wood the size of a tray. The board in the shop measures up to 1.83 × 2.75 m, bigger than a door. A piece bought alone usually [costs more per square metre](business-model.md#buying-only-a-part-costs-more-per-square-metre). The whole board leaves you with material you did not need. A group chat makes one person pay first and chase the rest.
+You need a piece of wood the size of a tray. The board in the shop measures up to 1.83 × 2.75 m, bigger than a door. A piece bought alone usually [costs more per square meter](business-model.md#buying-only-a-part-costs-more-per-square-meter). The whole board leaves you with material you did not need. A group chat makes one person pay first and chase the rest.
 
 It happened to Lucía, our cofounder, [with a project for university](project.md#2-the-problem). Others already [share sheets by hand](business-model.md#who-does-this-by-hand-today).
 
@@ -70,11 +70,11 @@ You can cause several of these yourself in the demo, and report a problem from *
 
 The idea is proven in another industry. Circuit board makers [put orders from several customers on one panel](https://www.eurocircuits.com/blog/the-history-of-order-pooling/). There one company sets the price and handles the money. We bring it to materials that people who do not know each other buy together, and a contract holds the money.
 
-**How we searched.** On 25 December 2026 we searched the list of this hackathon by keyword. It had 1,067 other entries. A program searched every name and description and the README of 1,045 of them. In at least one of those entries a buyer can take several equal shares of one item. The group purchases we read count whole units or equal shares. In NESTRA one unit belongs to several buyers with pieces of different sizes. [`node scripts/unique.mjs`](../scripts/unique.mjs) repeats the search of names and descriptions on today's list. It does not repeat the search of the READMEs, and an unusual wording can escape both.
+**How we searched.** On December 25, 2026 we searched the list of this hackathon by keyword. It had 1,067 other entries. A program searched every name and description and the README of 1,045 of them. In at least one of those entries a buyer can take several equal shares of one item. The group purchases we read count whole units or equal shares. In NESTRA one unit belongs to several buyers with pieces of different sizes. [`node scripts/unique.mjs`](../scripts/unique.mjs) repeats the search of names and descriptions on today's list. It does not repeat the search of the READMEs, and an unusual wording can escape both.
 
-**Group buying in this hackathon.** On 26 December 2026 the list had 1,150 other entries. We searched every name and description, and the README of 1,103 of them, for group orders, shared or joint purchases and supplier minimums in English, Spanish and Indonesian. AI tools then read each match. Four are about people or shops buying something together. We left out the ones that split a bill or save money in a group, and the ones that fund a goal. None of the four mentions material that gets cut. Later that day the list had 1,181 different entries. We ran only [`node scripts/unique.mjs`](../scripts/unique.mjs) on that newer list. No other name or description mentions both buying together and material that gets cut.
+**Group buying in this hackathon.** On December 26, 2026 the list had 1,150 other entries. We searched every name and description, and the README of 1,103 of them, for group orders, shared or joint purchases and supplier minimums in English, Spanish and Indonesian. AI tools then read each match. Four are about people or shops buying something together. We left out the ones that split a bill or save money in a group, and the ones that fund a goal. None of the four mentions material that gets cut. Later that day the list had 1,181 different entries. We ran only [`node scripts/unique.mjs`](../scripts/unique.mjs) on that newer list. No other name or description mentions both buying together and material that gets cut.
 
-**On Stellar.** On 25 December we scanned the title, tagline and summary of the 1,007 projects in the Lumenloop directory and searched Stellar Raven's repositories and past hackathon builds. The group-buying projects we found there count whole units. The directory scan was complete. The repository search was ranked and not complete. We did not look at every shop or app in the world. [Two other kinds of group buying next to NESTRA](questions.md#13-group-buying-already-exists-on-stellar-what-is-different).
+**On Stellar.** On December 25 we scanned the title, tagline and summary of the 1,007 projects in the Lumenloop directory and searched Stellar Raven's repositories and past hackathon builds. The group-buying projects we found there count whole units. The directory scan was complete. The repository search was ranked and not complete. We did not look at every shop or app in the world. [Two other kinds of group buying next to NESTRA](questions.md#13-group-buying-already-exists-on-stellar-what-is-different).
 
 | What | Where |
 |---|---|
@@ -97,7 +97,7 @@ What that adds, in our calculation with published prices of melamine. A quarter 
 
 ### How we counted the subjects
 
-Payments, wallets and finance are the most common and typical subjects of this hackathon. That is natural, because they are the base of decentralized finance. The table comes from the public list of the hackathon as it was on 26 December 2026, with 1,150 entries besides ours. It supports [our position](../README.md#blockchain-for-the-real-economy).
+Payments, wallets and finance are the most common and typical subjects of this hackathon. That is natural, because they are the base of decentralized finance. The table comes from the public list of the hackathon as it was on December 26, 2026, with 1,150 entries besides ours. It supports [our position](../README.md#blockchain-for-the-real-economy).
 
 | Main subject | Entries |
 |---|---:|
@@ -199,7 +199,7 @@ On testnet the NESTRA team holds the arbiter key, so whoever uses the demo trust
 Strangers pay before anyone knows if the group will fill up, and somebody has to hold that money. Here a contract does, with rules that nobody can change, us included. **[Why a blockchain, and why Stellar](why-stellar.md)** has the full answer, with the costs, who pays the network and what a database could not give.
 
 - **USDC.** Every amount stays in dollars while the group fills up.
-- **Low fees.** The five published steps cost 0.035 XLM, less than half a US cent. That order used a fingerprint account and its deposit alone cost 0.027. The page adds up the fees of your own five steps, so it can show another figure. One run without an account cost 0.015 on 25 December 2026, so this is what one run cost and not a fixed price.
+- **Low fees.** The five published steps cost 0.035 XLM, less than half a US cent. That order used a fingerprint account and its deposit alone cost 0.027. The page adds up the fees of your own five steps, so it can show another figure. One run without an account cost 0.015 on December 25, 2026, so this is what one run cost and not a fixed price.
 - **Accounts opened with a fingerprint or face.** Nobody installs a wallet or writes down secret words. We tested it in desktop browsers with a simulated fingerprint.
 - **Allowances and x402.** An AI agent can take a spot within a limit its user signed, or with its own money.
 - **Public transactions.** Every payment and refund can be checked.
@@ -230,9 +230,9 @@ If the agent names its user as the owner, only that person can confirm the picku
 
 | We know | How |
 |---|---|
-| A quarter of a full shared sheet would cost 17.5% to 41% less than the same piece cut alone in the three cases we calculated. It is a calculation | [Published shop prices](business-model.md#what-people-really-save), read on 23 December 2026 |
+| A quarter of a full shared sheet would cost 17.5% to 41% less than the same piece cut alone in the three cases we calculated. It is a calculation | [Published shop prices](business-model.md#what-people-really-save), read on December 23, 2026 |
 | One fixed order works from deposit to pickup on Stellar testnet | [Transactions](transactions.md) and [CI run 51842942887](https://github.com/jfacundoayala/nestra/actions/runs/51842942887) |
-| On 24 December 2026 Lucía asked three first-year classmates about their last purchase of materials. The pilot starts after the hackathon | [Field notes](field-notes.md) and [what we know and what we assume](project.md#11-what-we-know-and-what-we-assume) |
+| On December 24, 2026 Lucía asked three first-year classmates about their last purchase of materials. The pilot starts after the hackathon | [Field notes](field-notes.md) and [what we know and what we assume](project.md#11-what-we-know-and-what-we-assume) |
 
 ## Known limits
 

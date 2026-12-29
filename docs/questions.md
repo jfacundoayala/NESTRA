@@ -50,13 +50,13 @@ For later we built an account that opens with a fingerprint or face. It is a con
 | Work out the price when the last person joins | Somebody redoes the sums | The contract redoes them for everyone |
 | Show what happened | Screenshots | A public record of every step |
 
-**Why Stellar.** Circle issues USDC on it and an account opened with a fingerprint can hold it. The token itself can [limit what a buyer's agent spends](agents.md#with-a-limit). There is [a standard](https://developers.stellar.org/docs/learn/fundamentals/anchors) for local money. Connecting it is on the [roadmap](roadmap.md#from-pesos-to-usdc-and-back). The five steps of our published order [cost 0.035 XLM](business-model.md#what-it-costs-to-run) in that run, less than half a US cent on 23 December 2026. Another run cost 0.015, so it is not a fixed price. Neither counts opening the account or preparing the order.
+**Why Stellar.** Circle issues USDC on it and an account opened with a fingerprint can hold it. The token itself can [limit what a buyer's agent spends](agents.md#with-a-limit). There is [a standard](https://developers.stellar.org/docs/learn/fundamentals/anchors) for local money. Connecting it is on the [roadmap](roadmap.md#from-pesos-to-usdc-and-back). The five steps of our published order [cost 0.035 XLM](business-model.md#what-it-costs-to-run) in that run, less than half a US cent on December 23, 2026. Another run cost 0.015, so it is not a fixed price. Neither counts opening the account or preparing the order.
 
 **Proof.** [A refund](https://stellar.expert/explorer/testnet/tx/5f6dc47336b1fae93d629d95dbe2710b45a80e77f72ebf16526097ab868941e0) sent by an account with no role in that order. [The longer answer](why-stellar.md) has every cost and who pays it.
 
 ## 6. Has a real shop agreed to this?
 
-On 28 December 2026 we asked material shops in Resistencia. 9 of the 17 shops that replied said they would accept one joint order with one payment, and none refused. [Supplier inquiry](supplier-inquiry.md). We plan to start with shops that sell and cut in the same place, or with a workshop very near. [Where we start](business-model.md#where-we-start) and [why a shop would say yes](business-model.md#why-would-a-shop-say-yes).
+On December 28, 2026 we asked material shops in Resistencia. 9 of the 17 shops that replied said they would accept one combined order with one payment, and none refused. [Supplier inquiry](supplier-inquiry.md). We plan to start with shops that sell and cut in the same place, or with a workshop very near. [Where we start](business-model.md#where-we-start) and [why a shop would say yes](business-model.md#why-would-a-shop-say-yes).
 
 ## 7. How is each price worked out?
 
@@ -96,7 +96,7 @@ By [our calculation](business-model.md#what-people-really-save) a quarter of a f
 
 ## 13. Group buying already exists on Stellar, what is different?
 
-Yes, it exists. Here are two kinds we found. We read one project of each on 26 December 2026. We read the contract code of the first and the README of the second.
+Yes, it exists. Here are two kinds we found. We read one project of each on December 26, 2026. We read the contract code of the first and the README of the second.
 
 | | Equal shares of one purchase | Whole units with price steps | NESTRA |
 |---|---|---|---|

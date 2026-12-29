@@ -19,7 +19,7 @@ The counts on this page are for the current code. [CI](https://github.com/jfacun
 | Chain and agent browser tests | 30 passed | CI job **Whole demo on a Stellar network of its own** |
 | Lost answers, slow network and long waits | 14 passed | By hand on testnet, because they cut the network on purpose. `trouble.spec.ts` and four tests of `waits.spec.ts` |
 
-`mailbox` and `person` have no unit tests of their own. Clippy still checks them. The tests of `gate` and `permit` run the compiled `mailbox` and the tests of `demo` run the compiled `person`. The published-site workflow is separate: [Published site](https://github.com/jfacundoayala/nestra/actions/workflows/published-site.yml). It makes real purchases on testnet against the published site every Monday and when we publish. On 25 December 2026 it had 25 tests and [all of them passed](https://github.com/jfacundoayala/nestra/actions/runs/51844157707).
+`mailbox` and `person` have no unit tests of their own. Clippy still checks them. The tests of `gate` and `permit` run the compiled `mailbox` and the tests of `demo` run the compiled `person`. The published-site workflow is separate: [Published site](https://github.com/jfacundoayala/nestra/actions/workflows/published-site.yml). It makes real purchases on testnet against the published site every Monday and when we publish. On December 25, 2026 it had 25 tests and [all of them passed](https://github.com/jfacundoayala/nestra/actions/runs/51844157707).
 
 ## Commands
 
@@ -72,4 +72,4 @@ On every pull request and every push to main [CI](https://github.com/jfacundoaya
 
 ## Prices
 
-`python scripts/prices.py` repeats the savings and fee figures published in the README and in [the business model](business-model.md). CI runs it too. Its last print is a labelled extra. It repeats the three board cases with a cut at ARS 2,500, which one seller quoted by chat. No headline figure uses it.
+`python scripts/prices.py` repeats the savings and fee figures published in the README and in [the business model](business-model.md). CI runs it too. Its last print is a labeled extra. It repeats the three board cases with a cut at ARS 2,500, which one seller quoted by chat. No headline figure uses it.

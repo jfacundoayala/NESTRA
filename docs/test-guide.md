@@ -16,7 +16,7 @@ Open **[Watch it run by itself](https://nestramarket.vercel.app/?lang=en#/judge)
 | 6 and 7 | The shop says it is ready, and is not paid yet. She confirms the pickup, and the shop and the workshop get 13.56 |
 | 8 to 10 | **Now one that fails.** She deposits 20.00 in another order whose deadline is seconds away. The shop misses it and the 20.00 come back |
 
-Nine of the ten lines have their transaction in **See proof**. The deadline that passes is not one. The amounts are read from the network after each transaction, not written in the page. Our runs on 25 December 2026 took from 60 to 70 seconds. If the network stops answering, the lines that happened stay, and **Try again** starts over with a new account. [The same as a simulation](https://nestramarket.vercel.app/?simulation&lang=en#/judge) has no transactions to link.
+Nine of the ten lines have their transaction in **See proof**. The deadline that passes is not one. The amounts are read from the network after each transaction, not written in the page. Our runs on December 25, 2026 took from 60 to 70 seconds. If the network stops answering, the lines that happened stay, and **Try again** starts over with a new account. [The same as a simulation](https://nestramarket.vercel.app/?simulation&lang=en#/judge) has no transactions to link.
 
 The sections below are the same steps by hand.
 

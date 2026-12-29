@@ -43,7 +43,7 @@ What each NESTRA word means. The page speaks Spanish and English, so each entry 
 | **Length**, *paño* in Spanish | Denim, faux leather and vinyl tarpaulin, which come on a roll | One spot on a shared length of denim |
 | **Useful rectangle**, *rectángulo útil* in Spanish | Leather only | One spot on the useful rectangle of a hide |
 
-Some materials carry *board* or *sheet* in their own name, such as melamine board or aluminium sheet. Tiles are sold in a **box**.
+Some materials carry *board* or *sheet* in their own name, such as melamine board or aluminum sheet. Tiles are sold in a **box**.
 
 | Term | In Spanish | In the code | What it is | What it is not |
 |---|---|---|---|---|
@@ -68,7 +68,7 @@ Some materials carry *board* or *sheet* in their own name, such as melamine boar
 | **Granite** | Granito | `granite` | A very hard speckled stone, sold as a slab. | Marble |
 | **Acrylic** | Acrílico | `acrylic` | A hard, clear plastic sheet, also known as plexiglass. | Acrylic paint |
 | **Float glass** | Vidrio float | `glass` | Common flat clear glass. The glass shop cuts it and polishes its edges. | Acrylic, which is plastic |
-| **Aluminium sheet** | Chapa de aluminio | `aluminium` | A thin, light metal sheet, 1 mm thick. The workshop cuts it with a guillotine. Fresh edges are sharp, so they are filed with gloves on. | Aluminium foil |
+| **Aluminum sheet** | Chapa de aluminio | `aluminium` | A thin, light metal sheet, 1 mm thick. The workshop cuts it with a guillotine. Fresh edges are sharp, so they are filed with gloves on. | Aluminum foil |
 | **Foamed PVC board** | PVC espumado | `pvc` | A light, white plastic board, also sold as foamex or Sintra. It is cut with a craft knife and a metal ruler. It is never cut with a laser because it gives off toxic gases. | Acrylic, or foam board with paper faces |
 | **Gray cardboard** | Cartón gris | `greyboard` | Thick, stiff cardboard for scale models and boxes. | Chipboard, which in many countries is a wood board |
 | **Denim** | Denim | `denim` | Strong cotton fabric with fine diagonal lines and a lighter back, 1 mm thick. It comes on a roll. We recommend cutting it with scissors. It frays, shrinks and loses color in the first wash. | Cotton canvas, which has no diagonal lines |

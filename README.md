@@ -17,7 +17,7 @@
 
 **NESTRA started there.** Several people buy that board together. Each one makes one trip, takes home only their piece and pays only for that.
 
-9 of the 17 shops that answered said they would accept one joint order with one payment. None refused.
+9 of the 17 shops that answered said they would accept one combined order with one payment. None refused.
 [Supplier inquiry](docs/supplier-inquiry.md).
 
 **In our demo you play Mary. Her piece, already cut, costs 14.68.**
@@ -59,11 +59,11 @@ With more time ([full guide](docs/test-guide.md)):
 
 ## Market validation
 
-On 28 December 2026 we asked material shops in Resistencia if they would accept one joint order with one payment.
+On December 28, 2026 we asked material shops in Resistencia if they would accept one combined order with one payment.
 
 - 37 shops contacted
 - 17 answered in person
-- 9 said they would accept one joint order with one payment
+- 9 said they would accept one combined order with one payment
 - 0 refused
 - 4 of the 9 sell nothing smaller than a whole or half sheet
 
@@ -107,7 +107,7 @@ A shop sells boards bigger than a door and a project needs a piece the size of a
 
 Lucía asked three first-year classmates about their last purchase. Makers already split sheets by hand in [Austin](https://yo.asmbly.org/t/14462), [Vancouver](https://talk.vanhack.ca/t/acrylic-sheet-group-buy/11538) and [London](https://discourse.southlondonmakerspace.org/t/buying-wood-gang-up/24887/11). In one furniture factory in Ecuador [19% of the chipboard](docs/business-model.md#how-much-of-a-board-is-wasted) did not become a part, counting reusable offcuts.
 
-**Why not just buy a part?** In 17 of the 24 shops we found that publish both prices a part always costs more per square metre. In 4 it never does and in 3 it depends. Three of the 52 shops we read [sell only whole sheets](docs/business-model.md#buying-only-a-part-costs-more-per-square-metre).
+**Why not just buy a part?** In 17 of the 24 shops we found that publish both prices a part always costs more per square meter. In 4 it never does and in 3 it depends. Three of the 52 shops we read [sell only whole sheets](docs/business-model.md#buying-only-a-part-costs-more-per-square-meter).
 
 At published prices a quarter of a full shared sheet would cost **17.5% to 41% less** than the same piece cut alone. It is a calculation without delivery. [`python scripts/prices.py`](scripts/prices.py) repeats it.
 
@@ -129,7 +129,7 @@ At published prices a quarter of a full shared sheet would cost **17.5% to 41% l
 node scripts/unique.mjs
 ```
 
-**Why our own contract and not a generic escrow.** A generic escrow holds one payer's money for one payee and releases it when something happens. NESTRA needs many strangers buying parts of the same material, a price that drops for everyone as the order fills, pieces of different sizes that must fit in the material, and one payment split between shop, cutting workshop and fee. One person may need a short cut from a roll of fabric, and another a different cut of wood or acrylic from the same lot.
+**Why our own contract and not a generic escrow.** A generic escrow holds one payer's money for one payee and releases it when something happens. NESTRA needs many strangers buying parts of the same material, a price that drops for everyone as the order fills, pieces of different sizes that must fit in the material, and one payment split between shop, cutting workshop and fee. For example, four people who each need a different length of the same roll of fabric.
 
 ## Why Stellar
 
@@ -204,7 +204,7 @@ Path to mainnet: [roadmap](docs/roadmap.md#path-to-mainnet). Full index: [docs](
 
 ## AI and prior work
 
-All the code in this repository was written during Stellar Hacks: Full Orbit. We started on 21 December 2026. Public history starts on 23 December 2026 with [commit `4e8ac20`](https://github.com/jfacundoayala/nestra/commit/4e8ac200951416666ab59fedb2218f57ae2f0a0b).
+All the code in this repository was written during Stellar Hacks: Full Orbit. We started on December 21, 2026. Public history starts on December 23, 2026 with [commit `4e8ac20`](https://github.com/jfacundoayala/nestra/commit/4e8ac200951416666ab59fedb2218f57ae2f0a0b).
 
 Lucía Paz and Juan Facundo Ayala made NESTRA with the help of AI tools. We used Claude Code, Codex, Grok Bot, Grok Build and [Stellar Raven](https://raven.stellar.org/playground). We decided what to build and we approved every publication and every deployment.
 
