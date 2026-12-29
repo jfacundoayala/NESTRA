@@ -18,8 +18,7 @@
 
 **NESTRA started there.** Several people buy that board together. Each one makes one trip, takes home only their piece and pays only for that.
 
-On 28 December 2026 we asked 37 material shops in Resistencia if they would accept one joint order with one payment.
-17 replied in person. 9 said they would, and 0 refused.
+9 of the 17 shops that answered said they would accept one joint order with one payment. None refused.
 [Supplier inquiry](docs/supplier-inquiry.md).
 
 **In our demo you play Mary. Her piece, already cut, costs 14.68.**
