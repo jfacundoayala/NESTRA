@@ -86,7 +86,9 @@ export function dropCarried() {
 
 /** What somebody was doing in Cut: their plan, which pieces are theirs and what their workshop charges. */
 export interface Draft {
-  plan: string; picked: string[]; price: string; fixed: string
+  plan: string; price: string; fixed: string
+  /** The pieces they marked as theirs. Nothing until they mark or unmark one. */
+  picked?: string[]
   /** What a whole sheet costs, once they typed it. */
   whole?: string
   /** Who of the example people is on the sheet in Costs, as '10' for the first one only. */
@@ -108,8 +110,9 @@ export function keptDraft(): (Plan & Omit<Draft, 'plan'>) | undefined {
     const { plan, picked, price, fixed, whole, people, unit } = JSON.parse(sessionStorage.getItem(DRAFT) ?? 'null') as Record<string, unknown>
     const read = typeof plan === 'string' ? readPlan(plan) : undefined
     const short = (text: unknown): text is string => typeof text === 'string' && text.length <= 12
-    if (!read || !Array.isArray(picked) || picked.length > 90 || !picked.every(short) || !short(price) || !short(fixed)) return
-    return { ...read, picked, price, fixed, ...(short(whole) && { whole }), ...(typeof people === 'string' && /^[01]{2}$/.test(people) && { people }), ...(unit === 'cm' && { unit }) }
+    if (!read || !short(price) || !short(fixed)) return
+    if (picked !== undefined && (!Array.isArray(picked) || picked.length > 90 || !picked.every(short))) return
+    return { ...read, price, fixed, ...(picked && { picked }), ...(short(whole) && { whole }), ...(typeof people === 'string' && /^[01]{2}$/.test(people) && { people }), ...(unit === 'cm' && { unit }) }
   } catch { return undefined }
 }
 

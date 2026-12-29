@@ -300,7 +300,7 @@ function Worktable({ start, offers, posts, go }: { start: Kept & { idea?: string
       <div className="foot">
         <small>{t('inspPictures')}</small>
         <span className="actions">
-          <button className="link" onClick={() => setOpen('left')}>{t('libraryAsk')}</button>
+          <button className="link" onClick={() => setOpen('left')}>{t('inspLeft')}</button>
           <button className="link" onClick={() => go('explore')}>{t('inspExplore')}</button>
         </span>
       </div>

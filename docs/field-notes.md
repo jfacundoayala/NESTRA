@@ -1,31 +1,30 @@
 # Field notes
 
-What Lucía lived and what she asked other people, up to 25 December 2026. It is small. We write what was asked, what was answered and what it cannot show.
+What Lucía lived and what she asked other students, up to 28 December 2026. It is small. We write what was asked, what was answered and what it cannot show.
 
-**In short.** We have one purchase of our own and short conversations with four people. Three are Lucía's teammates and one is outside the team. The four told her that they would use NESTRA. That is a stated intention. They are not users, not customers and not a study. Nobody has bought anything through NESTRA.
+**In short.** We have one purchase of our own and short conversations with three first-year classmates of Lucía. They are not users, not customers and not a study. Nobody has bought anything through NESTRA.
 
 ## Lucía's own purchase
 
 This is the case NESTRA started from. Lucía's team built VÉRTICE in the first year of Industrial Design. The body, the top and the drawer are 15 mm eucalyptus.
 
-**This is what Lucía and Juan Facundo recall. There are no receipts.**
+**This is Lucía's account. There are no receipts.**
 
-| What | As we recall it |
+| What | As she recalls it |
 |---|---|
 | The board | 0.90 × 2.40 m of 15 mm eucalyptus. That is 2.16 m² |
 | The wood | About ARS 70,000 |
-| Transport to the two places, both far from home | About ARS 50,000 |
-| Where the wood was cut | In another place, also far away |
-| Cuts | 12, at no charge. The shop that cut them did it as a favor |
+| Transport | About ARS 35,000 in all. About ARS 20,000 of it was the trip from one point to the lumberyard, and that point was far from her home |
+| Cuts | 12, in the same lumberyard, at no charge that time |
 | Left over | Close to half of the board. It is still at her home |
 
-The leftover has not been measured. Transport added about 71% to the price of the wood. The ARS 120,000 is wood and transport only. It leaves out hardware, aluminum, paint and the rest of the project. An earlier version of our documents said the board was about three meters long. Lucía corrected it on 24 December. That one place sold the wood and another one cut it, both far from home, was told by Juan Facundo on 25 December. He also corrected the cost of transport that day. Earlier versions said ARS 20,000 and it was about ARS 50,000.
+The leftover has not been measured. Transport added about 50% to the price of the wood. Wood and transport come to about ARS 105,000. That leaves out hardware, aluminum, paint and the rest of the project. Earlier versions of this page said that the board was about three meters long, that transport was about ARS 50,000 and that the wood was cut in a second place. Lucía corrected the board on 24 December and the other two on 28 December.
 
-Cuts at no charge were a favor from one shop on one day. We do not count on that. Our price tables charge every cut.
+Cuts at no charge happened once, in one shop. Lucía explains that she bought a large board and that a small piece pays for its cutting. We do not count on cuts at no charge. Our price tables charge every cut.
 
 ## What Lucía asked other students
 
-On 24 December 2026 Lucía talked with four people about buying materials. Three are her teammates from VÉRTICE and one is outside the team. Three of them answered these questions by chat, in a few lines, and Lucía copied the answers. We do not say which answer is from whom. We keep no names, phone numbers or screenshots here.
+On 24 December 2026 Lucía asked three first-year Industrial Design classmates at FAU-UNNE about buying materials. They answered by chat, in a few lines, and Lucía copied the answers. We do not say which answer is from whom. We keep no names, phone numbers or screenshots here.
 
 **What she asked**
 
@@ -50,21 +49,13 @@ On 24 December 2026 Lucía talked with four people about buying materials. Three
 - The student with the cardboard would probably not buy extra if getting one more sheet were easy. That is a guess about the future.
 - The student with the MDF said the board was about 1.80 × 2.70 m and that about 70% of it is left. It has not been measured.
 
-**The other teams.** Juan Facundo told on 25 December that the same happened to every team in that course, and in other courses with other materials. That is what the founders saw. Nobody asked each team.
-
 ## What they said about NESTRA
 
-The founders reported this on 24 and 25 December 2026. The four people told Lucía that they would use NESTRA and that it would be useful to them.
+They told Lucía that they would use it. That is her account of those talks. We have no written answer about it, and saying so is not the same as buying. Earlier versions of this page said that four people would use it. We corrected the number on 28 December 2026.
 
-What it is and what it is not.
+Lucía needed it herself. NESTRA started from that purchase, and she would use it for the next one.
 
-- It is a stated intention from four people, said to Lucía in conversation.
-- It is not a purchase. Nobody deposited money and nobody ordered a piece.
-- It is not a measured willingness to pay. Nobody was asked what they would pay or how long they would wait.
-- It reached us through Lucía. No written record of that sentence is in this repository yet.
-- Three of the four are Lucía's own teammates. People are kind to a friend's project, so a stated intention is weaker than a deposit.
-
-What would make it stronger is a written answer from each of them and then a first real purchase.
+What would show interest is a written answer from each person and then a first real purchase.
 
 ## Sellers, by chat
 
@@ -78,8 +69,8 @@ These were pine and MDF boards. The answers are chat messages and not written qu
 
 ## What this does not show
 
-- **It is not a study.** Four people talked with Lucía and three of them answered five questions by chat. Most are her own teammates and nobody picked them at random.
-- **They are not users.** None of them has bought through NESTRA. The four said they would use it. Saying it is not doing it, so we still do not know if they would buy.
+- **It is not a study.** Three classmates answered five questions by chat and nobody picked them at random.
+- **They are not users.** None of them has bought through NESTRA and what they told Lucía is an intention and not a purchase.
 - We do not know when each of them heard about our idea. It may have changed an answer.
 - The amounts are what each person remembered. The ARS 13,000 may be a whole project and not one material.
 - It was the first project of this size for the class. So "once" does not say how often it happens in a year.
@@ -91,7 +82,7 @@ These were pine and MDF boards. The answers are chat messages and not written qu
 ## What we changed because of it
 
 - The board in the founding case is now 0.90 × 2.40 m in every document.
-- We stopped saying we had no interviews. We say what we have, which is short conversations with four people and a stated intention to use NESTRA. We still have no users and no purchases.
+- We stopped saying we had no interviews. We say what we have, which is short conversations with three classmates. We still have no users and no purchases.
 - We wrote down what a person gains besides the price. [What you gain is more than the discount](business-model.md#what-you-gain-is-more-than-the-discount).
 - We decided to start only with shops that sell and cut in the same place, or with a workshop very near. [Where we start](business-model.md#where-we-start).
 - We added what a cut at ARS 2,500 would do to our numbers. [The weak points](business-model.md#the-weak-points).

@@ -24,7 +24,7 @@ import { useLanguage } from '../i18n'
 import type { TextKey } from '../i18n/texts'
 import { useStore } from '../store'
 
-const TABS: [Show, TextKey][] = [['all', 'all'], ['offcut', 'exploreOffcuts'], ['open', 'exploreOpen'], ['favourites', 'exploreLiked']]
+const TABS: [Show, TextKey][] = [['all', 'exploreAll'], ['offcut', 'exploreOffcuts'], ['open', 'exploreOpen'], ['favourites', 'exploreLiked']]
 const SORTS: [Sort, TextKey][] = [['featured', 'exploreFeatured'], ['price', 'exploreCheaper'], ['area', 'exploreLarger']]
 const WAYS: [Look['way'], TextKey][] = [['list', 'exploreWayAll'], ['material', 'exploreWayMaterial'], ['shop', 'exploreWayShop']]
 
@@ -132,14 +132,16 @@ export function Explore({ go, over: first }: { go: Go; over?: Over }) {
           </div>
         )}
       </div>
-      <div className="kinds" role="group" aria-label={t('exploreKinds')}>
+      <h2 className="filter-name" id="explore-kinds">{t('exploreKinds')}</h2>
+      <div className="kinds" role="group" aria-labelledby="explore-kinds">
         <button aria-pressed={!category} onClick={() => search({ category: undefined })}><i className="every" aria-hidden="true"><b /><b /><b /><b /></i>{t('exploreEvery')}</button>
         {CATEGORIES.map((one) => (
           <button key={one.id} aria-pressed={category === one.id} onClick={() => search({ category: category === one.id ? undefined : one.id })}><img src={one.photo} alt="" width={504} height={333} />{pick(one.name)}</button>
         ))}
       </div>
+      <h2 className="filter-name" id="explore-what">{t('exploreWhat')}</h2>
       <div className="what">
-        <div role="group" aria-label={t('exploreWhat')}>{TABS.map(([id, label]) => <button key={id} aria-pressed={show === id} onClick={() => change({ show: id, way: 'list' })}>{t(label)}</button>)}</div>
+        <div role="group" aria-labelledby="explore-what">{TABS.map(([id, label]) => <button key={id} aria-pressed={show === id} onClick={() => change({ show: id, way: 'list' })}>{t(label)}</button>)}</div>
         <small role="status">{!listed ? '' : found.length ? t(found.length === 1 ? 'exploreFoundOne' : 'exploreFound', { n: found.length }) : t(show === 'favourites' && !favourites.length ? 'noFavourites' : 'noMatches')}</small>
       </div>
       {show === 'open' && <Choice label={t('exploreWays')} value={way} options={WAYS.map(([id, label]) => [id, t(label)])} onChange={(way) => change({ way, material: undefined })} />}

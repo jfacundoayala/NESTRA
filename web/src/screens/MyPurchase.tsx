@@ -14,6 +14,7 @@ import { useLanguage } from '../i18n'
 import type { TextKey } from '../i18n/texts'
 import { EMILY, EMILY_DEAL, EMILY_DEPOSIT, EMILY_REFUND, PIECES } from '../purchase/demo'
 import type { EMILY_DOES } from '../purchase/doing'
+import { WHOLE } from '../data/gain'
 import { usePast } from '../past'
 import { network } from '../stellar/network'
 import { buyAgain, useStore, type Step } from '../store'
@@ -27,7 +28,7 @@ const MOMENTS: Record<Exclude<Step, 'none'>, { done: number; text: TextKey; butt
   refunded: { done: 2, text: 'tookBack', button: 'simulateReady', next: 'ready' },
   ready: { done: 3, text: 'pickUp', button: 'pickedUp', next: 'picked' },
   reported: { done: 3, text: 'reported', button: 'solved', next: 'picked' },
-  picked: { done: 4, text: 'done' },
+  picked: { done: 4, text: 'yours' },
   undone: { done: 0, text: 'undone', button: 'takeAll', next: 'returned' },
   returned: { done: 0, text: 'returned' },
 }
@@ -93,7 +94,7 @@ export function MyPurchase({ go }: { go: Go }) {
     )
   }
   const { done, text, button, next } = MOMENTS[step]
-  const values = { deposit: amount(EMILY_DEPOSIT), cost: amount(EMILY_DEAL.cost), refund: amount(EMILY_REFUND) }
+  const values = { deposit: amount(EMILY_DEPOSIT), cost: amount(EMILY_DEAL.cost), refund: amount(EMILY_REFUND), whole: amount(WHOLE) }
   return (
     <Path title={t('myPurchase')} name="purchase" back={() => go('last-spot')}>
       <div className="halves">
@@ -110,6 +111,7 @@ export function MyPurchase({ go }: { go: Go }) {
             {step === 'ready' && !late && <button className="outline wide" disabled={busy} onClick={() => { if (confirm(t('agentComplainAsk'))) advance('reported') }}>{t('agentComplain')}</button>}
             {step === 'picked' && (
               <div className="box split">
+                <p>{t('bothPaid')}</p>
                 <b>{t('whoGotPaid', values)}</b>
                 {/* As `pay` in the contract moves it: two transfers leave and the fee is booked inside. */}
                 <small>{t(real ? 'paidLeft' : 'paidLeftSim')}</small>

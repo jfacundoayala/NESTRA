@@ -93,7 +93,7 @@ Tested in [`contracts/gate/src/test.rs`](../contracts/gate/src/test.rs), [`contr
 | H5 | Clearing the history leaves the rest of what is saved |
 | H6 | A project can be made by hand, seen as a board or as a list, changed, opened in Cut or Inspire and deleted only after asking |
 | H7 | My Projects keeps materials, favorites and posts in this browser only, and each one can be taken away |
-| H8 | The profile keeps the name and the city in this browser, opens the account and changes the language |
+| H8 | The profile opens the account and changes the language. It asks for no name and no city |
 | M1 | Somebody who does not know which material to use answers four questions and gets one or two of ours |
 | M2 | That guide can be opened from Cut, and takes the material to the plan or to Explore |
 | N1 | With a budget, only what the guide admits for that use is offered, never another material to reach the price |

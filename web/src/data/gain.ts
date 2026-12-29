@@ -19,6 +19,14 @@ export const LOOSE = EMILY_ALONE
 /** Her spot on the shared sheet, with cutting and the service, once the sheet is full. */
 export const SHARED = EMILY_DEAL.cost
 
+const [ANNA] = snapshot(true).seats
+/** The largest piece of the shared sheet, already cut. It costs more than the bare sheet, so the page says what is in it. */
+export const ANNA_COST = ANNA!.deal.cost
+/** The part of it that is preparation and cutting, service included. */
+export const ANNA_WORK = withFee(ANNA!.work)
+/** A whole sheet with that same work, which is the fair comparison for her. */
+export const WHOLE_WORKED = WHOLE + ANNA_WORK
+
 const less = (than: Money) => ({ amount: than - SHARED, percent: Math.round((1 - Number(SHARED) / Number(than)) * 100) })
 export const LESS_THAN_WHOLE = less(WHOLE)
 export const LESS_THAN_LOOSE = less(LOOSE)
@@ -38,10 +46,5 @@ export const SHEET_CM = `${SHEET.w / 10} × ${SHEET.h / 10} cm`
 /** The price of each sheet before and after the last spot, service included. The reason the group pays less. */
 export const STEP = [withFee(snapshot(false).price), withFee(snapshot(true).price)] as const
 
-/**
- * The purchase NESTRA started from, as Lucía Paz and Juan Facundo Ayala recall it (docs/field-notes.md).
- * Pesos. There are no receipts and the leftover was not measured.
- */
-const [WOOD, TRANSPORT] = [70_000, 50_000]
-export const CASE = { wood: WOOD, transport: TRANSPORT, extra: Math.round((TRANSPORT / WOOD) * 100) }
+/** The purchase NESTRA started from and what each part of it does not show. */
 export const FIELD_NOTES = 'https://github.com/jfacundoayala/nestra/blob/main/docs/field-notes.md'

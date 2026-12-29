@@ -25,7 +25,7 @@ test('what we never say is not on the page', () => {
 
 test('the fingerprint and the agent limit are told as what was checked', () => {
   // How it was tested is told in the documents (docs/roadmap.md), and the page only says what it does.
-  expect(TEXTS.openKnownHelp[1]).toBe('It opens with the same fingerprint or face.')
+  expect(TEXTS.openKnownHelp[1]).toBe('Use the sign-in method you set up when you created the account.')
   // The limit is the token allowance of the permit contract (stellar/permit.ts), not the network.
   for (const text of TEXTS.limitOver) expect(text).not.toMatch(/Stellar/)
   // One label, one action: on the agent screen nothing creates a trial account.

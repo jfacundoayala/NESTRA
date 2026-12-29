@@ -52,6 +52,7 @@ export function ThreeWays({ go }: { go: Go }) {
       <div className="told-first">
         <h2><span>{t('homeSheet')} </span><span>{t('homeProjects')}</span></h2>
         <p>{t('homeNeed', { size: sizeText(HERS), one: one!, two: two! })}</p>
+        <p>{t('homeOrder')}</p>
       </div>
       <div className="drawn">
         <div className="label">{t('homeBoard')}<i aria-hidden="true">/</i>{sizeText(way === 'loose' ? HERS : SHEET)}</div>
@@ -86,7 +87,7 @@ export function ThreeWays({ go }: { go: Go }) {
           {way === 'with' && (step === 'picked' || step === 'returned') && <button className="outline" onClick={() => { buyAgain(); go('last-spot') }}>{t('again')}</button>}
           {way === 'with' && <button className="outline" onClick={() => go('cut')}>{t('homePlan')}</button>}
         </div>
-        <small className="notice">{t('homeExample')}</small>
+        <small className="notice">{t('homeExample')}{way === 'with' && step === 'none' && ` ${t('homeSame')}`}</small>
         <details>
           <summary>{t('homeMoney')}</summary>
           <p>{t(network ? 'homeMoneyText' : 'homeMoneySimulated')}</p>
