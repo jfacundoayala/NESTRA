@@ -13,41 +13,19 @@ This is the case NESTRA started from. Lucía's team built VÉRTICE in the first 
 | What | As she recalls it |
 |---|---|
 | The board | 0.90 × 2.40 m of 15 mm eucalyptus. That is 2.16 m² |
-| The wood | About ARS 70,000 |
-| Transport | About ARS 35,000 in all. About ARS 20,000 of it was the trip from one point to the lumberyard, and that point was far from her home |
+| The wood | About ARS 60,000 |
+| Transport | About ARS 40,000 in all. About ARS 20,000 of it was the trip from the university to the lumberyard |
 | Cuts | 12, in the same lumberyard, at no charge that time |
 | Left over | Close to half of the board. It is still at her home |
 
-The leftover has not been measured. Transport added about 50% to the price of the wood. Wood and transport come to about ARS 105,000. That leaves out hardware, aluminum, paint and the rest of the project. Earlier versions of this page said that the board was about three meters long, that transport was about ARS 50,000 and that the wood was cut in a second place. Lucía corrected the board on 24 December and the other two on 28 December.
+The leftover has not been measured. Wood and transport come to about ARS 100,000. That leaves out hardware, aluminum, paint and the rest of the project. These estimates reflect Lucía’s latest recollection, without receipts.
 
 Cuts at no charge happened once, in one shop. Lucía explains that she bought a large board and that a small piece pays for its cutting. We do not count on cuts at no charge. Our price tables charge every cut.
 
 ## What Lucía asked other students
 
 On 24 December 2026 Lucía asked three first-year Industrial Design classmates at FAU-UNNE about buying materials. They answered by chat, in a few lines, and Lucía copied the answers. We do not say which answer is from whom. We keep no names, phone numbers or screenshots here.
-
-**What she asked**
-
-1. What was the last material you bought for a school project?
-2. Did you have to buy more than you needed?
-3. About how much did you spend?
-4. What did you do with what was left over?
-5. Did it happen once or does it happen often?
-
-**What they answered.** These are our translations from Spanish.
-
-| | Material | More than needed? | Spent, in their words | What was left | How often |
-|---|---|---|---|---|---|
-| A student | Corrugated plastic | No. "I managed with what I had" | "13,000". They were not sure if that was the plastic alone or the whole project | Nothing. "I ran short" | Once |
-| A student | Gray cardboard | Yes. "2 cardboards". We do not know if both were extra | "11,000 and something" | Small pieces were thrown away. Large ones are kept | Yes. "I buy extra in case of mistakes" |
-| A student | MDF | "Yes. I had to buy the whole board" | "80 thousand pesos" | "The material is at my home, with no use" | This time. It was their first project at the school |
-
-**What Lucía added afterwards.** She followed up with them and told us the following. It is her account of those talks and not their written words.
-
-- All three had tried to get leftover pieces and had trouble finding the sizes they needed.
-- The student with the plastic changed the project to avoid spending more.
-- The student with the cardboard would probably not buy extra if getting one more sheet were easy. That is a guess about the future.
-- The student with the MDF said the board was about 1.80 × 2.70 m and that about 70% of it is left. It has not been measured.
+The questions covered the last material purchase, costs, cutting, travel and what happened to the unused material. The conversations highlighted different needs, including storing offcuts, finding the right size and allowing for mistakes. Individual spending is excluded from this summary.
 
 ## What they said about NESTRA
 
@@ -72,7 +50,6 @@ These were pine and MDF boards. The answers are chat messages and not written qu
 - **It is not a study.** Three classmates answered five questions by chat and nobody picked them at random.
 - **They are not users.** None of them has bought through NESTRA and what they told Lucía is an intention and not a purchase.
 - We do not know when each of them heard about our idea. It may have changed an answer.
-- The amounts are what each person remembered. The ARS 13,000 may be a whole project and not one material.
 - It was the first project of this size for the class. So "once" does not say how often it happens in a year.
 - **Leftover is not everyone's problem.** One student ran short of material. One buys extra on purpose in case of mistakes.
 - Nobody was asked what they would pay, how long they would wait or whether they would share a sheet with strangers.

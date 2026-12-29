@@ -84,8 +84,6 @@ export const TEXTS = {
   seeOpen: ['Ver compras abiertas', 'See open orders'],
   // The example: one piece with the whole board or on a shared one. The figures come from data/gain.ts.
   // To somebody who never bought one it is a board. The sheet is the word of the shops, and the block of the shops says so.
-  problemTitle: ['{percent} % menos que comprar la placa completa', '{percent}% less than buying the whole board'],
-  problemLoose: ['Y {percent} % menos que la misma pieza cortada por separado', 'And {percent}% less than the same piece cut on its own'],
   problemAlone: ['Por tu cuenta', 'On your own'],
   problemWith: ['Con NESTRA', 'With NESTRA'],
   problemSpare: ['Sobra {n} %', '{n}% unused'],
@@ -148,7 +146,7 @@ export const TEXTS = {
   caseTrips: ['Pagar por la distancia.', 'Paying for distance.'],
   caseTripsText: ['Conseguir el material implicó múltiples traslados. Aunque los 12 cortes fueron gratuitos, los viajes sumaron un costo importante al de la madera.', 'Getting the wood took several trips. Even with all 12 cuts done at no extra charge, travel added significantly to the cost of the wood.'],
   caseLeft: ['Invertir en lo que nunca se utilizó.', 'Paying for wood that went unused.'],
-  caseLeftText: ['La mitad de la madera quedó sin utilizar. Material en perfectas condiciones, dinero inmovilizado y recursos que todavía hoy esperan un nuevo propósito.', 'Half the wood went unused. It’s still in perfect condition, tying up money while it waits for a new purpose.'],
+  caseLeftText: ['Estimamos que quedó cerca de la mitad de la madera sin usar. Material en perfectas condiciones, dinero inmovilizado y recursos que todavía hoy esperan un nuevo propósito.', 'We estimate that about half the wood went unused. It’s still in perfect condition, tying up money while it waits for a new purpose.'],
   caseQuestion: ['¿Y si lo que a nosotros nos sobraba era exactamente lo que otra persona necesitaba?', 'What if the wood we had left over was exactly what someone else needed?'],
   caseBorn: ['De esa pregunta nació NESTRA.', 'That question sparked NESTRA.'],
   caseWith: ['Una plataforma que conecta necesidades individuales para convertirlas en compras compartidas, reducir costos y aprovechar mejor cada material.', 'NESTRA brings people together to share material purchases, lower costs and make better use of every material.'],
@@ -158,7 +156,12 @@ export const TEXTS = {
   cutDemoGroup: ['Tu pieza completa la placa que compartís con Ana y Juan. Con esta placa, el grupo llega a cinco unidades y baja el precio para todos.', 'Your piece fills the last spot on the sheet you share with Anna and John. This brings the group order to five sheets, lowering the price for everyone.'],
   cutDemoEdit: ['Simular con mis propias tarifas', 'Use my own rates'],
   cutDemoReturn: ['Volver a la tarifa de la demo', 'Use demo pricing again'],
-  cutDemoSavings: ['{piece} % menos que la pieza suelta ({alone}) y {sheet} % menos que la placa entera ({whole}). Incluye preparación, corte y servicio.', '{piece}% less than the same piece bought separately ({alone}) and {sheet}% less than a full sheet ({whole}). Includes setup, cutting and service fees.'],
+  demoTitle: ["¿Cuánto ahorrás al compartir?", "How much do you save by sharing?"],
+  vsPiece: ["Pieza individual", "Single piece"],
+  vsSheet: ["Placa sin cortar", "Uncut sheet"],
+  demoLess: ["{n} % menos", "{n}% less"],
+  demoSaved: ["Ahorrás {saved}", "You save {saved}"],
+  demoScope: ["Ejemplo en USDC de prueba, sin traslado. Tu pieza incluye preparación, corte y servicio. La placa se compara al precio previo al descuento grupal.", "Example in test USDC, excluding transport. Your piece includes setup, cutting and service fees. The sheet price is before the group discount."],
   caseMates: [
     'Lucía les preguntó a tres compañeros de primer año de Diseño Industrial de la FAU-UNNE por su última compra. Uno todavía tiene MDF sin usar, otro guarda los recortes grandes de cartón gris y el tercero adaptó su trabajo al plástico corrugado que tenía.',
     'Lucía asked three first-year Industrial Design classmates at FAU-UNNE about their last purchase. One still has unused MDF, another keeps the large gray cardboard offcuts and the third adapted the project to the corrugated plastic already at hand.',

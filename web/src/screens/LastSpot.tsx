@@ -1,3 +1,4 @@
+import { DemoSavings } from "../components/DemoSavings"
 import { useEffect } from 'react'
 import type { Go } from '../App'
 import { sizeText, useOnSheet } from '../components/Basics'
@@ -15,7 +16,7 @@ import { Tell, Viewer } from '../components/Viewer'
 import { WhoHolds } from '../components/WhoHolds'
 import { TxLink } from '../components/TxLink'
 import { fitFor, letterOf } from '../data/fit'
-import { ANNA_COST, ANNA_WORK, LESS_THAN_LOOSE, LESS_THAN_WHOLE, WHOLE, WHOLE_WORKED } from '../data/gain'
+import { ANNA_COST, ANNA_WORK, WHOLE, WHOLE_WORKED } from '../data/gain'
 import { allOffers } from '../data/offers'
 import { carried } from '../data/plan'
 import { SHOPS } from '../data/shops'
@@ -58,7 +59,6 @@ export function LastSpot({ go }: { go: Go }) {
         {joined ? <p className="lead"><Fitted /> {t('droppedForAll')}</p> : (
           <p className="lead">
             <small>{t('pathPiece')} · {sizeText(PIECES[EMILY]!)}</small> <b className="price">{amount(EMILY_DEAL.cost)}</b>
-            {' '}<span><b>{t('pathLessWhole', { percent: LESS_THAN_WHOLE.percent, whole: amount(WHOLE) })}</b> {t('pathLessLoose', { percent: LESS_THAN_LOOSE.percent, alone: amount(EMILY_ALONE) })}</span>
           </p>
         )}
       </div>
@@ -94,6 +94,7 @@ export function LastSpot({ go }: { go: Go }) {
             </tr>
           </tbody>
         </table>
+        {!joined && <DemoSavings />}
         {fit && <FitTold state={fit.state} drawn={mine.length > 0} />}
         {/* Who says so. After her deposit the page asks the contract for the price, and stops if it is another (stellar/visit.ts). */}
         {joined && (
