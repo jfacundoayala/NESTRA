@@ -4,7 +4,7 @@
 
 This is our longest document. Every number has its source next to it. If you have two minutes read these.
 
-- **What a buyer saves.** [17.5% to 41% less](#what-people-really-save) than the same piece cut alone in three calculations with published prices. No one has bought yet.
+- **What a buyer saves.** [17.5% to 41% less](#what-people-really-save) than the same piece cut alone in three calculations with published prices. [Supplier inquiry](supplier-inquiry.md).
 - **Why it is new.** [What makes it different](#what-makes-it-different).
 - **Where it fails.** [Small pieces of cheap board](#where-it-does-not-work) and [the weak points](#the-weak-points).
 - **What NESTRA earns.** [ARS 4,068 to 69,724](#what-nestra-keeps) for each order, before taxes.
@@ -51,7 +51,7 @@ In all of Argentina there were [1,605 formal furniture companies](https://www.ar
 
 ## What people really save
 
-These are calculations and not savings measured with real users. In each row, the piece bought alone and the full sheet come from the same shop. The price includes cutting and our 4%. Delivery is not included. For the three board cases a quarter of a full sheet would cost 17.5% to 41% less than the same piece cut alone. With the cut at ARS 2,500 that one seller quoted by chat the range is 15% to 37%. No shop has agreed to these prices or to our fee.
+These are calculations and not savings measured with real users. In each row, the piece bought alone and the full sheet come from the same shop. The price includes cutting and our 4%. Delivery is not included. For the three board cases a quarter of a full sheet would cost 17.5% to 41% less than the same piece cut alone. With the cut at ARS 2,500 that one seller quoted by chat the range is 15% to 37%.
 
 | Material | Shared by | Bought alone | With NESTRA | You save |
 |---|---|---:|---:|---:|
@@ -157,7 +157,7 @@ Both tables add up to 43 price pairs. The part costs more in 35 of them and the 
 
 The material matters. In 7 of the 11 shops of polycarbonate and polystyrene the biggest gap is under 10%. There sharing a sheet saves little or nothing. In the 11 shops of boards and acrylic the biggest gap goes from 12% to 171%.
 
-This is not a survey. We found the shops with a web search and we looked for shops that sell parts. These are the prices of one day. Some parts were out of stock and some shops do not say if tax is included.
+This is not a survey. We found the shops with a web search and we looked for shops that sell parts. These are the prices of one day. Some parts were out of stock and some shops do not say if tax is included. Three of the 52 shops we read sell only whole sheets.
 
 We also read 12 shops abroad with both prices. In 11 of the 12 shops abroad every part costs more, from 2% to 73%. In Sodimac Uruguay two sizes of a bamboo board cost up to 2% less and another costs 4% more.
 
@@ -217,7 +217,7 @@ Published online and read on 23 December 2026, in pesos.
 
 ## What you gain is more than the discount
 
-The price difference is only one of six costs. Someone who buys a whole sheet to get one piece pays all six. One spot on a shared sheet removes each of them. Three are sums anyone can repeat. Three are what the design avoids and nobody has measured them yet. Nobody has saved any of this through NESTRA, because nobody has bought through NESTRA.
+The price difference is only one of six costs. Someone who buys a whole sheet to get one piece pays all six. One spot on a shared sheet removes each of them. Three are sums anyone can repeat. Three are what the design avoids and nobody has measured them yet.
 
 **The numbers of the demo.** They are test USDC and made-up prices. They show the mechanism and they are not shop prices.
 
@@ -295,7 +295,7 @@ So the first shop is **not** the one that sells pieces. It is the one that sells
 - No leftover pieces to store and no single piece to price.
 - It does not chase anyone: if the group does not fill up, it has cut nothing.
 
-**No shop has confirmed this yet.** It is the first thing the pilot has to find out.
+It is the first thing the pilot has to find out. [Supplier inquiry](supplier-inquiry.md).
 
 ### What sellers answered by chat
 

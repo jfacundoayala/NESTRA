@@ -132,4 +132,4 @@ The [English](https://nestramarket.vercel.app/video/nestra-demo-en.mp4) and [Spa
 
 - **It could not set up the test account.** It depends on Stellar's test network and its faucet, Friendbot. Wait a moment and tap **Try again**.
 - **You want to start over.** Tap **Restart demo** at the bottom.
-- **You prefer to run it on your computer.** See [How to run it](../README.md#how-to-run-it).
+- **You prefer to run it on your computer.** See [How to run it](../README.md#how-to-run-it). You need Node 24 and no keys. Run `cd web && npm ci && npm run dev`. It prints a local address, usually `http://localhost:5173`. Open `http://localhost:5173/#/last-spot` and tap **Try it without an account**. The page talks to the contracts already on Stellar testnet, so it needs internet. To watch one order that works and one that fails, open `#/judge` and tap **Start**. Add `?simulation` before the `#` to use no network. There the first button is **Deposit 20.00 USDC**, because no account is needed.

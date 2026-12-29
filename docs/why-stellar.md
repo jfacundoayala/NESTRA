@@ -83,3 +83,49 @@ Other networks have some of these pieces. We did not measure them, so we do not 
 ## What it does not solve
 
 A contract cannot see a piece of wood. It knows what each person signed and not what was cut, so a reported problem needs [an arbiter](contract.md#deadlines). It does not find the buyers or the shop either. Friends who already trust each other can do this with a group chat. NESTRA is for the people who do not know each other yet.
+
+## Blockchain for the real economy
+
+**NESTRA is made to take blockchain to board shops, cutting workshops and the people who buy from them.** Payments, wallets and finance are the most common and typical subjects of this hackathon. That is natural, because they are the base of decentralized finance. NESTRA builds on that same base. Orders are paid in USDC and a contract holds the money. What we add is a different place to use it, which is buying materials.
+
+**This is our position.** Blockchain will reach the real economy when it also solves problems that people have in their daily work.
+
+- **New places.** We come from Chaco. With Corrientes, Formosa and Misiones it forms the northeast of Argentina. We see [a big opportunity](pilot.md#why-here) in regions like ours.
+- **New trades.** Board shops, cutting workshops, carpenters and design students can be part of decentralized finance. We want them inside the chain of value and not as an audience.
+- **A role for each one.** The shop sells a full sheet, the workshop cuts it and each buyer takes a part. The contract holds the money and pays each one for their work. Nobody has to learn what DeFi is.
+
+[The pilot](pilot.md) is how we would find out if we are right.
+
+## Why a blockchain, and why Stellar
+
+**The hard part is who holds the money.** Strangers pay before anyone knows if the group will fill up. **Nobody has a key to take it or change the rules, not even us.**
+
+| | Payment app and group chat | NESTRA's contract |
+|---|---|---|
+| Who can take the money | Whoever collects it | Only the people in the next table |
+| The group does not fill up | Somebody refunds one by one | Each one takes it back, [even without our site](transactions.md#taking-money-back-without-our-site) |
+
+### Where your money goes
+
+It is never automatic. You ask with a button and your money can only go to you. Nothing comes back before the order closes, even if you change your mind.
+
+| What happened | Who gets the money | Proof |
+|---|---|---|
+| You confirm the pickup | The shop and the workshop. Our fee waits in the contract | [Payment](https://stellar.expert/explorer/testnet/tx/2fc084665281401210f15703b0b29978649d3fc827a14edf90a038f061ceeffc) |
+| The final price is below your deposit | You, the difference | [Refund](https://stellar.expert/explorer/testnet/tx/ba01e527bb55b03ec52b644023c1e15a7ca4b898d7c78a78f517a94ad08fe26c) |
+| The group misses the shop's minimum or the shop is late | Each buyer, all of it | [No group](https://stellar.expert/explorer/testnet/tx/5f6dc47336b1fae93d629d95dbe2710b45a80e77f72ebf16526097ab868941e0), [late shop](https://stellar.expert/explorer/testnet/tx/5d8dac961d132e5af25f3c579ee7815d9ff18f8774f5fd8c386c89c8f382ddb8) |
+| Your shared sheet still has an open spot | Each person on that sheet, all of it. The rest of the order can go on | [Refund](https://stellar.expert/explorer/testnet/tx/4bebd393dbbbe8f82d92bd08fb6928beaf492e43d2a9a71681387604186dfb22) |
+| You report a problem before the deadline | Frozen until an arbiter refunds you or pays the shop and the workshop | [Refund](https://stellar.expert/explorer/testnet/tx/e88ea9b001db316e81c5ce841ea77acffb8df1c89d99c94cb9b2eac01b489b79), [payment](https://stellar.expert/explorer/testnet/tx/1665d45541b174809673ef394c07263f631242f54f6a0c313e2ed5b71fbe549c) |
+| The arbiter never answers | You, everything you paid | [Refund](https://stellar.expert/explorer/testnet/tx/666158ea6011c60ee09ddf8342fcb3ae66336c86805e352d02981d8a879bb0dc) |
+| The shop says it is ready and you stay silent past the deadline | The shop and the workshop, even if nothing came | [Test](../contracts/nestra/src/test.rs#L176) |
+
+On the test network our team is the arbiter. That has to change before mainnet. [Every rule and deadline](contract.md).
+
+### Why Stellar in the README
+
+- **Low cost.** The five steps of the finished order above cost [0.035 XLM in fees](business-model.md#what-it-costs-to-run), less than one US cent. This is what that run cost and not a fixed price. Another run cost 0.015. Opening the account is extra. [The full answer, with the costs and who pays them](why-stellar.md).
+- **A stable amount.** Circle issues USDC [on Stellar itself](https://developers.stellar.org/docs/tokens/cross-chain-transfers), so a deposit can wait for days in dollars.
+- **No secret words.** The account opens with a fingerprint or face. We tested it in desktop browsers with a simulated fingerprint. Real phones are [still to be tested](roadmap.md#finish-what-is-open).
+- **New on Stellar in 2026.** NESTRA uses three pieces that went live this year. With [Protocol 26](https://developers.stellar.org/docs/tokens/stellar-asset-contract#creating-trustlines-from-a-contract) a new test account can receive USDC and get its order ready [in one transaction](https://stellar.expert/explorer/testnet/tx/1f62bc08cfdbb8327d584872140490164d7b9cd8307bf71853528ae735e2707a). With [Protocol 27](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0071-02.md) each fingerprint approval also signs the address of its account. With [x402 on Stellar](https://stellar.org/blog/foundation-news/x402-on-stellar) an outside agent can pay its deposit with no network fee.
+
+**A small extra.** Your own AI agent can take the last spot while you sleep, with a budget you sign or with x402 from its own test USDC. NESTRA has no agent of its own. The demo's practice agent is a program and not an AI. [Agents](agents.md).

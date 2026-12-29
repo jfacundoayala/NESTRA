@@ -20,8 +20,8 @@ People, shops, workshops, demo prices and the notice that the goods are ready. *
 
 ## What is not proved yet
 
-- **Demand.** NESTRA has no users. What we have is one purchase of our own and short conversations. [Field notes](field-notes.md).
-- **Shops.** None has agreed to anything, and none has been asked to accept the 4%.
+- **Demand.** What we have is one purchase of our own and short conversations. [Field notes](field-notes.md).
+- **Shops.** On 28 December 2026 we asked shops in Resistencia about one joint order with one payment. [Supplier inquiry](supplier-inquiry.md).
 - **Savings.** They are calculated at published prices, without delivery. [The sums](business-model.md#what-people-really-save).
 - **Fingerprint.** It is tested in desktop browsers with a simulated one and not yet on a real phone.
 - **Outside review.** Nobody outside the team has audited the contracts.

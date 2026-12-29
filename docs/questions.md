@@ -56,7 +56,7 @@ For later we built an account that opens with a fingerprint or face. It is a con
 
 ## 6. Has a real shop agreed to this?
 
-Not yet. Bringing shops on board comes after the hackathon. We plan to start with shops that sell and cut in the same place, or with a workshop very near. [Where we start](business-model.md#where-we-start) and [why a shop would say yes](business-model.md#why-would-a-shop-say-yes).
+On 28 December 2026 we asked material shops in Resistencia. 9 of the 17 shops that replied said they would accept one joint order with one payment, and none refused. [Supplier inquiry](supplier-inquiry.md). We plan to start with shops that sell and cut in the same place, or with a workshop very near. [Where we start](business-model.md#where-we-start) and [why a shop would say yes](business-model.md#why-would-a-shop-say-yes).
 
 ## 7. How is each price worked out?
 
@@ -88,7 +88,7 @@ Deposits, refunds and payments in the last spot and Cut are real testnet transac
 
 ## 11. Can someone spoil an order?
 
-Yes, today. Twenty accounts that ask for one sheet each can keep a real buyer out. If the order fails each one can take their money back. The next version of the contract has to limit this, as the [roadmap](roadmap.md#finish-what-is-open) says. [A test shows it](../contracts/nestra/src/test.rs#L337).
+A known case, covered by a test. Twenty accounts that ask for one sheet each can keep a real buyer out. If the order fails each one can take their money back. The next version of the contract has to limit this, as the [roadmap](roadmap.md#finish-what-is-open) says. [A test shows it](../contracts/nestra/src/test.rs#L337).
 
 ## 12. How much does a buyer save?
 
