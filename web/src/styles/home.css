@@ -7,7 +7,7 @@
 .home h1 > * { display: block; }
 .home h1 > :nth-child(2) { margin-left: .75em; }
 .home h1 > :nth-child(3) { margin-left: 1.5em; }
-.home .hero p { max-width: 23.5em; margin: 44px 0 32px; color: var(--ink); font-size: clamp(1.0625rem, 1.42vw, 1.3125rem); line-height: 1.5; text-wrap: balance; }
+.home .hero p { max-width: 25em; margin: 24px 0 18px; color: var(--ink); font-size: clamp(1.0625rem, 1.42vw, 1.3125rem); line-height: 1.5; text-wrap: pretty; }
 .home .hero .actions { gap: 14px; }
 .home .hero .cta { padding: 18px 23px; }
 .home .hero .outline { padding: 17px 22px; font-size: 0.9375rem; font-weight: bold; }
@@ -127,3 +127,19 @@ footer a:hover, footer button:hover { color: var(--brand); opacity: 1; text-deco
 }
 /* The whole hint fits in the narrowest phone. */
 @media (max-width: 351px) { .seek input { padding: 0 2px 0 10px; } }
+
+.hero-savings{max-width:440px;display:grid;grid-template-columns:1fr 1fr;margin:24px 0 26px;font-size:14px;line-height:1.4;position:relative;color:#373534}
+.hero-savings .caption{display:flex;align-items:center;gap:12px;grid-column:1/-1;font-size:10.5px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;margin-bottom:13px}
+.hero-savings .caption:after{content:"";height:1px;background:#d6cdca;flex:1}
+.hero-savings strong{display:flex;align-items:baseline;color:var(--brand);font:550 42px/1 var(--title);letter-spacing:-.06em;margin-bottom:5px}
+.hero-savings sup{font-size:.55em;align-self:flex-start;margin:3px 8px 0 4px;letter-spacing:-.04em}
+.hero-savings em{font:500 15px/1.1 var(--title);letter-spacing:0}
+.hero-savings div+div{padding-left:24px;border-left:1px solid #d6cdca}
+@media(max-width:600px){
+  .hero-savings{font-size:12.5px;margin:19px 0 22px}
+  .hero-savings strong{font-size:35px}
+  .hero-savings div+div{padding-left:15px}
+  .hero-savings .caption{font-size:9.5px}
+  .home .hero p{margin:16px 0;text-wrap:pretty}
+}
+@media(max-width:340px){.hero-savings strong{font-size:30px}}
