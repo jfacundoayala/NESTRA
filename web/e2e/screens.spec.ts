@@ -249,6 +249,7 @@ test('the language changes in Cut without losing the pieces somebody wrote', asy
   const pieces = page.getByTestId('own').locator('.own-pick label')
   await expect(pieces).toHaveText([/A · 690 × 760 mm/, /B · 460 × 456 mm/, /C · 460 × 304 mm/])
   await page.getByRole('tab', { name: 'Compartir material' }).click()
+  await page.getByRole('group', { name: 'Cómo lo comprás' }).getByRole('button', { name: 'Crear compra' }).click()
   await page.getByTestId('own').getByRole('radio', { name: '7 días' }).check()
   await page.getByRole('button', { name: 'View in English' }).click()
   await expect(pieces).toHaveText([/A · 690 × 760 mm/, /B · 460 × 456 mm/, /C · 460 × 304 mm/])

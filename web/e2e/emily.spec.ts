@@ -2701,8 +2701,10 @@ test('N3: the pieces of Cut go along to Explore, and each open place of that mat
   await expect(page.locator('.card').filter({ hasText: '¡Último lugar!' }).getByTestId('fits')).toHaveText('Entra')
   await expect(page.getByTestId('fits').filter({ hasText: 'No entra' })).toHaveCount(0)
   await page.getByRole('button', { name: 'Quitar mis piezas' }).click()
-  // The plan Cut opens with on its own is the whole sheet of three people, and it says so next to the search.
+  // Outside the guided demo, the search explains who the three example pieces belong to.
   await page.goto('/#/cut')
+  await part(page, 'Costos')
+  await page.getByRole('button', { name: 'Simular con mis propias tarifas' }).click()
   await part(page, 'Compartir material')
   await way(page, 'Sumarme')
   await expect(page.getByText('Estas son las tres piezas del ejemplo. Cargá la tuya antes de buscar.')).toBeVisible()
