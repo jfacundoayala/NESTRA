@@ -53,3 +53,12 @@ A Stellar [anchor](https://developers.stellar.org/docs/learn/fundamentals/anchor
 The [anchor directory](https://anchors.stellar.org) lists [Anclap](https://api.anclap.com/.well-known/stellar.toml) and others for Argentina. We opened only Anclap's file, on 25 December 2026. It had SEP-24, SEP-6 and SEP-10 for a peso token called ARS, and no SEP-38 or SEP-45. So that ARS would still have to be swapped for USDC, and accounts like ours could not log in there.
 
 The first step needs nobody's permission. We would try login, deposit and withdrawal on testnet with the [Stellar test anchor](https://testanchor.stellar.org/.well-known/stellar.toml), which has no pesos. A shop could then be paid in pesos the same way, by withdrawing its USDC through an anchor.
+
+## Path to mainnet
+
+None of this is built yet. Real money comes only after the pilot. [Stages](#stages).
+
+- **Outside review.** A security audit by an outside team and a legal review.
+- **A new contract.** It has an independent arbiter and more time to report a problem.
+- **Network fees paid for the buyer.** Today a throwaway account in the browser pays them with test money. Real buyers need a service that pays them.
+- **Pesos.** People pay in pesos through a licensed partner and never see USDC. We have no agreement with any partner.

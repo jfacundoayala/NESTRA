@@ -67,3 +67,25 @@ The good signs are goals we set ourselves. They are not forecasts.
 If it works in one shop, the next one needs the same kind of contract and another list of prices. That is how it could grow from Resistencia to the rest of the northeast, and later to other places where shops sell the same way.
 
 See also [where we start](business-model.md#where-we-start), [the weak points](business-model.md#the-weak-points) and [what people told us](field-notes.md).
+
+## Who it is for
+
+Anyone who needs less than shops sell at a time. The same contract works for wood, acrylic (a hard plastic), stone, glass, metal, fabric and leather. We want to start with the students of Industrial Design, Graphic Design and Architecture at UNNE in Resistencia, Argentina. Their school has [5,453 students](https://www.unne.edu.ar/wp-content/uploads/Estudiantes2025.pdf), 364 of them in Industrial Design. Small workshops come next.
+
+**Our first pilot.** It brings together 12 of those students for 30 days, enough for three sheets of 4. It is planned for after the hackathon. [How it would work](pilot.md). It starts from what three classmates told Lucía. [Field notes](field-notes.md#what-lucía-asked-other-students).
+
+**Why a shop would join.** It sells a full sheet to people who today would not buy one. The money is deposited before it cuts, no leftover stays in the shop and it gets paid at the pickup. [The reasons and the limits](business-model.md#why-would-a-shop-say-yes).
+
+**How we earn.** 4% from the buyer and 4% from the seller, only when an order is paid. [Business model](business-model.md).
+
+## Why now, and why here
+
+**The northeast of Argentina is changing and we want blockchain to be part of that change from the start.** We see a new generation finding its place in society, in companies and in the state. We are part of it. We think this is the moment to bring Stellar, digital dollars and new ways to buy and sell to this side of the country.
+
+- **It is young.** The median age is 28 to 30 in our four provinces and 32 in the whole country ([2022 census](https://www.indec.gob.ar/ftp/cuadros/poblacion/censo2022_indicadores_demograficos.pdf)).
+- **It sells more to the world.** Exports from the region grew 20.9% in 2025 and those of the whole country 9.3% ([national statistics office](https://www.indec.gob.ar/uploads/informesdeprensa/opex_03_26929F77A2CA.pdf)).
+- **It invests in technology.** The public university and the government of Corrientes opened [a technology park](https://aldiachaco.com.ar/index.php/2025/08/23/inauguran-parque-tecnologico-unne-gobierno-de-corrientes-como-apuesta-al-desarrollo-regional/) in 2025. A year later it reported [more than 30 active projects](https://www.ellitoral.com.ar/sociedad/2026-8-25-17-38-0-el-parque-tecnologico-corrientes-celebro-su-primer-ano-con-mas-de-30-proyectos-en-desarrollo). In 2026 Chaco chose [28 technology projects out of 155](https://iccti.chaco.gob.ar/2026/08/14/28-emprendimientos-tecnologicos-chaquenos-iniciaron-su-preincubacion-con-una-inversion-total-provincial-de-182-millones/) and signed an agreement to [train its public workers in AI](https://chaco.gob.ar/noticia-chaco-y-la-uba-avanzan-en-la-capacitacion-de-agentes-publicos-en-inteligencia-artificial-2026-09-30-14-07).
+
+**The growth is not even.** Chaco's economy [barely grew in 2025](https://dipiet.chaco.gob.ar/uploads/series-historicas/2025-iv-pbg.xlsx) and in the first half of 2026 the region's exports [grew less than the country's](https://biblioteca.indec.gob.ar/bases/minde/opex_09_26.pdf). That is one more reason to help people and workshops pay less for materials.
+
+**What AI and web3 add.** AI helps a small team build and lets an agent buy for you within a limit. A contract on Stellar lets people who do not know each other put money together. In NESTRA nobody can change its rules. We believe that together they can speed up finance, innovation and development in the region. [The data and its limits](pilot.md#why-here).

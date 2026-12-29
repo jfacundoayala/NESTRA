@@ -166,4 +166,9 @@ What we do have is small. On 24 December 2026 Lucía asked three first-year clas
 
 **Lucía Paz and Juan Facundo Ayala have built NESTRA together since day one.** We are two students from Resistencia, Chaco, Argentina. Lucía studies Industrial Design and Business Administration. She brought the idea from her own purchase and her creativity from the start. She leads design, graphics, product and sales. Juan Facundo studies Law. He leads the engineering and all the technical side and works on product and sales. [Why us](../README.md#team) and [why now](../README.md#why-now-and-why-here).
 
+- **Lucía Paz** studies Industrial Design and Business Administration. She brought the idea after having this problem with her own materials for university. She is the creative side of the team and leads design, graphics, product and sales.
+- **Juan Facundo Ayala** studies Law. He leads the engineering and all the technical side and works on product and sales. He is a Stellar Ambassador and founded [chaco.dev](https://chaco.dev.ar), a developer community in Chaco.
+
+**Why us.** One of us lived the problem and together we are building the solution. Industrial Design, Graphic Design and Architecture students buy materials for their projects, so the first people we want to reach study next to Lucía. We divide the work and talk about every decision. In December 2026 another project of ours was selected for an Instaward from the Stellar Argentina chapter. It is [UMBRAL](https://github.com/jfacundoayala/umbral).
+
 Lucía prepared the latest version of the identity and we adopted it on 24 December 2026.

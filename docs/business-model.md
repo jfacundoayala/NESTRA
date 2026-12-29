@@ -157,7 +157,7 @@ Both tables add up to 43 price pairs. The part costs more in 35 of them and the 
 
 The material matters. In 7 of the 11 shops of polycarbonate and polystyrene the biggest gap is under 10%. There sharing a sheet saves little or nothing. In the 11 shops of boards and acrylic the biggest gap goes from 12% to 171%.
 
-This is not a survey. We found the shops with a web search and we looked for shops that sell parts. These are the prices of one day. Some parts were out of stock and some shops do not say if tax is included.
+This is not a survey. We found the shops with a web search and we looked for shops that sell parts. These are the prices of one day. Some parts were out of stock and some shops do not say if tax is included. Three of the 52 shops we read sell only whole sheets.
 
 We also read 12 shops abroad with both prices. In 11 of the 12 shops abroad every part costs more, from 2% to 73%. In Sodimac Uruguay two sizes of a bamboo board cost up to 2% less and another costs 4% more.
 

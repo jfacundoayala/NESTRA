@@ -256,3 +256,9 @@ If the agent names its user as the owner, only that person can confirm the picku
 ## Tests
 
 81 tests pass in `nestra`. That makes 114 contract tests. The web has 1,245 unit tests. [CI](https://github.com/jfacundoayala/nestra/actions/workflows/ci.yml) repeats them on every pull request and every push to main. Commands, Safari counts and the claim map are in [Testing](testing.md). Every public claim and its proof is in [claims](claims.md).
+
+## AI and prior work
+
+**What Raven changed in NESTRA.** It helped us check what already existed on Stellar before choosing the idea. It answered how long a USDC allowance lasts, which became the limit you give an agent. It showed how to find a returning fingerprint account without depending on an indexer. It is also where our plan to [pay in pesos](roadmap.md#from-pesos-to-usdc-and-back) started.
+
+NESTRA follows a web prototype Lucía made, whose code is not here. She designed the logo, colors, type and screens and composed the picture of materials of the home page. [Brand files](brand).
