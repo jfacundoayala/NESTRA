@@ -1,4 +1,5 @@
-import { LESS_THAN_BARE, LESS_THAN_FIFTH, LESS_THAN_LOOSE, LESS_THAN_WHOLE, LOOSE, SHARED, SHEET_CM, STEP, UNUSED, WHOLE, WHOLE_BARE, WHOLE_FIFTH } from '../data/gain'
+import { DemoSavings } from "../components/DemoSavings"
+import { LESS_THAN_BARE, LESS_THAN_FIFTH, LESS_THAN_WHOLE, LOOSE, SHARED, SHEET_CM, STEP, UNUSED, WHOLE, WHOLE_BARE, WHOLE_FIFTH } from '../data/gain'
 import { useLanguage } from '../i18n'
 import type { TextKey } from '../i18n/texts'
 import { GAP, SHEET } from '../layout/pack'
@@ -24,8 +25,8 @@ export function Problem() {
   return (
     <div className="panel problem" data-testid="problem">
       <div className="saves">
-        <h2>{t('problemTitle', { percent: LESS_THAN_WHOLE.percent })}</h2>
-        <p>{t('problemLoose', { percent: LESS_THAN_LOOSE.percent })}</p>
+        <h2>{t("demoTitle")}</h2>
+        <DemoSavings />
       </div>
       <div className="sides">
         <div className="box" data-testid="problem-alone">

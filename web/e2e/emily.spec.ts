@@ -922,8 +922,7 @@ test('Judge: under the run, the real case, the saving and the gains are read one
 
   await part(page, 'El ahorro')
   await expect(real).toBeHidden()
-  await expect(problem.getByRole('heading')).toHaveText('66 % menos que comprar la placa completa')
-  await expect(problem.locator('.saves p')).toHaveText('Y 33 % menos que la misma pieza cortada por separado')
+  await checkSavings(problem, false)
   await expect(page.getByTestId('problem-alone')).toContainText('43,68 USDC')
   await expect(page.getByTestId('problem-with')).toContainText('14,68 USDC')
 
@@ -3007,9 +3006,7 @@ test('Judges: the example shows the problem and what the person pays, then the r
   await expect(page.getByRole('tab')).toHaveText(['El caso real', 'El ahorro', 'Lo que ganás'])
   await part(page, 'El ahorro')
   const problem = page.getByTestId('problem')
-  await expect(problem.getByRole('heading')).toHaveText('66 % menos que comprar la placa completa')
-  // Against the loose piece she saves less, and it is said in the same place.
-  await expect(problem.locator('.saves p')).toHaveText('Y 33 % menos que la misma pieza cortada por separado')
+  await checkSavings(problem, false)
   const alone = page.getByTestId('problem-alone')
   for (const text of ['Por tu cuenta', 'Sobra 85 %', '43,68 USDC', 'Pagás la placa completa, sin cortar', 'El 85 % queda en tu casa', 'Cargás una placa de 120 × 80 cm']) await expect(alone).toContainText(text)
   const shared = page.getByTestId('problem-with')
@@ -3049,7 +3046,7 @@ test('Judges: the example shows the problem and what the person pays, then the r
   const real = page.getByTestId('case')
   await part(page, 'El caso real')
   await expect(real.getByRole('heading')).toHaveText(['¿Por qué pagar por material que no vas a usar?', 'La historia detrás de NESTRA', '¿Y si lo que a nosotros nos sobraba era exactamente lo que otra persona necesitaba?', 'Qué nos contaron otros estudiantes'])
-  for (const text of ['estación portátil de trabajo', '0,90 × 2,40 m', '12 cortes fueron gratuitos', 'La mitad de la madera quedó sin utilizar.', 'Más proyectos. Menos desperdicio.']) await expect(real).toContainText(text)
+  for (const text of ['estación portátil de trabajo', '0,90 × 2,40 m', '12 cortes fueron gratuitos', 'Estimamos que quedó cerca de la mitad de la madera sin usar.', 'Más proyectos. Menos desperdicio.']) await expect(real).toContainText(text)
   await expect(real.getByRole('img', { name: /VÉRTICE, estación portátil/ })).toBeVisible()
   await expect(real).toContainText('Datos aproximados basados en una experiencia real de compra.')
   await expect(real).toContainText('Lucía les preguntó a tres compañeros de primer año de Diseño Industrial')
@@ -3062,8 +3059,7 @@ test('Judges: the example shows the problem and what the person pays, then the r
 
   await page.getByRole('button', { name: 'View in English' }).click()
   await part(page, 'The saving')
-  await expect(problem.getByRole('heading')).toHaveText('66% less than buying the whole board')
-  await expect(problem.locator('.saves p')).toHaveText('And 33% less than the same piece cut on its own')
+  await checkSavings(problem, true)
   for (const text of ['On your own', '85% unused', '43.68 USDC', 'You pay for the whole board, uncut', '85% of it stays at your home', 'You carry a 120 × 80 cm board']) await expect(alone).toContainText(text)
   for (const text of ['With NESTRA', '14.68 USDC', 'You pay only for your piece, already cut', 'No leftover at your home', 'You carry it by hand']) await expect(shared).toContainText(text)
   await expect(problem).toContainText('That is 29.00 USDC less than the whole board. The same piece cut on its own costs 22.00 USDC.')
@@ -3079,7 +3075,7 @@ test('Judges: the example shows the problem and what the person pays, then the r
   await expect(gains).toContainText('Transport, time and waste are what we want to avoid.')
   await part(page, 'The real case')
   await expect(real.getByRole('heading')).toHaveText(['Why pay for material you won’t use?', 'The story behind NESTRA', 'What if the wood we had left over was exactly what someone else needed?', 'What other students told us'])
-  for (const text of ['portable workstation', '0.90 × 2.40 m', '12 cuts done at no extra charge', 'Half the wood went unused.', 'More projects. Less waste.']) await expect(real).toContainText(text)
+  for (const text of ['portable workstation', '0.90 × 2.40 m', '12 cuts done at no extra charge', 'We estimate that about half the wood went unused.', 'More projects. Less waste.']) await expect(real).toContainText(text)
   await expect(real).toContainText('Lucía asked three first-year Industrial Design classmates')
   await expect(real.getByRole('link', { name: 'Read the field notes' })).toBeVisible()
   // With the letters at twice the size the two sides go one under the other and nothing is cut.
@@ -3094,7 +3090,8 @@ test('Audit: the last spot says why the price drops, before and after', async ({
   const rule = 'El comercio cobra menos por placa cuando el pedido llega a 5. La que comparten los tres es la número 5 y cuenta recién cuando los tres lugares están pagos.'
   await expect(page.getByTestId('rule')).toHaveText(rule)
   // What she pays comes first. The step per sheet is the reason and goes with the rule.
-  await expect(page.locator('.lead')).toHaveText('Tu pieza ya cortada · 460 × 304 mm 14,68 USDC 66 % menos que la placa completa de 43,68 USDC. 33 % menos que la misma pieza individual a 22,00 USDC.')
+  await expect(page.locator('.lead')).toHaveText('Tu pieza ya cortada · 460 × 304 mm 14,68 USDC')
+  await checkSavings(page.locator(".last-spot .side"), false)
   await expect(page.getByTestId('step')).toHaveText('Con tu pieza el pedido llega a 5 placas y el precio por placa baja de 43,68 USDC a 40,56 USDC. Quien pide 2 placas pasa de 87,36 USDC a 81,12 USDC.')
   await expect(page.getByTestId('no-leftover')).toHaveText('Te llevás solo tu pieza, sin sobrante en tu casa.')
   await page.getByRole('button', { name: 'Depositar 20,00' }).click()
@@ -3249,7 +3246,7 @@ test('Home: the search goes to Explore with Enter and with its button, and keeps
   }
 })
 
-test('Home: the same piece in three ways moves the drawing and the values, with the 66 % first and the deposit apart', async ({ page }) => {
+test('Home: the same piece in three ways moves the drawing and the values, with equal comparisons and the deposit apart', async ({ page }) => {
   await page.goto('/?lang=es')
   const [ways, told, board] = [page.getByTestId('ways'), page.getByTestId('way'), page.locator('.tilted')]
   const choose = (name: string) => ways.getByRole('button', { name, exact: true })
@@ -3257,7 +3254,7 @@ test('Home: the same piece in three ways moves the drawing and the values, with 
   await expect(choose('Con NESTRA')).toHaveAttribute('aria-pressed', 'true')
   await expect(ways.getByRole('img', { name: 'Plano de la placa de 1200 × 800 mm. Piezas Ana 690 × 760 mm, Juan 460 × 456 mm, Tu pieza 460 × 304 mm.' })).toBeVisible()
   await expect(told.locator('.price')).toHaveText('14,68 USDC')
-  await expect(told.locator('p')).toHaveText(['66 % menos que comprar la placa completa a 43,68 USDC.', '7,32 USDC menos (33 %) que la misma pieza individual a 22,00 USDC.'])
+  await checkSavings(told, false)
   // What comes back is part of the deposit and is never told as a saving.
   await expect(page.getByTestId('deposit')).toContainText('Depósito inicial20,00 USDC')
   await expect(page.getByTestId('deposit')).toContainText('Si se completa, podés recuperar5,32 USDC')
@@ -3284,7 +3281,7 @@ test('Home: the same piece in three ways moves the drawing and the values, with 
   await ways.getByText('¿Qué pasa con mi dinero?').click()
   await expect(money).toBeVisible()
   await page.getByRole('button', { name: 'View in English' }).click()
-  await expect(told.locator('p')).toHaveText(['66% less than buying the full sheet for 43.68 USDC.', '7.32 USDC less (33%) than the same single piece for 22.00 USDC.'])
+  await checkSavings(told, true)
   await ways.getByRole('button', { name: 'Plan my cuts' }).click()
   await expect(page).toHaveURL(/#\/cut$/)
   await page.goBack()
@@ -3359,7 +3356,8 @@ test('Audit: the agent screen is one tap away from the last spot and from My ord
   await fits()
   await page.getByRole('button', { name: /View in English/ }).click()
   await expect(page.locator('.actions').getByRole('button', { name: 'Buy with your AI agent' })).toBeVisible()
-  await expect(page.locator('.lead')).toHaveText('Your piece, already cut · 460 × 304 mm 14.68 USDC 66% less than buying it whole at 43.68 USDC. 33% less than the same piece on its own at 22.00 USDC.')
+  await expect(page.locator('.lead')).toHaveText('Your piece, already cut · 460 × 304 mm 14.68 USDC')
+  await checkSavings(page.locator(".last-spot .side"), true)
   await expect(page.getByTestId('step')).toHaveText('Your piece takes the order to 5 sheets and the price per sheet drops from 43.68 USDC to 40.56 USDC. Whoever orders 2 sheets goes from 87.36 USDC to 81.12 USDC.')
   await fits()
   await page.getByRole('button', { name: /Ver en español/ }).click()
@@ -3822,6 +3820,7 @@ test('Cut: in Costs the example people come and go, and every number is worked o
   await expect(mine).toContainText('Ana · 690 × 760 mm')
   await expect(mine).toContainText('Juan · 460 × 456 mm')
   await expect(mine.locator('.big')).toHaveText('14,68 USDC')
+  await checkSavings(mine, false)
   await part(page, 'Compartir material')
   await expect(mine.locator('.big')).toHaveText('14,68 USDC')
 
@@ -4301,3 +4300,12 @@ test('A piece that is given away says the total before anybody takes it, and til
   await expect(page.locator('.card').filter({ hasText: 'de 10 cajas' }).first()).toContainText('Precio por caja')
   await expect(page.locator('.cards, main').first()).not.toContainText(/\d+ de 10 unidades/)
 })
+
+async function checkSavings(parent: Locator, english: boolean) {
+  const cards = parent.locator('.demo-basis')
+  await expect(cards).toHaveCount(2)
+  await expect(cards.locator('strong')).toHaveText(english ? ['33% less', '66% less'] : ['33 % menos', '66 % menos'])
+  await expect(cards.locator('span')).toHaveText(english
+    ? ['22.00 USDC', 'You save 7.32 USDC', '43.68 USDC', 'You save 29.00 USDC']
+    : ['22,00 USDC', 'Ahorrás 7,32 USDC', '43,68 USDC', 'Ahorrás 29,00 USDC'])
+}

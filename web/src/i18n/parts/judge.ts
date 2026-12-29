@@ -10,8 +10,6 @@ export const JUDGE = {
   pathSafeSim: ['En Stellar tu dinero lo guardaría un contrato, no NESTRA. Si no se completara a tiempo, podrías pedir la devolución de los {deposit}.', 'On Stellar a contract would hold your money, not NESTRA. If it did not fill up in time, you could ask for the {deposit} back.'],
   /** What her piece costs is read first, and then against what. The step per sheet is the reason and goes with the counter. */
   pathPiece: ['Tu pieza ya cortada', 'Your piece, already cut'],
-  pathLessWhole: ['{percent}\u00a0% menos que la placa completa de {whole}.', '{percent}% less than buying it whole at {whole}.'],
-  pathLessLoose: ['{percent}\u00a0% menos que la misma pieza individual a {alone}.', '{percent}% less than the same piece on its own at {alone}.'],
   pathBoard: ['MDF 3 mm / 1200 × 800 mm', 'MDF 3 mm / 1200 × 800 mm'],
   pathDeposit: ['Depositás', 'You deposit'],
   pathBack: ['Podés recuperar si se completa', 'You can get back if it fills up'],

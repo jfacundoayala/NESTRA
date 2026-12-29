@@ -1,3 +1,4 @@
+import { DemoSavings } from "../components/DemoSavings"
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { fromInside } from '../address'
 import type { Go } from '../App'
@@ -24,8 +25,7 @@ import type { TextKey } from '../i18n/texts'
 import { fewest, passes, PASS_EXAMPLE } from '../layout/cuts'
 import { coverage, pack, SHEET, type Piece, type Size } from '../layout/pack'
 import { keptOwn } from '../ownStore'
-import { withFee } from '../purchase/money'
-import { EMILY, EMILY_ALONE, EMILY_DEAL, PIECES, snapshot } from '../purchase/demo'
+import { EMILY, EMILY_DEAL, PIECES } from '../purchase/demo'
 import { network } from '../stellar/network'
 import { useStore } from '../store'
 
@@ -36,8 +36,6 @@ const area = (p: Piece) => p.w * p.h * p.count
 /** With more pieces than these, trying other orders would make the page wait. */
 const MOST_TO_REORDER = 40
 const DEMO_PICK = nameOf(LETTERS[EMILY]!)
-const FULL_SHEET = withFee(snapshot(false).price)
-const lessThan = (price: bigint) => Math.round(100 * (1 - Number(EMILY_DEAL.cost) / Number(price)))
 
 type Part = 'pieces' | 'costs' | 'share'
 /** The three ways of buying: a spot in an order that is open, an order of their own, or everything for them. */
@@ -229,7 +227,7 @@ export function Cut({ from, go }: { from?: string; go: Go }) {
     <div className="your-part" data-testid="your-part" aria-live="polite">
       <span>{t('you')} · {inUnit(PIECES[EMILY]!)}</span>
       <b className="big">{amount(EMILY_DEAL.cost)}</b>
-      <strong>{t('cutDemoSavings', { piece: lessThan(EMILY_ALONE), alone: amount(EMILY_ALONE), sheet: lessThan(FULL_SHEET), whole: amount(FULL_SHEET) })}</strong>
+      <DemoSavings />
       <small>{t('cutDemoGroup')}</small>
       {there.map(({ name, placed: parts }) => <span key={name}>{name} · {parts.map(inUnit).join(' + ')}</span>)}
     </div>

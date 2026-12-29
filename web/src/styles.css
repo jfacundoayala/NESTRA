@@ -602,3 +602,9 @@ main { overflow-wrap: anywhere; }
 .text { color: var(--brand); font-weight: bold; font-size: 0.9375rem; }
 .guide.panel { background: none; --pad: 0px; }
 .guide > summary { color: var(--brand); font-weight: bold; font-size: 0.9375rem; }
+
+.demo-savings { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-block:12px; width:100%; text-align:left; }
+.demo-basis { display:grid; gap:4px; background:#f7f7f4; color:#202020; padding:10px 7px; border:1px solid var(--border); border-radius:6px; font:400 .875rem/1.3 var(--body, sans-serif); overflow-wrap:anywhere; }
+.demo-savings .demo-basis strong { font:650 clamp(1rem,4.6vw,1.25rem)/1.2 var(--title); color:var(--brand); }
+.demo-scope { grid-column:1/-1; color:var(--soft-ink); font-size:.8125rem; line-height:1.4; }
+@media (max-width:335px) { .demo-savings { grid-template-columns:1fr; } }

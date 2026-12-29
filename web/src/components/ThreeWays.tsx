@@ -1,6 +1,7 @@
+import { DemoSavings } from "../components/DemoSavings"
 import { useRef, useState } from 'react'
 import type { Go } from '../App'
-import { LESS_THAN_LOOSE, LESS_THAN_WHOLE, LOOSE, SHARED, UNUSED, USED, WHOLE } from '../data/gain'
+import { LOOSE, SHARED, UNUSED, USED, WHOLE } from '../data/gain'
 import { useLanguage } from '../i18n'
 import type { TextKey } from '../i18n/texts'
 import { SHEET } from '../layout/pack'
@@ -39,7 +40,7 @@ function Board({ way }: { way: Way }) {
   )
 }
 
-/** One piece bought in three ways, with the saving against the whole sheet first. What comes back of the deposit is told apart, because it is not a saving. */
+/** One piece bought in three ways, with equal comparisons. What comes back of the deposit is told apart, because it is not a saving. */
 export function ThreeWays({ go }: { go: Go }) {
   const { t, amount } = useLanguage()
   const { step } = useStore()
@@ -67,8 +68,7 @@ export function ThreeWays({ go }: { go: Go }) {
           <b className="price">{amount(price)}</b>
           {way === 'with' ? (
             <>
-              <p className="first"><b>{t('homeLessWhole', { percent: LESS_THAN_WHOLE.percent })}</b> {t('homeThanWhole', { whole: amount(WHOLE) })}</p>
-              <p><b>{t('homeLessLoose', { less: amount(LESS_THAN_LOOSE.amount), percent: LESS_THAN_LOOSE.percent })}</b> {t('homeThanLoose', { loose: amount(LOOSE) })}</p>
+              <DemoSavings />
               <div className="deposit" data-testid="deposit">
                 <span>{t('homeDeposit')}<b>{amount(EMILY_DEPOSIT)}</b></span>
                 <span>{t('homeBack')}<b>{amount(EMILY_REFUND)}</b></span>
