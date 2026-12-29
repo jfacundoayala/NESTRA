@@ -21,10 +21,11 @@ import { allPieces, carry, keepDraft, keptDraft, labelsOf, LETTERS, readPlan, SP
 import { formatOf, formatsOf, LONGEST, OTHER, sheetWrong, SIDE, thicknessesOf, thicknessOf, usualOf } from '../data/sheets'
 import { useLanguage } from '../i18n'
 import type { TextKey } from '../i18n/texts'
-import { fewest, passes } from '../layout/cuts'
+import { fewest, passes, PASS_EXAMPLE } from '../layout/cuts'
 import { coverage, pack, SHEET, type Piece, type Size } from '../layout/pack'
 import { keptOwn } from '../ownStore'
-import { EMILY_DEAL, PIECES } from '../purchase/demo'
+import { withFee } from '../purchase/money'
+import { EMILY, EMILY_ALONE, EMILY_DEAL, PIECES, snapshot } from '../purchase/demo'
 import { network } from '../stellar/network'
 import { useStore } from '../store'
 
@@ -32,6 +33,10 @@ const DEMO = { material: 'mdf', pieces: PIECES.map(({ w, h }): Piece => ({ w, h,
 const area = (p: Piece) => p.w * p.h * p.count
 /** With more pieces than these, trying other orders would make the page wait. */
 const MOST_TO_REORDER = 40
+const DEMO_PICK = nameOf(LETTERS[EMILY]!)
+const FULL_SHEET = withFee(snapshot(false).price)
+const lessThan = (price: bigint) => Math.round(100 * (1 - Number(EMILY_DEAL.cost) / Number(price)))
+
 type Part = 'pieces' | 'costs' | 'share'
 /** The three ways of buying: a spot in an order that is open, an order of their own, or everything for them. */
 type Way = 'join' | 'create' | 'alone'
@@ -76,7 +81,9 @@ export function Cut({ from, go }: { from?: string; go: Go }) {
   const [part, show] = useState<Part>(() => (network && keptOwn(network.nestra) ? 'share' : 'pieces'))
   const [asked, setWay] = useState<Way>()
   /** The piece they are looking at. The spare one goes after the others. */
-  const [looked, setLooked] = useState(0)
+  const startsInDemo = writePlan(first) === writePlan(DEMO)
+  const [custom, setCustom] = useState(false)
+  const [looked, setLooked] = useState<number>(startsInDemo ? EMILY : 0)
   const planned: Plan = { material, finish, mm, pieces, turn, sheet, spare }
   const plan = writePlan(planned)
   /** What was done with a plan. It says nothing about the next one. */
@@ -103,12 +110,18 @@ export function Cut({ from, go }: { from?: string; go: Go }) {
   }, [placed, base, spare, pieces, turn, sheet])
   const cutting = cost.of(cuts?.mine)
   const labels = labelsOf(placed ?? [], { pieces, spare })
-  const split = useSplit({ plan, placed, labels, cutting, start: left?.picked })
+  const split = useSplit({ plan, placed, labels, cutting, start: left?.picked ?? (startsInDemo ? [DEMO_PICK] : undefined) })
 
   // Costs: the same plan with the example people on it.
   const example = examplePrice(material, sheet)
   const price = wholePrice(whole ?? `${Number(example) / 1e7}`)
+  const demo = plan === writePlan(DEMO)
+  const demoReady = demo && !split.mineNow.own && split.picked.length === 1 && split.picked[0] === DEMO_PICK
+    && people[0] && people[1] && whole === undefined && cost.price === PASS_EXAMPLE && cost.fixed === ''
+  const group = demoReady && !custom
   const { room: leftOver, others: could } = companyOf(placed ?? [], split.mine, sheet)
+  // The packer may reorder pieces. Keep Anna and John tied to their original piece IDs.
+  if (demo && !leftOver) could.sort((a, b) => a[0]!.piece - b[0]!.piece)
   const there = could.flatMap((places, index) => (people[index] ? [{ name: names[index]!, placed: places }] : []))
   /** With no space left, what the others do not take is theirs. */
   const theirs = (placed ?? []).filter((one) => leftOver || !there.some((other) => other.placed.includes(one)))
@@ -117,8 +130,8 @@ export function Cut({ from, go }: { from?: string; go: Go }) {
 
   // Share: the way they asked for, or the one that can be done with these pieces.
   const rooms = useMemo(() => (part === 'share' && placed ? roomsFor({ material, finish, mm, pieces, turn, sheet, spare }, posts, taken, step, EMILY_DEAL.cost) : []), [part, placed, material, finish, mm, pieces, turn, sheet, spare, posts, taken, step])
-  const way = asked ?? (rooms.length && !split.mineNow.own ? 'join' : 'create')
-  const room = part === 'share' && way === 'join' ? rooms[0] : undefined
+  const way = asked ?? (group || (rooms.length && !split.mineNow.own) ? 'join' : 'create')
+  const room = part === 'share' && way === 'join' && !group ? rooms[0] : undefined
   const strip = placed && !split.mineNow.own && pieces.length < LETTERS.length ? freeStrip(placed, sheet) : undefined
 
   const draft = JSON.stringify({ plan, picked: split.picked, price: cost.price, fixed: cost.fixed, whole, people: people.map(Number).join(''), unit: unit === 'cm' ? unit : undefined })
@@ -183,7 +196,17 @@ export function Cut({ from, go }: { from?: string; go: Go }) {
     const drawing = link(`#/cut/${plan}`)
     void navigator.clipboard.writeText(drawing).then(() => setNote({ text: 'linkCopied', plan }), () => prompt(t('copyLink'), drawing))
   }
-  const start = () => { setStuff({ material: DEMO.material, finish: undefined, mm: usualOf(DEMO.material)!, sheet: SHEET, typed: false }); setPieces(DEMO.pieces); setTurn(DEMO.turn); setSpare(undefined); setLooked(0) }
+  const start = () => {
+    setStuff({ material: DEMO.material, finish: undefined, mm: usualOf(DEMO.material)!, sheet: SHEET, typed: false }); setPieces(DEMO.pieces); setTurn(DEMO.turn); setSpare(undefined)
+    setLooked(EMILY)
+    split.setPicked([DEMO_PICK])
+    setPeople([true, true])
+    setWhole(undefined)
+    cost.setPrice(PASS_EXAMPLE)
+    cost.setFixed('')
+    setCustom(false)
+    setWay(undefined)
+  }
   /** To the next part, with the keyboard on its name. */
   const forward = (next: Part) => { show(next); document.getElementById(`tab-${next}`)?.focus() }
 
@@ -199,8 +222,18 @@ export function Cut({ from, go }: { from?: string; go: Go }) {
     unit === 'mm' ? <NumberField label={label} value={value} min={min} max={max} onChange={onChange} {...rest} />
       : <NumberField label={label} value={value / 10} min={min / 10} max={max / 10} cents onChange={(cm) => onChange(Math.round(cm * 10))} {...rest} />
 
+  const groupInfo = group && (
+    <div className="your-part" data-testid="your-part" aria-live="polite">
+      <span>{t('you')} · {inUnit(PIECES[EMILY]!)}</span>
+      <b className="big">{amount(EMILY_DEAL.cost)}</b>
+      <strong>{t('cutDemoSavings', { piece: lessThan(EMILY_ALONE), alone: amount(EMILY_ALONE), sheet: lessThan(FULL_SHEET), whole: amount(FULL_SHEET) })}</strong>
+      <small>{t('cutDemoGroup')}</small>
+      {there.map(({ name, placed: parts }) => <span key={name}>{name} · {parts.map(inUnit).join(' + ')}</span>)}
+    </div>
+  )
   const pieceFields = (
     <>
+      {group && <p className="soft">{t('you')} · {LETTERS[EMILY]} · {inUnit(PIECES[EMILY]!)}</p>}
       {sent && <p className="box from-link" data-testid="from-link">{t('planFromLink')}</p>}
       <div className="field">
         <b aria-hidden="true">{t('material')}</b>
@@ -274,6 +307,11 @@ export function Cut({ from, go }: { from?: string; go: Go }) {
   )
   const costs = !placed || !cuts ? <p>{t('costsNone')}</p> : (
     <>
+      {demoReady && custom && <button className="text" onClick={() => { setCustom(false); setWay(undefined) }}>{t('cutDemoReturn')}</button>}
+      {group ? <>
+        {groupInfo}
+        <button className="outline wide" onClick={() => setCustom(true)}>{t('cutDemoEdit')}</button>
+      </> : <>
       <CutCosts
         material={material} told={told} others={could} room={leftOver} on={people} unit={unit} onPeople={setPeople}
         price={{ value: whole ?? `${Number(example) / 1e7}`, typed: whole !== undefined, onChange: setWhole }}
@@ -285,15 +323,16 @@ export function Cut({ from, go }: { from?: string; go: Go }) {
         </div>
       </CutCosts>
       <Passes material={material} cuts={cuts} used={coverage(placed, sheet)} usedWithout={spare && base ? coverage(base, sheet) : undefined} sheet={sheet} cost={cost} onUse={setPieces} />
-      <button className="cta wide" onClick={() => forward('share')}>{t('cutHowShare')}</button>
+      </>}
+      <button className="cta wide" onClick={() => { if (group) setWay('join'); forward('share') }}>{t('cutHowShare')}</button>
     </>
   )
-  const demo = plan === writePlan(DEMO)
   const others = room ? othersOn(room, taken[room.offer.id]) : []
   const sharing = (
     <>
       <Choice label={t('cutWay')} value={way} onChange={setWay} options={WAYS.map(([id, text]) => [id, t(text)] as const)} />
-      {way === 'join' && (
+      {way === 'join' && group && <>{groupInfo}<button className="cta wide" onClick={() => go('last-spot')}>{t('seeLastSpot')}</button></>}
+      {way === 'join' && !group && (
         <>
           {room ? <JoinRoom room={room} rooms={rooms.length} others={others} pieces={units} unit={unit} onGo={() => { take(); go(pageOf(room.offer)) }} />
             : <p className="soft">{finish || mm !== usualOf(material) ? t('cutJoinPlain', { material: `${lookName({ material })} · ${thick(usualOf(material)!)}` }) : t('cutJoinNone')}</p>}
@@ -314,9 +353,10 @@ export function Cut({ from, go }: { from?: string; go: Go }) {
 
   /** What the drawing shows: the plan, with the people of Costs on it, or the open sheet the pieces would go on. */
   const drawn: { placed: typeof theirs; others: Other[]; sheet: Size } = room ? { placed: room.placed, others, sheet: room.free.sheet }
-    : part === 'costs' ? { placed: theirs, others: there, sheet } : { placed: placed ?? [], others: [], sheet: real ? sheet : SHEET }
+    : part === 'costs' || (group && part === 'share' && way === 'join') ? { placed: theirs, others: there, sheet } : { placed: placed ?? [], others: [], sheet: real ? sheet : SHEET }
   /** How many are on the sheet and what theirs costs. While they set the pieces, how many went in. */
   const sums: { people: number; part?: bigint; say: TextKey } | undefined = part === 'pieces' ? undefined
+    : group && (part === 'costs' || way === 'join') ? { people: PIECES.length, part: EMILY_DEAL.cost, say: 'cutPart' }
     : part === 'costs' ? { people: 1 + there.length, part: told?.part, say: 'cutPart' }
     : room ? { people: 1 + others.length, part: room.cost, say: 'cutPart' }
     : way === 'alone' ? { people: 1, part: alone?.alone, say: 'cutPart' }
