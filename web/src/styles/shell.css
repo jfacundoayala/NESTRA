@@ -15,7 +15,6 @@ nav .active::after { content: ''; position: absolute; left: 6px; right: 6px; bot
 .access .mine { padding: 9px 12px; border: 1px solid var(--field); border-radius: var(--radius); font-weight: bold; white-space: nowrap; }
 .access .mine[aria-current] { border-color: var(--brand); color: var(--brand); }
 .access .face { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--field); border-radius: 50%; }
-.access .face.named { border-color: var(--brand); background: var(--brand); color: #fff; font-size: 0.8125rem; }
 .access .face svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 .access .face[aria-current] { border-color: var(--brand); color: var(--brand); }
 @media (min-width: 851px) and (max-width: 1160px) {

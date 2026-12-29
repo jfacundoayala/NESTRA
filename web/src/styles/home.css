@@ -11,6 +11,8 @@
 .home .hero .actions { gap: 14px; }
 .home .hero .cta { padding: 18px 23px; }
 .home .hero .outline { padding: 17px 22px; font-size: 0.9375rem; font-weight: bold; }
+.home .hero .enter { display: inline-grid; align-content: center; min-height: 44px; margin-top: 8px; color: var(--ink); font-size: 0.9375rem; text-decoration: underline; text-underline-offset: 3px; }
+.home .hero .enter + .notice { margin-top: 4px; }
 .home .hero .notice { margin-top: 16px; font-size: 0.875rem; }
 
 .materials { position: relative; width: 100%; max-width: 700px; margin: auto; }
@@ -48,7 +50,7 @@
 .three-ways h2 span { display: block; }
 .three-ways p { margin: 0; color: var(--ink); }
 .three-ways .told-first p { max-width: 420px; margin: 16px 0 22px; font-size: 1.1875rem; line-height: 1.5; }
-.three-ways .label { color: var(--soft-ink); font: 0.8125rem/1.4 var(--sizes); letter-spacing: .08em; text-transform: uppercase; }
+.three-ways .label { color: var(--soft-ink); font: 0.8125rem/1.4 var(--sizes); letter-spacing: .04em; }
 .three-ways .label i { margin: 0 1.6em; font-style: normal; }
 
 /* The sheet, tilted, with each piece a little lifted from it. */

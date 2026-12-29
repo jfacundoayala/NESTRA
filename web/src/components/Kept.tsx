@@ -41,7 +41,7 @@ export function Materials({ adding, onAdd, go }: { adding: boolean; onAdd: (open
     <div className="mine-strip to">
       <button className="outline" onClick={() => go('explore')}>{t('mineFind')}</button>
       <button className="outline" onClick={() => go('cut')}>{t('mineToCut')}</button>
-      <button className="outline" onClick={() => go('agent')}>{t('agentTitle')}</button>
+      <p className="by-agent">{t('mineAgentWhat')} <button className="link" onClick={() => go('agent')}>{t('agentTitle')}</button></p>
     </div>
   )
   return (

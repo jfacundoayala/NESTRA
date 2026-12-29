@@ -4,10 +4,11 @@ import { photoOf, priceOf } from '../data/browse'
 import { FIT_TEXT, type Fit } from '../data/fit'
 import { ENOUGH } from '../data/groups'
 import { FINISHES } from '../data/looks'
-import { pageOf, type Offer } from '../data/offers'
+import { HAND_OVER, pageOf, unitOf, type Offer, type Unit } from '../data/offers'
 import { mineOf, openSpots, SHOPS } from '../data/shops'
 import { thickOf } from '../data/view'
 import { useLanguage } from '../i18n'
+import type { TextKey } from '../i18n/texts'
 import { PIECES } from '../purchase/demo'
 import { useStore } from '../store'
 import { Heart, NoLaser, sizeText, useMaterialName } from './Basics'
@@ -48,6 +49,8 @@ export function Mosaic({ children, at }: { children: ReactNode; at?: Ref<HTMLDiv
   return <div className="gallery mosaic" ref={(one) => { box.current = one; if (typeof at === 'function') at(one); else if (at) at.current = one }} tabIndex={-1}>{children}</div>
 }
 
+const SHARED_TAG = { sheet: 'exploreSharedSheet', slab: 'exploreSharedSlab', length: 'exploreSharedLength', hide: 'exploreSharedHide' } as const satisfies Record<Unit, TextKey>
+
 /** How full an open order is, one mark for each person. The words next to it say the same. */
 const Seats = ({ all, taken }: { all: number; taken: number }) => <span className="seats" aria-hidden="true">{Array.from({ length: all }, (_, i) => <i key={i} className={i < taken ? 'in' : ''} />)}</span>
 
@@ -68,22 +71,23 @@ export function Listing({ offer, go, fit, n = 0, cutting }: { offer: Offer; go: 
   const full = open === 0 || (last && step !== 'none')
   const size = sizeText(offer.size)
   const own = offer.ownPlace !== undefined
-  const tag = kind !== 'offcut' ? t(last ? (full ? 'lastSpotTaken' : 'lastSpot') : full ? 'rowFull' : 'exploreOrderTag') : own ? t('exploreOwnTag') : undefined
+  const tag = t(kind === 'offcut' ? (own ? 'exploreOwnTag' : 'exploreOffcutTag') : last ? (full ? 'lastSpotTaken' : 'lastSpot') : full ? 'rowFull' : group ? 'exploreVolumeTag' : row!.box ? 'exploreSharedBox' : SHARED_TAG[unitOf(material)])
   return (
     <div className="card listing" data-testid={row ? 'row' : group ? 'group' : undefined}>
       <button onClick={() => go(pageOf(offer))}>
         <span className="picture" style={{ '--shape': SHAPES[n % SHAPES.length] } as CSSProperties}>
           <img src={photoOf(offer)} alt="" loading="lazy" />
-          {tag && <span className="tag">{tag}</span>}
+          <span className="tag">{tag}</span>
         </span>
         <span className="listing-words">
           <span className="line"><b className="name">{name}</b> <b className="price">{held.includes(offer.id) ? t('held') : amount(priceOf(offer, taken))}</b></span>{' '}
           <span className="sizes">{row ? piece(row, mineOf(row, taken[row.id])) : size} · {thickText(offer)}</span>
+          {!group && offer.tag !== 'contribution' && <small>{t(kind === 'offcut' ? 'exploreOffcutPrice' : 'explorePiecePrice')}</small>}
           {fit && <b className={`fit ${fit}`} data-testid="fits">{t(FIT_TEXT[fit])}</b>}
           {row && <small><Seats all={row.spots.length} taken={row.spots.length - open!} />{t(open ? (open === 1 ? 'missingOne' : 'missingMany') : 'rowFull', { n: open ?? 0 })} · {shop!.name}</small>}
           {last && <small><Seats all={PIECES.length} taken={PIECES.length - (full ? 0 : 1)} />{t(full ? 'exploreLastYours' : 'exploreLastOne')}</small>}
           {group && <small><progress aria-hidden="true" max={ENOUGH} value={group.joined} />{t('explorePer', { one: t(unitsOf(group)[1]), count: t('groupCount', { n: group.joined, all: ENOUGH, units: t(unitsOf(group)[0]) }) })} · {pick(group.title)}</small>}
-          {offer.tag === 'contribution' && <small>{t('explorePassed')}</small>}
+          {offer.tag === 'contribution' && <small>{t('explorePassed', { price: amount(HAND_OVER.pays) })}</small>}
           {offer.ownPlace && <small>{offer.ownPlace}</small>}
           {cutting && shop && <small>{cutPlace(shop)}</small>}
           <NoLaser material={material} short />

@@ -1,12 +1,13 @@
-import { CASE, FIELD_NOTES } from '../data/gain'
+import { FIELD_NOTES } from '../data/gain'
 import { useLanguage } from '../i18n'
 import type { TextKey } from '../i18n/texts'
 
 /** What three of them answered (docs/field-notes.md), without saying who. */
 const ASKED: [TextKey, TextKey, TextKey][] = [['pathMdf', 'pathMdfBought', 'pathMdfLeft'], ['pathCardboard', 'pathCardboardBought', 'pathCardboardLeft'], ['pathPlastic', 'pathPlasticBought', 'pathPlasticLeft']]
+
 const COSTS: [TextKey, TextKey][] = [['caseWood', 'caseWoodText'], ['caseTrips', 'caseTripsText'], ['caseLeft', 'caseLeftText']]
 
-/** The purchase NESTRA started from and what four people told her. The field notes say what each part does not show (docs/field-notes.md). */
+/** The purchase NESTRA started from and what three classmates told her. The field notes say what each part does not show (docs/field-notes.md). */
 export function RealCase() {
   const { t } = useLanguage()
   return (
@@ -21,7 +22,7 @@ export function RealCase() {
           <h3>{t('caseOrigin')}</h3>
           <p>{t('caseText')}</p>
           <p>{t('caseChallenge')}</p>
-          <ol>{COSTS.map(([title, text]) => <li key={title}><b>{t(title)}</b> {t(text, { extra: CASE.extra })}</li>)}</ol>
+          <ol>{COSTS.map(([title, text]) => <li key={title}><b>{t(title)}</b> {t(text)}</li>)}</ol>
           <h3>{t('caseQuestion')}</h3>
           <p><strong>{t('caseBorn')}</strong> {t('caseWith')}</p>
           <p className="big">{t('caseTagline')}</p>
@@ -29,6 +30,7 @@ export function RealCase() {
         </div>
       </div>
       <div className="asked">
+        <h3>{t('pathAskedTitle')}</h3>
         <p>{t('caseMates')}</p>
         {/* On a phone the rows are not laid out as a table, so each part says what it is. */}
         <table role="table">

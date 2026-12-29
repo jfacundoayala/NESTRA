@@ -38,14 +38,15 @@ export function placesIn(strip: Omit<Placed, 'piece'>): Omit<Placed, 'piece'>[] 
 }
 
 /**
- * The people who could share this plan. With room left on the sheet every piece is theirs and the others take that room.
- * With no room, the others take the pieces that Cut has not marked as theirs. `room` says which of the two it is.
+ * The people who could share this plan. They take the pieces that Cut has not marked as theirs. When every piece is
+ * theirs, the others take the room that is left. `room` says which of the two it is.
  */
 export function companyOf(placed: Placed[], mine: number[], sheet: Size): { room: boolean; others: Placed[][] } {
-  const strip = freeStrip(placed, sheet)
-  if (strip) return { room: true, others: placesIn(strip).map((place) => [{ ...place, piece: -1 }]) }
+  if (!mine.length) return { room: false, others: [] }
   const rest = placed.filter((_, index) => !mine.includes(index))
-  if (!mine.length || !rest.length) return { room: false, others: [] }
+  const strip = rest.length ? undefined : freeStrip(placed, sheet)
+  if (strip) return { room: true, others: placesIn(strip).map((place) => [{ ...place, piece: -1 }]) }
+  if (!rest.length) return { room: false, others: [] }
   const first = rest.filter(({ piece }) => piece === rest[0]!.piece)
   return { room: false, others: [first, rest.filter((one) => !first.includes(one))].filter(({ length }) => length) }
 }

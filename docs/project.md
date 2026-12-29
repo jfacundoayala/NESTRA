@@ -36,7 +36,7 @@ You need a piece of wood the size of a tray. The board in the shop is bigger tha
 
 It happened to Lucía in her first year of Industrial Design. Her team built VÉRTICE, a workstation you can carry with one hand. The leftover pieces she found were too small, so she bought a whole 0.90 × 2.40 m board of 15 mm eucalyptus. She also bought a can of paint for the front of one drawer. A lot of both was left over.
 
-As we recall it, with no receipts, the wood cost about ARS 70,000 and transport about ARS 50,000. One place sold the board, another one cut it and both were far from home. The 12 cuts were at no charge. Close to half of the board was left over. [Field notes](field-notes.md).
+As she recalls it, with no receipts, the wood cost about ARS 70,000 and transport about ARS 35,000. The same lumberyard made the 12 cuts, at no charge that time. Close to half of the board was left over. [Field notes](field-notes.md).
 
 The hard part is not the discount. It is finding people who need the same material, making their parts fit together, collecting the money and deciding who holds it. That is the work NESTRA does.
 
@@ -147,14 +147,14 @@ As an extra, your own AI agent can take that spot while you are not looking, wit
 
 | We assume, and have not tested yet | How we will find out |
 |---|---|
-| Other people have the same problem as Lucía | More conversations about their last purchase, not about our idea, and outside one class. The first four are in the [field notes](field-notes.md) |
+| Other people have the same problem as Lucía | More conversations about their last purchase, not about our idea, and outside one class. The first three are in the [field notes](field-notes.md) |
 | A shop that sells only whole sheets will accept our 4% fee and being paid at pickup | Asking three shops in Resistencia |
 | A workshop will cut pieces for several people from one sheet | Showing a real cutting plan to three workshops |
 | Strangers will deposit money together | The first real purchase |
 
 **We have no users and no real purchases yet.** The pilot is how we would get the first ones.
 
-What we do have is small. On 24 December 2026 Lucía talked with four people about buying materials. Three are her teammates and one is outside the team. We keep three of the answers in writing. One had bought MDF and wrote, in our translation, "I had to buy the whole board" and "The material is at my home, with no use." One ran short of material and one buys extra in case of mistakes. The four also told Lucía that they would use NESTRA. That is a stated intention and not a purchase. [What was asked, what was answered and the limits](field-notes.md).
+What we do have is small. On 24 December 2026 Lucía asked three first-year classmates about buying materials. One had bought MDF and wrote, in our translation, "I had to buy the whole board" and "The material is at my home, with no use." One ran short of material and one buys extra in case of mistakes. They told Lucía that they would use NESTRA. That is her account, with no written answer yet. [What was asked, what was answered and the limits](field-notes.md).
 
 ## 12. Where it stands today
 

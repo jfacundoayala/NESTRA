@@ -139,7 +139,9 @@ function HowTo({ project: { idea, parts } }: { project: Project }) {
   return (
     <details className="how">
       <summary>{t('inspireHow')}</summary>
+      <h4>{t('inspThisProject')}</h4>
       <ol>{pick(idea.steps).map((step) => <li key={step}>{step}</li>)}</ol>
+      <h4>{t('inspGeneral')}</h4>
       <div className="tools">{tools}</div>
     </details>
   )

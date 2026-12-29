@@ -22,6 +22,8 @@ article:is(.explore, .sheet-page, .shop-page) { max-width: none; margin: 0 auto;
 .fit-mine summary, .piece-told summary, .unsure summary { min-height: 44px; align-content: center; color: var(--brand); font-weight: bold; }
 .fit-mine details small { display: block; padding-bottom: 8px; color: var(--soft-ink); }
 
+.explore .filter-name { margin: 18px 0 -8px; color: var(--soft-ink); font: 600 0.875rem/1.4 var(--text); letter-spacing: 0; }
+.explore .filter-name + .what { margin-top: 8px; }
 .explore .kinds { display: flex; justify-content: space-between; gap: 8px; margin: 18px 0 0; overflow-x: auto; scrollbar-width: none; }
 .explore .kinds::-webkit-scrollbar { display: none; }
 .explore .kinds button { flex: 1 0 94px; max-width: 136px; display: grid; justify-items: center; align-content: start; gap: 6px; padding: 0 2px 9px; border-bottom: 2px solid transparent; font-size: 0.875rem; }

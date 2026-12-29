@@ -5,6 +5,7 @@ import { ThreeWays } from '../components/ThreeWays'
 import { useLanguage } from '../i18n'
 import { network } from '../stellar/network'
 import { useStore } from '../store'
+import { useVisit } from '../visit'
 
 /** What they are looking for. Explore opens with it already searched. */
 function Seek({ go }: { go: Go }) {
@@ -39,6 +40,7 @@ function How() {
 export function Home({ go }: { go: Go }) {
   const { t } = useLanguage()
   const { step } = useStore()
+  const { real, account, fingerprint } = useVisit()
   return (
     <div className="home">
       <div className="hero">
@@ -49,6 +51,8 @@ export function Home({ go }: { go: Go }) {
             {step === 'none' ? <button className="cta" onClick={() => go('last-spot')}>{t('enterAsEmily')}</button> : <button className="cta" onClick={() => go('purchase')}>{t('seeMyPurchase')}</button>}
             <button className="outline" onClick={() => go('explore/open')}>{t('seeOpen')}</button>
           </div>
+          {/* On a phone the profile is two taps away, so whoever comes back enters from here. */}
+          {real && fingerprint && !account && <a className="enter" href="#/project/profile">{t('enterAccount')}</a>}
           <small className="notice">{t(network ? 'homeTestnet' : 'homeSimulation')}</small>
         </div>
         <StackArt />

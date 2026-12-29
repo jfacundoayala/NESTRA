@@ -41,7 +41,7 @@ For later we built an account that opens with a fingerprint or face. It is a con
 
 ## 5. Why Stellar and not a payment app plus a group chat?
 
-**Why a contract.** With an app one person or company holds everybody's money while the price is changing. For strangers a contract holds it with rules fixed beforehand. The refund works without our site, but it takes [one or two commands in a terminal](transactions.md#taking-money-back-without-our-site).
+**Why a contract.** With an app one person or company holds everybody's money while the price is changing. In a group chat that person is one more stranger and nobody has a reason to trust them more than the others. For strangers a contract holds it with rules fixed beforehand. The refund works without our site, but it takes [one or two commands in a terminal](transactions.md#taking-money-back-without-our-site).
 
 | What sharing a sheet needs | A payment app and a group chat | The contract |
 |---|---|---|
@@ -115,3 +115,19 @@ Yes, it exists. Here are two kinds we found. We read one project of each on 26 D
 **Why now and why here.** The northeast of Argentina is young, sells more abroad and has new places to start a technology company. We want blockchain and Stellar to be part of that change from the start. The growth is not even and Chaco's economy barely grew in 2025. [The data and its limits](pilot.md#why-here).
 
 **Why us.** One of us lived the problem and together we are building the solution. We live in the city where we would start. [The team](../README.md#team).
+
+## 15. Why would Anna not buy the whole sheet?
+
+Anna has the largest piece of the demo. She pays 44.93 and the whole sheet costs 43.68, so it is a fair question.
+
+**The whole sheet comes uncut.** Of her 44.93, 20.59 is preparation and cutting with our fee. The sheet with that same work would cost 64.27.
+
+**She does not need the rest.** She would pay for material with no use, and she would have to carry a sheet of 1.20 × 0.80 m. Somebody who came by motorbike could not take it home.
+
+**When the whole sheet is better.** If she can carry it, cut it herself and use what is left, she should buy it. NESTRA is [not for that person](business-model.md#who-it-is-for-and-what-each-group-brings).
+
+**Proof.** The amounts are computed from the prices of the demo and [a test](../web/src/data/gain.test.ts) checks them. The people and the prices are made up.
+
+## 16. The cuts of Lucía's board had no charge. Why does NESTRA count them?
+
+Because that was one purchase in one shop. Lucía says the cuts had no charge because she bought a large board, and that a small piece pays for its cutting. We have not seen a price list from that shop. Our tables [charge every cut](business-model.md#what-people-really-save).

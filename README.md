@@ -14,7 +14,9 @@
   <a href="https://stellar.expert/explorer/testnet/contract/CDPDANCHNY6O6YGKH32OCAA5G4WV2O6MXEUT63NLHA56TRMCAPTM5RMQ"><img alt="The contract on Stellar testnet" src="https://img.shields.io/badge/contract-on_Stellar_testnet-6A1528"></a>
 </p>
 
-**You need a piece of wood the size of a tray. The shop sells boards bigger than a door.** You pay for the whole board, it does not fit in your car and the rest ends up behind a closet. With NESTRA several people buy that board together. Each one makes one trip, takes home only their piece and pays only for that.
+**Our cofounder Lucía needed part of a board for a university project and had to buy all of it.** Transport cost about half as much as the wood. Close to half of the board was left over and is still at her home. [Her account](docs/field-notes.md#lucías-own-purchase), without receipts.
+
+**NESTRA started there.** Several people buy that board together. Each one makes one trip, takes home only their piece and pays only for that.
 
 **In our demo you play Mary. Her piece, already cut, costs 14.68.**
 
@@ -23,7 +25,7 @@
 | The whole board | 43.68 | **66% less** |
 | The same piece cut on its own | 22.00 | **33% less** |
 
-*Test USDC and made-up prices. The 14.68 and the 43.68 include our 4% fee. The whole board comes uncut, at the group's price before it drops. The board of the demo is 1.20 × 0.80 m and her piece is about 15% of it. [All the conditions](docs/business-model.md#what-you-gain-is-more-than-the-discount).*
+*Test USDC and made-up prices. The 14.68 and the 43.68 include our 4% fee. The whole board comes uncut, at the group's price before it drops. The board of the demo is 1.20 × 0.80 m and her piece is about 15% of it. Anna has the largest piece and pays 44.93, of which 20.59 is preparation and cutting. The whole board with that same work would cost 64.27. [All the conditions](docs/business-model.md#what-you-gain-is-more-than-the-discount).*
 
 **No stranger holds your money.** It waits in a contract on Stellar and we have no key to take it. If the group does not fill up you can take it all back.
 
@@ -50,7 +52,7 @@ With more time ([full guide](docs/test-guide.md)):
 - **[Watch it run by itself](https://nestramarket.vercel.app/?lang=en#/judge)** and tap **Start**. A program plays one order that works and one that fails.
 - **[What if something goes wrong?](https://nestramarket.vercel.app/?lang=en#/what-if)** Tap **Let the shop miss the deadline**. Mary gets her 20.00 back and the shop is not paid.
 - **[Try to cheat](https://nestramarket.vercel.app/?lang=en#/cheat)** and tap **Try the six**. The live contract refuses each one and says why.
-- **[Cut](https://nestramarket.vercel.app/?lang=en#/cut).** Enter your pieces, go to **Share material** and tap **Open this sheet on Stellar testnet**. A second account takes the rest if you open your link in a private window.
+- **[Cut](https://nestramarket.vercel.app/?lang=en#/cut).** Enter your pieces, go to **Share material** and tap **Create shared order**. A second account takes the rest if you open your link in a private window.
 
 ## What is real and what is simulated
 
@@ -66,19 +68,8 @@ All the money is test money. No shop has agreed to anything yet. **Inspire** is 
 - **Demo.** [nestramarket.vercel.app](https://nestramarket.vercel.app)
 - **Main contract.** [`CDPDANCHNY6O6YGKH32OCAA5G4WV2O6MXEUT63NLHA56TRMCAPTM5RMQ`](https://stellar.expert/explorer/testnet/contract/CDPDANCHNY6O6YGKH32OCAA5G4WV2O6MXEUT63NLHA56TRMCAPTM5RMQ) holds the money.
 - **One finished order.** [deposit](https://stellar.expert/explorer/testnet/tx/b04f4d8a5e03266743b22586269ec4779c3607eb1aee66651fd279d32791f2ed) → [close](https://stellar.expert/explorer/testnet/tx/ff8cf1d488b94062d847e31b523f622fbeed15de0fe009513201da5e899ae2c6) → [5.32 back](https://stellar.expert/explorer/testnet/tx/ba01e527bb55b03ec52b644023c1e15a7ca4b898d7c78a78f517a94ad08fe26c) → [shop ready](https://stellar.expert/explorer/testnet/tx/1210d8a9654f432db5bbc48e54ade7722c80db62541ad61094fd54efeb602820) → [pickup](https://stellar.expert/explorer/testnet/tx/2fc084665281401210f15703b0b29978649d3fc827a14edf90a038f061ceeffc). USDC has 7 decimals and we show two. Stellar Expert writes the 5.32 as `53152000`, which is 5.3152.
-- **Six contracts and four fixed addresses.** Each contract has one job and the main one is enough for a purchase. [Demo](https://stellar.expert/explorer/testnet/contract/CAHYEA6Q7KF47NT3LCG3PXALW46FROLMZTAB6OOX4TWEIY6FHP3YDCKJ) prepares each visit, [Gate](https://stellar.expert/explorer/testnet/contract/CAC6IRSJMOVM5ENYZXQOSGQU7RBGTQGIAP6WUGOV4ZXOD7SMWP6C5KEJ) receives the orders that agents pay with x402 and [Permit](https://stellar.expert/explorer/testnet/contract/CAEQDFUOKJSVMGRACB4XZ3F42KA2A5ERL5RAPAU6Y33V4QCKWESGBHPX) keeps the limit you give your agent. The other two get a new address each time. Mailbox has one for each agent order and Person has one for each automatic buyer. [What each one does](docs/architecture.md#the-contracts).
-- **One command.** It tries to cheat the live contract in ten ways and gets ten refusals. It needs only Node 22 or newer. Stellar's simulator runs the calls, so nothing is signed or sent. A line with `??` means that the network did not answer, so run it again. Some of its lines:
-
-```text
-$ node scripts/judge.mjs
-  ok    nestra, which holds the money: 1bfc9d07…
-  ok    20.00 went in, 5.32 came back, so Mary paid 14.68
-  ok    Take the same money back twice: refused, error 108 NothingToClaim. The same call worked once, in ba01e527…
-  ok    Take the free spot with the money of somebody who did not sign: refused, Error(Auth, InvalidAction). With the signature taken as given it says yes
-26 ok, 0 FAIL, 0 could not be checked, 1 skipped. It took 1 seconds.
-```
-
-After `npm ci` in `web` it also compares what the contract holds with what it owes. The difference was 0 on 25 December 2026.
+- **One command.** `node scripts/judge.mjs` tries to cheat the live contract in ten ways and gets ten refusals. It needs only Node 22 or newer and nothing is signed or sent.
+- **Everything on one page.** [Evidence](docs/evidence.md) has the six contracts, the output of that command and what is not proved yet.
 
 | Criterion | More proof |
 |---|---|
@@ -89,11 +80,11 @@ After `npm ci` in `web` it also compares what the contract holds with what it ow
 
 ## The problem
 
-Our cofounder Lucía needed wood for a university project and had to buy a whole board. Close to half was left over and is still at her home. One place sold it, another cut it and both were far away. We recall about 70,000 Argentine pesos (ARS) for the wood and 50,000 for transport. Her team built this with it.
+A shop sells boards bigger than a door and a project needs a piece the size of a tray. Lucía's team built this with the wood of [that purchase](docs/field-notes.md#lucías-own-purchase).
 
 <img src="docs/images/vertice.jpg" width="220" alt="VÉRTICE, a small wooden work table with a green drawer and green legs">
 
-She asked four people, three of them her teammates. One [wrote](docs/field-notes.md#what-lucía-asked-other-students) "I had to buy the whole board" (translated). Makers already split sheets by hand in [Austin](https://yo.asmbly.org/t/14462), [Vancouver](https://talk.vanhack.ca/t/acrylic-sheet-group-buy/11538) and [London](https://discourse.southlondonmakerspace.org/t/buying-wood-gang-up/24887/11). One attempt [found nobody](https://community.glowforge.com/t/split-cost-of-gold-mirror-cast-acrylic-1-8/90736).
+Lucía asked three first-year classmates about their last purchase. One [wrote](docs/field-notes.md#what-lucía-asked-other-students) "I had to buy the whole board" (translated). Makers already split sheets by hand in [Austin](https://yo.asmbly.org/t/14462), [Vancouver](https://talk.vanhack.ca/t/acrylic-sheet-group-buy/11538) and [London](https://discourse.southlondonmakerspace.org/t/buying-wood-gang-up/24887/11). One attempt [found nobody](https://community.glowforge.com/t/split-cost-of-gold-mirror-cast-acrylic-1-8/90736).
 
 In one furniture factory in Ecuador [19% of the chipboard](docs/business-model.md#how-much-of-a-board-is-wasted) did not become a part, counting reusable offcuts.
 
@@ -190,7 +181,7 @@ On the test network our team is the arbiter. That [has to change before mainnet]
 
 Anyone who needs less than shops sell at a time. The same contract works for wood, acrylic (a hard plastic), stone, glass, metal, fabric and leather. We want to start with the students of Industrial Design, Graphic Design and Architecture at UNNE in Resistencia, Argentina. Their school has [5,453 students](https://www.unne.edu.ar/wp-content/uploads/Estudiantes2025.pdf), 364 of them in Industrial Design. Small workshops come next.
 
-**Our first pilot.** It brings together 12 of those students for 30 days, enough for three sheets of 4. It is planned for after the hackathon. [How it would work](docs/pilot.md). Lucía's three teammates and one person outside the team told her they would use NESTRA. [Field notes](docs/field-notes.md#what-they-said-about-nestra).
+**Our first pilot.** It brings together 12 of those students for 30 days, enough for three sheets of 4. It is planned for after the hackathon. [How it would work](docs/pilot.md). It starts from what three classmates told Lucía. [Field notes](docs/field-notes.md#what-lucía-asked-other-students).
 
 **Why a shop would join.** It sells a full sheet to people who today would not buy one. The money is deposited before it cuts, no leftover stays in the shop and it gets paid at the pickup. [The reasons and the limits](docs/business-model.md#why-would-a-shop-say-yes).
 
@@ -224,7 +215,7 @@ The web tests need Node 24 and the contract tests need Rust 1.99.1.
 (cd contracts/nestra && cargo test --locked)
 ```
 
-The main contract has 81 tests and all the contracts have 114 passing tests, plus 1 ignored. The web has 1,245 unit tests and 140 simulated browser tests. CI repeats them on every push. The 33 tests of the other contracts need `sh contracts/build.sh` first, with Stellar CLI 30.0.1. [All the commands](docs/testing.md) · [Every claim with its proof](docs/claims.md)
+The main contract has 81 tests and all the contracts have 114 passing tests, plus 1 ignored. The web has 1,245 unit tests and 142 simulated browser tests. CI repeats them on every push. The 33 tests of the other contracts need `sh contracts/build.sh` first, with Stellar CLI 30.0.1. [All the commands](docs/testing.md) · [Every claim with its proof](docs/claims.md)
 
 ## AI and prior work
 

@@ -114,7 +114,8 @@
 .receipt .line b { text-align: right; }
 .receipt a { padding: 6px 0; }
 
-.person section { display: block; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+.person > section + section { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+.person section { display: block; }
 .mine-page .person h3 { font-size: 1.125rem; margin-bottom: 8px; }
 .account { display: grid; gap: 12px; justify-items: start; }
 .account :is(.outline, .notice, .known) { margin-top: 0; }

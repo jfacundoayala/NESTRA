@@ -67,10 +67,10 @@ Open **[Cut](https://nestramarket.vercel.app/?lang=en#/cut)** and enter from 2 t
 
 | Do this | You should see |
 |---|---|
-| Go to **Share material**, mark which pieces are yours, choose how long the sheet stays open and tap **Open this sheet on Stellar testnet** | Each step with its transaction. An example shop opens your plan as a sheet with two spots, the contract checks that the pieces do not overlap, an example buyer takes the other sheet and you deposit for your spot |
+| Go to **Share material**, mark which pieces are yours, choose how long the sheet stays open and tap **Create shared order** | Each step with its transaction. An example shop opens your plan as a sheet with two spots, the contract checks that the pieces do not overlap, an example buyer takes the other sheet and you deposit for your spot |
 | Look at **What the contract stored, read back from Stellar** | Two spots, your pieces and the rest, with your deposit in yours |
-| Send the link, or open it in a private window, and tap **Take my spot and deposit …** | The second person sees the plan and the page checks that the area of each spot matches the contract. Their deposit fills the sheet and the price drops from 43.68 to 40.56 for everyone |
-| Tap **Close the purchase** in either one, then **Take back …** in the other one | Closing also returns the change of whoever closes. Each person gets back what was left. [One of ours](transactions.md#your-own-plan-in-cut) |
+| Send the link, or open it in a private window, and tap **Take my spot and deposit**, followed by the amount | The second person sees the plan and the page checks that the area of each spot matches the contract. Their deposit fills the sheet and the price drops from 43.68 to 40.56 for everyone |
+| Tap **Close the purchase** in either one, then **Take back**, followed by the amount, in the other one | Closing also returns the change of whoever closes. Each person gets back what was left. [One of ours](transactions.md#your-own-plan-in-cut) |
 | Tap **Say it is ready** where the sheet was opened, then confirm in both | The shop and the workshop are paid for each part when that person confirms |
 | Or choose **15 minutes** before you open it and let nobody take the other spot | After 15 minutes you close it there and take the whole deposit back. With 24 hours or 7 days the deposit waits in the contract until then |
 
@@ -120,7 +120,7 @@ These commands are for a machine with Node 24. Contract commands also need Rust 
 | `(cd web && npm ci && npm test)` | `Test Files  104 passed (104)` and `Tests  1245 passed (1245)` |
 | `(cd contracts/nestra && cargo test --locked)` from the repository root | `test result: ok. 81 passed; 0 failed; 1 ignored` |
 | `(cd web && npx playwright install chromium)` | Chromium downloads. Only the first time |
-| `(cd web && CI=1 VITE_NETWORK=none npm run e2e)` | `140 passed` and `45 skipped` for the simulated demo. The 45 need a deployment. CI runs 30 of them on a network of its own and we run the other 15 by hand on testnet |
+| `(cd web && CI=1 VITE_NETWORK=none npm run e2e)` | `142 passed` and `45 skipped` for the simulated demo. The 45 need a deployment. CI runs 30 of them on a network of its own and we run the other 15 by hand on testnet |
 
 The ten refusals of `judge.mjs` run on Stellar's simulator. Nothing is signed or sent. A `??` means that a server did not answer or that the spot was just taken. Run it again.
 
