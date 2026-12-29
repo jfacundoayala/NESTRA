@@ -15,23 +15,28 @@
 
 **Our cofounder Lucía needed part of a board for a university project and had to buy all of it.** Transport cost about half as much as the wood. Close to half of the board was left over and is still at her home. [Her account](docs/field-notes.md#lucías-own-purchase), without receipts.
 
-A shop sells boards bigger than a door and a project needs a piece the size of a tray. Several people buy that board together. Each one takes home only their piece and pays only for that. It is for anyone who needs less than shops sell at a time. We want to start in Resistencia with UNNE students. NESTRA earns 4% from the buyer and 4% from the seller, only when an order is paid. [Business model](docs/business-model.md).
+## What it does
 
-9 of the 17 shops that answered said they would accept one combined order with one payment. None refused.
-[Supplier inquiry](docs/supplier-inquiry.md).
+A shop sells boards bigger than a door and a project needs a piece the size of a tray. Several people buy that board together. Each one takes home only their piece and pays only for that. NESTRA earns 4% from the buyer and 4% from the seller, only when an order is paid. [Business model](docs/business-model.md).
 
-**In our demo you play Mary. Her piece, already cut, costs 14.68.**
+## Who it is for
 
-| Instead of | It costs | Mary pays |
-|---|---:|---:|
-| The whole board | 43.68 | **66% less** |
-| The same piece cut on its own | 22.00 | **33% less** |
+Anyone who needs less than shops sell at a time. We want to start in Resistencia with UNNE students. The same contract works for wood, acrylic, stone, glass, metal, fabric and leather. [First market](docs/pilot.md).
 
-*Test USDC and made-up prices. The 14.68 and the 43.68 include our 4% fee. The whole board comes uncut, at the group's price before it drops. The board of the demo is 1.20 × 0.80 m and her piece is about 15% of it. [All the conditions](docs/business-model.md#what-you-gain-is-more-than-the-discount).*
+## How it works
 
-**No stranger holds your money.** It waits in a contract on Stellar and we have no key to take it. If the group does not fill up you can take it all back.
+1. A person picks a piece and joins an open order.
+2. They deposit test USDC into the contract.
+3. The order closes when it fills or at its deadline, and the final price is fixed.
+4. Each person takes back what they did not spend. In the demo they press **Get 5.32 USDC back**.
+5. The shop says the goods are ready. The pickup confirmation pays the shop and the cutting workshop. The fee waits in the contract.
+6. If the shop misses the deadline, each person can take their money back.
 
-**Why one small piece lowers everybody's price.** Shops call the board a **sheet** and one person's part is a **spot**. Two companies buy two sheets each. Anna and John share the fifth and Mary takes its last spot. Now that sheet is full, so it counts as number 5 and this shop's lower price starts there. The price does not drop each time somebody joins. It drops when a full sheet reaches one of the shop's price steps.
+[Architecture](docs/architecture.md) and [the contract](docs/contract.md).
+
+9 of the 17 shops that answered said they would accept one combined order with one payment. None refused. [Supplier inquiry](docs/supplier-inquiry.md).
+
+**In our demo you play Mary. Her piece, already cut, costs 14.68.** The whole board costs 43.68 and the same piece cut on its own costs 22.00. These are test USDC and made-up prices, and the 14.68 includes our 4% fee. [All the conditions](docs/business-model.md#what-you-gain-is-more-than-the-discount).
 
 ## Judge this in 60 seconds
 
@@ -74,7 +79,9 @@ One textile shop said: "One order all together is much better. The more of us, t
 
 These are answers to an inquiry, not sales or agreements. [Supplier inquiry](docs/supplier-inquiry.md) and [field notes](docs/field-notes.md).
 
-## What is real and what is simulated
+## What is unfinished or mocked
+
+<a id="what-is-real-and-what-is-simulated"></a>
 
 | Real, on Stellar testnet | Simulated |
 |---|---|
@@ -85,10 +92,21 @@ All the money is test money. **Inspire** suggests what to make from the 42 ideas
 
 ## Verify the evidence
 
-- **Demo.** [nestramarket.vercel.app](https://nestramarket.vercel.app)
-- **Main contract.** [`CDPDANCHNY6O6YGKH32OCAA5G4WV2O6MXEUT63NLHA56TRMCAPTM5RMQ`](https://stellar.expert/explorer/testnet/contract/CDPDANCHNY6O6YGKH32OCAA5G4WV2O6MXEUT63NLHA56TRMCAPTM5RMQ) holds the money.
-- **One finished order.** [deposit](https://stellar.expert/explorer/testnet/tx/b04f4d8a5e03266743b22586269ec4779c3607eb1aee66651fd279d32791f2ed) → [close](https://stellar.expert/explorer/testnet/tx/ff8cf1d488b94062d847e31b523f622fbeed15de0fe009513201da5e899ae2c6) → [5.32 back](https://stellar.expert/explorer/testnet/tx/ba01e527bb55b03ec52b644023c1e15a7ca4b898d7c78a78f517a94ad08fe26c) → [shop ready](https://stellar.expert/explorer/testnet/tx/1210d8a9654f432db5bbc48e54ade7722c80db62541ad61094fd54efeb602820) → [pickup](https://stellar.expert/explorer/testnet/tx/2fc084665281401210f15703b0b29978649d3fc827a14edf90a038f061ceeffc).
-- **Everything on one page.** [Evidence](docs/evidence.md) has the six contracts, the judge command and what is not proved yet.
+## Contract IDs
+
+Live demo: [https://nestramarket.vercel.app](https://nestramarket.vercel.app)
+
+| Contract | ID | Role |
+|---|---|---|
+| NESTRA | [`CDPDANCHNY6O6YGKH32OCAA5G4WV2O6MXEUT63NLHA56TRMCAPTM5RMQ`](https://stellar.expert/explorer/testnet/contract/CDPDANCHNY6O6YGKH32OCAA5G4WV2O6MXEUT63NLHA56TRMCAPTM5RMQ) | Holds the money until the pickup |
+| Demo | [`CAHYEA6Q7KF47NT3LCG3PXALW46FROLMZTAB6OOX4TWEIY6FHP3YDCKJ`](https://stellar.expert/explorer/testnet/contract/CAHYEA6Q7KF47NT3LCG3PXALW46FROLMZTAB6OOX4TWEIY6FHP3YDCKJ) | Prepares each visit |
+| Gate | [`CAC6IRSJMOVM5ENYZXQOSGQU7RBGTQGIAP6WUGOV4ZXOD7SMWP6C5KEJ`](https://stellar.expert/explorer/testnet/contract/CAC6IRSJMOVM5ENYZXQOSGQU7RBGTQGIAP6WUGOV4ZXOD7SMWP6C5KEJ) | Receives orders that agents pay with x402 |
+| Permit | [`CAEQDFUOKJSVMGRACB4XZ3F42KA2A5ERL5RAPAU6Y33V4QCKWESGBHPX`](https://stellar.expert/explorer/testnet/contract/CAEQDFUOKJSVMGRACB4XZ3F42KA2A5ERL5RAPAU6Y33V4QCKWESGBHPX) | Keeps the limit you give your agent |
+
+Mailbox and Person are created from uploaded Wasm as instances. Their hashes are in [`deployments/testnet.json`](deployments/testnet.json) and [the six contracts](docs/technical-overview.md#the-six-contracts-on-testnet). Example instances are in [Transactions](docs/transactions.md).
+
+**One finished order.** [deposit](https://stellar.expert/explorer/testnet/tx/b04f4d8a5e03266743b22586269ec4779c3607eb1aee66651fd279d32791f2ed) → [close](https://stellar.expert/explorer/testnet/tx/ff8cf1d488b94062d847e31b523f622fbeed15de0fe009513201da5e899ae2c6) → [5.32 back](https://stellar.expert/explorer/testnet/tx/ba01e527bb55b03ec52b644023c1e15a7ca4b898d7c78a78f517a94ad08fe26c) → [shop ready](https://stellar.expert/explorer/testnet/tx/1210d8a9654f432db5bbc48e54ade7722c80db62541ad61094fd54efeb602820) → [pickup](https://stellar.expert/explorer/testnet/tx/2fc084665281401210f15703b0b29978649d3fc827a14edf90a038f061ceeffc).
+[Evidence](docs/evidence.md) has the judge command and what is not proved yet.
 
 | Criterion | More proof |
 |---|---|
@@ -101,7 +119,7 @@ All the money is test money. **Inspire** suggests what to make from the 42 ideas
 
 <a id="does-it-save-with-real-prices"></a>
 
-A shop sells boards bigger than a door and a project needs a piece the size of a tray. Lucía's team built this with the wood of [that purchase](docs/field-notes.md#lucías-own-purchase). One classmate [wrote](docs/field-notes.md#what-lucía-asked-other-students) "I had to buy the whole board" (translated).
+Lucía's team built this with the wood of [that purchase](docs/field-notes.md#lucías-own-purchase). One classmate [wrote](docs/field-notes.md#what-lucía-asked-other-students) "I had to buy the whole board" (translated).
 
 <img src="docs/images/vertice.jpg" width="220" alt="VÉRTICE, a small wooden work table with a green drawer and green legs">
 
@@ -123,11 +141,7 @@ At published prices a quarter of a full shared sheet would cost **17.5% to 41% l
 
 ## What is new
 
-**Buy what you need. Better prices. Less waste.** NESTRA is group buying for materials that shops sell in big sizes. When a shared sheet is full it counts as one unit of a bigger order. That is how one small piece can lower the price for people they never met. [What we found](docs/technical-overview.md#what-is-new).
-
-```sh
-node scripts/unique.mjs
-```
+When a shared sheet is full it counts as one unit of a bigger order. That is how one small piece can lower the price for people they never met. [What we found](docs/technical-overview.md#what-is-new).
 
 **Why our own contract and not a generic escrow.** A generic escrow holds one payer's money for one payee and releases it when something happens. NESTRA needs many strangers buying parts of the same material, a price that drops for everyone as the order fills, pieces of different sizes that must fit in the material, and one payment split between shop, cutting workshop and fee. For example, four people who each need a different length of the same roll of fabric.
 
@@ -137,7 +151,7 @@ node scripts/unique.mjs
 <a id="why-a-blockchain-and-why-stellar"></a>
 <a id="where-your-money-goes"></a>
 
-**The hard part is who holds the money.** Strangers pay before anyone knows if the group will fill up. Nobody has a key to take it or change the rules, not even us. NESTRA is made to take blockchain to shops, cutting workshops and the people who buy from them. [The longer answer](docs/why-stellar.md).
+**The hard part is who holds the money.** Strangers pay before anyone knows if the group will fill up. Nobody has a key to take it or change the rules, not even us. [The longer answer](docs/why-stellar.md).
 
 | What happened | Who gets the money | Proof |
 |---|---|---|
@@ -167,21 +181,33 @@ On the test network our team is the arbiter. [Path to mainnet](docs/roadmap.md#p
 
 We come from Chaco. With Corrientes, Formosa and Misiones it forms the northeast of Argentina. We want to start in Resistencia with UNNE students of Industrial Design, Graphic Design and Architecture as the first market. The region is young, and exports from the northeast grew 20.9% in 2025 while those of the whole country grew 9.3%. [The data and its limits](docs/pilot.md#why-here).
 
-## Who it is for
-
-Anyone who needs less than shops sell at a time. The same contract works for wood, acrylic (a hard plastic), stone, glass, metal, fabric and leather. Their school has 5,453 students, 364 of them in Industrial Design. [First market](docs/pilot.md). Small workshops come next.
-
 ## How to run
 
 <a id="how-to-run-it"></a>
 
-You need Node 24 and internet. No keys. Setup is `npm ci` in `web`. The demo starts with `npm run dev`.
+1. You need Node 24, git, internet, and no keys or wallet.
+2. `git clone https://github.com/jfacundoayala/nestra`
+3. `cd nestra/web`
+4. `npm ci`
+5. `npm run dev`
+6. Open `http://localhost:5173/#/last-spot` and tap **Try it without an account**.
 
-```sh
-cd web && npm ci && npm run dev
-```
+Live, with no install: [https://nestramarket.vercel.app](https://nestramarket.vercel.app)
 
-Open the address it prints, usually `http://localhost:5173/#/last-spot`, and tap **Try it without an account**. Optional names, with no values here: `VITE_NETWORK`, `VITE_OPEN_MINUTES`, `GEMINI_API_KEY`, `GROQ_API_KEY`, `INSPIRE_PROVIDER`, `INSPIRE_MODEL`, `INSPIRE_GROQ_MODEL`, `INSPIRE_PICTURE_MODEL`, `INSPIRE_PICTURES`, `SITE_URL`. [AGENTS.md](AGENTS.md) says what each one does. Add `?simulation` before the `#`, or set `VITE_NETWORK=none`, to use no network.
+For a simulation, add `?simulation` before the `#`, or start with `VITE_NETWORK=none`.
+
+Optional names, with no values:
+
+- `VITE_NETWORK`: `testnet` by default, `none` for a simulation
+- `VITE_OPEN_MINUTES`: shortens the demo closing time, for tests
+- `GEMINI_API_KEY`: lets Inspire ask an AI for ideas
+- `GROQ_API_KEY`: the same ideas from Groq
+- `INSPIRE_PROVIDER`: `groq` chooses Groq when both keys are set
+- `INSPIRE_MODEL`, `INSPIRE_GROQ_MODEL`, `INSPIRE_PICTURE_MODEL`: other model names
+- `INSPIRE_PICTURES`: `on` allows AI pictures
+- `SITE_URL`: the address used in link previews
+
+`node scripts/judge.mjs` needs Node 22 or newer.
 
 ## Tests
 

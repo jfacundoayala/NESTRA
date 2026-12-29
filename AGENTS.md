@@ -4,7 +4,7 @@ Instructions for coding agents, and for judges who want the short version.
 
 ## What this is
 
-You need one piece of wood and not the whole board. NESTRA organizes one purchase that several people make together. Each one takes a part of a different size and pays only for that part, and when the last one joins the price can drop for everyone. A Soroban contract holds the test USDC until each person confirms the pickup. If the group or the shop fails, each person can take it back. Testnet only, not audited, no users yet.
+You need one piece of wood and not the whole board. NESTRA organizes one purchase that several people make together. Each one takes a part of a different size and pays only for that part, and when the last one joins the price can drop for everyone. A Soroban contract holds the test USDC until each person confirms the pickup. If the group or the shop fails, each person can take it back. Testnet only and not audited.
 
 | To check | Open |
 |---|---|
