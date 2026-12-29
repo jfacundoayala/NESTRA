@@ -652,6 +652,7 @@ test('Cut: two people in two browsers share a sheet through its link, and each o
   test.setTimeout(480_000)
   await page.goto('/#/cut')
   await page.getByRole('tab', { name: 'Compartir material' }).click()
+  await page.getByRole('group', { name: 'Cómo lo comprás' }).getByRole('button', { name: 'Crear compra' }).click()
   await page.getByRole('button', { name: 'Crear compra compartida' }).click()
   const another = page.getByRole('button', { name: 'Probar con otro plano' })
   // Leaving the screen does not stop it. On coming back, and in another tab, it goes on step by step and cannot be forgotten.
@@ -796,6 +797,7 @@ test('Cut: if nobody opens the link, the whole deposit comes back', async ({ pag
   test.setTimeout(480_000)
   await page.goto('/#/cut')
   await page.getByRole('tab', { name: 'Compartir material' }).click()
+  await page.getByRole('group', { name: 'Cómo lo comprás' }).getByRole('button', { name: 'Crear compra' }).click()
   await page.getByRole('button', { name: 'Crear compra compartida' }).click()
   const says = page.getByTestId('own-now')
   await expect(says).toContainText('Falta que la otra persona', { timeout: 200_000 })
