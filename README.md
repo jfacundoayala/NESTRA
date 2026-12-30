@@ -8,9 +8,11 @@
 
 ## What NESTRA does
 
-NESTRA lets makers, students, workshops and small businesses buy materials together. Buyers pay for the pieces they need. A fully funded group can unlock a lower price for everyone. NESTRA earns 4% from buyers and 4% from providers on completed purchases. [Business model](docs/business-model.md).
+We built NESTRA for **Stellar Hacks: Full Orbit** to show how a shared purchase on Stellar can lower the price for every buyer in a group.
 
-Lucía’s team needed only part of the wood for VÉRTICE. She recalls about ARS 60,000 for wood and ARS 40,000 for travel. Nearly half the wood went unused. [Her account](docs/field-notes.md#lucías-own-purchase).
+NESTRA helps students, makers, workshops, and small businesses buy materials together. Buyers choose the pieces they need. When those pieces fill a board, the group can reach a volume discount that lowers the price for everyone. On completed orders, our [business model](docs/business-model.md) charges buyers 4% and each provider 4% of its share.
+
+In her first year studying industrial design, our cofounder Lucía and her classmates bought a full board for a university project. Nearly half went unused. [Lucía’s experience](docs/field-notes.md#lucías-own-purchase) inspired a question. Could another buyer use the rest and lower the cost for both?
 
 ## Who it is for
 
@@ -66,7 +68,9 @@ With more time ([full guide](docs/test-guide.md)):
 
 ## Market fit
 
-**14 suppliers in Resistencia, Argentina, confirmed they could accept a combined order.** We grouped their December 28–29 responses by the materials they sell, from MDF and acrylic to fabric and stone.
+[Compare three buyers’ costs in Argentine pesos](https://nestramarket.vercel.app/?lang=en#/shared-quote). This simulation shows the exact amount each buyer would deposit, with pickup costs listed separately. The Stellar Testnet demo still uses a maximum deposit and returns the difference.
+
+**14 suppliers across seven material categories in Resistencia, Argentina, confirmed they could accept a combined order.** A local quote put a whole MDF board at ARS 135,978.57. Our example fits eight pieces for three projects onto roughly 91% of that board.
 
 Five require at least half a unit. Four described potential discounts. One supplier reported both, giving us **eight distinct suppliers with a minimum size or a price break**. Two glass shops quoted the same price either way. This is why NESTRA compares costs for each buyer in its pricing example.
 
@@ -116,7 +120,7 @@ Mailbox and Person are created from uploaded Wasm as instances. Their hashes are
 
 <a id="does-it-save-with-real-prices"></a>
 
-Lucía's team built this with the wood of [that purchase](docs/field-notes.md#lucías-own-purchase). One classmate [wrote](docs/field-notes.md#what-lucía-asked-other-students) "I had to buy the whole board" (translated).
+Lucía’s team built this table for [their university project](docs/field-notes.md#lucías-own-purchase). One classmate [described a similar constraint](docs/field-notes.md#what-lucía-asked-other-students). “I had to buy the whole board” (translated).
 
 <img src="web/public/vertice-estudio.webp" width="220" alt="VÉRTICE, a small wooden work table with a green drawer and green legs">
 
@@ -182,7 +186,7 @@ We come from Chaco. With Corrientes, Formosa and Misiones it forms the northeast
 
 <a id="how-to-run-it"></a>
 
-1. You need Node 24, git, internet, and no keys or wallet.
+1. Install Git and Node.js 24. The Testnet demo needs internet access. No wallet or secret keys are required.
 2. `git clone https://github.com/jfacundoayala/nestra`
 3. `cd nestra/web`
 4. `npm ci`
@@ -215,7 +219,7 @@ The web tests need Node 24 and the contract tests need Rust 1.99.1.
 (cd contracts/nestra && cargo test --locked)
 ```
 
-The main contract has 81 tests and all the contracts have 114 passing tests, plus 1 ignored. The web has 1,245 unit tests and 142 simulated browser tests. CI repeats them on every push. The 33 tests of the other contracts need `sh contracts/build.sh` first, with Stellar CLI 30.0.1. [All the commands](docs/testing.md) · [Every claim with its proof](docs/claims.md)
+The main contract has 82 tests and all the contracts have 115 passing tests, plus 1 ignored. The web has 1,248 unit tests and 143 simulated browser tests. CI repeats them on every push. The 33 tests of the other contracts need `sh contracts/build.sh` first, with Stellar CLI 30.0.1. [All the commands](docs/testing.md) · [Every claim with its proof](docs/claims.md)
 
 ## Documentation
 

@@ -1,13 +1,17 @@
 # Business model
 
-**With NESTRA people buy materials together, pay less and waste less. Each one takes and pays only for the part they need. It earns 4% from the buyer and 4% from the seller, only when an order is paid.** It can be one unit for four people or ten units for several workshops.
+**One buyer’s last piece can lower the price for an entire group.** In the [Stellar Testnet demo](https://nestramarket.vercel.app/?lang=en#/last-spot), Mary saves 33% on the same cut of MDF. Her order also saves two businesses 6.24 USDC each. The supplier sells five full boards and the workshop earns the cutting fee.
 
-This is our longest document. Every number has its source next to it. If you have two minutes read these.
+Our model charges buyers 4% on materials and cutting. Each provider pays 4% on its share of a completed order. To evaluate an opportunity, we compare what each buyer would pay alone with the shared cost including fees, cutting, and pickup. We then check provider payouts and subtract variable costs from NESTRA’s fees.
+
+**Follow the money.** In our [worked example with a local MDF quote](supplier-inquiry.md#including-costs), three buyers deposit ARS 153,897.73 in total. Providers receive ARS 142,059.44. The remaining ARS 11,838.29 covers NESTRA’s fees. After ARS 3,000 in assumed variable costs, ARS 8,838.29 remains toward fixed costs. Only the material price was quoted by the supplier. [Try the pricing simulation](https://nestramarket.vercel.app/?lang=en#/shared-quote) to see what happens when one buyer finds a better alternative.
+
+## Evaluate the business
 
 - **What a buyer saves.** [17.5% to 41% less](#what-people-really-save) than the same piece cut alone in three calculations with published prices. [Supplier inquiry](supplier-inquiry.md).
 - **Why it is new.** [What makes it different](#what-makes-it-different).
-- **Where it fails.** [Small pieces of cheap board](#where-it-does-not-work) and [the weak points](#the-weak-points).
-- **What NESTRA earns.** [ARS 4,068 to 69,724](#what-nestra-keeps) for each order, before taxes.
+- **When buying alone costs less.** [Small pieces of inexpensive material](#where-it-does-not-work) and [operating risks](#the-weak-points).
+- **How order size affects revenue.** [Compare gross fees and estimated proceeds](#what-nestra-keeps) across MDF, acrylic, and melamine orders.
 - **Who comes first.** [Design and architecture students](#who-it-is-for-and-what-each-group-brings).
 
 | Who | What they gain | What they pay |
@@ -249,7 +253,7 @@ The step from 43.68 to 40.56 per unit explains part of it. Without that step her
 - Sharing has a cost of its own. The wait can be up to 11 days and a unit may not fill. [The weak points](#the-weak-points).
 - Delivery to your home at a lower cost is a possibility. It depends on an agreement with a shop. There is no shop agreement and no delivery today.
 
-**The real case.** Lucía bought a 0.90 × 2.40 m board of 15 mm eucalyptus for VÉRTICE, her team's first-year project. As she recalls it, without receipts, the wood cost about ARS 60,000 and transport about ARS 40,000. Together these costs were about ARS 100,000. Close to half of the board was left over and it is still at her home. Nobody has measured it. Split by area, about ARS 30,000 of the wood is in the part she did not use. That is not money lost, because the leftover can still be used.
+**What inspired NESTRA.** During her first year studying industrial design, Lucía and her classmates purchased a 0.90 × 2.40 m board of 15 mm eucalyptus for a university project. She recalls spending about ARS 60,000 on wood and ARS 40,000 on transportation. Nearly half the board remained unused. These are her estimates. The team may still use the remaining wood for another project.
 
 **What three classmates said.** Lucía asked three first-year classmates about buying materials. One had to buy the whole board and has the rest at home with no use, one threw away small pieces of cardboard and one ran short of material. [Field notes](field-notes.md#what-lucía-asked-other-students).
 

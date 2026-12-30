@@ -1638,3 +1638,41 @@ fn mixed_partial_units_and_owed_workshop_remain_solvent() {
 // ---------- any step, in any order ----------
 
 mod any_order;
+
+/// A single conditional tier lets every participant fund exactly the quoted amount.
+/// If the fifth sheet never fills, there is no fallback to a more expensive price.
+#[test]
+fn exact_group_price_without_success_refunds() {
+    for complete in [true, false] {
+        let t = setup_with(None, 400, 400);
+        let tiers = vec![&t.env, Tier { min_qty: 5, unit_price: 39*U }];
+        let id = t.c.create(&t.sup, &tiers, &7, &2, &END, &DELIVERY);
+        let w = Address::generate(&t.env);
+        t.c.set_workshop(&id, &w);
+        let a = t.join_raw(id, 2, 405_600_000);
+        let b = t.join_raw(id, 2, 405_600_000);
+        let sh = t.c.open_shared(&id, &demo_plan(&t.env));
+        let (x,y,z) = (t.buyer(), t.buyer(), t.buyer());
+        t.c.take(&id, &sh, &0, &x, &449_280_000);
+        t.c.take(&id, &sh, &1, &y, &215_072_000);
+        assert_eq!(t.c.quote(&id), None);
+        if complete {
+            fails!(t.c.try_take(&id, &sh, &2, &z, &146_847_999), LimitTooLow);
+            t.c.take(&id, &sh, &2, &z, &146_848_000);
+            t.end();
+            assert_eq!(t.c.settle(&id), Status::Settled(39*U));
+            t.c.deliver(&id);
+            for (buyer, cost) in [(&a,811_200_000),(&b,811_200_000),(&x,449_280_000),(&y,215_072_000),(&z,146_848_000)] {
+                t.c.confirm(&id,buyer);
+                assert_eq!(t.bal(buyer), 10_000*U - cost);
+            }
+        } else {
+            t.end();
+            assert_eq!(t.c.settle(&id), Status::Failed);
+            for buyer in [&a,&b,&x,&y] {
+                t.c.claim(&id,buyer);
+                assert_eq!(t.bal(buyer), 10_000*U);
+            }
+        }
+    }
+}

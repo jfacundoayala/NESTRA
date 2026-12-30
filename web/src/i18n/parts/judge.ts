@@ -10,7 +10,12 @@ export const JUDGE = {
   pathSafeSim: ['En Stellar tu dinero lo guardaría un contrato, no NESTRA. Si no se completara a tiempo, podrías pedir la devolución de los {deposit}.', 'On Stellar a contract would hold your money, not NESTRA. If it did not fill up in time, you could ask for the {deposit} back.'],
   /** What her piece costs is read first, and then against what. The step per sheet is the reason and goes with the counter. */
   pathPiece: ['Tu pieza ya cortada', 'Your piece, already cut'],
-  pathBoard: ['MDF 3 mm / 1200 × 800 mm', 'MDF 3 mm / 1200 × 800 mm'],
+  pathBoard: ['MDF 3 mm · 1200 × 800 mm · 3 piezas', '3 mm MDF · 1200 × 800 mm · 3 pieces'],
+  volumeBefore: ['Ver el descuento por volumen', 'See how the volume discount works'],
+  volumeTitle: ['Ver cómo se activó el descuento', 'See how you unlocked the discount'],
+  quoteExample: ['Simular un precio exacto', 'Simulate a fixed price'],
+  volumeContext: ['Ana, Juan y vos comparten una sola unidad de MDF. Se suma a dos pedidos de dos unidades cada uno. En total, 2 + 2 + 1 = 5.', 'The three pieces in the diagram come from one unit of MDF. Two other buyers ordered two units each. That makes 2 + 2 + 1 = 5.'],
+  wholeOrders: ['Otros pedidos de unidades enteras', 'Separate orders for whole units'],
   pathDeposit: ['Depositás', 'You deposit'],
   pathBack: ['Podés recuperar si se completa', 'You can get back if it fills up'],
   // What opens on request

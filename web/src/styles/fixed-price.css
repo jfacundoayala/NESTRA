@@ -1,0 +1,16 @@
+.fixed-price { max-width: 1050px; margin: auto; color: var(--ink, #261d20); line-height: 1.45; }
+.fixed-price h1 { font: 600 clamp(1.8rem, 5vw, 3.1rem)/1.1 var(--title, system-ui); margin: .35em 0; letter-spacing: -.04em; }
+.fixed-price > small, .fixed-price h2, .quote-decision { color: var(--brand, #6a1528); font-weight: 600; }
+.fixed-price > p { max-width: 80ch; margin: 1rem 0; }
+.quote-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 17rem), 1fr)); gap: 1.5rem; margin: 2rem 0; }
+.quote-buyer { border-top: 2px solid currentColor; padding-top: .7rem; }
+.fixed-price h2 { margin: 0; font-size: 1.25rem; }
+.quote-buyer dl { margin: .5rem 0 0; font-variant-numeric: tabular-nums; }
+.quote-buyer dl > div { display: flex; justify-content: space-between; gap: .15em .4em; flex-wrap: wrap; padding: .24em 0; font-size: .94rem; }
+.quote-buyer dd { margin: 0; }
+.quote-buyer .quote-due { border-top: 1px solid var(--border,#ccbfbd); border-bottom: 1px solid var(--border,#ccbfbd); color: var(--brand,#6a1528); font-weight: bold; margin: .4rem 0; }
+.quote-actions { margin: 1em 0; display:flex; gap: .75rem; flex-wrap: wrap; }
+.quote-actions button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.quote-actions button:disabled { opacity: .55; }
+.fixed-price summary { cursor: pointer; }
+.fixed-price, .quote-buyer { display: block; }
