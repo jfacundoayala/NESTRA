@@ -28,7 +28,7 @@ export const BULK = {
   bulkMine: ['Pediste {n}', 'You ordered {n}'],
   bulkVolumeHow: [
     'Varias personas piden unidades completas del mismo material, como placas, paños o cajas. Cuando el grupo llega a {n} el comercio cobra menos por cada una. Si no se llega podés recuperar todo lo que pusiste.',
-    'Several people order whole units of the same material, such as sheets, lengths or boxes. When the group reaches {n} the shop charges less for each one. If it falls short you can take back all you put in.',
+    'Several people order whole units of the same material, such as units, lengths or boxes. When the group reaches {n} the shop charges less for each one. If it falls short you can take back all you put in.',
   ],
 
   // One order
@@ -69,7 +69,7 @@ export const BULK = {
   bulkProjects: ['Ver en Mis proyectos', 'See it in My Projects'],
 
   // Sheets that people share
-  bulkShareLead: ['Varias personas se reparten una misma placa, paño o caja. Cada una elige su pieza.', 'Several people split the same sheet, length or box. Each one chooses their piece.'],
+  bulkShareLead: ['Varias personas se reparten una misma placa, paño o caja. Cada una elige su pieza.', 'Several people split the same unit, length or box. Each one chooses their piece.'],
   bulkOnStellar: ['Usa Stellar', 'Uses Stellar'],
   bulkOnlyOne: ['La compra de MDF de Taller Norte se prueba en Stellar. Las demás se simulan en este navegador.', 'The MDF order at Taller Norte is tried on Stellar. The rest are simulated in this browser.'],
   bulkSeeSheet: ['Ver material', 'View material'],

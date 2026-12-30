@@ -1,6 +1,6 @@
 # NESTRA documentation
 
-NESTRA is group buying for materials that shops sell in big sizes. A shop sells a whole sheet, and a project often needs only a piece, so one person pays for material they will not use. Several people share one order, each takes and pays only for their part, and the price can drop for everyone as the order fills. A Soroban contract on Stellar testnet holds the money until each buyer picks up their piece. NESTRA earns 4% from the buyer and 4% from the seller, only when an order is paid. [Business model](business-model.md). Try the [live site](https://nestramarket.vercel.app) or the [Judge's Guide](test-guide.md).
+NESTRA is group buying for materials that shops sell in big sizes. A shop sells a full unit, and a project often needs only a piece, so one person pays for material they will not use. Several people share one order, each takes and pays only for their part, and the price can drop for everyone as the order fills. A Soroban contract on Stellar testnet holds the money until each buyer picks up their piece. NESTRA earns 4% from the buyer and 4% from the seller, only when an order is paid. [Business model](business-model.md). Try the [live site](https://nestramarket.vercel.app) or the [Judge's Guide](test-guide.md).
 
 ## Start here
 
@@ -11,6 +11,8 @@ NESTRA is group buying for materials that shops sell in big sizes. A shop sells 
 
 ## Business
 
+[Evidence, fees and savings per buyer](market-validation.md)
+
 Who pays, who it is for and why Resistencia is the first market.
 
 | I want to… | Read |
@@ -18,7 +20,7 @@ Who pays, who it is for and why Resistencia is the first market.
 | Know who pays, how much and why | [Business model](business-model.md) |
 | Know why Resistencia and National University of the Northeast (Universidad Nacional del Nordeste, UNNE) students are the first market | [First market: Resistencia and UNNE](pilot.md) |
 | See what comes next | [Roadmap](roadmap.md) |
-| See the simulated shops with open sheets | [Shops](shops.md) |
+| See the simulated shops with open orders | [Shops](shops.md) |
 | Read what shops in Resistencia answered about one combined order | [Supplier inquiry](supplier-inquiry.md) |
 | Read what Lucía lived, what three classmates told her and its limits | [Field notes](field-notes.md) |
 

@@ -35,7 +35,7 @@ test('the fingerprint and the agent limit are told as what was checked', () => {
 
 test('the glossary explains the sheet, the cut and the spot', () => {
   const words = WORDS.flatMap(({ words }) => words.map(({ word }) => word.join(' / ')))
-  for (const word of ['Placa / Sheet', 'Corte / Cutting', 'Lugar / Spot']) expect(words).toContain(word)
+  for (const word of ['Placa / Panel', 'Corte / Cutting', 'Lugar / Spot']) expect(words).toContain(word)
 })
 
 test('the figures of the drop and of the pickup are the ones the prices give', () => {

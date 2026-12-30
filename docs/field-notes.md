@@ -24,7 +24,7 @@ Cuts at no charge happened once, in one shop. Lucía explains that she bought a 
 
 ## What Lucía asked other students
 
-On December 24, 2026 Lucía asked three first-year Industrial Design classmates at FAU of National University of the Northeast (Universidad Nacional del Nordeste, UNNE) about buying materials. They answered by chat, in a few lines, and Lucía copied the answers. We do not say which answer is from whom. We keep no names, phone numbers or screenshots here.
+On December 24, 2026 Lucía asked three first-year Industrial Design classmates at FAU of National University of the Northeast (Universidad Nacional del Nordeste, UNNE) about buying materials. They answered, in a few lines, and Lucía copied the answers. We do not say which answer is from whom. We keep no names, phone numbers or screenshots here.
 The questions covered the last material purchase, costs, cutting, travel and what happened to the unused material. The conversations highlighted different needs, including storing offcuts, finding the right size and allowing for mistakes. Individual spending is excluded from this summary.
 
 ## What they said about NESTRA
@@ -35,25 +35,25 @@ Lucía needed it herself. NESTRA started from that purchase, and she would use i
 
 What would show interest is a written answer from each person and then a first real purchase.
 
-## Sellers, by chat
+## Seller responses
 
-Before NESTRA existed Lucía asked sellers of online listings by chat as a buyer. We do not name them.
+Before NESTRA existed Lucía asked sellers of online listings as a buyer. We do not name them.
 
 - One answered that it does not cut and sells whole boards only.
 - One answered ARS 2,500 for each cut, on a 16 mm board it quoted at ARS 55,000.
-- One was asked for the smallest amount it sells and answered with the size of its full sheet.
+- One was asked for the smallest amount it sells and answered with the size of its full unit.
 
-These were pine and MDF boards. The answers are chat messages and not written quotes. Two of the chats do not show the year. Nobody asked these sellers about NESTRA and none of them agreed to anything. [What we do with this](business-model.md#what-sellers-answered-by-chat).
+These were pine and MDF boards. The answers are informal responses and not written quotes. Two of the responses do not show the year. Nobody asked these sellers about NESTRA and none of them agreed to anything. [What we do with this](business-model.md#what-sellers-reported).
 
 ## What this does not show
 
-- **It is not a study.** Three classmates answered five questions by chat and nobody picked them at random.
+- **It is not a study.** Three classmates answered five questions and nobody picked them at random.
 - We do not know when each of them heard about our idea. It may have changed an answer.
 - It was the first project of this size for the class. So "once" does not say how often it happens in a year.
 - **Leftover is not everyone's problem.** One student ran short of material. One buys extra on purpose in case of mistakes.
-- Nobody was asked what they would pay, how long they would wait or whether they would share a sheet with strangers.
-- Three chat answers are not the city. We do not know what the other shops do.
-- Two orders with the same area may still not fit on one sheet. Nothing here says they would.
+- Nobody was asked what they would pay, how long they would wait or whether they would share a unit with strangers.
+- Three supplier answers are not the city. We do not know what the other shops do.
+- Two orders with the same area may still not fit on one unit. Nothing here says they would.
 
 ## What we changed because of it
 

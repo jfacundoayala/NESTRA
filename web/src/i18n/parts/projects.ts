@@ -89,7 +89,7 @@ export const PROJECTS = {
   mineDeposit: ['Depósito simulado', 'Simulated deposit'],
   mineGroup: ['Pedido en grupo', 'Group order'],
   mineSeeGroup: ['Ver el pedido', 'See the order'],
-  mineSeeSheet: ['Ver la placa', 'See the sheet'],
+  mineSeeSheet: ['Ver la placa', 'See the unit'],
   mineLeaveGroup: ['Cancelar reserva', 'Cancel reservation'],
   mineNoPurchases: ['Todavía no hiciste ninguna compra', 'You have not bought anything yet'],
   mineNoPurchasesText: ['Probá la demo y tu compra va a aparecer en esta lista.', 'Try the demo and your purchase will show in this list.'],

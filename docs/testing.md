@@ -62,8 +62,8 @@ On every pull request and every push to main [CI](https://github.com/jfacundoaya
 
 | We say | You can check |
 |---|---|
-| The last spot can lower the price for everyone. In the demo it does, 43.68 → 40.56 per sheet | [`the_last_place_completes_the_sheet_and_lowers_everyones_price`](https://github.com/jfacundoayala/nestra/blob/2ee64066d3eed6ad43cc60bc37c0d8807ae2093b/contracts/nestra/src/test.rs#L768) |
-| One more buyer never raises the price | [`one_more_buyer_never_raises_the_price`](../contracts/nestra/src/test.rs#L1295) makes 150 random purchases and checks the price per sheet after every step. |
+| The last spot can lower the price for everyone. In the demo it does, 43.68 → 40.56 per unit | [`the_last_place_completes_the_sheet_and_lowers_everyones_price`](https://github.com/jfacundoayala/nestra/blob/2ee64066d3eed6ad43cc60bc37c0d8807ae2093b/contracts/nestra/src/test.rs#L768) |
+| One more buyer never raises the price | [`one_more_buyer_never_raises_the_price`](../contracts/nestra/src/test.rs#L1295) makes 150 random purchases and checks the price per unit after every step. |
 | No money is lost or left over | [`any_step_in_any_order_1` to `4`](https://github.com/jfacundoayala/nestra/blob/2ee64066d3eed6ad43cc60bc37c0d8807ae2093b/contracts/nestra/src/test/any_order.rs#L135) try random steps by anyone in any order and check the money after each one |
 | Someone else's fingerprint cannot move your money and what you sign is what you tapped | Tests [`A16`](https://github.com/jfacundoayala/nestra/blob/2ee64066d3eed6ad43cc60bc37c0d8807ae2093b/web/e2e/chain.spec.ts#L125) and [`W3`](https://github.com/jfacundoayala/nestra/blob/2ee64066d3eed6ad43cc60bc37c0d8807ae2093b/web/e2e/chain.spec.ts#L337) in `web/e2e/chain.spec.ts`. They also try a Stellar RPC server that lies |
 | Two tabs, a lost answer or a network that is down does not confuse the page | Tests [`W8`](https://github.com/jfacundoayala/nestra/blob/2ee64066d3eed6ad43cc60bc37c0d8807ae2093b/web/e2e/chain.spec.ts#L258) and [`W9`](https://github.com/jfacundoayala/nestra/blob/2ee64066d3eed6ad43cc60bc37c0d8807ae2093b/web/e2e/chain.spec.ts#L107) in `web/e2e/chain.spec.ts` |
@@ -72,4 +72,4 @@ On every pull request and every push to main [CI](https://github.com/jfacundoaya
 
 ## Prices
 
-`python scripts/prices.py` repeats the savings and fee figures published in the README and in [the business model](business-model.md). CI runs it too. Its last print is a labeled extra. It repeats the three board cases with a cut at ARS 2,500, which one seller quoted by chat. No headline figure uses it.
+`python scripts/prices.py` repeats the savings and fee figures published in the README and in [the business model](business-model.md). CI runs it too. Its last print is a labeled extra. It repeats the three board cases with a cut at ARS 2,500, which one seller quoted. No headline figure uses it.

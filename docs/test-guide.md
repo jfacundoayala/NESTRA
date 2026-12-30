@@ -10,9 +10,9 @@ Open **[Watch it run by itself](https://nestramarket.vercel.app/?lang=en#/judge)
 
 | Step | You should see |
 |---|---|
-| 1 | Mary has a test account with 20.00 USDC and one spot is left on the sheet |
-| 2 and 3 | She deposits 20.00. The sheet fills up and the price per sheet goes from 43.68 to 40.56 for everyone. Both lines link to the same transaction |
-| 4 and 5 | The group order closes at 40.56 per sheet. She gets 5.32 back, so her piece costs 14.68 |
+| 1 | Mary has a test account with 20.00 USDC and one spot is left on the unit |
+| 2 and 3 | She deposits 20.00. The unit fills up and the price per unit goes from 43.68 to 40.56 for everyone. Both lines link to the same transaction |
+| 4 and 5 | The group order closes at 40.56 per unit. She gets 5.32 back, so her piece costs 14.68 |
 | 6 and 7 | The shop says it is ready, and is not paid yet. She confirms the pickup, and the shop and the workshop get 13.56 |
 | 8 to 10 | **Now one that fails.** She deposits 20.00 in another order whose deadline is seconds away. The shop misses it and the 20.00 come back |
 
@@ -24,10 +24,10 @@ The sections below are the same steps by hand.
 
 | Do this | You should see |
 |---|---|
-| Open [the last spot](https://nestramarket.vercel.app/?lang=en#/last-spot) | One open spot on a sheet that Anna and John already share |
+| Open [the last spot](https://nestramarket.vercel.app/?lang=en#/last-spot) | One open spot on a unit that Anna and John already share |
 | Tap **Try it without an account**. If you prefer a passkey, tap **Create your Stellar account with your fingerprint or face**. The passkey account is tested in desktop browsers with a simulated fingerprint and not yet on a real phone | After a few seconds, a test account exists on Stellar and **Deposit 20.00 USDC** is available |
-| Look at the sheet | Anna's and John's pieces are there, and the last spot is Mary's size |
-| Tap **Deposit 20.00 USDC** | The group goes from 4 sheets to 5. The price per sheet drops from 43.68 to 40.56 for everyone. The sign shop's two sheets drop from 87.36 to 81.12. They did not have to do anything |
+| Look at the unit | Anna's and John's pieces are there, and the last spot is Mary's size |
+| Tap **Deposit 20.00 USDC** | The group goes from 4 units to 5. The price per unit drops from 43.68 to 40.56 for everyone. The sign shop's two units drop from 87.36 to 81.12. They did not have to do anything |
 
 ## 2. Finish the purchase
 
@@ -54,7 +54,7 @@ Open **[What if something goes wrong?](https://nestramarket.vercel.app/?lang=en#
 |---|---|
 | Tap **Let the shop miss the deadline** | A failed order. Mary's 20.00 come back. The shop is not paid. The page says the money returned and the shop did not get paid |
 | Confirm the refund | Tap **See proof** next to a step. It opens that transaction on Stellar |
-| Tap **Leave the last spot empty** | Anna gets 58.00 back, and John 32.00. Only that shared sheet is canceled |
+| Tap **Leave the last spot empty** | Anna gets 58.00 back, and John 32.00. Only that shared unit is canceled |
 | Drag one piece onto another, then **Check the plan** | The contract rejects it. Two pieces cannot occupy the same place |
 
 Then open **[Try to cheat](https://nestramarket.vercel.app/?lang=en#/cheat)** and tap **Try the six**. The page asks the live contract to break six of its rules and shows its answer to each one, with the name of the error. Nothing is signed or sent.
@@ -67,18 +67,18 @@ Open **[Cut](https://nestramarket.vercel.app/?lang=en#/cut)** and enter from 2 t
 
 | Do this | You should see |
 |---|---|
-| Go to **Share material**, mark which pieces are yours, choose how long the sheet stays open and tap **Create shared order** | Each step with its transaction. An example shop opens your plan as a sheet with two spots, the contract checks that the pieces do not overlap, an example buyer takes the other sheet and you deposit for your spot |
+| Go to **Share material**, mark which pieces are yours, choose how long the unit stays open and tap **Create shared order** | Each step with its transaction. An example shop opens your plan as a unit with two spots, the contract checks that the pieces do not overlap, an example buyer takes the other unit and you deposit for your spot |
 | Look at **What the contract stored, read back from Stellar** | Two spots, your pieces and the rest, with your deposit in yours |
-| Send the link, or open it in a private window, and tap **Take my spot and deposit**, followed by the amount | The second person sees the plan and the page checks that the area of each spot matches the contract. Their deposit fills the sheet and the price drops from 43.68 to 40.56 for everyone |
+| Send the link, or open it in a private window, and tap **Take my spot and deposit**, followed by the amount | The second person sees the plan and the page checks that the area of each spot matches the contract. Their deposit fills the unit and the price drops from 43.68 to 40.56 for everyone |
 | Tap **Close the purchase** in either one, then **Take back**, followed by the amount, in the other one | Closing also returns the change of whoever closes. Each person gets back what was left. [One of ours](transactions.md#your-own-plan-in-cut) |
-| Tap **Say it is ready** where the sheet was opened, then confirm in both | The shop and the workshop are paid for each part when that person confirms |
+| Tap **Say it is ready** where the unit was opened, then confirm in both | The shop and the workshop are paid for each part when that person confirms |
 | Or choose **15 minutes** before you open it and let nobody take the other spot | After 15 minutes you close it there and take the whole deposit back. With 24 hours or 7 days the deposit waits in the contract until then |
 
 If the network does not answer in the middle, the page keeps the order and offers **Ask the contract** before anything is sent again.
 
 ## 5. Get ideas
 
-In **Explore**, open a sheet at any shop and tap **Take this spot**. The shops are a simulation. **Let someone else join** fills the sheet.
+In **Explore**, open a unit at any shop and tap **Take this spot**. The shops are a simulation. **Let someone else join** fills the unit.
 
 | Do this | You should see |
 |---|---|
@@ -116,7 +116,7 @@ These commands are for a machine with Node 24. Contract commands also need Rust 
 |---|---|
 | `node scripts/judge.mjs` (nothing to install) | `26 ok, 0 FAIL, 0 could not be checked, 1 skipped`. After `npm ci` in `web` it also runs the solvency check and says `27 ok` and `0 skipped` |
 | `node scripts/solvency.mjs` after `npm ci` in `web` | What the contract on testnet holds and what it owes, with a difference of 0, or more if someone sent it USDC |
-| `python scripts/prices.py` (`python3` on Linux and Mac) | Printed savings for acrylic, MDF and melamine, from 17.5% to 41.0% for the three board cases. Shared MDF 5.5 mm fee line `NESTRA charges 4,068`. Shared melamine fee line `NESTRA charges 9,087`. Ten melamine sheets fee line `NESTRA charges 69,724`. The script exits 0 |
+| `python scripts/prices.py` (`python3` on Linux and Mac) | Printed savings for acrylic, MDF and melamine, from 17.5% to 41.0% for the three board cases. Shared MDF 5.5 mm fee line `NESTRA charges 4,068`. Shared melamine fee line `NESTRA charges 9,087`. Ten melamine units fee line `NESTRA charges 69,724`. The script exits 0 |
 | `(cd web && npm ci && npm test)` | `Test Files  104 passed (104)` and `Tests  1245 passed (1245)` |
 | `(cd contracts/nestra && cargo test --locked)` from the repository root | `test result: ok. 81 passed; 0 failed; 1 ignored` |
 | `(cd web && npx playwright install chromium)` | Chromium downloads. Only the first time |
@@ -126,7 +126,7 @@ The ten refusals of `judge.mjs` run on Stellar's simulator. Nothing is signed or
 
 These counts are for this commit. [CI](https://github.com/jfacundoayala/nestra/actions/workflows/ci.yml) repeats them on every pull request and every push to main. Full commands are in [Testing](testing.md).
 
-The [English](https://nestramarket.vercel.app/video/nestra-demo-en.mp4) and [Spanish](https://nestramarket.vercel.app/video/nestra-demo-es.mp4) videos and the [GIF](video/nestra-demo.gif) show the current design. The English video lasts about 90 seconds.
+The [English walkthrough](https://nestramarket.vercel.app/video/nestra-demo-en.mp4) shows the simulated purchase. Use the live demo above to verify transactions on Stellar Testnet.
 
 ## If something does not work
 

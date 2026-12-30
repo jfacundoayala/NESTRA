@@ -31,7 +31,7 @@ There is no database. Open purchases, open spots and balances are read from the 
 
 | Question | Page | Contract |
 |---|---|---|
-| Where each part goes on the sheet | **Decides** | Can check a finished plan |
+| Where each part goes on the unit | **Decides** | Can check a finished plan |
 | Final price and who receives what | Shows it | **Decides** |
 | Who may confirm the pickup, report a problem or be paid | | **Decides** |
 | Deadlines | Shows them | **Enforces them** |
@@ -59,11 +59,11 @@ React and TypeScript, built with Vite.
 
 | Folder | What is inside | Talks to the network |
 |---|---|---|
-| `web/src` | What every screen shares: the purchase in this browser (`store.ts`, `visit.tsx`), the sheet of **Cut** (`ownStore.ts`, `useOwn.ts`), one thing at a time (`useRun.ts`, `alone.ts`), the address and the focus | No |
+| `web/src` | What every screen shares: the purchase in this browser (`store.ts`, `visit.tsx`), the unit of **Cut** (`ownStore.ts`, `useOwn.ts`), one thing at a time (`useRun.ts`, `alone.ts`), the address and the focus | No |
 | `web/src/screens` | One file per screen | No |
 | `web/src/components` | Pieces used by several screens | No |
-| `web/src/layout` | Fitting parts on a sheet | No |
-| `web/src/purchase` | The rules without a network: prices as integers in the smallest unit of USDC (7 decimal places), the state of a purchase, its history and the link that shares a sheet | No |
+| `web/src/layout` | Fitting parts on a unit | No |
+| `web/src/purchase` | The rules without a network: prices as integers in the smallest unit of USDC (7 decimal places), the state of a purchase, its history and the link that shares a unit | No |
 | `web/src/data` | Materials, the simulated shops, the ideas we wrote for Inspire and how a request is understood | No |
 | `web/src/i18n` | Every text, in Spanish and English | No |
 | `web/src/stellar` | Reads, signs and sends | **Only here** |
@@ -72,7 +72,7 @@ React and TypeScript, built with Vite.
 
 Screens and components call the functions of `web/src/stellar`. No other folder of the page signs or sends.
 
-**Sharing a sheet by link.** `Cut.tsx` draws the plan and `OwnSheet.tsx` opens it as a shared sheet in the contract. The link carries the purchase number, which pieces are taken and the plan. `Join.tsx` works out the areas again from the plan and `joinProblem` (`purchase/join.ts`) compares them, the prices and the dates with what the contract keeps. Only then does it offer the deposit. Both people then follow the same sheet with `useOwn.ts`.
+**Sharing a unit by link.** `Cut.tsx` draws the plan and `OwnSheet.tsx` opens it as a shared unit in the contract. The link carries the purchase number, which pieces are taken and the plan. `Join.tsx` works out the areas again from the plan and `joinProblem` (`purchase/join.ts`) compares them, the prices and the dates with what the contract keeps. Only then does it offer the deposit. Both people then follow the same unit with `useOwn.ts`.
 
 Money is never a floating-point number in the code. It is a `bigint` counted in the smallest unit of USDC.
 
@@ -105,7 +105,7 @@ Three functions, each with a single file and no state that matters.
 |---|---|---|
 | Everyone takes their own refund | One broken account cannot block the rest | Paying everybody back at once |
 | No administrator | Nobody can change the rules with money inside | An upgradeable contract |
-| The contract does not know about millimeters | It handles weights and amounts, so the same contract works for sheets, boxes or rolls | Fitting parts on the network |
+| The contract does not know about millimeters | It handles weights and amounts, so the same contract works for units, boxes or rolls | Fitting parts on the network |
 | The pictures of Inspire are made beforehand, with [our own script](../scripts/idea_pictures.py) | They cost nothing to show, always match the idea and never depend on an AI | Asking an AI for a picture each time |
 | No database for money or rules | Less to break and less to explain | A server of our own |
 | One mailbox per agent's order | The order cannot be changed after it is paid | One shared address with a memo in each payment |

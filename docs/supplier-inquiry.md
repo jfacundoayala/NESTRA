@@ -1,40 +1,28 @@
 # Supplier inquiry, December 28 and 29, 2026
 
-Shops in Resistencia said they would accept the way NESTRA buys: one combined order. 14 of the 14 suppliers who answered that question said yes to receiving one combined order. The pain is real where a shop sells only whole or half sheets, because a person who needs one piece pays for material they will not use.
+## Which suppliers can combine orders?
 
-## Key numbers
+Fourteen suppliers in Resistencia, Argentina, confirmed they can take one combined order. This table groups only those confirmations by the material discussed. Each business appears once. It describes purchasing terms, not signed partnerships, fee agreements or sales.
 
-- 37 shops contacted
-- 19 replied
-- 14 of the 14 suppliers who answered the question said yes to receiving one combined order
-- 6 shops sell at least half a sheet, and 4 of those sell only whole sheets
-- Materials covered: wood, metal, plastics, glass, tiles and textiles
+| Material discussed | Suppliers | What they reported |
+|---|---:|---|
+| MDF, plywood and related wood products | 4 | Two require full units. Another sells half or full units and described up to 25% off depending on order value, excluding credit cards. The fourth also sells offcuts. Cutting terms vary. |
+| Acrylic and expanded PVC | 1 | Minimum half a unit. The buyer would need to arrange cutting elsewhere. |
+| Steel and galvanized metal | 1 | Full units only. The smallest size offered was 1 × 2 m. No cutting service. |
+| Ceramic tile and flooring | 2 | One supplier allows eligible products to reach ARS 610,000 after discounts. The roughly 24% saving applied to one ceramic product. The other sells individual flooring pieces. |
+| Fabric and denim | 3 | Two described 10% off from 10 meters with a coordinated purchase and pickup. The third sells denim by weight. |
+| Glass | 2 | Both accept combined orders. Neither reported a price advantage for the same work. |
+| Granite and marble | 1 | Custom cuts and combined orders are available. No discount was confirmed. |
 
-## What the shops said
+## What we learned
 
-Arquimax's discount depends on the total order amount, not the number of boards, because they also sell other materials. The discount is up to 25%, and it does not apply with a credit card.
+Five suppliers require at least a half unit, including three that require full units. Four described potential discounts. One of those four also reported a minimum size, so the two groups cover eight distinct suppliers. These conditions show where to look for savings. Actual savings depend on each buyer's alternative, cutting and pickup.
 
-San Cerámico's wholesale price, about 24% off, applies from ARS 610,000, counted after the discount. Buyers may join together to reach it.
+Start with shared materials where minimum sizes matter. Test volume pricing where quantities unlock a discount, then combinations of eligible products at a single supplier. Today the contract settles by buyer. A consolidated supplier payout is a future goal.
 
-EntreTelas and LA TEXTIL give 10% from 10 m if the fabric is ordered, paid and picked up together.
+## Local MDF quote and modeled savings
 
-One supplier does not charge for a few cuts, and starts charging from more than 3 cuts.
-
-Two glass shops reported no price advantage when the same work is grouped.
-
-One shop that sells whole boards only already recommends combining several orders to use a full board.
-
-## What this means for NESTRA
-
-Whole or half-sheet minimums mean a person who needs one piece pays for material they will not use. NESTRA splits one sheet so each person takes and pays only for their part.
-
-A discount that depends on the total amount, or on meters ordered together, can apply when several buyers share one order. A combined order alone does not mean a shop accepted our fee.
-
-The scraps alternative is poor: ARS 9,000 per kg, with small and sometimes stained cuts that you have to dig through.
-
-## Real price, real saving
-
-The board price is a real quote from one shop. The three people and their pieces are an example.
+The material price is a real quote. The percentages below cover material only. The three people and their pieces are an example.
 
 One white 18 mm MDF board, 2.60 x 1.83 m, costs ARS 135,978.57. This shop sells whole boards only.
 
@@ -46,10 +34,26 @@ One white 18 mm MDF board, 2.60 x 1.83 m, costs ARS 135,978.57. This shop sells 
 
 The board price is split by the area of each person's pieces. By our own layout, the eight pieces use about 91% of the board. Cutting is quoted separately and is not included. The shop has not yet confirmed the layout or the final price.
 
-## Next
+## Including costs
 
-The inquiry was by WhatsApp and phone, in one city, on December 28 and 29, 2026. These are answers to a question, not sales or agreements.
+This example applies the [Testnet fee structure](business-model.md) to a hypothetical completed purchase in pesos. The [first market](pilot.md) is Resistencia. Supplier replies establish ordering practices only. The figures below do not imply acceptance of fees.
 
-The first market starts with shops that sell whole sheets and cut in the same place.
+Assume one board, ARS 12,000 for cutting and ARS 9,000 in personal pickup expenses across three buyers, split evenly for this example. The buyer fee is 4% of material plus cutting, rounded up per buyer to cents. Each provider fee is 4% of its own gross share, rounded down per buyer and provider to cents for this ARS illustration. Buyers cover their travel directly. Each deposit covers material, cutting and the buyer fee. Only the material price is quoted. The alternative below conservatively assumes free cutting and pickup of a full board at this supplier. A cheaper equivalent alternative must replace it if available.
+
+| Buyer | Material | Cut | Buyer fee | Deposit ARS | Personal pickup | All-in cost ARS |
+|---|---:|---:|---:|---:|---:|---:|
+| A | 45,326.19 | 4,000 | 1,973.05 | 51,299.24 | 3,000 | 54,299.24 |
+| B | 37,771.83 | 4,000 | 1,670.88 | 43,442.71 | 3,000 | 46,442.71 |
+| C | 52,880.55 | 4,000 | 2,275.23 | 59,155.78 | 3,000 | 62,155.78 |
+
+The modeled deposits add up to ARS 153,897.73. Personal pickup brings the combined cost to ARS 162,897.73. The shop and workshop would receive the following amounts upon completion.
+
+| Provider | Gross ARS | Fee ARS | Net ARS |
+|---|---:|---:|---:|
+| Material supplier | 135,978.57 | 5,439.13 | 130,539.44 |
+| Cutting provider | 12,000.00 | 480.00 | 11,520.00 |
+| Total | 147,978.57 | 5,919.13 | 142,059.44 |
+
+The ARS 5,919.16 in buyer fees and ARS 5,919.13 in provider fees yield ARS 11,838.29 in gross fees. The difference of three cents comes from rounding. Net payouts plus fees reconcile to the deposits. Assuming ARS 3,000 in variable costs for processing, conversion, support, taxes and failed orders, contribution would be ARS 8,838.29 before fixed costs. Only the material price is a supplier quote. A live order requires confirmed stock, layout, expenses and acceptance by all parties.
 
 Lucía Paz and Juan Facundo Ayala have built NESTRA together since day one.

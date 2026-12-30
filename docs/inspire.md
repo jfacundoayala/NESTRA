@@ -24,7 +24,7 @@ Tap what it is for or ask in your own words, and it remembers what you asked abo
 
 **The tools and the steps change with the material.**
 
-- The workshop cuts aluminum sheet with a guillotine, and you file the sharp edges with gloves on.
+- The workshop cuts aluminum unit with a guillotine, and you file the sharp edges with gloves on.
 - Foamed PVC board is cut with a craft knife and a metal ruler.
 - Acrylic is scored 10 to 15 times and snapped over the edge of a table. A workshop makes the small holes because it cracks near an edge.
 - The glass shop cuts glass and polishes its edges.

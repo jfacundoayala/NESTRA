@@ -1,41 +1,38 @@
 <p align="center"><img src="docs/images/logo.png" width="104" alt="NESTRA"></p>
 <h1 align="center">NESTRA</h1>
-<p align="center"><b>Buy together. Pay only for your part.</b></p>
-<p align="center"><b>One small piece can unlock a lower price for everyone.</b><br>Buy what you need. Better prices. Less waste.</p>
+<p align="center"><b>Buy materials together. Pay only for your part.</b></p>
 <p align="center">
-  <a href="https://nestramarket.vercel.app"><img alt="Try the demo" src="https://img.shields.io/badge/Try_the_demo-6A1528?style=for-the-badge"></a>&nbsp;
-  <a href="https://nestramarket.vercel.app/video/nestra-demo-en.mp4"><img alt="Watch the video" src="https://img.shields.io/badge/Watch_the_video-1B1B1D?style=for-the-badge"></a>&nbsp;
-  <a href="https://stellar.expert/explorer/testnet/contract/CDPDANCHNY6O6YGKH32OCAA5G4WV2O6MXEUT63NLHA56TRMCAPTM5RMQ"><img alt="The contract on Stellar testnet" src="https://img.shields.io/badge/contract-on_Stellar_testnet-6A1528?style=for-the-badge"></a>
-</p>
-<p align="center">
-  <a href="https://github.com/jfacundoayala/nestra/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/jfacundoayala/nestra/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="https://github.com/jfacundoayala/nestra/actions/workflows/verify-contracts.yml"><img alt="The contracts on Stellar are built from this code" src="https://github.com/jfacundoayala/nestra/actions/workflows/verify-contracts.yml/badge.svg"></a>
-  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-1B1B1D"></a>
+  <a href="https://nestramarket.vercel.app/?lang=en#/last-spot"><img alt="Try the demo" src="https://img.shields.io/badge/Try_the_demo-6A1528?style=for-the-badge"></a>&nbsp;
+  <a href="https://nestramarket.vercel.app/video/nestra-demo-en.mp4"><img alt="Watch the video" src="https://img.shields.io/badge/Watch_the_video-1B1B1D?style=for-the-badge"></a>
 </p>
 
-**Our cofounder Lucía needed part of a board for a university project and had to buy all of it.** Transport cost about half as much as the wood. Close to half of the board was left over and is still at her home. [Her account](docs/field-notes.md#lucías-own-purchase), without receipts.
+## What NESTRA does
 
-## What it does
+NESTRA lets makers, students, workshops and small businesses buy materials together. Buyers pay for the pieces they need. A fully funded group can unlock a lower price for everyone. NESTRA earns 4% from buyers and 4% from providers on completed purchases. [Business model](docs/business-model.md).
 
-A shop sells boards bigger than a door and a project needs a piece the size of a tray. Several people buy that board together. Each one takes home only their piece and pays only for that. NESTRA earns 4% from the buyer and 4% from the seller, only when an order is paid. [Business model](docs/business-model.md).
+Lucía’s team needed only part of the wood for VÉRTICE. She recalls about ARS 60,000 for wood and ARS 40,000 for travel. Nearly half the wood went unused. [Her account](docs/field-notes.md#lucías-own-purchase).
 
 ## Who it is for
 
-Anyone who needs less than shops sell at a time. We want to start in Resistencia with students of National University of the Northeast (Universidad Nacional del Nordeste, UNNE), the public university in Resistencia, Chaco, Argentina. The same contract works for wood, acrylic, stone, glass, metal, fabric and leather. [First market](docs/pilot.md).
+Anyone who needs less than shops sell at a time. We want to start in Resistencia with students at the National University of the Northeast (Universidad Nacional del Nordeste, UNNE), the public university in Resistencia, Chaco, Argentina. The same contract works for wood, acrylic, stone, glass, metal, fabric and leather. [First market](docs/pilot.md).
 
-**In our demo you play Mary. Her piece, already cut, costs 14.68.**
+## One small purchase can lower the price for everyone
 
-| Instead of | It costs | Mary pays |
+Mary needs a piece of MDF, an engineered wood product used in furniture. Two businesses have already ordered four units. Mary’s piece completes the fifth and unlocks a lower price for the group.
+
+**Stellar Testnet demo · USDC with no real-world value.** Mary pays **14.68 USDC** for her cut, including the buyer fee.
+
+| Instead of | Cost in USDC | Mary saves |
 |---|---:|---:|
 | The whole board | 43.68 | **66% less** |
 | The same piece cut on its own | 22.00 | **33% less** |
 
-*Test USDC and made-up prices. The 14.68 and the 43.68 include our 4% fee. The whole board comes uncut, at the group's price before it drops. The board of the demo is 1.20 × 0.80 m and her piece is about 15% of it. [All the conditions](docs/business-model.md#what-you-gain-is-more-than-the-discount).*
+*Illustrative prices. The 14.68 and the 43.68 include our 4% fee. The whole board comes uncut, at the group's price before it drops. The board of the demo is 1.20 × 0.80 m and her piece is about 15% of it. [All the conditions](docs/business-model.md#what-you-gain-is-more-than-the-discount).*
 
 ## How it works
 
 1. A person picks a piece and joins an open order.
-2. They deposit test USDC into the contract.
+2. They deposit USDC into a Soroban contract on Stellar Testnet.
 3. The order closes when it fills or at its deadline, and the final price is fixed.
 4. Each person takes back what they did not spend. In the demo they press **Get 5.32 USDC back**.
 5. The shop says the goods are ready. The pickup confirmation pays the shop and the cutting workshop. The fee waits in the contract.
@@ -45,17 +42,17 @@ Anyone who needs less than shops sell at a time. We want to start in Resistencia
 
 ## Judge this in 60 seconds
 
-No wallet, registration or real money. Open **[the last spot](https://nestramarket.vercel.app/?lang=en#/last-spot)** and tap these buttons. Test network slow or down? Use [the simulation](https://nestramarket.vercel.app/?simulation&lang=en#/last-spot) and start at step 2.
+No wallet setup or real funds required. Open **[the last spot](https://nestramarket.vercel.app/?lang=en#/last-spot)** and tap these buttons. Test network slow or down? Use [the simulation](https://nestramarket.vercel.app/?simulation&lang=en#/last-spot) and start at step 2.
 
 | Tap | You see |
 |---|---|
 | 1. **Try it without an account** | A test account with test money |
-| 2. **Deposit 20.00 USDC** | The 5th sheet is full and the price drops |
+| 2. **Deposit 20.00 USDC** | Three cuts complete one unit. Two earlier orders of two units each bring the total to five and unlock the discount |
 | 3. **See my order**, then **Close the group order** | The final price is fixed |
 | 4. **Get 5.32 USDC back** | You take back what you did not spend |
 | 5. **Play the shop and say it’s ready**, then **I picked it up** | The shop and the workshop are paid. **Check it on Stellar** has a link for each step |
 
-![One open spot, the full sheet with a lower price and where the money went](docs/images/last-spot.png)
+![One open spot, the funded group at a lower price and where the money went](docs/images/last-spot.png)
 
 *Screens of the simulation with made-up people and prices. In the live demo each step is a real transaction.*
 
@@ -67,19 +64,13 @@ With more time ([full guide](docs/test-guide.md)):
 - **[Cut](https://nestramarket.vercel.app/?lang=en#/cut).** Enter your pieces, go to **Share material** and tap **Create shared order**. A second account takes the rest if you open your link in a private window.
 - **One command.** `node scripts/judge.mjs` tries to cheat the live contract in ten ways and gets ten refusals. It needs only Node 22 or newer and nothing is signed or sent.
 
-## Market validation
+## Market fit
 
-14 of the 14 suppliers who answered the question said yes to receiving one combined order (NESTRA sends the shop a single order with everyone's pieces and pays it once). [Supplier inquiry](docs/supplier-inquiry.md).
+**14 suppliers in Resistencia, Argentina, confirmed they could accept a combined order.** We grouped their December 28–29 responses by the materials they sell, from MDF and acrylic to fabric and stone.
 
-On December 28 and 29, 2026 we asked material shops in Resistencia.
+Five require at least half a unit. Four described potential discounts. One supplier reported both, giving us **eight distinct suppliers with a minimum size or a price break**. Two glass shops quoted the same price either way. This is why NESTRA compares costs for each buyer in its pricing example.
 
-- 37 shops contacted
-- 19 replied
-- 6 shops sell at least half a sheet, and 4 of those sell only whole sheets
-
-Arquimax's discount depends on the total order amount, up to 25%, and not with a credit card. San Cerámico's wholesale price, about 24% off, applies from ARS 610,000 after the discount, and buyers may join to reach it. EntreTelas and LA TEXTIL give 10% from 10 m if the order is paid and picked up together.
-
-These are answers to an inquiry, not sales or agreements. [Supplier inquiry](docs/supplier-inquiry.md) and [field notes](docs/field-notes.md).
+[Terms by category](docs/supplier-inquiry.md) · [Buyer experiences](docs/field-notes.md) · [Savings and fees](docs/market-validation.md)
 
 ## What is unfinished or mocked
 
@@ -93,6 +84,10 @@ These are answers to an inquiry, not sales or agreements. [Supplier inquiry](doc
 All the money is test money. **Inspire** suggests what to make from the 42 ideas we wrote and from an AI. [Known limits](docs/technical-overview.md#known-limits).
 
 ## Verify the evidence
+
+[CI results](https://github.com/jfacundoayala/nestra/actions/workflows/ci.yml) · [Verify deployed contracts](https://github.com/jfacundoayala/nestra/actions/workflows/verify-contracts.yml)
+
+[Watch the English demo](https://nestramarket.vercel.app/video/nestra-demo-en.mp4) · [Try the live flow](https://nestramarket.vercel.app/?lang=en#/last-spot)
 
 ## Contract IDs
 
@@ -113,8 +108,8 @@ Mailbox and Person are created from uploaded Wasm as instances. Their hashes are
 | Criterion | More proof |
 |---|---|
 | **Working product** (30) | [CI](https://github.com/jfacundoayala/nestra/actions/runs/51842942887) played the demo on its own Stellar network at commit `2ee6406` |
-| **Innovation** (25) | [What is new](#what-is-new). A full shared sheet counts as one unit of a bigger order. [The rule](contracts/nestra/src/lib.rs#L324-L341) and [its test](contracts/nestra/src/test.rs#L768) |
-| **Real market** (25) | [Market validation](#market-validation). A calculated [17.5% to 41% less](#the-problem) than the same piece cut alone, at published prices. [Why now](#why-now-and-why-here) and [why us](#team) |
+| **Innovation** (25) | [What is new](#what-is-new). A funded set of cuts counts as one unit of a bigger order. [The rule](contracts/nestra/src/lib.rs#L324-L341) and [its test](contracts/nestra/src/test.rs#L768) |
+| **Real market** (25) | [Market fit](#market-fit). A calculated [17.5% to 41% less](#the-problem) than the same piece cut alone, at published prices. [Why now](#why-now-and-why-here) and [why us](#team) |
 | **Code quality** (20) | The tests caught 149 of the [151 faults we put in the contracts](docs/audits/broken-rules.md). GitHub [matched the six contracts on testnet with this code](https://github.com/jfacundoayala/nestra/actions/runs/51842942854) |
 
 ## The problem
@@ -125,25 +120,25 @@ Lucía's team built this with the wood of [that purchase](docs/field-notes.md#lu
 
 <img src="docs/images/vertice.jpg" width="220" alt="VÉRTICE, a small wooden work table with a green drawer and green legs">
 
-Lucía asked three first-year classmates about their last purchase. Makers already split sheets by hand in [Austin](https://yo.asmbly.org/t/14462), [Vancouver](https://talk.vanhack.ca/t/acrylic-sheet-group-buy/11538) and [London](https://discourse.southlondonmakerspace.org/t/buying-wood-gang-up/24887/11). In one furniture factory in Ecuador [19% of the chipboard](docs/business-model.md#how-much-of-a-board-is-wasted) did not become a part, counting reusable offcuts.
+Lucía asked three first-year classmates about their last purchase. Makers already coordinate purchases in [Austin](https://yo.asmbly.org/t/14462), [Vancouver](https://talk.vanhack.ca/t/acrylic-sheet-group-buy/11538) and [London](https://discourse.southlondonmakerspace.org/t/buying-wood-gang-up/24887/11). In one furniture factory in Ecuador [19% of the chipboard](docs/business-model.md#how-much-of-a-board-is-wasted) did not become a part, counting reusable offcuts.
 
-**Why not just buy a part?** In 17 of the 24 shops we found that publish both prices a part always costs more per square meter. In 4 it never does and in 3 it depends. Three of the 52 shops we read [sell only whole sheets](docs/business-model.md#buying-only-a-part-costs-more-per-square-meter).
+**Why not just buy a part?** In 17 of the 24 shops we found that publish both prices a part always costs more per square meter. In 4 it never does and in 3 it depends. Three of the 52 shops we read [sell only full units](docs/business-model.md#buying-only-a-part-costs-more-per-square-meter).
 
-At published prices a quarter of a full shared sheet would cost **17.5% to 41% less** than the same piece cut alone. It is a calculation without delivery. [`python scripts/prices.py`](scripts/prices.py) repeats it.
+At published prices one quarter of the shared material would cost **17.5% to 41% less** than the same piece cut alone. It is a calculation without delivery. [`python scripts/prices.py`](scripts/prices.py) repeats it.
 
-| A quarter of a sheet, cutting and fee included | Cut alone | With NESTRA | Less |
+| One quarter, cutting and fee included | Cut alone | With NESTRA | Less |
 |---|---:|---:|---:|
 | MDF 5.5 mm | ARS 22,423 | **ARS 13,221** | **41%** |
 | Melamine 18 mm | ARS 36,278 | **ARS 29,534** | **18.6%** |
 | MDF 18 mm | ARS 33,292 | **ARS 27,462** | **17.5%** |
 
-**Against the whole sheet.** The 5.5 mm MDF costs ARS 34,099 a sheet and your quarter ARS 13,221, which is 61% less. Each m² costs more (ARS 11,432 against 7,167) but you skip 3.60 m² you did not need.
+**Compared with the full unit.** The 5.5 mm MDF costs ARS 34,099 per unit and your quarter ARS 13,221, which is 61% less. Each m² costs more (ARS 11,432 against 7,167) but you skip 3.60 m² you did not need.
 
 **A real quote.** One white 18 mm MDF board, 2.60 x 1.83 m, costs ARS 135,978.57. This shop sells whole boards only. In the worked example, sharing saves 61% to 72%. The three people are an example. Cutting is quoted separately. [Supplier inquiry](docs/supplier-inquiry.md).
 
 ## What is new
 
-When a shared sheet is full it counts as one unit of a bigger order. That is how one small piece can lower the price for people they never met. [What we found](docs/technical-overview.md#what-is-new).
+When every piece is funded, the shared material counts as one unit of a bigger order. That is how one small piece can lower the price for people they never met. [What we found](docs/technical-overview.md#what-is-new).
 
 **Why our own contract and not a generic escrow.** A generic escrow holds one payer's money for one payee and releases it when something happens. NESTRA needs many strangers buying parts of the same material, a price that drops for everyone as the order fills, pieces of different sizes that must fit in the material, and one payment split between shop, cutting workshop and fee. For example, four people who each need a different length of the same roll of fabric.
 
@@ -173,8 +168,8 @@ On the test network our team is the arbiter. [Path to mainnet](docs/roadmap.md#p
 | Who | What they get | What they pay |
 |---|---|---|
 | Buyer | A piece of the size they need | 4%, already inside the price they see |
-| Shop | A full sale, with the money already deposited | 4% of what it receives |
-| Workshop | All the cuts of one job | 4% of what it receives |
+| Shop | A full sale, with the money already deposited | 4% of its gross share |
+| Workshop | All the cuts of one job | 4% of its gross share |
 | NESTRA | 4% from the buyer and 4% from the seller, only when an order is paid | Nothing if the group fails or the money is returned |
 
 [Business model](docs/business-model.md).
@@ -242,6 +237,8 @@ NESTRA follows a web prototype Lucía made. [Brand files](docs/brand).
 
 ## Team
 
-**Lucía Paz and Juan Facundo Ayala have built NESTRA together since day one.** We are two students from Resistencia, Chaco. Lucía studies Industrial Design and Business Administration and leads design, product and sales. Juan Facundo studies Law and leads the engineering. [The project](docs/project.md#13-team).
+**Lucía Paz and Juan Facundo Ayala have built NESTRA together since day one.** We are two students from Resistencia, Chaco. Lucía studies Industrial Design and Business Administration and leads design, product and sales. Juan Facundo studies law, leads engineering and founded [chaco.dev](https://chaco.dev.ar). Their previous project, [UMBRAL](https://github.com/jfacundoayala/umbral), was selected for the BAF × Stellar Argentina Instawards in December 2026. [The project](docs/project.md#13-team).
 
 [Hard questions](docs/questions.md) · [Glossary](docs/glossary.md) · [Docs index](docs/README.md) · [Third-party code](THIRD_PARTY.md)
+
+[MIT license](LICENSE)

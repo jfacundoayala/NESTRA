@@ -124,7 +124,7 @@ export const CARE: Record<string, { like: Both; safe: Tip[]; keep: Tip }> = {
     like: ['Es un metal liviano que no se oxida como el hierro. Los bordes recién cortados son filosos.', 'It is a light metal that does not rust like iron. Freshly cut edges are sharp.'],
     safe: [['Sacate los guantes para usar el taladro porque se enganchan.', 'Take the gloves off to use a drill because they can get caught.'], EYES],
     // https://www.aluminum.org/sites/default/files/2021-11/WaterStainingGuidelines.pdf
-    keep: ['Guardala seca. El agua entre dos chapas las mancha.', 'Store it dry. Water between two sheets stains them.'],
+    keep: ['Guardala seca. El agua entre dos chapas las mancha.', 'Store it dry. Water between two units stains them.'],
   },
   greyboard: {
     like: ['Es un cartón firme y liviano. La humedad lo arruina.', 'It is a firm and light cardboard. Moisture ruins it.'],

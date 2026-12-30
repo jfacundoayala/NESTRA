@@ -101,7 +101,7 @@ test('without the first records the closing says the price and no number of shee
   expect(closed.text).toBe('storyClosedPrice')
   expect(closed.n).toBeUndefined()
   expect(closed.money).toEqual({ price: money('40.56') })
-  expect(TEXTS.storyClosedPrice[1]).toBe('The group order closed. Each sheet costs {price} with the service included.')
+  expect(TEXTS.storyClosedPrice[1]).toBe('The group order closed. Each unit costs {price} with the service included.')
 })
 
 test('a purchase that failed and gave everything back is finished, with nothing held', () => {

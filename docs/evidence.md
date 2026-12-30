@@ -21,7 +21,7 @@ People, shops, workshops, demo prices and the notice that the goods are ready. *
 ## What is not proved yet
 
 - **Demand.** What we have is one purchase of our own and short conversations. [Field notes](field-notes.md).
-- **Shops.** On December 28 and 29, 2026 we asked shops in Resistencia about one combined order. 14 of the 14 suppliers who answered the question said yes. [Supplier inquiry](supplier-inquiry.md).
+- **Shops.** On December 28 and 29, 2026 we asked shops in Resistencia about one combined order. Fourteen suppliers confirmed they could accept one combined order. [Supplier inquiry](supplier-inquiry.md).
 - **Savings.** They are calculated at published prices, without delivery. [The sums](business-model.md#what-people-really-save).
 - **Fingerprint.** It is tested in desktop browsers with a simulated one and not yet on a real phone.
 - **Outside review.** Nobody outside the team has audited the contracts.

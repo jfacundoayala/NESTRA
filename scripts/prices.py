@@ -255,7 +255,7 @@ month = {'10 melamine sheets': 4, 'shared melamine': 12, 'shared MDF 5.5 mm': 15
 kept = sum(kinds[name] * many for name, many in month.items()) * LEFT
 print(f'  for example {month}: keeps {kept:,.0f}')
 assert kept >= WAGE
-written('4 orders of 10 melamine sheets, 12 shared sheets of melamine, 15 of MDF and 4 of acrylic')
+written('4 orders of 10 melamine units, 12 shared units of melamine, 15 of MDF and 4 of acrylic')
 
 # EXTRA, NOT A HEADLINE FIGURE. What the three board cases would save if a cut cost what one seller quoted by chat.
 # The quote was for pine boards and we do not know if it includes tax. The README and the tables stay on published prices.

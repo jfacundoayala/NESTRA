@@ -70,7 +70,7 @@ A complete agent of this kind is the test `G11` in [`web/e2e/agent.spec.ts`](../
 **What the limit does not do**
 
 - It controls how much and in which shop. It does not control what. The agent still chooses the spot.
-- Trusting a shop includes trusting the workshops it chooses, and a workshop sets the price of its own shared sheets. An agent secretly working with one of them could make bad purchases, up to the limit. The person can still report a problem with each order.
+- Trusting a shop includes trusting the workshops it chooses, and a workshop sets the price of its own shared units. An agent secretly working with one of them could make bad purchases, up to the limit. The person can still report a problem with each order.
 - Each person has one permission at a time, and a new one replaces the one before. Removing it does not cancel what was already bought.
 - The contract remembers the last 20 orders of each person. Older ones still work and their events stay on the network, but this list no longer shows them.
 

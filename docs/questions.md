@@ -2,13 +2,13 @@
 
 The contracts run on Stellar **testnet** with test money. An external security audit comes before mainnet. Some screens are [a simulation](#9-what-is-real-and-what-is-simulated). New words are in the [glossary](glossary.md).
 
-## 1. If the sheet does not fill, when does the money come back?
+## 1. If the order does not fill, when does the money come back?
 
-After the closing date, or sooner if all the stock sells. That date is at most 30 days away. In Cut you pick 15 minutes, 24 hours or 7 days. [You cannot leave before that](security.md#who-can-do-what-with-the-money). If the sheet fills and the shop is late it can take [30 days more](audits/threat-model.md#against-the-purchase).
+After the closing date, or sooner if all the stock sells. That date is at most 30 days away. In Cut you pick 15 minutes, 24 hours or 7 days. [You cannot leave before that](security.md#who-can-do-what-with-the-money). If the order fills and the shop is late it can take [30 days more](audits/threat-model.md#against-the-purchase).
 
 It is not automatic. You tap a button in Cut or anyone can send each deposit back to its owner and pay the network fee.
 
-**What if you change your mind?** You cannot cancel. The contract has no function to leave and it [refuses a refund](../contracts/nestra/src/lib.rs#L829) while the purchase is open. After it closes your order stands if it goes ahead. If it does not you can take everything back. If a person could leave a full shared sheet that sheet would [stop counting](../contracts/nestra/src/lib.rs#L324) and the price could go back up for the others. Leaving early is on the [roadmap](roadmap.md#finish-what-is-open) for after the hackathon and needs a new contract.
+**What if you change your mind?** You cannot cancel. The contract has no function to leave and it [refuses a refund](../contracts/nestra/src/lib.rs#L829) while the purchase is open. After it closes your order stands if it goes ahead. If it does not you can take everything back. If a person could leave a full shared unit that unit would [stop counting](../contracts/nestra/src/lib.rs#L324) and the price could go back up for the others. Leaving early is on the [roadmap](roadmap.md#finish-what-is-open) for after the hackathon and needs a new contract.
 
 **Proof.** [`claim`](../contracts/nestra/src/lib.rs#L826) and [its test](../contracts/nestra/src/test.rs#L803). A [deposit](https://stellar.expert/explorer/testnet/tx/c9a1ad621a5ecbdfdfc7e79a3b129713d337fd5d8bee445fc818c2ea63377e6f), the [close](https://stellar.expert/explorer/testnet/tx/3c8b036d6ed7182f5e40e57f3f4efd8c1fc698526835c3546f3e452fb7fb47e1) and the [full refund](https://stellar.expert/explorer/testnet/tx/5f6dc47336b1fae93d629d95dbe2710b45a80e77f72ebf16526097ab868941e0).
 
@@ -43,7 +43,7 @@ For later we built an account that opens with a fingerprint or face. It is a con
 
 **Why a contract.** With an app one person or company holds everybody's money while the price is changing. In a group chat that person is one more stranger and nobody has a reason to trust them more than the others. For strangers a contract holds it with rules fixed beforehand. The refund works without our site, but it takes [one or two commands in a terminal](transactions.md#taking-money-back-without-our-site).
 
-| What sharing a sheet needs | A payment app and a group chat | The contract |
+| What sharing a unit needs | A payment app and a group chat | The contract |
 |---|---|---|
 | Hold the money of strangers | One person or company has it | Nobody has a key to take it. Prices, dates and the fee are fixed when the order is published |
 | Pay the shop and the workshop | Separate transfers | One pickup confirmation pays both |
@@ -56,13 +56,13 @@ For later we built an account that opens with a fingerprint or face. It is a con
 
 ## 6. Has a real shop agreed to this?
 
-On December 28 and 29, 2026 we asked material shops in Resistencia. 14 of the 14 suppliers who answered the question said yes to receiving one combined order. [Supplier inquiry](supplier-inquiry.md). We plan to start with shops that sell and cut in the same place, or with a workshop very near. [Where we start](business-model.md#where-we-start) and [why a shop would say yes](business-model.md#why-would-a-shop-say-yes).
+On December 28 and 29, 2026 we asked material shops in Resistencia. Fourteen suppliers confirmed they could accept one combined order. [Supplier inquiry](supplier-inquiry.md). We plan to start with shops that sell and cut in the same place, or with a workshop very near. [Where we start](business-model.md#where-we-start) and [why a shop would say yes](business-model.md#why-would-a-shop-say-yes).
 
 ## 7. How is each price worked out?
 
-The contract takes the cheapest price step the group reached. In the demo a sheet costs 42.00 from 3 sheets and 39.00 from 5. Each spot pays its share of the sheet plus its cutting. The buyer pays 4% on top and the shop and the workshop receive 4% less.
+The contract takes the cheapest price step the group reached. In the demo a unit costs 42.00 from 3 units and 39.00 from 5. Each spot pays its share of the unit plus its cutting. The buyer pays 4% on top and the shop and the workshop receive 4% less.
 
-Mary, the buyer in our demo, has about 15% of the sheet and pays 16%, because the buyers share the waste. That is 6.24. With a made-up 7.88 of cutting and our 4% she pays 14.6848.
+Mary, the buyer in our demo, has about 15% of the unit and pays 16%, because the buyers share the waste. That is 6.24. With a made-up 7.88 of cutting and our 4% she pays 14.6848.
 
 The contract does not check the shares. The workshop signs them, and in Cut that is a test account made by your browser.
 
@@ -88,11 +88,11 @@ Deposits, refunds and payments in the last spot and Cut are real testnet transac
 
 ## 11. Can someone spoil an order?
 
-A known case, covered by a test. Twenty accounts that ask for one sheet each can keep a real buyer out. If the order fails each one can take their money back. The next version of the contract has to limit this, as the [roadmap](roadmap.md#finish-what-is-open) says. [A test shows it](../contracts/nestra/src/test.rs#L337).
+A known case, covered by a test. Twenty accounts that ask for one unit each can keep a real buyer out. If the order fails each one can take their money back. The next version of the contract has to limit this, as the [roadmap](roadmap.md#finish-what-is-open) says. [A test shows it](../contracts/nestra/src/test.rs#L337).
 
 ## 12. How much does a buyer save?
 
-By [our calculation](business-model.md#what-people-really-save) a quarter of a full sheet of board costs 17.5% to 41% less than the same piece cut alone.
+By [our calculation](business-model.md#what-people-really-save) a quarter of a full unit of board costs 17.5% to 41% less than the same piece cut alone.
 
 ## 13. Group buying already exists on Stellar, what is different?
 
@@ -101,7 +101,7 @@ Yes, it exists. Here are two kinds we found. We read one project of each on Dece
 | | Equal shares of one purchase | Whole units with price steps | NESTRA |
 |---|---|---|---|
 | What one person takes | One or more equal shares | Whole units | Whole units or a part with its own size and cutting |
-| The price | One fixed price per share | Can drop at each quantity step | Can drop at each quantity step. A full shared sheet counts as one unit |
+| The price | One fixed price per share | Can drop at each quantity step | Can drop at each quantity step. A full shared unit counts as one unit |
 | The money before the pickup | A contract holds it | No contract. Each buyer pays the seller directly in one joint payment | A contract holds it |
 | Changing your mind | You can leave until the group fills | You can say no before the joint payment | You cannot leave after the deposit |
 | The pickup | The buyer gives a secret code | Delivery is not guaranteed | The buyer confirms it from their own account |
@@ -116,15 +116,15 @@ Yes, it exists. Here are two kinds we found. We read one project of each on Dece
 
 **Why us.** One of us lived the problem and together we are building the solution. We live in the city where we would start. [The team](../README.md#team).
 
-## 15. Why would Anna not buy the whole sheet?
+## 15. Why would Anna not buy the full unit?
 
-Anna has the largest piece of the demo. She pays 44.93 and the whole sheet costs 43.68, so it is a fair question.
+Anna has the largest piece of the demo. She pays 44.93 and the full unit costs 43.68, so it is a fair question.
 
-**The whole sheet comes uncut.** Of her 44.93, 20.59 is preparation and cutting with our fee. The sheet with that same work would cost 64.27.
+**The whole unit comes uncut.** Of her 44.93, 20.59 is preparation and cutting with our fee. The unit with that same work would cost 64.27.
 
-**She does not need the rest.** She would pay for material with no use, and she would have to carry a sheet of 1.20 × 0.80 m. Somebody who came by motorbike could not take it home.
+**She does not need the rest.** She would pay for material with no use, and she would have to carry a unit of 1.20 × 0.80 m. Somebody who came by motorbike could not take it home.
 
-**When the whole sheet is better.** If she can carry it, cut it herself and use what is left, she should buy it. NESTRA is [not for that person](business-model.md#who-it-is-for-and-what-each-group-brings).
+**When the full unit is better.** If she can carry it, cut it herself and use what is left, she should buy it. NESTRA is [not for that person](business-model.md#who-it-is-for-and-what-each-group-brings).
 
 **Proof.** The amounts are computed from the prices of the demo and [a test](../web/src/data/gain.test.ts) checks them. The people and the prices are made up.
 

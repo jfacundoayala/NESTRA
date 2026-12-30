@@ -1,12 +1,12 @@
 # First market: Resistencia and National University of the Northeast (Universidad Nacional del Nordeste, UNNE)
 
-NESTRA starts with people in Resistencia who need part of a sheet, and with the shops that already sell that material. This page says who that first market is, why shops are the door, and why we start in this region.
+NESTRA starts with people in Resistencia who need part of a unit, and with the shops that already sell that material. This page says who that first market is, why shops are the door, and why we start in this region.
 
 ## With whom
 
 The first public is the students of **Industrial Design, Graphic Design and Architecture** at UNNE, the public university of the region, in Resistencia. The school had [5,453 students in 2025](https://www.unne.edu.ar/wp-content/uploads/Estudiantes2025.pdf). There were 364 in Industrial Design, 1,646 in Graphic Design and 3,443 in Architecture.
 
-- They make models, furniture and signs. We think they often need part of a sheet and not all of it.
+- They make models, furniture and signs. We think they often need part of a unit and not all of it.
 - We assume that a class has the same assignment on the same date. We have not tested that.
 - They already go to the same building, so one pickup point can be enough.
 - Our cofounder Lucía studies there and [lived the problem](field-notes.md#lucías-own-purchase).
@@ -15,9 +15,9 @@ The first public is the students of **Industrial Design, Graphic Design and Arch
 
 People do not wake up wanting a blockchain. They need a piece of material for Friday. A shop already has that person at the counter with a reason to pay.
 
-- **The reason to try it is the price.** With the prices that shops publish a quarter of a shared sheet of MDF 5.5 mm would cost [41% less](business-model.md#what-people-really-save) than the same piece bought alone. That is our best case and a calculation without delivery.
-- **Later Stellar will do its work out of sight.** Once people can pay in pesos through a partner, the person will approve with a fingerprint and the contract will hold the deposit. If the sheet does not fill, they will be able to take all of it back. That path is not built yet.
-- **One shop reaches many people.** It sells every week to schools, workshops and carpenters. Each open sheet can bring a few more of them.
+- **The reason to try it is the price.** With the prices that shops publish a quarter of a shared unit of MDF 5.5 mm would cost [41% less](business-model.md#what-people-really-save) than the same piece bought alone. That is our best case and a calculation without delivery.
+- **Later Stellar will do its work out of sight.** Once people can pay in pesos through a partner, the person will approve with a fingerprint and the contract will hold the deposit. If the order does not fill, they will be able to take all of it back. That path is not built yet.
+- **One shop reaches many people.** It sells every week to schools, workshops and carpenters. Each open unit can bring a few more of them.
 
 ## Why here
 
@@ -38,6 +38,6 @@ NESTRA comes from Chaco, in the northeast of Argentina. We think there is a lot 
 
 **Why now.** We see a generational change in society, in companies and in the state, and these are the facts around it that we could check. The region is young, sells more abroad and has new places to start a technology company. It is also uneven and Chaco's exports grew the least of the four provinces in 2025. AI and web3 are still young, so a region like ours can take part early. That is our reading and not a measured fact.
 
-**Our hypothesis.** Someone who would never open an account at an exchange may still use Stellar to buy a quarter of a sheet, if it costs less and there is no new word to learn. We have not proved it.
+**Our hypothesis.** Someone who would never open an account at an exchange may still use Stellar to buy a quarter of a unit, if it costs less and there is no new word to learn. We have not proved it.
 
 See also [where we start](business-model.md#where-we-start), [the weak points](business-model.md#the-weak-points) and [what people told us](field-notes.md).
