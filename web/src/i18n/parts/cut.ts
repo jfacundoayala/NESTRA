@@ -24,7 +24,7 @@ export const CUT = {
   cutPickNext: ['Más materiales', 'More materials'],
 
   // Costs: what each one would pay
-  cutWhole: ['Placa completa · USDC', 'Full sheet · USDC'],
+  cutWhole: ['Placa completa · USDC', 'Full unit · USDC'],
   cutWholeSoft: ['Material completo · USDC', 'All the material · USDC'],
   cutWholeExample: ['Es un precio de ejemplo. Cambialo por el de tu comercio.', 'It is an example price. Replace it with the one your shop gives you.'],
   cutWholeYours: ['Es el precio que escribiste.', 'It is the price you typed.'],
@@ -53,12 +53,12 @@ export const CUT = {
   cutThePieces: ['las piezas {pieces}', 'pieces {pieces}'],
   cutTwo: ['En esta modalidad compartís con una sola persona. Vos te llevás {mine} y la otra persona se lleva {theirs}.', 'Here you share with only one person. You take {mine} and the other person takes {theirs}.'],
   cutBack: ['Podés recuperar', 'You can get back'],
-  cutBackWhy: ['Depositás el precio sin descuento. Cuando se venden las dos placas del ejemplo baja el precio y la diferencia es tuya.', 'You deposit the price without the discount. When both sheets of the example are sold the price drops and the difference is yours.'],
+  cutBackWhy: ['Depositás el precio sin descuento. Cuando se venden las dos placas del ejemplo baja el precio y la diferencia es tuya.', 'You deposit the price without the discount. When both units of the example are sold the price drops and the difference is yours.'],
   cutBackWhySoft: ['Depositás el precio sin descuento. Cuando se venden los dos del ejemplo baja el precio y la diferencia es tuya.', 'You deposit the price without the discount. When both of the example are sold the price drops and the difference is yours.'],
   cutNobodySoft: ['Tus piezas ocupan todo el espacio disponible para este pedido. Podés comprar el {one} por tu cuenta o modificar el plano.', 'Your pieces take up all the space available for this order. You can buy the {one} on your own or change the plan.'],
   cutTestMoney: ['Usás USDC de prueba en Stellar.', 'You use test USDC on Stellar.'],
   cutPlacedOf: ['{n} de {all}', '{n} of {all}'],
-  cutNobody: ['Tus piezas ocupan todo el espacio disponible para este pedido. Podés comprar la placa por tu cuenta o modificar el plano.', 'Your pieces take up all the space available for this order. You can buy the sheet on your own or change the plan.'],
+  cutNobody: ['Tus piezas ocupan todo el espacio disponible para este pedido. Podés comprar la placa por tu cuenta o modificar el plano.', 'Your pieces take up all the space available for this order. You can buy the unit on your own or change the plan.'],
   cutSplit: ['¿Cómo se reparte?', 'How is it split?'],
   cutSplitWhat: ['Cada persona paga según la superficie de sus piezas. El corte se reparte igual.', 'Each person pays for the area of their pieces. The cutting is split the same way.'],
   cutCuts: ['Cortes rectos en total', 'Straight cuts in all'],

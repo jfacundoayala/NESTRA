@@ -24,19 +24,17 @@ Each stage starts only if the one before it worked. The limits we already know a
 
 | Stage | What we do | We go on if |
 |---|---|---|
-| **1. [Pilot](pilot.md) in Resistencia**, 30 days, after the hackathon and if the project gets good feedback | One shop and 12 students of Industrial Design, Graphic Design and Architecture. They are from outside the team and from more than one class. That is enough for three sheets of 4. Nobody pays before their sheet is full. Then each person pays the shop directly in pesos. NESTRA never receives that money. Each step is also recorded on testnet with test money | Two of the three sheets fill up and the shop wants to continue |
+| **1. First real orders in Resistencia** | Students of National University of the Northeast (Universidad Nacional del Nordeste, UNNE) in Industrial Design, Graphic Design and Architecture, and a shop that sells whole units. [First market](pilot.md) | The first orders fill and the shop wants to continue |
 | **2. The shop runs it alone** | It publishes and marks orders as ready on testnet without our help. People still pay the shop in pesos | One shop publishes on its own |
 | **3. Getting ready for real money** | External audit, legal review and a new contract. It has an independent arbiter, more time to report a problem and a limit on small orders | No serious finding is left open |
 | **4. [Pay in pesos](#from-pesos-to-usdc-and-back)** | People pay in pesos and never see USDC. A licensed partner makes the exchange, or NESTRA does it once the law allows us to. The buyer sees the cost before paying. Leftover pieces are sold for real. USDC from other networks comes here too | One payment of each kind arrives correctly, and the saving is still at least 4% after the exchange |
 | **5. Growing** | More schools, materials with special cuts, more cities | |
 
-**Where the pilot starts.** We decided to start only with shops that sell and cut in the same place, or with a workshop very near. That keeps transport, cost and time low. It is our decision for now. [Why](business-model.md#where-we-start).
+**Where the first orders start.** We decided to start only with shops that sell and cut in the same place, or with a workshop very near. That keeps transport, cost and time low. It is our decision for now. [Why](business-model.md#where-we-start).
 
-**With whom, why with shops, why in our region and what we would measure.** [A real pilot](pilot.md).
+**With whom, why with shops and why in our region.** [First market](pilot.md).
 
-**Before the pilot.** More conversations about the last purchase, outside Lucía's team and her class. So far we have [four short ones](field-notes.md).
-
-**If the pilot goes badly:** if people buy once and do not return, we try another material or a shorter wait. If purchases do not fill up, we rethink the project.
+**Before the first real orders.** More conversations about the last purchase, outside Lucía's team and her class. So far we have [four short ones](field-notes.md).
 
 ## From pesos to USDC and back
 
@@ -50,13 +48,13 @@ A Stellar [anchor](https://developers.stellar.org/docs/learn/fundamentals/anchor
 | Deposit or withdraw | [SEP-24](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0024.md) on the anchor's own page, or [SEP-6](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0006.md) without that page |
 | Know the price first | [SEP-38](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0038.md), also a draft |
 
-The [anchor directory](https://anchors.stellar.org) lists [Anclap](https://api.anclap.com/.well-known/stellar.toml) and others for Argentina. We opened only Anclap's file, on 25 December 2026. It had SEP-24, SEP-6 and SEP-10 for a peso token called ARS, and no SEP-38 or SEP-45. So that ARS would still have to be swapped for USDC, and accounts like ours could not log in there.
+The [anchor directory](https://anchors.stellar.org) lists [Anclap](https://api.anclap.com/.well-known/stellar.toml) and others for Argentina. We opened only Anclap's file, on December 25, 2026. It had SEP-24, SEP-6 and SEP-10 for a peso token called ARS, and no SEP-38 or SEP-45. So that ARS would still have to be swapped for USDC, and accounts like ours could not log in there.
 
 The first step needs nobody's permission. We would try login, deposit and withdrawal on testnet with the [Stellar test anchor](https://testanchor.stellar.org/.well-known/stellar.toml), which has no pesos. A shop could then be paid in pesos the same way, by withdrawing its USDC through an anchor.
 
 ## Path to mainnet
 
-None of this is built yet. Real money comes only after the pilot. [Stages](#stages).
+None of this is built yet. Real money comes only after the first real orders. [Stages](#stages).
 
 - **Outside review.** A security audit by an outside team and a legal review.
 - **A new contract.** It has an independent arbiter and more time to report a problem.

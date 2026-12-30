@@ -1,6 +1,6 @@
 # Inspire: what to make with it
 
-Material is also wasted when nobody knows what to do with it. [Inspire](https://nestramarket.vercel.app/#/inspire) is a specialised assistant that only knows about materials. It is a worktable. On one side is what you have, with the size and the thickness of each piece. On the other, large, is what you can make with it.
+Material is also wasted when nobody knows what to do with it. [Inspire](https://nestramarket.vercel.app/#/inspire) is a specialized assistant that only knows about materials. It is a worktable. On one side is what you have, with the size and the thickness of each piece. On the other, large, is what you can make with it.
 
 The table opens with three materials as an example: eucalyptus, acrylic and leather. You can change their sizes, leave out the ones you do not have and add any of our 18, grouped in seven families that go from wood and boards to fabric and leather. A piece posted in the market arrives with its own size.
 
@@ -24,7 +24,7 @@ Tap what it is for or ask in your own words, and it remembers what you asked abo
 
 **The tools and the steps change with the material.**
 
-- The workshop cuts aluminium sheet with a guillotine, and you file the sharp edges with gloves on.
+- The workshop cuts aluminum unit with a guillotine, and you file the sharp edges with gloves on.
 - Foamed PVC board is cut with a craft knife and a metal ruler.
 - Acrylic is scored 10 to 15 times and snapped over the edge of a table. A workshop makes the small holes because it cracks near an edge.
 - The glass shop cuts glass and polishes its edges.
@@ -44,7 +44,7 @@ The published site uses the 42 ideas we wrote for one material, four that combin
 
 Inspire needs no key for the written ideas. For ideas made by AI set `GEMINI_API_KEY` or `GROQ_API_KEY` in the environment or in `web/.env.local`, which git ignores. [Publishing](publishing.md) has the other settings. Each server asks the AI at most 40 new questions an hour. Past that, or if the provider has no room, the page shows the ideas we wrote.
 
-The pictures of the finished objects are examples we prepared, not photos of something somebody made with your piece. The tests of Inspire's AI use made-up answers. On 26 December 2026 we also asked the published site for a pencil box and a door sign in MDF and it answered with ideas of the AI. The written ideas match your question by keywords. If it has no idea to suggest, it says so.
+The pictures of the finished objects are examples we prepared, not photos of something somebody made with your piece. The tests of Inspire's AI use made-up answers. On December 26, 2026 we also asked the published site for a pencil box and a door sign in MDF and it answered with ideas of the AI. The written ideas match your question by keywords. If it has no idea to suggest, it says so.
 
 The safety and storage tips come from safety agencies, makers and trade guides. Their links are next to each tip in [`web/src/data/care.ts`](../web/src/data/care.ts), and [`web/src/data/care.test.ts`](../web/src/data/care.test.ts) checks that no material is left without them.
 

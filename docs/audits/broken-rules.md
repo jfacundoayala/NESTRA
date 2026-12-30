@@ -4,7 +4,7 @@ A test that passes proves little if it would also pass with the rule missing. So
 
 **Of 151 changes, the tests noticed 149. The other two repeat a check that is already somewhere else.** [The run on GitHub](https://github.com/jfacundoayala/nestra/actions/runs/51844153873).
 
-The tables below are from that run, on 25 December 2026. Before it we fixed our program. It could leave a broken `mailbox` or `gate` compiled for the next contract, so some rows of an earlier table named a test that failed for that reason.
+The tables below are from that run, on December 25, 2026. Before it we fixed our program. It could leave a broken `mailbox` or `gate` compiled for the next contract, so some rows of an earlier table named a test that failed for that reason.
 
 They are in the four contracts a purchase uses: `nestra`, `gate`, `mailbox` and `permit`. `demo` and `person` only set up the demo, and we did not break them.
 
@@ -14,7 +14,7 @@ The list of changes is in [`contracts/mutants.txt`](../../contracts/mutants.txt)
 
 ## What the first full run taught us
 
-The first time we ran all of them together, on 23 December 2026, the tests noticed [122 of 128](https://github.com/jfacundoayala/nestra/actions/runs/51342494581). That run is marked as failed because of the other six:
+The first time we ran all of them together, on December 23, 2026, the tests noticed [122 of 128](https://github.com/jfacundoayala/nestra/actions/runs/51342494581). That run is marked as failed because of the other six:
 
 | Change | What was happening | What we did |
 |---|---|---|

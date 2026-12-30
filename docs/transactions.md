@@ -1,6 +1,6 @@
 # Transactions
 
-Real transactions on Stellar **testnet**, made on the published site from 23 to 25 December 2026 (UTC), except where we say that they came from the command line or from a page on our computer. The money is Circle's test USDC. Four of the cases below are in the [video](https://nestramarket.vercel.app/video/nestra-demo-en.mp4): the whole purchase, the shop that does not deliver, and the two agents.
+Real transactions on Stellar **testnet**, made on the published site from December 23 to 25, 2026 (UTC), except where we say that they came from the command line or from a page on our computer. The money is Circle's test USDC. The [English demo](https://nestramarket.vercel.app/video/nestra-demo-en.mp4) illustrates the flow in simulation. The links below document Testnet transactions.
 
 Testnet is reset from time to time. If a link stops working, that is why. Making a new purchase on [nestramarket.vercel.app](https://nestramarket.vercel.app) gives you your own five links, under **Check it on Stellar**.
 
@@ -18,14 +18,14 @@ Testnet is reset from time to time. If a link stops working, that is why. Making
 
 GitHub compared all six NESTRA contracts with this source in [verification run 51842942854](https://github.com/jfacundoayala/nestra/actions/runs/51842942854).
 
-The names of the people in the demo changed on 23 December, and with them its contract. "The group does not fill up" and "A buyer complains and the arbiter decides" were made with [the one before](https://stellar.expert/explorer/testnet/contract/CAEWCW2FORYCNOZDPLHDELKRZ6LR6BSFDGKJX7ZPMLUJTSK6P73JFR7R). The rest were made with the contracts in this table. The one that holds the money has always been the same.
+The names of the people in the demo changed on December 23, and with them its contract. "The group does not fill up" and "A buyer complains and the arbiter decides" were made with [the one before](https://stellar.expert/explorer/testnet/contract/CAEWCW2FORYCNOZDPLHDELKRZ6LR6BSFDGKJX7ZPMLUJTSK6P73JFR7R). The rest were made with the contracts in this table. The one that holds the money has always been the same.
 
 ## A whole purchase
 
 | Step | What happened | Transaction |
 |---|---|---|
-| 1. Mary makes the deposit | 20.00 USDC go from Mary's fingerprint account to the contract. The shared sheet is full, and the group reaches 5 sheets | [`b04f4d8a…`](https://stellar.expert/explorer/testnet/tx/b04f4d8a5e03266743b22586269ec4779c3607eb1aee66651fd279d32791f2ed) |
-| 2. The purchase closes | The final price is fixed at 40.56 per sheet | [`ff8cf1d4…`](https://stellar.expert/explorer/testnet/tx/ff8cf1d488b94062d847e31b523f622fbeed15de0fe009513201da5e899ae2c6) |
+| 1. Mary makes the deposit | 20.00 USDC go from Mary's fingerprint account to the contract. The shared unit is full, and the group reaches 5 units | [`b04f4d8a…`](https://stellar.expert/explorer/testnet/tx/b04f4d8a5e03266743b22586269ec4779c3607eb1aee66651fd279d32791f2ed) |
+| 2. The purchase closes | The final price is fixed at 40.56 per unit | [`ff8cf1d4…`](https://stellar.expert/explorer/testnet/tx/ff8cf1d488b94062d847e31b523f622fbeed15de0fe009513201da5e899ae2c6) |
 | 3. Mary gets money back | 5.32 USDC return | [`ba01e527…`](https://stellar.expert/explorer/testnet/tx/ba01e527bb55b03ec52b644023c1e15a7ca4b898d7c78a78f517a94ad08fe26c) |
 | 4. The shop says it is ready | The time to report a problem starts | [`1210d8a9…`](https://stellar.expert/explorer/testnet/tx/1210d8a9654f432db5bbc48e54ade7722c80db62541ad61094fd54efeb602820) |
 | 5. Mary picks up and confirms | Of her 14.68 USDC, 13.56 leave the contract in this transaction. The shop gets 5.99 and the workshop 7.56. NESTRA's 1.13 is recorded as a fee and stays in the contract until anyone calls `collect_fees` | [`2fc08466…`](https://stellar.expert/explorer/testnet/tx/2fc084665281401210f15703b0b29978649d3fc827a14edf90a038f061ceeffc) |
@@ -36,19 +36,19 @@ Mary's account was opened with a fingerprint, simulated by the browser. We have 
 
 ## The example accounts were renewed
 
-Stellar archives what nobody renews. On 25 December 2026 we renewed the two fingerprint accounts of these examples, [Mary's](https://stellar.expert/explorer/testnet/tx/1b8ae37c19155e6ec2c24866cea121a73b78230b5637380a72dd446558416c77) and [the one of the agent's owner](https://stellar.expert/explorer/testnet/tx/63ce9f4c428cee26de90737628bbc888d18706201dd585a9ac1d56debebb6375). The contract of each account is renewed until late February 2027. The records of its key and its rules are renewed only until about 22 January 2027. Archived is not deleted, and a later transaction can [restore it](https://developers.stellar.org/docs/learn/fundamentals/contract-development/storage/state-archival). We have not tested that.
+Stellar archives what nobody renews. On December 25, 2026 we renewed the two fingerprint accounts of these examples, [Mary's](https://stellar.expert/explorer/testnet/tx/1b8ae37c19155e6ec2c24866cea121a73b78230b5637380a72dd446558416c77) and [the one of the agent's owner](https://stellar.expert/explorer/testnet/tx/63ce9f4c428cee26de90737628bbc888d18706201dd585a9ac1d56debebb6375). The contract of each account is renewed until late February 2027. The records of its key and its rules are renewed only until about January 22, 2027. Archived is not deleted, and a later transaction can [restore it](https://developers.stellar.org/docs/learn/fundamentals/contract-development/storage/state-archival). We have not tested that.
 
 ## Your own plan in Cut
 
-The Cut screen turns your pieces into a shared sheet in the same contract. One person marks their pieces, deposits and sends a link. Someone else opens it in another browser and takes the rest. The shop and the buyer of the other sheet are example accounts.
+The Cut screen turns your pieces into a shared unit in the same contract. One person marks their pieces, deposits and sends a link. Someone else opens it in another browser and takes the rest. The shop and the buyer of the other unit are example accounts.
 
-**Two people share one sheet.** Our test opened both browsers on 25 December 2026, each with its own account. The page ran on our computer with the code of this repository, against the same testnet contract. A whole sheet was 43.68 USDC.
+**Two people share one unit.** Our test opened both browsers on December 25, 2026, each with its own account. The page ran on our computer with the code of this repository, against the same testnet contract. A whole unit was 43.68 USDC.
 
 | Step | Transaction |
 |---|---|
 | 1. The first person deposits 28.392 USDC for their pieces | [`b564ebb5…`](https://stellar.expert/explorer/testnet/tx/b564ebb53043d2398e0a333ee17908257ed5d396d271ec6177b34cf58416c0dc) |
-| 2. The second person opens the link and deposits 18.928 USDC. The sheet is full | [`48f69f99…`](https://stellar.expert/explorer/testnet/tx/48f69f99568edfea3e7297b9ceec1e842dfe6276def57b2c17e726626102f57b) |
-| 3. The purchase closes at 40.56 per sheet and not at 43.68 | [`476973f1…`](https://stellar.expert/explorer/testnet/tx/476973f17539639d396511486dbf28aab504fbd74a8363ea587308397b0518f8) |
+| 2. The second person opens the link and deposits 18.928 USDC. The unit is full | [`48f69f99…`](https://stellar.expert/explorer/testnet/tx/48f69f99568edfea3e7297b9ceec1e842dfe6276def57b2c17e726626102f57b) |
+| 3. The purchase closes at 40.56 per unit and not at 43.68 | [`476973f1…`](https://stellar.expert/explorer/testnet/tx/476973f17539639d396511486dbf28aab504fbd74a8363ea587308397b0518f8) |
 | 4. The second person gets 1.248 USDC back and pays 17.68 with the cut | [`ea1ccb4e…`](https://stellar.expert/explorer/testnet/tx/ea1ccb4e66eb50be9572e12d91b92f228d74e302196b97a05caf704254a6b259) |
 | 5. The first person gets 1.872 USDC back and pays 26.52 with the cut | [`4331bd12…`](https://stellar.expert/explorer/testnet/tx/4331bd1262eeb3a907b0e2b99bc7dac46e90b3ecad93f75bce85aaaa286cec15) |
 | 6. The shop says the pieces are ready | [`c8447b0c…`](https://stellar.expert/explorer/testnet/tx/c8447b0cc0bd86af714a8b5560fc8a33d42da74b2d09108fab30a50475684074) |
@@ -71,7 +71,7 @@ The Cut screen turns your pieces into a shared sheet in the same contract. One p
 
 ## The group does not fill up
 
-Anna and John made their deposits for a shared sheet, and nobody took the last spot. Only that sheet is canceled: the people who ordered whole sheets in the same purchase go on.
+Anna and John made their deposits for a shared unit, and nobody took the last spot. Only that unit is canceled: the people who ordered whole units in the same purchase go on.
 
 | Step | Transaction |
 |---|---|

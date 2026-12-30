@@ -76,7 +76,7 @@ Tested in [`contracts/gate/src/test.rs`](../contracts/gate/src/test.rs), [`contr
 | W1 | Every price on the page is in USDC. The comparison with published prices is in pesos, with its date and everything included, in [the business model](business-model.md#what-people-really-save) |
 | W2 | At every moment the page says who has the money and who can move it |
 | W3 | Before the fingerprint, what will be signed is compared with what was tapped |
-| W4 | A sheet can be shared by link, WhatsApp and QR code |
+| W4 | A unit can be shared by link, messaging app and QR code |
 | W5 | A visitor can make a purchase fail and see the money come back |
 | W6 | It opens in English, whatever language the browser speaks. A button changes it to Spanish, and it remembers the one somebody chose |
 | W7 | On another device, the same fingerprint opens the account and finds the purchase it is in |
@@ -89,7 +89,7 @@ Tested in [`contracts/gate/src/test.rs`](../contracts/gate/src/test.rs), [`contr
 | H1 | **My Projects** is at hand on the phone and starts with an empty history. What was saved before there was a history still opens |
 | H2 | The history says what happened in each group order, can be filtered by state and is cleared only after asking. A state without purchases says so |
 | H3 | On Stellar each group order is known by its number and keeps the transaction of its last step |
-| H4 | A simulated sheet is written in the history when a spot is taken, when it fills up and when the spot is left |
+| H4 | A simulated unit is written in the history when a spot is taken, when it fills up and when the spot is left |
 | H5 | Clearing the history leaves the rest of what is saved |
 | H6 | A project can be made by hand, seen as a board or as a list, changed, opened in Cut or Inspire and deleted only after asking |
 | H7 | My Projects keeps materials, favorites and posts in this browser only, and each one can be taken away |
@@ -119,11 +119,11 @@ They are done from the page, not from a console.
 
 | Test | What has to happen | Where |
 |---|---|---|
-| A1 | Mary completes the sheet, and the sign shop's price goes from 87.36 to 81.12 | `emily.spec.ts`, `chain.spec.ts` |
+| A1 | Mary completes the unit, and the sign shop's price goes from 87.36 to 81.12 | `emily.spec.ts`, `chain.spec.ts` |
 | A2 | What each one receives adds up to what the buyers pay | `prices.test.ts` |
 | A3 | After the pickups and the refunds, that purchase holds nothing | `test.rs` of `demo` |
 | A5 | The shop does not deliver in time and everyone can take all their money back | `test.rs` of `demo` |
-| A8 | Nobody takes the last spot, so the sheet does not count and its people can take their money back | `test.rs` of `demo` |
+| A8 | Nobody takes the last spot, so the unit does not count and its people can take their money back | `test.rs` of `demo` |
 | A12 | Everything can be read on a phone 360 pixels wide, also with the text at twice the size, and used with the keyboard | `emily.spec.ts` |
 | A14 | An agent finds the spot, pays with x402 and gets the spot | `agent.spec.ts` |
 | A16 | Someone without a wallet signs in with a fingerprint, buys and picks up | `chain.spec.ts` |
@@ -132,7 +132,7 @@ They are done from the page, not from a console.
 | A19 | A person gives a limit with one touch, the agent takes the spot on its own without holding the money, and the next one is refused | `agent.spec.ts` |
 | A20 | Someone asks in their own words what to make, sees the finished thing, the cuts and the steps, and is told when the material is not right | `emily.spec.ts`, `wish.test.ts` |
 | A21 | Someone looking at any material in the market sees what it is for, opens one of the examples and gets to more ideas for that same material | `emily.spec.ts`, `ideas.test.ts` |
-| A22 | Someone finds a made-up shop, sees who is waiting on a sheet and what their part costs, takes the spot and watches the sheet fill up | `emily.spec.ts`, `shops.test.ts` |
+| A22 | Someone finds a made-up shop, sees who is waiting on a unit and what their part costs, takes the spot and watches the unit fill up | `emily.spec.ts`, `shops.test.ts` |
 | A23 | Someone chooses one of our 18 materials by its picture, reads its care, its safety and how not to waste it, and posts what is left with the material filled in | `emily.spec.ts`, `care.test.ts` |
 
 `emily.spec.ts` runs as a simulation. `chain.spec.ts` and `agent.spec.ts` send real transactions.

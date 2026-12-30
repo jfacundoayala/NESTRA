@@ -791,7 +791,7 @@ test('Cut: a link that was cut short, that has no purchase behind it or that arr
   await expect(page.getByRole('alert')).toContainText('We did not find that order on Stellar.')
   await expect(take).toHaveCount(0)
   // And there is a way to go on: a sheet of their own.
-  await page.getByRole('button', { name: 'Open a sheet of your own' }).click()
+  await page.getByRole('button', { name: 'Start your own shared order' }).click()
   await expect(page).toHaveURL(/#\/cut$/)
 })
 

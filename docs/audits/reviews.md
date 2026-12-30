@@ -6,7 +6,7 @@ How we reviewed: AI agents read the code from different angles (money, permissio
 
 ## The purchase
 
-`contracts/nestra`, 22 and 23 December 2026. The test names are in [`test.rs`](../../contracts/nestra/src/test.rs).
+`contracts/nestra`, December 22 and 23, 2026. The test names are in [`test.rs`](../../contracts/nestra/src/test.rs).
 
 | # | What was wrong | Level | Now | Test |
 |---|---|---|---|---|
@@ -29,7 +29,7 @@ The reviews also found rules that were right but had no test. That is where the 
 
 ## The API for AI agents
 
-`contracts/gate`, `contracts/mailbox` and `web/server/agents.ts`, 23 December 2026.
+`contracts/gate`, `contracts/mailbox` and `web/server/agents.ts`, December 23, 2026.
 
 | # | What was wrong | Level | Now | Test |
 |---|---|---|---|---|
@@ -46,7 +46,7 @@ The reviews also found rules that were right but had no test. That is where the 
 
 ## The limit for an agent
 
-`contracts/permit` and its screen, 23 December 2026, in two reviews. All of it was found before the site used it.
+`contracts/permit` and its screen, December 23, 2026, in two reviews. All of it was found before the site used it.
 
 | # | What was wrong | Level | Now | Test |
 |---|---|---|---|---|
@@ -63,7 +63,7 @@ The reviews also found rules that were right but had no test. That is where the 
 
 ## The page and the server, once more
 
-`web`, 23 December 2026: a last review of everything, with the site already published.
+`web`, December 23, 2026: a last review of everything, with the site already published.
 
 | # | What was wrong | Level | Now | Test |
 |---|---|---|---|---|
@@ -81,7 +81,7 @@ The reviews also found rules that were right but had no test. That is where the 
 
 ## Three more reviewers
 
-`web`, 23 December 2026. One read the code, another the documents and the third used the site for the first time, on a phone. A fourth checked what they said. They also found 10 mistakes in these documents, all corrected. One of those was serious: the page about [static analysis](static-analysis.md) left out the 10 alerts of `permit`.
+`web`, December 23, 2026. One read the code, another the documents and the third used the site for the first time, on a phone. A fourth checked what they said. They also found 10 mistakes in these documents, all corrected. One of those was serious: the page about [static analysis](static-analysis.md) left out the 10 alerts of `permit`.
 
 Then others looked at the corrections, twice. Number 47 was only half done both times, and our tests did not notice. So we stopped adding checks and changed the idea: now only one tab can act at a time. It is tested with two real tabs, and with the network stopped in the middle.
 
@@ -101,11 +101,11 @@ Then others looked at the corrections, twice. Number 47 was only half done both 
 
 ## Whole-project review (AI reviewers)
 
-The whole project, 23 December 2026: the last corrections, the page on a phone and with the keyboard, the numbers and the comparison, and the code. Another four checked what they said.
+The whole project, December 23, 2026: the last corrections, the page on a phone and with the keyboard, the numbers and the comparison, and the code. Another four checked what they said.
 
 | # | What was wrong | Level | Now | Test |
 |---|---|---|---|---|
-| 57 | No real price showed the new part: a shared sheet inside a larger order | Small | Melamine, with the shop's price for 10 or more sheets. 21% less and 28% in the group with the cutting plan of that day, a sheet for 3 people. 18.6% and 25.5% since 24 December 2026 with the plan for 4 people. The shop prices are the same | `scripts/prices.py` and `W1`, in `emily.spec.ts` |
+| 57 | No real price showed the new part: a shared sheet inside a larger order | Small | Melamine, with the shop's price for 10 or more sheets. 21% less and 28% in the group with the cutting plan of that day, a sheet for 3 people. 18.6% and 25.5% since December 24, 2026 with the plan for 4 people. The shop prices are the same | `scripts/prices.py` and `W1`, in `emily.spec.ts` |
 | 58 | If the answer to a deposit got lost, making an account hid that purchase without asking | Medium | The page remembers that a payment is on its way, and asks first | `W8`, in `chain.spec.ts` |
 | 59 | On a phone, the main button of the last spot was below the screen, before and after paying | Medium | It is always visible | `A1`, in `emily.spec.ts` |
 | 60 | The comparison left out four projects that group purchases on Stellar | Medium | They were described by what they do, without names. The comparison is no longer in the documents because a judge could not check it. They now point to the rule in the code and its tests | None: it is a document |
@@ -118,7 +118,7 @@ The whole project, 23 December 2026: the last corrections, the page on a phone a
 
 ## Every English word, read again
 
-24 December 2026. The page was written in Spanish first, and some of the English was a translation that did not say what we meant. We read every English text on the page and in these documents, chose one word for each thing and wrote them down in the [glossary](../glossary.md).
+December 24, 2026. The page was written in Spanish first, and some of the English was a translation that did not say what we meant. We read every English text on the page and in these documents, chose one word for each thing and wrote them down in the [glossary](../glossary.md).
 
 | # | What was wrong | Level | Now | Test |
 |---|---|---|---|---|
@@ -129,7 +129,7 @@ The whole project, 23 December 2026: the last corrections, the page on a phone a
 
 ## The whole project once more
 
-25 December 2026. Five AI agents read the contracts, the tests, the server, the page and these documents, one area each. Another five tried to refute what they found. In the code of the purchase contract they found nothing to fix. No contract changed.
+December 25, 2026. Five AI agents read the contracts, the tests, the server, the page and these documents, one area each. Another five tried to refute what they found. In the code of the purchase contract they found nothing to fix. No contract changed.
 
 | # | What was wrong | Level | Now | Test |
 |---|---|---|---|---|
@@ -143,7 +143,7 @@ The whole project, 23 December 2026: the last corrections, the page on a phone a
 
 ## Sharing a sheet by link
 
-25 December 2026. AI reviewers that had not written the code read the new link of **Cut** before it was published, in three rounds. The last one also looked for repeated code.
+December 25, 2026. AI reviewers that had not written the code read the new link of **Cut** before it was published, in three rounds. The last one also looked for repeated code.
 
 | # | What we found | How bad | What we did | Test |
 |---|---|---|---|---|
@@ -162,7 +162,7 @@ The whole project, 23 December 2026: the last corrections, the page on a phone a
 
 ## An outside review
 
-25 December 2026. An outside review read the project. We checked each claim against the code before changing anything. No contract changed.
+December 25, 2026. An outside review read the project. We checked each claim against the code before changing anything. No contract changed.
 
 | # | What we found | How bad | What we did | Test |
 |---|---|---|---|---|
@@ -177,7 +177,7 @@ The whole project, 23 December 2026: the last corrections, the page on a phone a
 
 ## A shared sheet that stays open for days
 
-25 December 2026. Whoever opens a sheet from **Cut** now chooses how long it stays open: 15 minutes, 24 hours or 7 days. A reviewer who had not written the change read it against the code. No contract changed.
+December 25, 2026. Whoever opens a sheet from **Cut** now chooses how long it stays open: 15 minutes, 24 hours or 7 days. A reviewer who had not written the change read it against the code. No contract changed.
 
 | # | What we found | How bad | What we did | Test |
 |---|---|---|---|---|
@@ -192,7 +192,7 @@ The whole project, 23 December 2026: the last corrections, the page on a phone a
 
 ## Links, the simulation and the phone
 
-25 December 2026. An outside review used the page on a phone and on a computer. We measured each finding on the page before changing anything. No contract changed.
+December 25, 2026. An outside review used the page on a phone and on a computer. We measured each finding on the page before changing anything. No contract changed.
 
 | # | What we found | How bad | What we did | Test |
 |---|---|---|---|---|

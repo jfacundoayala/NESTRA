@@ -59,7 +59,7 @@ test('I9: an idea of the AI that puts faux leather, tarpaulin or leather under a
 test('the AI knows both new materials by their name', async () => {
   const { ai, sent } = fakeGemini({ type: 'text', text: JSON.stringify({ ideas: [GOOD] }) })
   for (const material of ['aluminium', 'pvc']) await askGemini({ ...question, material }, ai)
-  expect(sent.map(({ body }) => body.input)).toEqual(['Material: Aluminium sheet · 1 mm. Piece: 300 × 200 mm.', 'Material: Foamed PVC board · 3 mm. Piece: 300 × 200 mm.'])
+  expect(sent.map(({ body }) => body.input)).toEqual(['Material: Aluminium panel · 1 mm. Piece: 300 × 200 mm.', 'Material: Foamed PVC board · 3 mm. Piece: 300 × 200 mm.'])
 })
 
 test('the same question is asked once', async () => {

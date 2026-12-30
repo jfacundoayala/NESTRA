@@ -21,7 +21,7 @@ export const SHOPS: Shop[] = [
   { id: 'la-veta', name: 'La Veta', sells: ['Mármol y granito', 'Marble and granite'], cut: { where: 'same' }, km: 6 },
   { id: 'luz-clara', name: 'Luz Clara', sells: ['Acrílicos y vidrios', 'Acrylic and glass'], cut: { where: 'near', metres: 350 }, km: 5 },
   { id: 'papel-y-punto', name: 'Papel y Punto', sells: ['Cartón y PVC para maquetas', 'Cardboard and PVC for models'], cut: { where: 'same' }, km: 1 },
-  { id: 'obra-seca', name: 'Obra Seca', sells: ['Placas para obra y chapa de aluminio', 'Boards for building and aluminium sheet'], cut: { where: 'same' }, km: 3 },
+  { id: 'obra-seca', name: 'Obra Seca', sells: ['Placas para obra y chapa de aluminio', 'Boards for building and aluminium panel'], cut: { where: 'same' }, km: 3 },
   { id: 'corte-y-pliegue', name: 'Corte y Pliegue', sells: ['Telas, cuerina, lona y cuero', 'Fabric, faux leather, tarpaulin and leather'], cut: { where: 'same' }, km: 3 },
 ]
 /** The farthest a workshop may be from the shop, in metres, for its offers to be listed. */

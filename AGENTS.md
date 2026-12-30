@@ -4,7 +4,7 @@ Instructions for coding agents, and for judges who want the short version.
 
 ## What this is
 
-You need one piece of wood and not the whole board. NESTRA organizes one purchase that several people make together. Each one takes a part of a different size and pays only for that part, and when the last one joins the price can drop for everyone. A Soroban contract holds the test USDC until each person confirms the pickup. If the group or the shop fails, each person can take it back. Testnet only, not audited, no users yet.
+You need one piece of wood and not the whole board. NESTRA organizes one purchase that several people make together. Each one takes a part of a different size and pays only for that part, and when the last one joins the price can drop for everyone. A Soroban contract holds the test USDC until each person confirms the pickup. If the group or the shop fails, each person can take it back. Testnet only and not audited.
 
 | To check | Open |
 |---|---|
@@ -29,7 +29,7 @@ Needs Node 22 or newer and internet. Nothing to install and no keys. It compares
 cd web && npm ci && npm run dev
 ```
 
-Open the address it prints. It uses the contracts already deployed on Stellar testnet, and needs Node 24 and an internet connection. No environment variables and no keys. Add `?simulation` to the address, or start it with `VITE_NETWORK=none`, for a simulation that needs no network.
+Open the address it prints. It uses the contracts already deployed on Stellar testnet, and needs Node 24 and an internet connection. The demo needs no keys. These names are optional and have no secret values in the repository: `VITE_NETWORK` (`testnet` by default, `none` for a simulation), `VITE_OPEN_MINUTES`, `GEMINI_API_KEY`, `GROQ_API_KEY`, `INSPIRE_PROVIDER`, `INSPIRE_MODEL`, `INSPIRE_GROQ_MODEL`, `INSPIRE_PICTURE_MODEL`, `INSPIRE_PICTURES` and `SITE_URL`. Add `?simulation` to the address, or start it with `VITE_NETWORK=none`, for a simulation that needs no network.
 
 ## Test it
 

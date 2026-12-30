@@ -55,7 +55,7 @@ test('the aluminium and the PVC of the shops are the sheets Cut offers, lying do
   expect(perM2('card-four')).toBeLessThan(perM2('pvc-four'))
   expect(perM2('pvc-four')).toBeLessThan(perM2('aluminium-four'))
   expect(perM2('aluminium-four')).toBeLessThan(perM2('acrylic-four'))
-  expect(SHOPS.filter(({ id }) => ['papel-y-punto', 'obra-seca'].includes(id)).map(({ sells }) => sells)).toEqual([['Cartón y PVC para maquetas', 'Cardboard and PVC for models'], ['Placas para obra y chapa de aluminio', 'Boards for building and aluminium sheet']])
+  expect(SHOPS.filter(({ id }) => ['papel-y-punto', 'obra-seca'].includes(id)).map(({ sells }) => sells)).toEqual([['Cartón y PVC para maquetas', 'Cardboard and PVC for models'], ['Placas para obra y chapa de aluminio', 'Boards for building and aluminium panel']])
 })
 
 test('nobody is twice on a sheet, in any language, and nobody has a name of the demo', () => {

@@ -173,7 +173,7 @@ export function App() {
           <a href="#/glossary">{t('glossary')}</a>
           <a href="#/judge">{t('judgeLink')}</a>
           <a href="#/cheat">{t('cheatTitle')}</a>
-          <a href={`/video/nestra-demo-${english ? 'en' : 'es'}.mp4`} target="_blank" rel="noreferrer">{t('video')} ↗</a>
+          <a href="/video/nestra-demo-en.mp4" target="_blank" rel="noreferrer">{t('video')} ↗</a>
           <a href={CODE} target="_blank" rel="noreferrer">{t('code')} ↗</a>
           {/* Always here, because the note above is told only once. */}
           {!network && realToo && <a href={link(location.hash, false)}>{t('backToNetwork')}</a>}

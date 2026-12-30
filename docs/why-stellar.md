@@ -39,16 +39,16 @@ These are the fees that Stellar's test network charged in one run of each. They 
 | [Publishing a group order](transactions.md#nobody-answers-a-complaint) | 0.096 XLM | 1.1 |
 | [An agent's order with x402](transactions.md#an-ai-agent-buys-with-x402), four transactions | 0.127 XLM | 1.5 |
 
-The cents use XLM at 0.115 dollars (CoinGecko, 23 December 2026). The main network may charge a different amount. Setting up the whole demo for one visitor costs more, [0.32 XLM](https://stellar.expert/explorer/testnet/tx/f134dcf841fca3bc76e32ee76ace656d769961edbfc5535f394a49e0ca35593a), because it also creates the made-up buyers.
+The cents use XLM at 0.115 dollars (CoinGecko, December 23, 2026). The main network may charge a different amount. Setting up the whole demo for one visitor costs more, [0.32 XLM](https://stellar.expert/explorer/testnet/tx/f134dcf841fca3bc76e32ee76ace656d769961edbfc5535f394a49e0ca35593a), because it also creates the made-up buyers.
 
-**The usual cost, not one lucky run.** `node scripts/costs.mjs`, after `npm ci` in `web`, reads the newest transactions of our contracts on testnet, up to 20 of each step from about two days, and takes the middle one. The totals for a shared sheet and for a whole visit below are sums of those middle fees, one per step, and not the cost of one single run. This is what it printed on 25 December 2026, with the same price of XLM.
+**The usual cost, not one lucky run.** `node scripts/costs.mjs`, after `npm ci` in `web`, reads the newest transactions of our contracts on testnet, up to 20 of each step from about two days, and takes the middle one. The totals for a shared unit and for a whole visit below are sums of those middle fees, one per step, and not the cost of one single run. This is what it printed on December 25, 2026, with the same price of XLM.
 
 | What | Network fee | In US cents | Part of it that is storage |
 |---|---:|---:|---:|
 | Publishing a group order | 0.108 XLM | 1.2 | 99% |
-| Opening three spots on one sheet | 0.083 XLM | 1.0 | 99% |
+| Opening three spots on one unit | 0.083 XLM | 1.0 | 99% |
 | Each buyer of a spot, from the deposit to the pickup | 0.010 XLM | 0.1 | 68% |
-| A shared sheet for three people, from opening it to the last pickup | 0.233 XLM | 2.7 | 95% |
+| A shared unit for three people, from opening it to the last pickup | 0.233 XLM | 2.7 | 95% |
 | A whole visit to our demo, with its made-up buyers | 0.329 XLM | 3.8 | 97% |
 
 Almost everything we pay is storage. Stellar charges rent for keeping data, and each step that changes a purchase pays to keep it for 110 days or more. The work itself is small. The heaviest step, preparing the demo, asks for about 13 million instructions, and [the limit of the main network](https://developers.stellar.org/docs/networks/resource-limits-fees) is 400 million for one transaction. So a cheaper version would store less, not calculate less.
@@ -92,9 +92,9 @@ A contract cannot see a piece of wood. It knows what each person signed and not 
 
 - **New places.** We come from Chaco. With Corrientes, Formosa and Misiones it forms the northeast of Argentina. We see [a big opportunity](pilot.md#why-here) in regions like ours.
 - **New trades.** Board shops, cutting workshops, carpenters and design students can be part of decentralized finance. We want them inside the chain of value and not as an audience.
-- **A role for each one.** The shop sells a full sheet, the workshop cuts it and each buyer takes a part. The contract holds the money and pays each one for their work. Nobody has to learn what DeFi is.
+- **A role for each one.** The shop sells a full unit, the workshop cuts it and each buyer takes a part. The contract holds the money and pays each one for their work. Nobody has to learn what DeFi is.
 
-[The pilot](pilot.md) is how we would find out if we are right.
+[The first market](pilot.md) is Resistencia and the students of National University of the Northeast (Universidad Nacional del Nordeste, UNNE) who buy materials there.
 
 ## Why a blockchain, and why Stellar
 
@@ -114,7 +114,7 @@ It is never automatic. You ask with a button and your money can only go to you. 
 | You confirm the pickup | The shop and the workshop. Our fee waits in the contract | [Payment](https://stellar.expert/explorer/testnet/tx/2fc084665281401210f15703b0b29978649d3fc827a14edf90a038f061ceeffc) |
 | The final price is below your deposit | You, the difference | [Refund](https://stellar.expert/explorer/testnet/tx/ba01e527bb55b03ec52b644023c1e15a7ca4b898d7c78a78f517a94ad08fe26c) |
 | The group misses the shop's minimum or the shop is late | Each buyer, all of it | [No group](https://stellar.expert/explorer/testnet/tx/5f6dc47336b1fae93d629d95dbe2710b45a80e77f72ebf16526097ab868941e0), [late shop](https://stellar.expert/explorer/testnet/tx/5d8dac961d132e5af25f3c579ee7815d9ff18f8774f5fd8c386c89c8f382ddb8) |
-| Your shared sheet still has an open spot | Each person on that sheet, all of it. The rest of the order can go on | [Refund](https://stellar.expert/explorer/testnet/tx/4bebd393dbbbe8f82d92bd08fb6928beaf492e43d2a9a71681387604186dfb22) |
+| Your shared unit still has an open spot | Each person on that unit, all of it. The rest of the order can go on | [Refund](https://stellar.expert/explorer/testnet/tx/4bebd393dbbbe8f82d92bd08fb6928beaf492e43d2a9a71681387604186dfb22) |
 | You report a problem before the deadline | Frozen until an arbiter refunds you or pays the shop and the workshop | [Refund](https://stellar.expert/explorer/testnet/tx/e88ea9b001db316e81c5ce841ea77acffb8df1c89d99c94cb9b2eac01b489b79), [payment](https://stellar.expert/explorer/testnet/tx/1665d45541b174809673ef394c07263f631242f54f6a0c313e2ed5b71fbe549c) |
 | The arbiter never answers | You, everything you paid | [Refund](https://stellar.expert/explorer/testnet/tx/666158ea6011c60ee09ddf8342fcb3ae66336c86805e352d02981d8a879bb0dc) |
 | The shop says it is ready and you stay silent past the deadline | The shop and the workshop, even if nothing came | [Test](../contracts/nestra/src/test.rs#L176) |

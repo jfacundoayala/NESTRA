@@ -126,7 +126,7 @@ more = []
 for name, whole, sheet, part, piece in (
         ('MDF 5.5 mm', 34_099, 1.83 * 2.60, 19_389, 1), ('Acrylic 2 mm in pieces of 40', 126_324, 1.2 * 2.4, 16_534, .16),
         ('Acrylic 3 mm in pieces of 60', 213_750, 1.22 * 2.44, 49_500, .36), ('MDF 18 mm', 88_869, 1.83 * 2.75, 27_199, 1),
-        ('Melamine 18 mm', BOARD, 1.83 * 2.75, 29_639, 1), ('Aluminium 1 mm', 80_021, 2, 14_560, .25),
+        ('Melamine 18 mm', BOARD, 1.83 * 2.75, 29_639, 1), ('Aluminum 1 mm', 80_021, 2, 14_560, .25),
         ('Acrylic 2 mm, half', 126_324, 1.2 * 2.4, 81_503, 1.44), ('Foamed PVC 3 mm', 35_500.28, 1.22 * 2.44, 11_833.43, 1.22 * .8),
         ('Acrylic 3 mm in pieces of 120', 213_750, 1.22 * 2.44, 63_450, .72)):
     each, loose = whole / sheet, part / piece
@@ -255,7 +255,7 @@ month = {'10 melamine sheets': 4, 'shared melamine': 12, 'shared MDF 5.5 mm': 15
 kept = sum(kinds[name] * many for name, many in month.items()) * LEFT
 print(f'  for example {month}: keeps {kept:,.0f}')
 assert kept >= WAGE
-written('4 orders of 10 melamine sheets, 12 shared sheets of melamine, 15 of MDF and 4 of acrylic')
+written('4 orders of 10 melamine units, 12 shared units of melamine, 15 of MDF and 4 of acrylic')
 
 # EXTRA, NOT A HEADLINE FIGURE. What the three board cases would save if a cut cost what one seller quoted by chat.
 # The quote was for pine boards and we do not know if it includes tax. The README and the tables stay on published prices.

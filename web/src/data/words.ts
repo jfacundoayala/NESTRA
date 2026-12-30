@@ -6,7 +6,7 @@ export const WORDS: readonly { title: Both; words: readonly { word: Both; means:
     title: ['La compra', 'The order'],
     words: [
       { word: ['Compra en grupo', 'Group order'], means: ['La abre un comercio y se suman varias personas. Cada unidad puede costar menos cuando se venden más.', 'A shop opens it and several people join. Each unit can cost less when more are sold.'] },
-      { word: ['Unidad', 'Unit'], means: ['Un material entero como lo vende el comercio. Puede ser una placa, un paño o una caja.', 'A whole material as the shop sells it. It can be a sheet, a length or a box.'] },
+      { word: ['Unidad', 'Unit'], means: ['Un material entero como lo vende el comercio. Puede ser una placa, un paño o una caja.', 'A whole material as the shop sells it. It can be a unit, a length or a box.'] },
       { word: ['Mi compra', 'My order'], means: ['Tu parte de la compra en grupo desde el depósito hasta el retiro.', 'Your part of the group order from the deposit to the pickup.'] },
       { word: ['Cerrar la compra', 'Close the group order'], means: ['Fijar el precio final. Todos recuperan su dinero si no se llegó al mínimo.', 'Fix the final price. Everyone gets their money back if the group order did not reach the minimum.'] },
       { word: ['Árbitro', 'Arbiter'], means: ['Quien decide cuando avisás un problema. Solo puede pagar al comercio y al taller o devolverte el dinero.', 'Who decides when you report a problem. All they can do is either pay the shop and the workshop or give you your money back.'] },
@@ -15,21 +15,21 @@ export const WORDS: readonly { title: Both; words: readonly { word: Both; means:
   {
     title: ['El material', 'The material'],
     words: [
-      { word: ['Placa', 'Sheet'], means: ['Formato plano de material, como MDF o acrílico. Las medidas varían según el producto y el proveedor. En la demo usamos una placa de 1200 × 800 mm.', 'A flat format of a material such as MDF or acrylic. The size changes with the product and the supplier. The demo uses a sheet of 1200 × 800 mm.'] },
+      { word: ['Placa', 'Panel'], means: ['Formato plano de material, como MDF o acrílico. Las medidas varían según el producto y el proveedor. En la demo usamos una placa de 1200 × 800 mm.', 'A flat format of a material such as MDF or acrylic. The size changes with the product and the supplier. The demo uses a unit of 1200 × 800 mm.'] },
       { word: ['Corte', 'Cutting'], means: ['El taller divide el material según las medidas del plano para que retires tus piezas listas.', 'The workshop divides the material by the sizes of the plan so that you pick up your pieces ready.'] },
-      { word: ['Placa compartida', 'Shared sheet'], means: ['Una placa de madera, cartón u otro material que se reparten de 2 a 6 personas. Cuenta para el pedido del grupo recién cuando todos sus lugares están pagos.', 'One sheet of wood, cardboard or another material that 2 to 6 people divide. It counts toward the group order only when all its spots are paid.'] },
+      { word: ['Placa compartida', 'Shared material'], means: ['Una placa de madera, cartón u otro material que se reparten de 2 a 6 personas. Cuenta para el pedido del grupo recién cuando todos sus lugares están pagos.', 'One unit of wood, cardboard or another material that 2 to 6 people divide. It counts toward the group order only when all its spots are paid.'] },
       { word: ['Lugar', 'Spot'], means: ['Parte de una compra compartida que podés reservar. Puede tener una o varias piezas y está libre hasta que alguien deposita.', 'Part of a shared order that you can reserve. It can have one or several pieces and it is open until someone makes the deposit.'] },
       { word: ['Pieza', 'Piece'], means: ['Porción de material cortada a la medida que necesitás. En el planificador actual se ingresan piezas rectangulares.', 'A portion of material cut to the size you need. The current planner takes rectangular pieces.'] },
       { word: ['Sobrante', 'Leftover piece'], means: ['Material que quedó de otro trabajo y todavía sirve.', 'Material left over from another job that is still useful.'] },
-      { word: ['Comercio y taller', 'Shop and workshop'], means: ['El comercio vende la placa. El taller la corta.', 'The shop sells the sheet. The workshop cuts it.'] },
+      { word: ['Comercio y taller', 'Shop and workshop'], means: ['El comercio vende la placa. El taller la corta.', 'The shop sells the unit. The workshop cuts it.'] },
     ],
   },
   {
     title: ['Las secciones', 'The sections'],
     words: [
-      { word: ['Cortes', 'Cut'], means: ['Cortar a medida. Calculás cómo entran tus piezas en una placa.', 'Custom cuts. You plan how your pieces fit on a sheet.'] },
+      { word: ['Cortes', 'Cut'], means: ['Cortar a medida. Calculás cómo entran tus piezas en una placa.', 'Custom cuts. You plan how your pieces fit on a unit.'] },
       { word: ['En grupo', 'Bulk'], means: ['Comprar en grupo. Varias personas piden juntas y el precio puede bajar.', 'Group orders. Several people order together and the price can drop.'] },
-      { word: ['Explorar', 'Explore'], means: ['Encontrá retazos, lugares en placas compartidas y pedidos por volumen.', 'Find offcuts, spots on shared sheets and volume orders.'] },
+      { word: ['Explorar', 'Explore'], means: ['Encontrá retazos, lugares en placas compartidas y pedidos por volumen.', 'Find offcuts, spots on shared orders and volume orders.'] },
       { word: ['Ideas', 'Inspire'], means: ['Ideas para crear. Ves qué se puede hacer con un material y cómo cortarlo.', 'Ideas to make. You see what can be made with a material and how to cut it.'] },
     ],
   },

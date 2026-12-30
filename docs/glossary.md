@@ -2,7 +2,7 @@
 
 What each NESTRA word means. The page speaks Spanish and English, so each entry gives the word in both, the name the code uses and what it is easily confused with. The page has [a shorter version](https://nestramarket.vercel.app/#/glossary) for buyers.
 
-**In one line:** a **shop** opens a **group order**, several people take a **spot** on a **shared sheet**, a **contract** holds their **deposits**, and each one gets a **piece** at a lower **final price**.
+**In one line:** a **shop** opens a **group order**, several people take a **spot** on a **shared unit**, a **contract** holds their **deposits**, and each one gets a **piece** at a lower **final price**.
 
 - [The group order](#the-group-order)
 - [The material](#the-material)
@@ -16,12 +16,12 @@ What each NESTRA word means. The page speaks Spanish and English, so each entry 
 
 | Term | In Spanish | In the code | What it is | What it is not |
 |---|---|---|---|---|
-| **Group order** | Compra, compra en grupo | `Campaign`, `create`. In the agent API, `purchase` is its number | What a shop opens and several people join. More units can mean a lower price for everyone. The shop sets price steps, and a shared sheet counts as one unit only when all its spots are paid. | My order, which is one person's part of it |
-| **Order**, my order | Mi compra, pedido | `Order` for whole sheets, `Seat` for one spot | What one person buys inside a group order, from the deposit to the pickup. | The group order |
+| **Group order** | Compra, compra en grupo | `Campaign`, `create`. In the agent API, `purchase` is its number | What a shop opens and several people join. More units can mean a lower price for everyone. The shop sets price steps, and a shared unit counts as one unit only when all its spots are paid. | My order, which is one person's part of it |
+| **Order**, my order | Mi compra, pedido | `Order` for whole units, `Seat` for one spot | What one person buys inside a group order, from the deposit to the pickup. | The group order |
 | **Join** | Sumarse | `join` for whole units, `take` for one spot | Enter a group order by making a deposit. Each account joins once, and cannot leave before the order closes. | Creating an account |
-| **Spot**, open spot, last spot | Lugar, lugar libre, último lugar | `Seat`, `SeatPlan` | One piece of a shared sheet, reserved and paid by one person. It is that person's place on the sheet, with its own share of the price and its own cutting. It is open until someone deposits for it, unless the workshop keeps it for one account. | The piece, which is the material you take home |
-| **Full** | Completa | `complete` | A shared sheet is full when every spot has its deposit. Only then does it count in the group order. | A sheet covered to the edge, or a sold-out group order, which the code calls `Error::Full` |
-| **Price step** | Escalón de precio | `Tier` | A number of units that gives a certain price per unit. In the example, 42 USDC from 3 sheets and 39 from 5, before the service fee. | One of the steps of an order |
+| **Spot**, open spot, last spot | Lugar, lugar libre, último lugar | `Seat`, `SeatPlan` | One piece of a shared unit, reserved and paid by one person. It is that person's place on the unit, with its own share of the price and its own cutting. It is open until someone deposits for it, unless the workshop keeps it for one account. | The piece, which is the material you take home |
+| **Full** | Completa | `complete` | A shared unit is full when every spot has its deposit. Only then does it count in the group order. | A unit covered to the edge, or a sold-out group order, which the code calls `Error::Full` |
+| **Price step** | Escalón de precio | `Tier` | A number of units that gives a certain price per unit. In the example, 42 USDC from 3 units and 39 from 5, before the service fee. | One of the steps of an order |
 | **Minimum** | Mínimo | `min_qty` of the first `Tier` | The smallest number of units the group order needs. Below it nobody buys, and everyone can take their money back. | The most one buyer can order, `max_per_buyer` |
 | **Closing date** | Fecha de cierre | `deadline` | The last moment to join. The shop sets it at the start, and nobody can change it. | The shop's deadline to have the goods ready |
 | **Close** | Cerrar la compra | `settle` | End the group order and fix its result: the final price, or a full refund if it did not reach the minimum. Anyone can do it after the closing date, or earlier if everything was sold. | Canceling, or paying the shop |
@@ -33,31 +33,31 @@ What each NESTRA word means. The page speaks Spanish and English, so each entry 
 
 ## The material
 
-**Board, sheet or slab.** In Spanish these three are all *placa*. In English we use three words, always the same way. Fabric and leather have words of their own.
+**Board, unit or slab.** In Spanish these three are all *placa*. In English we use three words, always the same way. Fabric and leather have words of their own.
 
 | We say | For | Example |
 |---|---|---|
 | **Board** | A flat piece of wood, in everyday words. We use it to tell the problem | She bought a whole board |
-| **Sheet** | One unit of any flat material that a shop sells and several people share. It is the word of the page and of the rules | One spot on a shared sheet of MDF |
+| **Unit** | One unit of any flat material that a shop sells and several people share. It is the word of the page and of the rules | One spot on a shared unit of MDF |
 | **Slab** | Marble and granite only | A shared slab of marble |
 | **Length**, *paño* in Spanish | Denim, faux leather and vinyl tarpaulin, which come on a roll | One spot on a shared length of denim |
 | **Useful rectangle**, *rectángulo útil* in Spanish | Leather only | One spot on the useful rectangle of a hide |
 
-Some materials carry *board* or *sheet* in their own name, such as melamine board or aluminium sheet. Tiles are sold in a **box**.
+Some materials carry *board* or *unit* in their own name, such as melamine board or aluminum unit. Tiles are sold in a **box**.
 
 | Term | In Spanish | In the code | What it is | What it is not |
 |---|---|---|---|---|
-| **Sheet** | Placa. In everyday words, *tabla* | One unit of `qty` and `stock` | The large flat board of MDF, wood or acrylic as the shop sells it, up to 1.83 × 2.75 m, bigger than a door. It does not fit in a car. The sheet of the demo, MDF of 1200 × 800 mm, is a small example. For stone the word is slab. | A sheet of paper, or a spreadsheet |
-| **Length** | Paño | `unitOf`, `LENGTH` | The part cut from a roll of fabric, faux leather or tarpaulin that several people share. It counts as one unit, as a sheet does. | The whole roll |
+| **Unit** | Placa. In everyday words, *tabla* | One unit of `qty` and `stock` | The large flat board of MDF, wood or acrylic as the shop sells it, up to 1.83 × 2.75 m, bigger than a door. It does not fit in a car. The unit of the demo, MDF of 1200 × 800 mm, is a small example. For stone the word is slab. | A unit of paper, or a spreadsheet |
+| **Length** | Paño | `unitOf`, `LENGTH` | The part cut from a roll of fabric, faux leather or tarpaulin that several people share. It counts as one unit, as a unit does. | The whole roll |
 | **Useful rectangle** | Rectángulo útil | `unitOf`, `HIDE` | The straight part marked inside half a hide. It is the only part that people share, because a hide has an irregular outline and is not even all over. | The whole hide |
-| **Cut** | Corte | `work` is its price | What turns a sheet into pieces. You cannot do it at home, so a workshop does it on a big saw. A shop that sells one loose piece charges extra for the cut. | The cutting plan, which is the drawing |
-| **Whole sheet** | Placa entera | `Order.qty` | A sheet that one buyer orders complete and uncut. | A full sheet, which is shared and has all its spots taken |
-| **Shared sheet** | Placa compartida | `Shared`, `open_shared` | One sheet divided among 2 to 6 people. It counts as one unit of the group order once it is full. | A sheet cut by the buyers themselves |
-| **Piece** | Pieza | `Piece` | A rectangle of material cut from a sheet. | The spot, or a part of an object |
+| **Cut** | Corte | `work` is its price | What turns a unit into pieces. You cannot do it at home, so a workshop does it on a big saw. A shop that sells one loose piece charges extra for the cut. | The cutting plan, which is the drawing |
+| **Whole unit** | Placa entera | `Order.qty` | A unit that one buyer orders complete and uncut. | A full unit, which is shared and has all its spots taken |
+| **Shared unit** | Placa compartida | `Shared`, `open_shared` | One unit divided among 2 to 6 people. It counts as one unit of the group order once it is full. | A unit cut by the buyers themselves |
+| **Piece** | Pieza | `Piece` | A rectangle of material cut from a unit. | The spot, or a part of an object |
 | **Part** | Parte | `Idea.versions` | In Inspire, one of the shapes that make an object, such as the side of a box. | The piece a person buys |
 | **Bought alone** | Pieza suelta | `alone` in `savings.ts` | The same piece bought from a shop without a group. We compare our price with it. | The last piece left |
 | **Leftover piece** | Sobrante | `offcut` | Useful material left after another job. Woodworkers call it an offcut. Offering one is a simulation today. | A piece cut to order |
-| **Cutting plan** | Plano de corte | `pack`, `check_layout` | The drawing that shows where each piece goes on the sheet. The page makes it and the workshop approves it. The contract does not store it, but can check it. | `SeatPlan`, which only holds the numbers of a spot |
+| **Cutting plan** | Plano de corte | `pack`, `check_layout` | The drawing that shows where each piece goes on the unit. The page makes it and the workshop approves it. The contract does not store it, but can check it. | `SeatPlan`, which only holds the numbers of a spot |
 | **Rotation** | Giro | `rotated` | Turning a piece 90 degrees so that it fits. | Turning wood on a lathe |
 | **Gap and margin** | Separación y margen | `GAP`, `Error::Overlap`, `Error::OutOfSheet` | The 10 mm left between pieces and at the edges, for the cut. | Waste that could be used |
 | **MDF** | MDF | `mdf` | Medium-density fiberboard: a smooth board of pressed wood fiber. | Solid wood |
@@ -66,9 +66,9 @@ Some materials carry *board* or *sheet* in their own name, such as melamine boar
 | **OSB** | OSB | `osb` | A board of large wood strands pressed with glue, used in building. | Plywood, which is made of whole layers |
 | **Fiber cement board** | Placa de cemento | `fibercement` | A flat board of cement and fibers, used on walls and ceilings. | A concrete slab |
 | **Granite** | Granito | `granite` | A very hard speckled stone, sold as a slab. | Marble |
-| **Acrylic** | Acrílico | `acrylic` | A hard, clear plastic sheet, also known as plexiglass. | Acrylic paint |
+| **Acrylic** | Acrílico | `acrylic` | A hard, clear plastic unit, also known as plexiglass. | Acrylic paint |
 | **Float glass** | Vidrio float | `glass` | Common flat clear glass. The glass shop cuts it and polishes its edges. | Acrylic, which is plastic |
-| **Aluminium sheet** | Chapa de aluminio | `aluminium` | A thin, light metal sheet, 1 mm thick. The workshop cuts it with a guillotine. Fresh edges are sharp, so they are filed with gloves on. | Aluminium foil |
+| **Aluminum unit** | Chapa de aluminio | `aluminium` | A thin, light metal unit, 1 mm thick. The workshop cuts it with a guillotine. Fresh edges are sharp, so they are filed with gloves on. | Aluminum foil |
 | **Foamed PVC board** | PVC espumado | `pvc` | A light, white plastic board, also sold as foamex or Sintra. It is cut with a craft knife and a metal ruler. It is never cut with a laser because it gives off toxic gases. | Acrylic, or foam board with paper faces |
 | **Gray cardboard** | Cartón gris | `greyboard` | Thick, stiff cardboard for scale models and boxes. | Chipboard, which in many countries is a wood board |
 | **Denim** | Denim | `denim` | Strong cotton fabric with fine diagonal lines and a lighter back, 1 mm thick. It comes on a roll. We recommend cutting it with scissors. It frays, shrinks and loses color in the first wash. | Cotton canvas, which has no diagonal lines |
@@ -82,7 +82,7 @@ Some materials carry *board* or *sheet* in their own name, such as melamine boar
 |---|---|---|---|---|
 | **Buyer** | Quien compra | `buyer` | Whoever joins a group order. Each buyer's money moves separately. | |
 | **Shop** | Comercio | `supplier`, and `shop` in the permit | The business that sells the material. It opens the group order, chooses the workshop and says when the goods are ready. | The workshop. In the United States "shop" can also be a place where wood is cut: here it never is |
-| **Workshop** | Taller | `workshop` | The business that cuts the shared sheet. It sets the price of its work when it opens the sheet. | The shop |
+| **Workshop** | Taller | `workshop` | The business that cuts the shared unit. It sets the price of its work when it opens the unit. | The shop |
 | **Arbiter** | Árbitro | `arbiter`, `resolve` | Who decides a reported problem, with two options only: pay the shop and the workshop, or refund the buyer. In this prototype it is the NESTRA team. | An administrator. An arbiter cannot take the money or change the rules |
 | **Mary, Anna and John** | María, Ana y Juan | `cast`, `person` | Made-up buyers. The visitor plays Mary, and small contracts play the others. | Real users |
 
@@ -91,11 +91,11 @@ Some materials carry *board* or *sheet* in their own name, such as melamine boar
 | Term | In Spanish | In the code | What it is | What it is not |
 |---|---|---|---|---|
 | **Deposit** | Depósito, depositar | `take`, `join` | The money you put in when you join. It is the most you can pay. | The final price, or a payment to the shop |
-| **Limit** | Tope | `Seat.limit`, or `max_price` × `qty` for whole sheets | The most a buyer accepts to pay in total, service fee included. | What they end up paying, which is often less |
+| **Limit** | Tope | `Seat.limit`, or `max_price` × `qty` for whole units | The most a buyer accepts to pay in total, service fee included. | What they end up paying, which is often less |
 | **Hold** | Apartar | `OrderState::Held` | The contract holds the money. It can only go to the shop, the workshop and the service fee, or back to the buyer. | `held` in the page's code, a simulated reservation |
-| **Final price** | Precio final | `Deal.cost` | What the buyer pays in total, with the service fee and, on a shared sheet, the cutting. It is fixed when the group order closes. | The deposit |
-| **Share** | Parte del costo | `weight`, `seat_part` | How much of the price of the sheet each spot pays, such as 16%. The workshop's work is added separately. | The piece |
-| **Cutting price** | Precio del corte | `work` | What the workshop charges for a spot. It cannot change after the shared sheet is opened. | Part of the price of the sheet |
+| **Final price** | Precio final | `Deal.cost` | What the buyer pays in total, with the service fee and, on a shared unit, the cutting. It is fixed when the group order closes. | The deposit |
+| **Share** | Parte del costo | `weight`, `seat_part` | How much of the price of the unit each spot pays, such as 16%. The workshop's work is added separately. | The piece |
+| **Cutting price** | Precio del corte | `work` | What the workshop charges for a spot. It cannot change after the shared unit is opened. | Part of the price of the unit |
 | **Service fee** | Servicio | `buyer_fee_bps`, `seller_fee_bps` | NESTRA earns 4% added to what the buyer pays and 4% taken from what the shop and the workshop receive. It earns this only when an order is paid. | The network fee |
 | **Refund** | Devolución, recuperar | `claim` | Money that returns to the buyer: what was not spent, or the whole deposit. Anyone can request it, but it only goes to the buyer. | Returning a product |
 | **Contribution** | Aporte | `HAND_OVER` | The fixed 2.00 USDC paid by whoever picks up a leftover piece that someone passes on. All of it is for NESTRA, for connecting the two people and arranging the handover. A simulation today. | A donation, or a price chosen by the seller |
@@ -138,9 +138,9 @@ They are an extra. [How they work](agents.md).
 | Do not mix up | Because |
 |---|---|
 | **Group order** and **order** | Everyone's, and yours |
-| **Shop** and **workshop** | One sells the sheet, the other cuts it |
-| **Full sheet** and **whole sheet** | Shared by several people with every spot taken, and bought by one person |
-| **Piece** and **spot** | The material, and its place on the sheet |
+| **Shop** and **workshop** | One sells the unit, the other cuts it |
+| **Full unit** and **whole unit** | Shared by several people with every spot taken, and bought by one person |
+| **Piece** and **spot** | The material, and its place on the unit |
 | **Service fee** and **network fee** | NESTRA charges the first, Stellar the second |
 | **Test network** and **simulation** | In the first the steps are real. In the second nothing leaves your browser |
 | **Closed** and **canceled** | The price is fixed and the order goes on, or it ended and each buyer can take the money back |

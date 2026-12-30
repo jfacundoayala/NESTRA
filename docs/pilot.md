@@ -1,31 +1,27 @@
-# A real pilot with shops
+# First market: Resistencia and National University of the Northeast (Universidad Nacional del Nordeste, UNNE)
 
-**This is the plan for our first 30 days with a real shop.**
-
-The pilot would come after the hackathon, if the project gets good feedback there. It would take NESTRA from testnet to a shop counter in Resistencia, Argentina. The stages and the reasons to stop are in the [roadmap](roadmap.md#stages). This page says with whom we would start, why with shops, why here and what we would measure.
+NESTRA starts with people in Resistencia who need part of a unit, and with the shops that already sell that material. This page says who that first market is, why shops are the door, and why we start in this region.
 
 ## With whom
 
 The first public is the students of **Industrial Design, Graphic Design and Architecture** at UNNE, the public university of the region, in Resistencia. The school had [5,453 students in 2025](https://www.unne.edu.ar/wp-content/uploads/Estudiantes2025.pdf). There were 364 in Industrial Design, 1,646 in Graphic Design and 3,443 in Architecture.
 
-- They make models, furniture and signs. We think they often need part of a sheet and not all of it.
-- We assume that a class has the same assignment on the same date. The pilot would test it.
+- They make models, furniture and signs. We think they often need part of a unit and not all of it.
+- We assume that a class has the same assignment on the same date. We have not tested that.
 - They already go to the same building, so one pickup point can be enough.
 - Our cofounder Lucía studies there and [lived the problem](field-notes.md#lucías-own-purchase).
-
-We would start with 12 people from outside the team and from more than one class. That is enough for three sheets of 4.
 
 ## Why start with shops
 
 People do not wake up wanting a blockchain. They need a piece of material for Friday. A shop already has that person at the counter with a reason to pay.
 
-- **The reason to try it is the price.** With the prices that shops publish a quarter of a shared sheet of MDF 5.5 mm would cost [41% less](business-model.md#what-people-really-save) than the same piece bought alone. That is our best case and a calculation without delivery. The pilot would tell us the real figure.
-- **Later Stellar will do its work out of sight.** Once people can pay in pesos through a partner, the person will approve with a fingerprint and the contract will hold the deposit. If the sheet does not fill, they will be able to take all of it back. The first stage does not test this.
-- **One shop reaches many people.** It sells every week to schools, workshops and carpenters. Each open sheet can bring a few more of them.
+- **The reason to try it is the price.** With the prices that shops publish a quarter of a shared unit of MDF 5.5 mm would cost [41% less](business-model.md#what-people-really-save) than the same piece bought alone. That is our best case and a calculation without delivery.
+- **Later Stellar will do its work out of sight.** Once people can pay in pesos through a partner, the person will approve with a fingerprint and the contract will hold the deposit. If the order does not fill, they will be able to take all of it back. That path is not built yet.
+- **One shop reaches many people.** It sells every week to schools, workshops and carpenters. Each open unit can bring a few more of them.
 
 ## Why here
 
-NESTRA comes from Chaco, in the northeast of Argentina. We think there is a lot of room for adoption here. This is what we could find about it. We opened each source on 25 and 26 December 2026.
+NESTRA comes from Chaco, in the northeast of Argentina. We think there is a lot of room for adoption here. This is what we could find about it.
 
 | What is known | What it does not say |
 |---|---|
@@ -42,50 +38,6 @@ NESTRA comes from Chaco, in the northeast of Argentina. We think there is a lot 
 
 **Why now.** We see a generational change in society, in companies and in the state, and these are the facts around it that we could check. The region is young, sells more abroad and has new places to start a technology company. It is also uneven and Chaco's exports grew the least of the four provinces in 2025. AI and web3 are still young, so a region like ours can take part early. That is our reading and not a measured fact.
 
-**Our hypothesis.** Someone who would never open an account at an exchange may still use Stellar to buy a quarter of a sheet, if it costs less and there is no new word to learn. We have not proved it. The pilot is how we would find out.
-
-## What we would measure
-
-In the first stage nobody pays before their sheet is full. Then each person pays the shop directly in pesos and NESTRA never receives that money. It tests whether people who did not plan it together share a sheet. The questions about Stellar come later, when people can [pay in pesos](roadmap.md#from-pesos-to-usdc-and-back) through a licensed partner.
-
-| Question | What we would count | A good sign |
-|---|---|---|
-| Do people who did not plan it together share a sheet? | Sheets that fill up before they close | Two of the first three |
-| Is it worth it for the shop? | Minutes of work for each order, and whether the shop goes on | It wants to continue |
-| Do people come back? | Buyers with a second order within 60 days of the first one. We would keep asking after the 30 days | One of every three |
-| Can somebody new to crypto do it alone? | Orders finished without help, among those who start one | Eight of every ten |
-| Does it bring new people to Stellar? | Buyers who had never had crypto. We would ask them once, before they pay | More than half |
-
-The good signs are goals we set ourselves. They are not forecasts.
-
-## Is it possible?
-
-**The first stage, yes.** It needs one shop that sells and cuts, twelve people from more than one class and an open testnet. NESTRA does not receive or hold real money in it.
-
-**The stage with real money depends on three things we do not have.** They are an external audit, a review by a lawyer and an accountant, and a partner that changes pesos and USDC. The [Stellar Community Fund](https://communityfund.stellar.org) is one place where we could ask for support. We have not applied.
-
-If it works in one shop, the next one needs the same kind of contract and another list of prices. That is how it could grow from Resistencia to the rest of the northeast, and later to other places where shops sell the same way.
+**Our hypothesis.** Someone who would never open an account at an exchange may still use Stellar to buy a quarter of a unit, if it costs less and there is no new word to learn. We have not proved it.
 
 See also [where we start](business-model.md#where-we-start), [the weak points](business-model.md#the-weak-points) and [what people told us](field-notes.md).
-
-## Who it is for
-
-Anyone who needs less than shops sell at a time. The same contract works for wood, acrylic (a hard plastic), stone, glass, metal, fabric and leather. We want to start with the students of Industrial Design, Graphic Design and Architecture at UNNE in Resistencia, Argentina. Their school has [5,453 students](https://www.unne.edu.ar/wp-content/uploads/Estudiantes2025.pdf), 364 of them in Industrial Design. Small workshops come next.
-
-**Our first pilot.** It brings together 12 of those students for 30 days, enough for three sheets of 4. It is planned for after the hackathon. [How it would work](pilot.md). It starts from what three classmates told Lucía. [Field notes](field-notes.md#what-lucía-asked-other-students).
-
-**Why a shop would join.** It sells a full sheet to people who today would not buy one. The money is deposited before it cuts, no leftover stays in the shop and it gets paid at the pickup. [The reasons and the limits](business-model.md#why-would-a-shop-say-yes).
-
-**How we earn.** 4% from the buyer and 4% from the seller, only when an order is paid. [Business model](business-model.md).
-
-## Why now, and why here
-
-**The northeast of Argentina is changing and we want blockchain to be part of that change from the start.** We see a new generation finding its place in society, in companies and in the state. We are part of it. We think this is the moment to bring Stellar, digital dollars and new ways to buy and sell to this side of the country.
-
-- **It is young.** The median age is 28 to 30 in our four provinces and 32 in the whole country ([2022 census](https://www.indec.gob.ar/ftp/cuadros/poblacion/censo2022_indicadores_demograficos.pdf)).
-- **It sells more to the world.** Exports from the region grew 20.9% in 2025 and those of the whole country 9.3% ([national statistics office](https://www.indec.gob.ar/uploads/informesdeprensa/opex_03_26929F77A2CA.pdf)).
-- **It invests in technology.** The public university and the government of Corrientes opened [a technology park](https://aldiachaco.com.ar/index.php/2025/08/23/inauguran-parque-tecnologico-unne-gobierno-de-corrientes-como-apuesta-al-desarrollo-regional/) in 2025. A year later it reported [more than 30 active projects](https://www.ellitoral.com.ar/sociedad/2026-8-25-17-38-0-el-parque-tecnologico-corrientes-celebro-su-primer-ano-con-mas-de-30-proyectos-en-desarrollo). In 2026 Chaco chose [28 technology projects out of 155](https://iccti.chaco.gob.ar/2026/08/14/28-emprendimientos-tecnologicos-chaquenos-iniciaron-su-preincubacion-con-una-inversion-total-provincial-de-182-millones/) and signed an agreement to [train its public workers in AI](https://chaco.gob.ar/noticia-chaco-y-la-uba-avanzan-en-la-capacitacion-de-agentes-publicos-en-inteligencia-artificial-2026-09-30-14-07).
-
-**The growth is not even.** Chaco's economy [barely grew in 2025](https://dipiet.chaco.gob.ar/uploads/series-historicas/2025-iv-pbg.xlsx) and in the first half of 2026 the region's exports [grew less than the country's](https://biblioteca.indec.gob.ar/bases/minde/opex_09_26.pdf). That is one more reason to help people and workshops pay less for materials.
-
-**What AI and web3 add.** AI helps a small team build and lets an agent buy for you within a limit. A contract on Stellar lets people who do not know each other put money together. In NESTRA nobody can change its rules. We believe that together they can speed up finance, innovation and development in the region. [The data and its limits](pilot.md#why-here).

@@ -26,7 +26,7 @@ const told: Told[] = [
 const SPANISH = /[áéíóúñ¿¡]|\b(el|los|las|una|con|para|que|del|cortá|placa)\b/i
 const ENGLISH = /\b(the|and|with|your|for|of|cut|sheet)\b/i
 /** Without the names that are the same in both languages and without the figures to fill in. */
-const named = (text: string) => text.replace(/\bCut\b|Lucía|VÉRTICE|Olavarría|\{\w+\}/g, '')
+const named = (text: string) => text.replace(/\bCut\b|Lucía|VÉRTICE|Olavarría|National University of the Northeast \(Universidad Nacional del Nordeste, UNNE\)|\{\w+\}/g, '')
 /** It names the other language on purpose. */
 const IN_THE_OTHER = ['otherLanguage', 'otherLanguageLabel']
 

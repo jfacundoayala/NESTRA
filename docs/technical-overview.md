@@ -6,11 +6,11 @@ This page is for a judge who wants the depth behind the short README. It has the
 
 ## The problem
 
-You need a piece of wood the size of a tray. The board in the shop measures up to 1.83 × 2.75 m, bigger than a door. A piece bought alone usually [costs more per square metre](business-model.md#buying-only-a-part-costs-more-per-square-metre). The whole board leaves you with material you did not need. A group chat makes one person pay first and chase the rest.
+You need a piece of wood the size of a tray. The board in the shop measures up to 1.83 × 2.75 m, bigger than a door. A piece bought alone usually [costs more per square meter](business-model.md#buying-only-a-part-costs-more-per-square-meter). The whole board leaves you with material you did not need. A group chat makes one person pay first and chase the rest.
 
-It happened to Lucía, our cofounder, [with a project for university](project.md#2-the-problem). Others already [share sheets by hand](business-model.md#who-does-this-by-hand-today).
+It happened to Lucía, our cofounder, [with a project for university](project.md#2-the-problem). Others already [share units by hand](business-model.md#who-does-this-by-hand-today).
 
-The hard part is not the discount. It is finding people who need the same material, making their parts fit together, collecting the money and deciding who holds it. That is the work NESTRA does. A shared sheet of wood is the first example, and the contract does not know what the material is.
+The hard part is not the discount. It is finding people who need the same material, making their parts fit together, collecting the money and deciding who holds it. That is the work NESTRA does. A shared unit of wood is the first example, and the contract does not know what the material is.
 
 ## The solution
 
@@ -20,18 +20,18 @@ The hard part is not the discount. It is finding people who need the same materi
 
 ## One purchase, step by step
 
-In the demo the shop charges 42.00 USDC per sheet from 3 sheets and 39.00 from 5, before the 4% buyer fee. With that fee the buyers pay 43.68 and 40.56, which are the prices the page shows. The people, the shop and the prices are made up. The transactions are real, on the Stellar test network.
+In the demo the shop charges 42.00 USDC per unit from 3 units and 39.00 from 5, before the 4% buyer fee. With that fee the buyers pay 43.68 and 40.56, which are the prices the page shows. The people, the shop and the prices are made up. The transactions are real, on the Stellar test network.
 
-| Moment | Sheets that count | Price per sheet with our fee |
+| Moment | Units that count | Price per unit with our fee |
 |---|---:|---:|
-| Two buyers order 2 whole sheets each. Anna and John share another one with a spot still open | 4 | 43.68 |
-| Mary deposits 20.00 for the last spot, so the shared sheet is full | 5 | 40.56 |
+| Two buyers order 2 whole units each. Anna and John share another one with a spot still open | 4 | 43.68 |
+| Mary deposits 20.00 for the last spot, so the shared unit is full | 5 | 40.56 |
 
 The price drops for all five buyers. Mary's piece costs 14.68 and she gets 5.32 back. [The seven steps](project.md#4-one-purchase-step-by-step), from the open spot to the pickup.
 
 **Where Mary's 14.68 goes.** When she confirms the pickup 13.56 leave the contract, 5.99 to the shop and 7.56 to the workshop. NESTRA's 1.13 is recorded as a fee and stays in the contract until anyone calls `collect_fees`. To the last decimal 13.5552 of the 14.6848 leave and 1.1296 stay, which is why the rounded parts look one cent apart. In the demo the shop is our own Demo contract.
 
-**Why the shared sheet waits for everyone.** The group order buys whole sheets from the shop. The contract counts it only when all of its spots are paid, so nobody can be left paying for an empty one. Here the full sheet is number 5, where the cheaper price step starts. If the group were still at 3 sheets the price would stay the same.
+**Why the shared unit waits for everyone.** The group order buys whole units from the shop. The contract counts it only when all of its spots are paid, so nobody can be left paying for an empty one. Here the full unit is number 5, where the cheaper price step starts. If the group were still at 3 units the price would stay the same.
 
 The five published transactions are in [Transactions](transactions.md#a-whole-purchase). The test that locks these demo numbers is [`the_last_place_completes_the_sheet_and_lowers_everyones_price`](https://github.com/jfacundoayala/nestra/blob/2ee64066d3eed6ad43cc60bc37c0d8807ae2093b/contracts/nestra/src/test.rs#L768).
 
@@ -52,17 +52,17 @@ flowchart LR
 | What happens | What the contract does |
 |---|---|
 | The group does not reach the minimum | Everyone can take back all their money |
-| The shared sheet does not fill up | The people sharing it can take back all their money. The rest of the order can go on |
+| The shared unit does not fill up | The people sharing it can take back all their money. The rest of the order can go on |
 | The shop does not have the goods ready in time | Everyone can take back all their money |
 | The cut is wrong, or there is another problem | The buyer reports it before confirming. Only that buyer's money is frozen. An arbiter, named before anyone pays, decides whether to refund the buyer or pay the shop |
 | The arbiter does not answer | The buyer can take the money back. [We tried it](transactions.md#nobody-answers-a-complaint) |
 | A buyer does not confirm or report a problem | When the time to report a problem ends, anyone can trigger the payment to the shop |
-| The final price is above the limit of someone who ordered whole sheets | That buyer is left out of the order and can take back all their money. [Test](../contracts/nestra/src/test.rs#L111) |
+| The final price is above the limit of someone who ordered whole units | That buyer is left out of the order and can take back all their money. [Test](../contracts/nestra/src/test.rs#L111) |
 | The workshop's account cannot receive money | The shop is still paid, and the workshop's money is held for it |
 
 Money never moves by itself. Anyone can ask the contract for a refund, and it only goes to its owner.
 
-You can cause several of these yourself in the demo, and report a problem from **My order**. The arbiter has no screen yet. See the [judge's guide](test-guide.md). In this prototype the arbiter is our own team. Who pays for the material when a cut is wrong is something the shop and the workshop have to agree on before a real pilot.
+You can cause several of these yourself in the demo, and report a problem from **My order**. The arbiter has no screen yet. See the [judge's guide](test-guide.md). In this prototype the arbiter is our own team. Who pays for the material when a cut is wrong is something the shop and the workshop have to agree on before real orders.
 
 ## What is new
 
@@ -70,34 +70,34 @@ You can cause several of these yourself in the demo, and report a problem from *
 
 The idea is proven in another industry. Circuit board makers [put orders from several customers on one panel](https://www.eurocircuits.com/blog/the-history-of-order-pooling/). There one company sets the price and handles the money. We bring it to materials that people who do not know each other buy together, and a contract holds the money.
 
-**How we searched.** On 25 December 2026 we searched the list of this hackathon by keyword. It had 1,067 other entries. A program searched every name and description and the README of 1,045 of them. In at least one of those entries a buyer can take several equal shares of one item. The group purchases we read count whole units or equal shares. In NESTRA one unit belongs to several buyers with pieces of different sizes. [`node scripts/unique.mjs`](../scripts/unique.mjs) repeats the search of names and descriptions on today's list. It does not repeat the search of the READMEs, and an unusual wording can escape both.
+**How we searched.** On December 25, 2026 we searched the list of this hackathon by keyword. It had 1,067 other entries. A program searched every name and description and the README of 1,045 of them. In at least one of those entries a buyer can take several equal shares of one item. The group purchases we read count whole units or equal shares. In NESTRA one unit belongs to several buyers with pieces of different sizes. [`node scripts/unique.mjs`](../scripts/unique.mjs) repeats the search of names and descriptions on today's list. It does not repeat the search of the READMEs, and an unusual wording can escape both.
 
-**Group buying in this hackathon.** On 26 December 2026 the list had 1,150 other entries. We searched every name and description, and the README of 1,103 of them, for group orders, shared or joint purchases and supplier minimums in English, Spanish and Indonesian. AI tools then read each match. Four are about people or shops buying something together. We left out the ones that split a bill or save money in a group, and the ones that fund a goal. None of the four mentions material that gets cut. Later that day the list had 1,181 different entries. We ran only [`node scripts/unique.mjs`](../scripts/unique.mjs) on that newer list. No other name or description mentions both buying together and material that gets cut.
+**Group buying in this hackathon.** On December 26, 2026 the list had 1,150 other entries. We searched every name and description, and the README of 1,103 of them, for group orders, shared or joint purchases and supplier minimums in English, Spanish and Indonesian. AI tools then read each match. Four are about people or shops buying something together. We left out the ones that split a bill or save money in a group, and the ones that fund a goal. None of the four mentions material that gets cut. Later that day the list had 1,181 different entries. We ran only [`node scripts/unique.mjs`](../scripts/unique.mjs) on that newer list. No other name or description mentions both buying together and material that gets cut.
 
-**On Stellar.** On 25 December we scanned the title, tagline and summary of the 1,007 projects in the Lumenloop directory and searched Stellar Raven's repositories and past hackathon builds. The group-buying projects we found there count whole units. The directory scan was complete. The repository search was ranked and not complete. We did not look at every shop or app in the world. [Two other kinds of group buying next to NESTRA](questions.md#13-group-buying-already-exists-on-stellar-what-is-different).
+**On Stellar.** On December 25 we scanned the title, tagline and summary of the 1,007 projects in the Lumenloop directory and searched Stellar Raven's repositories and past hackathon builds. The group-buying projects we found there count whole units. The directory scan was complete. The repository search was ranked and not complete. We did not look at every shop or app in the world. [Two other kinds of group buying next to NESTRA](questions.md#13-group-buying-already-exists-on-stellar-what-is-different).
 
 | What | Where |
 |---|---|
-| A shared sheet counts only when all its spots are paid | [`complete_count` and `demand_at`](https://github.com/jfacundoayala/nestra/blob/4c7ee03a801a5a29156a03cb1aae54a85b3f5298/contracts/nestra/src/lib.rs#L324-L341) in `contracts/nestra/src/lib.rs`, lines 324 to 336 |
+| A shared unit counts only when all its spots are paid | [`complete_count` and `demand_at`](https://github.com/jfacundoayala/nestra/blob/4c7ee03a801a5a29156a03cb1aae54a85b3f5298/contracts/nestra/src/lib.rs#L324-L341) in `contracts/nestra/src/lib.rs`, lines 324 to 336 |
 | The group gets the cheapest price step it reaches | [`clearing_price`](https://github.com/jfacundoayala/nestra/blob/4c7ee03a801a5a29156a03cb1aae54a85b3f5298/contracts/nestra/src/lib.rs#L324-L341), lines 339 to 341 |
-| The last spot can lower the price. In the demo it does, 43.68 → 40.56 per sheet | [`the_last_place_completes_the_sheet_and_lowers_everyones_price`](https://github.com/jfacundoayala/nestra/blob/4c7ee03a801a5a29156a03cb1aae54a85b3f5298/contracts/nestra/src/test.rs#L602) |
-| One more buyer never raises the price | [`one_more_buyer_never_raises_the_price`](../contracts/nestra/src/test.rs#L1295) runs 150 random group orders. After every order and every spot taken the price per sheet is the same or lower. Rounding can make the spot listed last in a cutting plan cost up to 0.0000005 USDC more |
+| The last spot can lower the price. In the demo it does, 43.68 → 40.56 per unit | [`the_last_place_completes_the_sheet_and_lowers_everyones_price`](https://github.com/jfacundoayala/nestra/blob/4c7ee03a801a5a29156a03cb1aae54a85b3f5298/contracts/nestra/src/test.rs#L602) |
+| One more buyer never raises the price | [`one_more_buyer_never_raises_the_price`](../contracts/nestra/src/test.rs#L1295) runs 150 random group orders. After every order and every spot taken the price per unit is the same or lower. Rounding can make the spot listed last in a cutting plan cost up to 0.0000005 USDC more |
 
-The new part is that the shared sheet counts as one unit of a bigger order. The group buys whole sheets, so the shared sheet joins the group order only when all of its spots are paid. **The person who takes the last spot can lower the price for people they never met.** It happens when the full sheet takes the group past one of the shop's price steps.
+The new part is that the shared unit counts as one unit of a bigger order. The group buys whole units, so the shared unit joins the group order only when all of its spots are paid. **The person who takes the last spot can lower the price for people they never met.** It happens when the full unit takes the group past one of the shop's price steps.
 
-What that adds, in our calculation with published prices of melamine. A quarter of a full sheet would cost 18.6% less than the same piece cut alone. It would cost 25.5% less when that sheet is one of 10 in a group order. The 7 extra points exist only because the shared sheet counts as one unit. The group of 10 is made up.
+What that adds, in our calculation with published prices of melamine. A quarter of a full unit would cost 18.6% less than the same piece cut alone. It would cost 25.5% less when that unit is one of 10 in a group order. The 7 extra points exist only because the shared unit counts as one unit. The group of 10 is made up.
 
-| | Sharing a sheet by hand | A shared sheet in NESTRA |
+| | Sharing a unit by hand | A shared unit in NESTRA |
 |---|---|---|
 | What each person gets | Any split they agree on | The piece they need |
 | What each person pays | Any split they agree on | Their area plus their own cutting |
 | Who holds the money | Often one of the buyers | The contract |
-| If one person is missing | The others pay more or cancel | The people on that sheet can take their money back and the rest of the order can go on |
-| Price for quantity | Stops at that purchase | The sheet joins a larger order |
+| If one person is missing | The others pay more or cancel | The people on that unit can take their money back and the rest of the order can go on |
+| Price for quantity | Stops at that purchase | The unit joins a larger order |
 
 ### How we counted the subjects
 
-Payments, wallets and finance are the most common and typical subjects of this hackathon. That is natural, because they are the base of decentralized finance. The table comes from the public list of the hackathon as it was on 26 December 2026, with 1,150 entries besides ours. It supports [our position](../README.md#blockchain-for-the-real-economy).
+Payments, wallets and finance are the most common and typical subjects of this hackathon. That is natural, because they are the base of decentralized finance. The table comes from the public list of the hackathon as it was on December 26, 2026, with 1,150 entries besides ours. It supports [our position](../README.md#blockchain-for-the-real-economy).
 
 | Main subject | Entries |
 |---|---:|
@@ -119,21 +119,21 @@ This is a count of subjects. It says nothing about the quality of anybody's work
 
 ## Economics
 
-On Mary's piece the saving is 66% against buying the whole sheet, and 33% against the same piece cut alone. Those are demo prices. [What each figure includes](business-model.md#what-you-gain-is-more-than-the-discount).
+On Mary's piece the saving is 66% against buying the full unit, and 33% against the same piece cut alone. Those are demo prices. [What each figure includes](business-model.md#what-you-gain-is-more-than-the-discount).
 
-With real published prices a quarter of a shared sheet **would cost 17.5% to 41% less** than the same piece cut alone in the three board cases we calculated, with the sheet 97% full. With the cut at ARS 2,500, which one seller quoted by chat, the range is 15% to 37%. This is a calculation from published prices. [`python scripts/prices.py`](../scripts/prices.py) repeats the math. Sources and acrylic are in [the business model](business-model.md#what-people-really-save).
+With real published prices a quarter of a shared unit **would cost 17.5% to 41% less** than the same piece cut alone in the three board cases we calculated, with the unit 97% full. With the cut at ARS 2,500, which one seller quoted, the range is 15% to 37%. This is a calculation from published prices. [`python scripts/prices.py`](../scripts/prices.py) repeats the math. Sources and acrylic are in [the business model](business-model.md#what-people-really-save).
 
 NESTRA takes 4% from the buyer and 4% from the seller, only when an order is paid. At published prices:
 
 | One purchase | NESTRA's fee |
 |---|---:|
-| One sheet of 5.5 mm MDF shared by 4 people | ARS 4,068 |
-| One sheet of melamine shared by 4 people | ARS 9,087 |
-| One order of 10 sheets of melamine | ARS 69,724 |
+| One unit of 5.5 mm MDF shared by 4 people | ARS 4,068 |
+| One unit of melamine shared by 4 people | ARS 9,087 |
+| One order of 10 units of melamine | ARS 69,724 |
 
 Those fee figures are also printed by `scripts/prices.py` and listed in [what NESTRA keeps](business-model.md#what-nestra-keeps). They are sums from published prices.
 
-Who it is for, in three steps, is in [the business model](business-model.md#who-it-is-for-and-what-each-group-brings). First goal: 12 students of Industrial Design, Graphic Design and Architecture at UNNE, in [a pilot](pilot.md) after the hackathon.
+Who it is for, in three steps, is in [the business model](business-model.md#who-it-is-for-and-what-each-group-brings). First market: students of Industrial Design, Graphic Design and Architecture at National University of the Northeast (Universidad Nacional del Nordeste, UNNE) in Resistencia. [First market](pilot.md).
 
 ## Architecture
 
@@ -175,7 +175,7 @@ Life of a purchase: `create` opens it. Buyers `join` or `take`. Anyone can `sett
 
 All amounts are integers in the smallest unit of USDC, which has 7 decimal places. NESTRA's part is a subtraction, so the parts always add up to exactly what the buyer paid. A full shared unit counts as one. The cheapest price step applies only among buyers whose limit covers it.
 
-The contract does not know whether the goods really exist. It trusts the shop's "ready" message, and gives buyers time to report a problem. `open_shared` receives the area of each spot and its share of the cutting. It never sees where the pieces go, so by itself it does not prove that they fit. `check_layout` proves it when asked and stores nothing. When you open your own sheet the page sends the plan to `check_layout` first and calls `open_shared` only if it passes. Nothing in the contract ties the two calls together. The contract does not check that a purchase saves the buyer money.
+The contract does not know whether the goods really exist. It trusts the shop's "ready" message, and gives buyers time to report a problem. `open_shared` receives the area of each spot and its share of the cutting. It never sees where the pieces go, so by itself it does not prove that they fit. `check_layout` proves it when asked and stores nothing. When you open your own unit the page sends the plan to `check_layout` first and calls `open_shared` only if it passes. Nothing in the contract ties the two calls together. The contract does not check that a purchase saves the buyer money.
 
 ## Security model
 
@@ -185,7 +185,7 @@ The contract does not know whether the goods really exist. It trusts the shop's 
 |---|---|---|
 | Buyer | Deposit, confirm the pickup, report a problem and get back what is theirs | Leave after depositing, before the purchase closes |
 | Shop | Publish, choose the workshop, say the goods are ready | Be paid before the buyer confirms, the time to report a problem ends or the arbiter decides in its favor |
-| Workshop | Open shared sheets in purchases where the shop chose it | Change a sheet after opening it |
+| Workshop | Open shared units in purchases where the shop chose it | Change a unit after opening it |
 | Arbiter | Decide one reported problem: approve the payment, as in any order, or refund that buyer | Send the money anywhere else, or touch other orders |
 | NESTRA | Receive its fee | Move deposits, change the rules or replace the contract |
 | Anyone | Close a finished purchase, send a refund to its owner, trigger an overdue payment | Choose where the money goes |
@@ -199,7 +199,7 @@ On testnet the NESTRA team holds the arbiter key, so whoever uses the demo trust
 Strangers pay before anyone knows if the group will fill up, and somebody has to hold that money. Here a contract does, with rules that nobody can change, us included. **[Why a blockchain, and why Stellar](why-stellar.md)** has the full answer, with the costs, who pays the network and what a database could not give.
 
 - **USDC.** Every amount stays in dollars while the group fills up.
-- **Low fees.** The five published steps cost 0.035 XLM, less than half a US cent. That order used a fingerprint account and its deposit alone cost 0.027. The page adds up the fees of your own five steps, so it can show another figure. One run without an account cost 0.015 on 25 December 2026, so this is what one run cost and not a fixed price.
+- **Low fees.** The five published steps cost 0.035 XLM, less than half a US cent. That order used a fingerprint account and its deposit alone cost 0.027. The page adds up the fees of your own five steps, so it can show another figure. One run without an account cost 0.015 on December 25, 2026, so this is what one run cost and not a fixed price.
 - **Accounts opened with a fingerprint or face.** Nobody installs a wallet or writes down secret words. We tested it in desktop browsers with a simulated fingerprint.
 - **Allowances and x402.** An AI agent can take a spot within a limit its user signed, or with its own money.
 - **Public transactions.** Every payment and refund can be checked.
@@ -208,7 +208,7 @@ The rules are fixed before the first deposit, and people can take their money ba
 
 ## Shops, Inspire, and agents
 
-[Shops with open sheets](shops.md) are a simulation, except the last spot at Taller Norte. [Inspire](inspire.md) suggests only ideas whose parts fit.
+[Shops with open orders](shops.md) are a simulation, except the last spot at Taller Norte. [Inspire](inspire.md) suggests only ideas whose parts fit.
 
 **Why agents.** The last spot can open while the buyer is not looking. An agent can take it [in two ways](agents.md), and both work on testnet with one fixed demo spot.
 
@@ -223,22 +223,22 @@ If the agent names its user as the owner, only that person can confirm the picku
 |---|---|
 | The contract and every deposit, refund and payment on Stellar's public test network | People, shops, workshops and the prices in the demo |
 | The account opened with a fingerprint or face. Tested in desktop browsers with a simulated fingerprint | The shop saying the goods are ready. You tap a button for it |
-| Your own plan in Cut, shared by link on testnet. Two people deposit from their own accounts and each one pays for their part | The example shop of that sheet and the buyer of the other one. Whoever opens the sheet plays the shop |
-| The web page's check that the pieces fit | The shops with open sheets in Explore, except the last spot at Taller Norte, the offers in Explore and Bulk and the selling or passing on of leftover pieces |
+| Your own plan in Cut, shared by link on testnet. Two people deposit from their own accounts and each one pays for their part | The example shop of that unit and the buyer of the other one. Whoever opens the unit plays the shop |
+| The web page's check that the pieces fit | The shops with open orders in Explore, except the last spot at Taller Norte, the offers in Explore and Bulk and the selling or passing on of leftover pieces |
 | The limit that you give an agent. The USDC token's allowance enforces the amount and the date | The practice agent. The web page runs it and it signs with its own key |
 | The sizes, parts and steps of each idea in Inspire | The pictures of the finished objects. They are illustrations and not photos of real products. The pictures of materials on the home page, in Cut and in Explore only show what each material looks like, and not the piece on offer. The samples of the materials you can turn are 3D renders made by [`scripts/material_samples.py`](../scripts/material_samples.py) and not photos either. For twelve surfaces the render uses photographs of real ones that are free to use (CC0). The ideas made of denim and leather use two of them too. The only photo of a real object is VÉRTICE, the table Lucía's team built |
 
 | We know | How |
 |---|---|
-| A quarter of a full shared sheet would cost 17.5% to 41% less than the same piece cut alone in the three cases we calculated. It is a calculation | [Published shop prices](business-model.md#what-people-really-save), read on 23 December 2026 |
+| A quarter of a full shared unit would cost 17.5% to 41% less than the same piece cut alone in the three cases we calculated. It is a calculation | [Published shop prices](business-model.md#what-people-really-save), read on December 23, 2026 |
 | One fixed order works from deposit to pickup on Stellar testnet | [Transactions](transactions.md) and [CI run 51842942887](https://github.com/jfacundoayala/nestra/actions/runs/51842942887) |
-| On 24 December 2026 Lucía asked three first-year classmates about their last purchase of materials. The pilot starts after the hackathon | [Field notes](field-notes.md) and [what we know and what we assume](project.md#11-what-we-know-and-what-we-assume) |
+| On December 24, 2026 Lucía asked three first-year classmates about their last purchase of materials | [Field notes](field-notes.md) and [what we know and what we assume](project.md#11-what-we-know-and-what-we-assume) |
 
 ## Known limits
 
 - **Testnet.** NESTRA runs on Stellar testnet with test USDC. An external security audit comes before real money.
-- The web page checks that the pieces fit on the sheet, and the contract checks the same plan with `check_layout` when you open your own sheet. The workshop approves the spots by signing `open_shared`, which has their areas and not the plan. Tying the plan to the purchase needs a new contract. It is on the [roadmap](roadmap.md#finish-what-is-open).
-- Passkeys were tested in desktop browsers. Phone testing is part of the pilot.
+- The web page checks that the pieces fit on the unit, and the contract checks the same plan with `check_layout` when you open your own unit. The workshop approves the spots by signing `open_shared`, which has their areas and not the plan. Tying the plan to the purchase needs a new contract. It is on the [roadmap](roadmap.md#finish-what-is-open).
+- Passkeys were tested in desktop browsers. Real phones are still to be tested.
 - Stellar archives the data that nobody renews. Every deadline of a purchase ends before its data can be archived, because every step that changes one renews it for 110 days or more and the longest one lasts 104. Those 110 days assume [a ledger about every 5 seconds](https://developers.stellar.org/docs/networks/resource-limits-fees), the network's target today. Validators can vote to change it. The 110 days cover the 104 as long as ledgers take 4.73 seconds or more on average. Money that nobody claims for months after that needs its data restored first and we have not tested it. A new fingerprint account lasts less. On testnet it is archived after about 7 days without use and the record of its key after about 30. Archived is not deleted, and a later transaction can [restore it](https://developers.stellar.org/docs/learn/fundamentals/contract-development/storage/state-archival). We have not tested restoring one of our accounts.
 - If the answer to a payment gets lost, the page keeps the public number of that transaction in the browser and asks for it before it sends anything else, also after a reload. A browser that does not keep data forgets it when the page closes. The steps that prepare a demo purchase are not kept, because they move no money of yours.
 - `/api/agents` prepares one purchase at a time in each server and writes how long each part took. Two servers that start together can still prepare one each.
@@ -249,8 +249,8 @@ If the agent names its user as the owner, only that person can confirm the picku
 - Inspire suggests ideas of an AI that fit your piece. If the AI does not answer, it matches your question by keywords against the 42 ideas we wrote. If it has no idea to suggest, it says so.
 - The limit for an agent controls how much it spends and in which shop. [Agents](agents.md#with-a-limit).
 - The published demo depends on the public test network, which can be slow or get reset. Then the page offers [the same demo as a simulation](https://nestramarket.vercel.app/?simulation&lang=en#/last-spot).
-- Three first-year classmates told Lucía about their last purchase of materials. The pilot starts after the hackathon. [Field notes](field-notes.md).
-- The pilot starts with shops that sell and cut in the same place, or with a workshop very near. Bringing shops on board comes after the hackathon. [Where we start](business-model.md#where-we-start).
+- Three first-year classmates told Lucía about their last purchase of materials. [Field notes](field-notes.md).
+- The first market starts with shops that sell and cut in the same place, or with a workshop very near. [Where we start](business-model.md#where-we-start).
 - The minimum saving of 4% is our listing rule. CI checks it for everything the page lists. For acrylic it uses the cutting rate for ordinary board.
 
 ## Tests

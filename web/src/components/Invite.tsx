@@ -9,7 +9,7 @@ export function Invite({ link, text }: { link: string; text: string }) {
   return (
     <>
       <div className="actions">
-        <a className="small" href={`https://wa.me/?text=${encodeURIComponent(`${text} ${link}`)}`} target="_blank" rel="noreferrer">WhatsApp ↗</a>
+        <a className="small" href={`https://wa.me/?text=${encodeURIComponent(`${text} ${link}`)}`} target="_blank" rel="noreferrer">{t('sendInvitation')} ↗</a>
         <button className="small" onClick={() => void navigator.clipboard.writeText(link).then(() => setCopied(link), () => prompt(t('copyLink'), link))}>{t(copied === link ? 'linkCopied' : 'copyLink')}</button>
         {'share' in navigator && <button className="small" onClick={() => void navigator.share({ title: 'NESTRA', text, url: link }).catch(() => {})}>{t('shareMore')}</button>}
       </div>
