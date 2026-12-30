@@ -43,8 +43,6 @@ Buyer C's all-in cost would be ARS 62,155.78. If an equivalent individual offer 
 
 ## What we would measure
 
-Start with one shop and 12 people outside the team. Aim to fill at least two of three groups in 30 days and give the supplier a reason to run another. Extend the test to makers, tradespeople, workshops and small businesses. [First market and targets](pilot.md)
-
 | Measure | How to count it |
 |---|---|
 | Quote acceptance | Buyers accepting a fee-inclusive quote divided by buyers who saw a valid quote. Record stated interest separately. |

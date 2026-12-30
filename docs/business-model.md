@@ -8,7 +8,7 @@ This is our longest document. Every number has its source next to it. If you hav
 - **Why it is new.** [What makes it different](#what-makes-it-different).
 - **Where it fails.** [Small pieces of cheap board](#where-it-does-not-work) and [the weak points](#the-weak-points).
 - **What NESTRA earns.** [ARS 4,068 to 69,724](#what-nestra-keeps) for each order, before taxes.
-- **Who comes first.** [Twelve design and architecture students](#who-it-is-for-and-what-each-group-brings).
+- **Who comes first.** [Design and architecture students](#who-it-is-for-and-what-each-group-brings).
 
 | Who | What they gain | What they pay |
 |---|---|---|
@@ -33,11 +33,11 @@ If the group does not fill up, the shop does not deliver or the money is returne
 
 **Anyone who needs less material than shops sell at a time.** That is wide on purpose, because the same contract works for all of them. What changes is the job each group does in the business.
 
-| Step | Who | Our first goal | What they need from us | What they bring |
-|---|---|---|---|---|
-| **1. Try it** | Students of Industrial Design, Graphic Design and Architecture at National University of the Northeast (Universidad Nacional del Nordeste, UNNE), Resistencia, from more than one class | **12 people**, out of [5,453](https://www.unne.edu.ar/wp-content/uploads/Estudiantes2025.pdf) in 2025 (364, 1,646 and 3,443) | One piece before a deadline | Proof. We assume a class has the same assignment on the same date |
-| **2. Fill the units** | More classes of the same school. Then student unions, technical schools, artists and makers | **One full unit a week** | Pieces and spots | Full units. About ARS 793 for each person on a unit of MDF 5.5 mm and 1,772 on one of melamine |
-| **3. Keep it going** | Furniture workshops, sign shops, small businesses and people fixing their home | **One order of 10 units.** There were 93 registered furniture companies in Chaco, [2020 data](http://biblioteca.cfi.org.ar/wp-content/uploads/sites/2/2025/01/informe-final-obra-oferta-y-demanda-de-habilidades-digitales-ex-2022-00136476-cfi-gesdc-1.pdf) | Whole units, at the price for ten | Income. About ARS 54,391 for each order of 10 melamine units |
+| Step | Who | What they need from us | What they bring |
+|---|---|---|---|
+| **1. Try it** | Students of Industrial Design, Graphic Design and Architecture at National University of the Northeast (Universidad Nacional del Nordeste, UNNE), Resistencia, from more than one class. The school had [5,453 students](https://www.unne.edu.ar/wp-content/uploads/Estudiantes2025.pdf) in 2025 (364, 1,646 and 3,443) | One piece before a deadline | Proof. We assume a class has the same assignment on the same date |
+| **2. Fill the units** | More classes of the same school. Then student unions, technical schools, artists and makers | Pieces and spots | Full units. About ARS 793 for each person on a unit of MDF 5.5 mm and 1,772 on one of melamine |
+| **3. Keep it going** | Furniture workshops, sign shops, small businesses and people fixing their home. There were 93 registered furniture companies in Chaco, [2020 data](http://biblioteca.cfi.org.ar/wp-content/uploads/sites/2/2025/01/informe-final-obra-oferta-y-demanda-de-habilidades-digitales-ex-2022-00136476-cfi-gesdc-1.pdf) | Whole units, at the price for ten | Income. About ARS 54,391 for each order of 10 melamine units |
 
 **The first real orders in Resistencia.** The first market is UNNE students who need a piece, not a full unit. A few shared units are enough to see whether people who did not plan it together buy together. [First market](pilot.md).
 
@@ -45,7 +45,7 @@ If the group does not fill up, the shop does not deliver or the money is returne
 
 **Who it is not for:** someone who needs the piece today, someone who already buys in quantity, and a group of friends who can get a unit cut at no charge.
 
-The student and company counts are public. They say how many people exist, not how many would buy. The first goals are our own numbers, and how often each group buys is our assumption.
+The student and company counts are public. They say how many people exist, not how many would buy. How often each group buys is our assumption.
 
 In all of Argentina there were [1,605 formal furniture companies](https://www.argentina.gob.ar/sites/default/files/documento_resumen_de_misiones_1.pdf) in 2021 with 8 registered jobs each on average (page 360, Ministry of Economy, March 2023). That is a ceiling for formal companies and not our customers. It leaves out unregistered workshops and it does not say how many of them cut boards.
 
