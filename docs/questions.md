@@ -56,7 +56,7 @@ For later we built an account that opens with a fingerprint or face. It is a con
 
 ## 6. Has a real shop agreed to this?
 
-On December 28, 2026 we asked material shops in Resistencia. 9 of the 17 shops that replied said they would accept one combined order with one payment, and none refused. [Supplier inquiry](supplier-inquiry.md). We plan to start with shops that sell and cut in the same place, or with a workshop very near. [Where we start](business-model.md#where-we-start) and [why a shop would say yes](business-model.md#why-would-a-shop-say-yes).
+On December 28 and 29, 2026 we asked material shops in Resistencia. 14 of the 14 suppliers who answered the question said yes to receiving one combined order. [Supplier inquiry](supplier-inquiry.md). We plan to start with shops that sell and cut in the same place, or with a workshop very near. [Where we start](business-model.md#where-we-start) and [why a shop would say yes](business-model.md#why-would-a-shop-say-yes).
 
 ## 7. How is each price worked out?
 

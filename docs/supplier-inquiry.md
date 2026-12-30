@@ -1,23 +1,34 @@
-# Supplier inquiry, December 28, 2026
+# Supplier inquiry, December 28 and 29, 2026
 
-Shops in Resistencia said they would accept the way NESTRA buys: one combined order with one payment. Of the 17 shops that answered in person, 9 said yes and none refused. The pain is real where a shop sells only whole or half sheets, because a person who needs one piece pays for material they will not use.
+Shops in Resistencia said they would accept the way NESTRA buys: one combined order. 14 of the 14 suppliers who answered that question said yes to receiving one combined order. The pain is real where a shop sells only whole or half sheets, because a person who needs one piece pays for material they will not use.
 
 ## Key numbers
 
 - 37 shops contacted
-- 17 answered in person
-- 9 said yes to one combined order with one payment
-- 0 refused
-- 4 of the 9 sell nothing smaller than a whole or half sheet
-- Materials covered: boards, metal sheet, acrylic, glass, floor tiles, textiles
+- 19 replied
+- 14 of the 14 suppliers who answered the question said yes to receiving one combined order
+- 6 shops sell at least half a sheet, and 4 of those sell only whole sheets
+- Materials covered: wood, metal, plastics, glass, tiles and textiles
+
+## What the shops said
+
+Arquimax's discount depends on the total order amount, not the number of boards, because they also sell other materials. The discount is up to 25%, and it does not apply with a credit card.
+
+San Cerámico's wholesale price, about 24% off, applies from ARS 610,000, counted after the discount. Buyers may join together to reach it.
+
+EntreTelas and LA TEXTIL give 10% from 10 m if the fabric is ordered, paid and picked up together.
+
+One supplier does not charge for a few cuts, and starts charging from more than 3 cuts.
+
+Two glass shops reported no price advantage when the same work is grouped.
+
+One shop that sells whole boards only already recommends combining several orders to use a full board.
 
 ## What this means for NESTRA
 
 Whole or half-sheet minimums mean a person who needs one piece pays for material they will not use. NESTRA splits one sheet so each person takes and pays only for their part.
 
-One shop that sells whole boards only already recommends combining several orders to use a full board. That is NESTRA's model.
-
-A textile shop gives a discount every 10 meters and said one combined order all together is much better. That matches NESTRA's price, which can drop for everyone as the order fills. No board shop confirmed a quantity discount in this inquiry. The saving we show for boards comes from sharing the sheet.
+A discount that depends on the total amount, or on meters ordered together, can apply when several buyers share one order. A combined order alone does not mean a shop accepted our fee.
 
 The scraps alternative is poor: ARS 9,000 per kg, with small and sometimes stained cuts that you have to dig through.
 
@@ -37,9 +48,8 @@ The board price is split by the area of each person's pieces. By our own layout,
 
 ## Next
 
-Today the inquiry continues by WhatsApp and phone.
-The first market starts with shops that sell whole sheets and cut in the same place.
+The inquiry was by WhatsApp and phone, in one city, on December 28 and 29, 2026. These are answers to a question, not sales or agreements.
 
-How we asked: one city, WhatsApp on December 28, 2026. These are answers to a question, not sales or agreements.
+The first market starts with shops that sell whole sheets and cut in the same place.
 
 Lucía Paz and Juan Facundo Ayala have built NESTRA together since day one.

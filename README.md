@@ -69,20 +69,15 @@ With more time ([full guide](docs/test-guide.md)):
 
 ## Market validation
 
-9 of the 17 shops that answered said they would accept one combined order (NESTRA sends the shop a single order with everyone's pieces and pays it once) with one payment. None refused. [Supplier inquiry](docs/supplier-inquiry.md).
+14 of the 14 suppliers who answered the question said yes to receiving one combined order (NESTRA sends the shop a single order with everyone's pieces and pays it once). [Supplier inquiry](docs/supplier-inquiry.md).
 
-On December 28, 2026 we asked material shops in Resistencia if they would accept one combined order with one payment.
+On December 28 and 29, 2026 we asked material shops in Resistencia.
 
 - 37 shops contacted
-- 17 answered in person
-- 9 said they would accept one combined order with one payment
-- 0 refused
-- 4 of the 9 sell nothing smaller than a whole or half sheet
+- 19 replied
+- 6 shops sell at least half a sheet, and 4 of those sell only whole sheets
 
-One textile shop said: "One order all together is much better. The more of us, the better, because every 10 meters there is a discount."
-
-- **The pain is real where the minimum is large.** A person who needs one piece pays for material they will not use.
-- **Some shops already recommend combining orders.** One whole-board shop said that is the best way to use a full board.
+Arquimax's discount depends on the total order amount, up to 25%, and not with a credit card. San Cerámico's wholesale price, about 24% off, applies from ARS 610,000 after the discount, and buyers may join to reach it. EntreTelas and LA TEXTIL give 10% from 10 m if the order is paid and picked up together.
 
 These are answers to an inquiry, not sales or agreements. [Supplier inquiry](docs/supplier-inquiry.md) and [field notes](docs/field-notes.md).
 
