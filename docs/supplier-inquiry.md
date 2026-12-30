@@ -1,8 +1,12 @@
-# Supplier inquiry, December 28 and 29, 2026
+# When does buying together save money?
+
+**Three projects, eight pieces, one MDF board.** A supplier in Resistencia quoted ARS 135,978.57 for a full board and required buyers to take the whole unit. In our proposed layout, three projects use roughly 91% of that board. Sharing lets buyers divide a minimum purchase even when the supplier offers no additional discount.
+
+[Check the dimensions](#local-mdf-quote-and-modeled-savings) · [Follow the costs and fees](#including-costs) · [Compare individual and shared prices](https://nestramarket.vercel.app/?lang=en#/shared-quote)
 
 ## Which suppliers can combine orders?
 
-Fourteen suppliers in Resistencia, Argentina, confirmed they can take one combined order. This table groups only those confirmations by the material discussed. Each business appears once. It describes purchasing terms, not signed partnerships, fee agreements or sales.
+On December 28–29, 2026, **14 suppliers across seven material categories** in Resistencia, Argentina, confirmed they could accept a combined order. Each supplier appears once below. The responses describe purchasing terms. Our next step is to agree on eligible materials, volume prices, and pickup arrangements with participating suppliers.
 
 | Material discussed | Suppliers | What they reported |
 |---|---:|---|
