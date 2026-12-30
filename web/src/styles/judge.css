@@ -316,3 +316,8 @@ html:has(.last-spot) { scroll-padding-bottom: 90px; }
   .asked :is(th, td) { margin: 0; padding: 0; }
   .posted .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: 14px 20px; }
 }
+
+@media (max-width: 480px) {
+  .last-spot table.whole-orders td :is(s, b) { display: block; white-space: nowrap; }
+  .last-spot table.whole-orders th { padding-right: 16px; }
+}

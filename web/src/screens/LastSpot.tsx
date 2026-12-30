@@ -90,7 +90,7 @@ export function LastSpot({ go }: { go: Go }) {
         <Fold key={joined ? 'after' : 'before'} title={t(joined ? 'volumeTitle' : 'volumeBefore')}>
           {!joined && <p className="terms">{t('volumeContext')}</p>}
           <Count full={joined} />
-          <table aria-label={t('wholeOrders')}>
+          <table className="whole-orders" aria-label={t('wholeOrders')}>
             <tbody>
               {now.orders.map((order, i) => (
                 <tr role="row" key={order.who} data-testid={order.who}>

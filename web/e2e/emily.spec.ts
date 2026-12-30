@@ -37,7 +37,7 @@ test('A new quote separates three cuts, volume pricing and travel from the depos
   await page.getByText('Ver el descuento por volumen', {exact:true}).click()
   await expect(page.getByTestId('signShop')).toBeVisible()
   await expect(page.getByTestId('maker')).toBeVisible()
-  await page.getByRole('button', {name:'Ejemplo de precio exacto en pesos'}).click()
+  await page.getByRole('button', {name:'Simular un precio exacto'}).click()
   await expect(page.locator('.quote-due dd').first()).toHaveText('$51.299,24')
   await expect(page.locator('.quote-buyer').first()).toContainText('$54.299,24')
   await page.locator('.quote-actions .cta').click()
@@ -3015,9 +3015,21 @@ test('On a phone nothing of the first view is behind the buttons: the prices of 
     await page.reload()
     await expect(page.getByTestId('pretend')).toBeVisible()
     const foot = (await page.locator('.last-spot .side > .cta').boundingBox())!.y
-    for (const who of ['signShop', 'maker', 'Sarah', 'Mike', 'emily']) {
+    for (const who of ['signShop', 'maker']) await expect(page.getByTestId(who)).toBeHidden()
+    for (const who of ['Sarah', 'Mike', 'emily']) {
       const row = (await page.getByTestId(who).boundingBox())!
       expect(row.y + row.height, `${lang} ${who}`).toBeLessThanOrEqual(foot)
+    }
+    const volume = page.getByText(lang === 'es' ? 'Ver el descuento por volumen' : 'See how the volume discount works', {exact:true})
+    await volume.click()
+    for (const who of ['signShop', 'maker']) {
+      const order = page.getByTestId(who)
+      await expect(order).toBeVisible()
+      await order.evaluate(el => el.scrollIntoView({block:'center',behavior:'instant'}))
+      await expect.poll(async () => {
+        const box = (await order.boundingBox())!
+        return box.y >= 0 && box.y + box.height <= foot
+      }).toBe(true)
     }
     if (width < 390) continue
     // The sections are at the top now, so the whole window is for the screen.

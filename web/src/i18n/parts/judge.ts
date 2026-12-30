@@ -13,7 +13,7 @@ export const JUDGE = {
   pathBoard: ['MDF 3 mm · 1200 × 800 mm · 3 piezas', '3 mm MDF · 1200 × 800 mm · 3 pieces'],
   volumeBefore: ['Ver el descuento por volumen', 'See how the volume discount works'],
   volumeTitle: ['Ver cómo se activó el descuento', 'See how you unlocked the discount'],
-  quoteExample: ['Ejemplo de precio exacto en pesos', 'See a fixed quote in Argentine pesos'],
+  quoteExample: ['Simular un precio exacto', 'Simulate a fixed price'],
   volumeContext: ['Ana, Juan y vos comparten una sola unidad de MDF. Se suma a dos pedidos de dos unidades cada uno. En total, 2 + 2 + 1 = 5.', 'The three pieces in the diagram come from one unit of MDF. Two other buyers ordered two units each. That makes 2 + 2 + 1 = 5.'],
   wholeOrders: ['Otros pedidos de unidades enteras', 'Separate orders for whole units'],
   pathDeposit: ['Depositás', 'You deposit'],
