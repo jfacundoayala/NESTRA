@@ -21,7 +21,7 @@ const USED_FOR: [Purpose | undefined, TextKey][] = [[undefined, 'inspAll'], ['de
 const MORE_USES: [Purpose, TextKey][] = [['sell', 'inspSell'], ['play', 'inspPlay']]
 const TOOL_NAMES: [Tool, TextKey][] = [['hand', 'inspHand'], ['shop', 'inspShop'], ['sew', 'inspSew']]
 const NOTHING_ASKED: Asked = { question: '', noCuts: false }
-/** How many ideas are seen before asking for more: the large one and three others. */
+/** How many ideas are seen before scrolling: the large one and three others. */
 const FEW = 4
 
 /** What is said about one of the materials, and not about what they asked for. */
@@ -80,7 +80,8 @@ function Worktable({ start, offers, posts, go }: { start: Kept & { idea?: string
   const [picked, setPicked] = useState(start.idea)
   const [view, setView] = useState<View>('result')
   // The button that leads here from a post says how many ideas there are, so all of them are in sight.
-  const [more, setMore] = useState(!!start.table[0]!.offer)
+  const [extra, setExtra] = useState(start.table[0]!.offer ? Infinity : 0)
+  const endOfIdeas = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState<'add' | 'saved' | 'left' | { care: string }>()
   const [turns, setTurns] = useState(conversation)
   const [busy, setBusy] = useState<Turn>()
@@ -99,12 +100,30 @@ function Worktable({ start, offers, posts, go }: { start: Kept & { idea?: string
   const all = [...found.first, ...found.rest]
   // Only what they asked for, and the best of everything while they ask for nothing.
   const few = (found.first.length && !sameAsk(asked, NOTHING_ASKED) ? found.first : all).slice(0, FEW)
-  const shown = more ? all : few
+  const shown = all.slice(0, few.length + extra)
+  const hasMore = shown.length < all.length
+  useEffect(() => {
+    const end = endOfIdeas.current
+    if (!hasMore || !end) return
+    if (typeof IntersectionObserver === 'undefined') {
+      setExtra(Infinity)
+      return
+    }
+    let active = true
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!active || !entry?.isIntersecting) return
+      active = false
+      observer.disconnect()
+      setExtra(count => count + 3)
+    }, { rootMargin: '0px 0px 160px 0px' })
+    observer.observe(end)
+    return () => { active = false; observer.disconnect() }
+  }, [hasMore, shown.length, extra])
   const project = all.find(({ id }) => id === picked) ?? shown[0]
-  const others = shown.filter((one) => one !== project).slice(0, more ? undefined : FEW - 1)
+  const others = shown.filter((one) => one !== project).slice(0, FEW - 1 + extra)
   const place = useKeepFocus<HTMLDivElement>(`${project?.id} ${open === undefined}`)
   /** Anything that changes the list starts it from its first idea. */
-  const afresh = () => { setPicked(undefined); setMore(false) }
+  const afresh = () => { setPicked(undefined); setExtra(0) }
 
   const change = (n: number, piece: Partial<OnTable>) => { set({ table: table.map((one, i) => (i === n ? { ...one, ...piece } : one)) }); afresh() }
   const toggle = (n: number) => {
@@ -294,7 +313,7 @@ function Worktable({ start, offers, posts, go }: { start: Kept & { idea?: string
               </div>
             </div>
           )}
-          {!more && all.length > shown.length && <button className="link" onClick={() => setMore(true)}>{t('inspireMore')}</button>}
+          {hasMore && <div ref={endOfIdeas} aria-hidden="true" style={{ height: 1 }} />}
         </div>
       </div>
       <div className="foot">
