@@ -8,6 +8,8 @@
 
 ## What NESTRA does
 
+We built NESTRA for **Stellar Hacks: Full Orbit** to show how a shared purchase on Stellar can lower the price for every buyer in a group.
+
 NESTRA helps students, makers, workshops, and small businesses buy materials together. Buyers choose the pieces they need. When those pieces fill a board, the group can reach a volume discount that lowers the price for everyone. On completed orders, our [business model](docs/business-model.md) charges buyers 4% and each provider 4% of its share.
 
 In her first year studying industrial design, our cofounder Lucía and her classmates bought a full board for a university project. Nearly half went unused. [Lucía’s experience](docs/field-notes.md#lucías-own-purchase) inspired a question. Could another buyer use the rest and lower the cost for both?
