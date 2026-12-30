@@ -2,9 +2,9 @@
 
 **First pilot.** Test whether buyers can fill an order for one shared material. In this [first stage](pilot.md) the shop receives payment directly in pesos. We would show the fee scenario separately to measure willingness to pay.
 
-**Pricing option to test later.** A visible 4% fee on material and cutting, paid by buyers, would preserve each provider's quoted amount. Buyers arrange pickup. Their travel expenses count toward savings and stay outside the payment. We would test a higher preset fee only with an explicit new quote, positive contribution and at least 4% savings for every buyer. Any supplier fee would require a separate agreement. [Illustrative calculation](supplier-inquiry.md#including-costs) · [Decision rules](market-validation.md#how-to-evaluate-an-order).
+**Fees on completed purchases.** Buyers pay a 4% fee on material and cutting. The shop and workshop each pay 4% on their own portion. The providers split the same base, so the combined provider fee is 4%. Buyers arrange pickup. Travel expenses count toward savings and stay outside the payment. [Illustrative calculation](supplier-inquiry.md#including-costs) · [Decision rules](market-validation.md#how-to-evaluate-an-order).
 
-**Current Testnet configuration.** The tables below model 4% per side. On a base of 80 for material and 20 for cutting, a buyer pays 104. The shop receives 76.80 and the workshop receives 19.20. Gross fees total 8. The proposed buyer-only scenario would instead pay the providers 80 and 20, leaving 4 in gross fees. Both examples use round numbers before variable costs.
+**Current Testnet configuration.** On a base of 80 for material and 20 for cutting, a buyer pays 104. The shop receives 76.80 and the workshop receives 19.20. Gross fees total 8 before variable costs. Setting the final amount before funding would change the timing of payment while keeping these rates.
 
 This is our longest document. Every number has its source next to it. If you have two minutes read these.
 
@@ -17,8 +17,8 @@ This is our longest document. Every number has its source next to it. If you hav
 | Who | What they gain | What they pay |
 |---|---|---|
 | Buyer | Pays for a piece and not for the whole sheet | 4%, already inside the price they see |
-| Shop | Sells a full sheet, with the money already deposited | 4% of what it receives |
-| Workshop | All the cuts of a sheet in one job | 4% of what it receives |
+| Shop | Sells a full sheet, with the money already deposited | 4% of its gross share |
+| Workshop | All the cuts of a sheet in one job | 4% of its gross share |
 
 If the group does not fill up, the shop does not deliver or the money is returned, NESTRA earns nothing.
 
@@ -387,7 +387,7 @@ The 4% + 4% pays for finding the people, planning the sheet, protecting the paym
 
 | Risk | How we would notice | What we would do |
 |---|---|---|
-| Shops do not accept a seller fee | A supplier needs its full quoted price | Start with a disclosed buyer fee and zero seller fee. Revisit only by agreement after repeat orders |
+| A provider declines the fee | The net proceeds fall below the amount a provider requires | Confirm net proceeds with each provider before listing. Skip the offer if the terms do not work |
 | Shops dislike waiting to be paid | They ask for part of it in advance | Shorter deadlines, or a deposit for the material |
 | Sheets do not fill up | Less than half are completed | One material and one day a week when orders close. Start with 4 spots and try 3 if they do not fill. With 4 spots, more than half of the sheets fill up only if each spot has about an 85% chance of being taken. That gives 52%. At 80% a sheet with 4 fills up 41% of the time and one with 6, 26%. With 3 spots 80% is enough and gives 51% |
 | The wait is too long: up to 11 days, 4 until the order closes and 7 for the shop | More than 2 in 10 people need the piece sooner | Show the pickup day before the deposit, and agree on cutting within 48 hours |
@@ -396,7 +396,7 @@ The 4% + 4% pays for finding the people, planning the sheet, protecting the paym
 | A cut comes out wrong and nobody agrees who pays | More than 1 complaint for every 20 pieces | A one-page agreement: the shop replaces it, and takes a photo before saying the goods are ready |
 | Single pieces are already cheap | Their price is similar to ours | More expensive materials, or whole sheets in groups |
 | Shops prefer to sell single pieces | They say no after seeing the numbers above | Start with shops that sell only whole sheets and that cut in the same place or have a workshop very near. [Where we start](#where-we-start) |
-| The shop raises its price to cover its 4% | The same sheet costs more on NESTRA. The savings on melamine would fall from 6.4% to 2.5% | Charge the shop less, and compare with its published price before listing |
+| The shop raises its price to cover its 4% | The same sheet costs more on NESTRA. The savings on melamine would fall from 6.4% to 2.5% | Compare with the published alternative and skip the order if any buyer falls below our savings threshold |
 | In an order of 10 sheets the shop receives ARS 83,669 for a sheet that it lists at 96,839. That is 13.6% less. Of that, 10 points are the discount it already publishes for 10 or more sheets and 3.6 are our 4% | The shop says its price for 10 is for one buyer and not for a group | Ask before listing a group order. At the price for one sheet each buyer would pay our 4% on top and save nothing, so we would not list it |
 | A cut costs more than the published rate we use | One seller quoted ARS 2,500 per cut by chat, against the ARS 2,094.03 in our tables. At 2,500 MDF 5.5 mm would save 37.3% and not 41.0%. Melamine 18 mm would save 16.3% and not 18.6%. MDF 18 mm would save 15.0% and not 17.5%. All three stay over our 4% minimum | Ask each shop for its rate and apply the 4% rule with that rate before listing. The headline figures stay on published prices. `python scripts/prices.py` prints this as a labelled extra |
 | Leftover is not everyone's problem | Of the three students whose answers we keep, one ran short of material and one buys extra in case of mistakes | Ask about the last purchase before explaining the idea. Do not assume every leftover can be avoided. [Field notes](field-notes.md) |

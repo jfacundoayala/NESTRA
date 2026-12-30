@@ -31,14 +31,14 @@ These are proposed commercial checks. The live [Testnet flow](test-guide.md) use
 
 1. Match the material, thickness, quality, dimensions, quantity and pickup window. Verify stock, usable layout, cutting losses and the expiry of the supplier's terms.
 2. For each buyer, find the lowest available equivalent standalone cost, including cutting and pickup. Use a whole unit as a baseline only if the buyer would actually need to purchase it. If a comparable cost is missing, leave the saving unverified.
-3. Allocate the actual material and cutting costs once. Reconcile rounding to the supplier quote. Add a disclosed buyer fee to compute the amount due. Add the buyer's own travel separately for the economic comparison.
-4. Calculate **savings = (standalone cost − shared all-in cost) / standalone cost** for each buyer. Compare with a proposed 4% minimum for each person. This threshold is independent of the 4% fee being tested. A positive average can hide a loss for one person.
+3. Allocate the actual material and cutting costs once. Reconcile rounding to the supplier quote. Add the 4% buyer fee to compute the amount due. Deduct 4% from each provider’s gross share and confirm that each accepts its net proceeds. Add the buyer's own travel separately for the economic comparison.
+4. Calculate **savings = (standalone cost − shared all-in cost) / standalone cost** for each buyer. Compare with a proposed 4% minimum for each person. This threshold is independent of the two 4% fee rates. A positive average can hide a loss for one person.
 5. Calculate **order contribution = collected fees − variable costs**, counting processing, conversion, applicable taxes, support and expected failed-order costs once. Reject or regroup when any buyer falls below the threshold or contribution is zero or negative.
 6. For a future fixed-price flow, reserve first, confirm the final group and show each person the exact amount due. Request payment after acceptance. A change in price, supplier, quantity or deadline requires a new decision. A fixed quote would remove the routine excess deposit. Failed orders would still need a refund path.
 
 ### Worked example
 
-Using the [local quote and explicit assumptions](supplier-inquiry.md#including-costs), the material and cutting total ARS 147,978.57. Modeled buyer fees add ARS 5,919.16. The group would pay ARS 153,897.73 through the service. Personal pickup adds ARS 9,000 outside it. At ARS 3,000 in assumed variable costs, contribution would be ARS 2,919.16 before fixed costs. Variable costs of ARS 5,919.16 would erase that contribution.
+Using the [local quote and explicit assumptions](supplier-inquiry.md#including-costs), the material and cutting total ARS 147,978.57. Buyer fees add ARS 5,919.16. Deposits total ARS 153,897.73, with ARS 9,000 in personal pickup outside the payment. The providers would receive ARS 142,059.44 after ARS 5,919.13 in provider fees. Both sides together generate ARS 11,838.29 in modeled gross fees. Subtracting ARS 3,000 in assumed variable costs leaves ARS 8,838.29 before fixed costs. This illustrates a completed purchase with a 4% fee on each side.
 
 Buyer C's all-in cost would be ARS 62,155.78. If an equivalent individual offer cost ARS 64,000, this buyer would save only 2.88%. The group would fail the proposed threshold even if the other two buyers saved much more. The ARS 64,000 counterexample is hypothetical.
 
@@ -55,4 +55,4 @@ Start with one shop and 12 people outside the team. Aim to fill at least two of 
 | Repeat use | Buyers completing another purchase within 60 days divided by first-time buyers who had 60 days of follow-up. |
 | Economics | Track settled purchases, refunds, collected fees and variable costs separately. Report contribution per completed order and include failed-order costs. |
 
-Testnet transactions demonstrate contract behavior. Keep them separate from commercial buyers, sales volume and revenue. See [transaction evidence](transactions.md), [current and proposed fees](business-model.md) and [the project guide](README.md).
+Testnet transactions demonstrate contract behavior. Keep them separate from commercial buyers, sales volume and revenue. See [transaction evidence](transactions.md), [fee calculation](business-model.md) and [the project guide](README.md).

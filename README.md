@@ -46,7 +46,7 @@ No wallet setup or real funds required. **[Take the last spot as Mary](https://n
 | 4. **Get 5.32 USDC back** | You take back what you did not spend |
 | 5. **Play the shop and say it’s ready**, then **I picked it up** | The shop and the workshop are paid. **Check it on Stellar** has a link for each step |
 
-![One open spot, the full sheet with a lower price and where the money went](docs/images/last-spot.png)
+![One open spot, the funded group with a lower price and where the money went](docs/images/last-spot.png)
 
 *Screens from the simulation. In the live demo, people and prices are illustrative. Deposits, closing, claims and settlement are transactions on Stellar Testnet.*
 
@@ -89,7 +89,7 @@ All the money is test money. **Inspire** suggests what to make from the 42 ideas
 | Criterion | More proof |
 |---|---|
 | **Working product** (30) | [CI](https://github.com/jfacundoayala/nestra/actions/runs/51842942887) played the demo on its own Stellar network at commit `2ee6406` |
-| **Innovation** (25) | [What is new](#what-is-new). A full shared sheet counts as one unit of a bigger order. [The rule](contracts/nestra/src/lib.rs#L324-L341) and [its test](contracts/nestra/src/test.rs#L768) |
+| **Innovation** (25) | [What is new](#what-is-new). Three different cuts count as one unit toward a volume discount once all three are funded. [The rule](contracts/nestra/src/lib.rs#L324-L341) and [its test](contracts/nestra/src/test.rs#L768) |
 | **Real market** (25) | [Market validation](#market-validation). A calculated [17.5% to 41% less](#the-problem) than the same piece cut alone, at published prices. [Why now](#why-now-and-why-here) and [why us](#team) |
 | **Code quality** (20) | The tests caught 149 of the [151 faults we put in the contracts](docs/audits/broken-rules.md). GitHub [matched the six contracts on testnet with this code](https://github.com/jfacundoayala/nestra/actions/runs/51842942854) |
 
@@ -101,25 +101,25 @@ A shop sells boards bigger than a door and a project needs a piece the size of a
 
 <img src="docs/images/vertice.jpg" width="220" alt="VÉRTICE, a small wooden work table with a green drawer and green legs">
 
-Lucía asked three first-year classmates about their last purchase. Makers already split sheets by hand in [Austin](https://yo.asmbly.org/t/14462), [Vancouver](https://talk.vanhack.ca/t/acrylic-sheet-group-buy/11538) and [London](https://discourse.southlondonmakerspace.org/t/buying-wood-gang-up/24887/11). In one furniture factory in Ecuador [19% of the chipboard](docs/business-model.md#how-much-of-a-board-is-wasted) did not become a part, counting reusable offcuts.
+Lucía asked three first-year classmates about their last purchase. Makers already coordinate material purchases in [Austin](https://yo.asmbly.org/t/14462), [Vancouver](https://talk.vanhack.ca/t/acrylic-sheet-group-buy/11538) and [London](https://discourse.southlondonmakerspace.org/t/buying-wood-gang-up/24887/11). In one furniture factory in Ecuador [19% of the chipboard](docs/business-model.md#how-much-of-a-board-is-wasted) did not become a part, counting reusable offcuts.
 
-**Why not just buy a part?** In 17 of the 24 shops we found that publish both prices a part always costs more per square metre. In 4 it never does and in 3 it depends. Three of the 52 shops we read [sell only whole sheets](docs/business-model.md#buying-only-a-part-costs-more-per-square-metre).
+**Why not just buy a part?** In 17 of the 24 shops we found that publish both prices a part always costs more per square metre. In 4 it never does and in 3 it depends. Three of the 52 shops we read [sell only full units](docs/business-model.md#buying-only-a-part-costs-more-per-square-metre).
 
-At published prices a quarter of a full shared sheet would cost **17.5% to 41% less** than the same piece cut alone. It is a calculation without delivery. [`python scripts/prices.py`](scripts/prices.py) repeats it.
+At published prices, buying a quarter of the material through NESTRA would cost **17.5% to 41% less** than the same piece cut alone. It is a calculation without delivery. [`python scripts/prices.py`](scripts/prices.py) repeats it.
 
-| A quarter of a sheet, cutting and fee included | Cut alone | With NESTRA | Less |
+| One quarter, cutting and fee included | Cut alone | With NESTRA | Less |
 |---|---:|---:|---:|
 | MDF 5.5 mm | ARS 22,423 | **ARS 13,221** | **41%** |
 | Melamine 18 mm | ARS 36,278 | **ARS 29,534** | **18.6%** |
 | MDF 18 mm | ARS 33,292 | **ARS 27,462** | **17.5%** |
 
-**Against the whole sheet.** The 5.5 mm MDF costs ARS 34,099 a sheet and your quarter ARS 13,221, which is 61% less. Each m² costs more (ARS 11,432 against 7,167) but you skip 3.60 m² you did not need.
+**Buying only what you need.** A full unit of 5.5 mm MDF costs ARS 34,099. Your quarter costs ARS 13,221, or 61% less. Each m² costs more (ARS 11,432 against 7,167) but you skip 3.60 m² you did not need.
 
 **A real quote.** One white 18 mm MDF board, 2.60 x 1.83 m, costs ARS 135,978.57. This shop sells whole boards only. In the worked example, sharing saves 61% to 72%. The three people are an example. Cutting is quoted separately. [Supplier inquiry](docs/supplier-inquiry.md).
 
 ## What is new
 
-**Buy what you need. Better prices. Less waste.** NESTRA is group buying for materials that shops sell in big sizes. When a shared sheet is full it counts as one unit of a bigger order. That is how one small piece can lower the price for people they never met. [What we found](docs/technical-overview.md#what-is-new).
+**Buy what you need. Better prices. Less waste.** NESTRA connects buyers who need different pieces of the same material. Once all pieces are funded, their combined order counts toward a volume discount. A small purchase can lower the price for other buyers too. [What we found](docs/technical-overview.md#what-is-new).
 
 ```sh
 node scripts/unique.mjs
@@ -152,15 +152,14 @@ On the test network our team is the arbiter. [Path to mainnet](docs/roadmap.md#p
 
 **How NESTRA earns money.** The Testnet demo models a fee on completed purchases. For every 100 of material and cutting, the buyer pays 104, providers receive 96 in total and NESTRA earns 8 in gross fees, all in test money. The table below describes this configuration.
 
-**What we would test.** The [first pilot](docs/pilot.md) would group orders with direct payments to the shop. A [later pricing option](docs/business-model.md) would charge a visible 4% buyer fee and preserve the supplier's quoted price. Consolidating supplier payouts would be a separate step.
-
+**What we would test.** In the [first pilot](docs/pilot.md), buyers would pay the shop directly. We would check whether each buyer saves after fees and pickup, whether providers accept their net amounts and whether fees cover variable costs. [Local example](docs/supplier-inquiry.md#including-costs).
 
 | Who | What they get | What they pay |
 |---|---|---|
 | Buyer | A piece of the size they need | 4%, already inside the price they see |
-| Shop | A full sale, with the money already deposited | 4% of what it receives |
-| Workshop | All the cuts of one job | 4% of what it receives |
-| NESTRA | 4% from the buyer and 4% from the seller, only when an order is paid | Nothing if the group fails or the money is returned |
+| Shop | A full sale, with the money already deposited | 4% of its gross share |
+| Workshop | All the cuts of one job | 4% of its gross share |
+| NESTRA | 4% on the buyer side and 4% on the provider side, only on completed purchases | Nothing if the group fails or the money is returned |
 
 [Business model](docs/business-model.md).
 

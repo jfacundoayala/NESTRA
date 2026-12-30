@@ -4,7 +4,7 @@
 
 1. **Try the product.** [Take the last spot as Mary](https://nestramarket.vercel.app/?lang=en#/last-spot) or [run two orders](https://nestramarket.vercel.app/?lang=en#/judge) by pressing **Start**. Follow the [test guide](test-guide.md) to check both outcomes.
 2. **Trace the money.** See [a completed order and a refund](transactions.md), the [contract rules](contract.md) and the [evidence behind each claim](claims.md).
-3. **Check the business case.** Read the [market analysis and pilot metrics](market-validation.md), [local quote](supplier-inquiry.md#including-costs) and [fee scenarios](business-model.md).
+3. **Check the business case.** Read the [market analysis and pilot metrics](market-validation.md), [local quote](supplier-inquiry.md#including-costs) and [fee calculation](business-model.md).
 4. **Evaluate the plan.** Compare [what runs today](technical-overview.md#what-is-real-and-what-is-not) with [the first 30 days](pilot.md) and the [longer-term roadmap](roadmap.md#commercial-expansion).
 
 ## Business
@@ -14,7 +14,7 @@
 | Know who pays, how much and why | [Business model](business-model.md) |
 | Know how a real pilot would work, with whom and why in our region | [A real pilot](pilot.md) |
 | See what comes next | [Roadmap](roadmap.md) |
-| See the simulated shops with open sheets | [Shops](shops.md) |
+| See the simulated shops with open spots | [Shops](shops.md) |
 | Read what shops in Resistencia answered about one joint order | [Supplier inquiry](supplier-inquiry.md) |
 | Read what Lucía lived, what three classmates told her and its limits | [Field notes](field-notes.md) |
 
