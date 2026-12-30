@@ -1,69 +1,67 @@
-# Field notes
+# Why a single class can buy together
 
-What Lucía lived and what she asked other students, up to December 28, 2026. It is small. We write what was asked, what was answered and what it cannot show.
+> “I had to buy the whole board.”  
+> — First-year Industrial Design student, translated from Spanish
 
-**In short.** We have one purchase of our own and short conversations with three first-year classmates of Lucía.
+A team needs a few pieces for a model. The lumberyard sells a full board. Across the studio, another team is looking for the same thickness of wood, for the same deadline. Buying separately, both teams can end up paying for material the other could use.
 
-## Lucía's own purchase
+**NESTRA brings those buyers together before either team pays for a full board.** Students, self-taught makers and small workshops can pool compatible orders, split the cost of a minimum purchase and qualify for better prices when suppliers offer volume discounts.
 
-This is the case NESTRA started from. Lucía's team built VÉRTICE in the first year of Industrial Design. The body, the top and the drawer are 15 mm eucalyptus.
+## Why start at the faculty?
 
-**This is Lucía's account. There are no receipts.**
+At the Faculty of Architecture and Urbanism at Universidad Nacional del Nordeste (FAU–UNNE) in Resistencia, Argentina, Lucía estimates that **15–20 teams** can be working on a single course assignment. A shared brief gives those teams a reason to look for similar materials in the same area at the same time.
 
-| What | As she recalls it |
-|---|---|
-| The board | 0.90 × 2.40 m of 15 mm eucalyptus. That is 2.16 m² |
-| The wood | About ARS 60,000 |
-| Transport | About ARS 40,000 in all. About ARS 20,000 of it was the trip from the university to the lumberyard |
-| Cuts | 12, in the same lumberyard, at no charge that time |
-| Left over | Close to half of the board. It is still at her home |
+In Lucía’s account, Industrial Design spans four years with around six courses per year. Graphic Design and Architecture students also face multiple deadlines each month for models, prototypes and other projects. Each new assignment creates another opportunity to bring buyers together.
 
-The leftover has not been measured. Wood and transport come to about ARS 100,000. That leaves out hardware, aluminum, paint and the rest of the project. These estimates reflect Lucía’s latest recollection, without receipts.
+For an 18-year-old starting their first project, even finding a supplier can be expensive. Which nearby lumberyard sells smaller quantities? Who cuts to size? Can I pick up the pieces there, or do I need to transport a full board to a separate workshop?
 
-Cuts at no charge happened once, in one shop. Lucía explains that she bought a large board and that a small piece pays for its cutting. We do not count on cuts at no charge. Our price tables charge every cut.
+**The price that matters is what it costs to get usable pieces to the workbench.** That’s why NESTRA’s approach to local sourcing starts with the buyer’s location, the supplier’s minimum quantity, cutting services and pickup options.
 
 ## What Lucía asked other students
 
-On December 24, 2026 Lucía asked three first-year Industrial Design classmates at FAU of National University of the Northeast (Universidad Nacional del Nordeste, UNNE) about buying materials. They answered, in a few lines, and Lucía copied the answers. We do not say which answer is from whom. We keep no names, phone numbers or screenshots here.
-The questions covered the last material purchase, costs, cutting, travel and what happened to the unused material. The conversations highlighted different needs, including storing offcuts, finding the right size and allowing for mistakes. Individual spending is excluded from this summary.
+On December 24, 2026, NESTRA cofounder Lucía Paz used a five-question questionnaire with three first-year Industrial Design classmates at FAU–UNNE. She asked about their most recent material purchase, the cost, cutting, travel and what happened to unused material. She recorded their answers anonymously.
 
-## What they said about NESTRA
+The responses reveal a common purchasing problem even when students end up with different amounts of material. One had to buy a whole board. One ran short. One deliberately bought extra to allow for mistakes. Students also described finding the right size and storing offcuts.
 
-They told Lucía that they would use it. That is her account of those talks. We have no written answer about it, and saying so is not the same as buying. Earlier versions of this page said that four people would use it. We corrected the number on December 28, 2026.
+**The common need is control over how much to buy.** A student making a first cut may want a spare piece. Another may need just that piece to finish a model. NESTRA lets each buyer specify the pieces they need, including a margin for mistakes, and checks whether the orders fit together on the same board.
 
-Lucía needed it herself. NESTRA started from that purchase, and she would use it for the next one.
+Lucía reports that all three classmates expressed interest in using NESTRA. Their experiences shaped how we designed the buying process.
 
-What would show interest is a written answer from each person and then a first real purchase.
+## Lucía’s own purchase
+
+Lucía’s team built **VÉRTICE**, a portable workstation, in their first year of Industrial Design. They used 15 mm eucalyptus for the body, top and drawer. By the time they had the wood and had paid for transport, they had spent **about ARS 100,000** before hardware, aluminum or paint.
+
+| VÉRTICE purchase | Lucía’s estimates |
+|---|---:|
+| Full eucalyptus board | 0.90 × 2.40 m (2.16 m²) |
+| Wood | ARS 60,000 |
+| Transport across all trips | ARS 40,000 |
+| 12 cuts at the lumberyard | Included at no charge |
+| Material left at home | Nearly half the board |
+
+Transport accounted for **40% of the combined wood and travel cost**. The trip from the university to the lumberyard alone cost about ARS 20,000. Even with all 12 cuts included, choosing where to buy had a major impact on the project budget.
+
+The team brought home enough unused wood to raise the question that started NESTRA. **Who else at the faculty was about to buy a full board for a few pieces?**
 
 ## Seller responses
 
-Before NESTRA existed Lucía asked sellers of online listings as a buyer. We do not name them.
+Lucía’s early inquiries about pine and MDF listings showed how much the terms vary. One seller offered whole boards without cutting. Another quoted ARS 55,000 for a 16 mm board plus ARS 2,500 per cut. A third gave the full unit dimensions when asked for the smallest quantity available.
 
-- One answered that it does not cut and sells whole boards only.
-- One answered ARS 2,500 for each cut, on a 16 mm board it quoted at ARS 55,000.
-- One was asked for the smallest amount it sells and answered with the size of its full unit.
+On December 28–29, **14 suppliers across seven material categories in Resistencia confirmed they could accept a combined order**. Among four wood suppliers, two required full units, one offered half units and discounts of up to 25% depending on order value and payment method, and one sold offcuts.
 
-These were pine and MDF boards. The answers are informal responses and not written quotes. Two of the responses do not show the year. Nobody asked these sellers about NESTRA and none of them agreed to anything. [What we do with this](business-model.md#what-sellers-reported).
+These terms give buyers two ways to save. They can share a minimum purchase even at the regular price. Where a supplier offers volume pricing, pooling orders can also lower the unit price.
 
-## What this does not show
+## What buying together looks like
 
-- **It is not a study.** Three classmates answered five questions and nobody picked them at random.
-- We do not know when each of them heard about our idea. It may have changed an answer.
-- It was the first project of this size for the class. So "once" does not say how often it happens in a year.
-- **Leftover is not everyone's problem.** One student ran short of material. One buys extra on purpose in case of mistakes.
-- Nobody was asked what they would pay, how long they would wait or whether they would share a unit with strangers.
-- Three supplier answers are not the city. We do not know what the other shops do.
-- Two orders with the same area may still not fit on one unit. Nothing here says they would.
+A local supplier quoted **ARS 135,978.57** for a full MDF board. In NESTRA’s worked example, eight pieces for three projects fit on one board and use roughly **91%** of its surface. The supplier sells the full unit it requires. Three buyers divide the cost and collect pieces sized for their projects.
+
+[See the supplier responses and cutting plan](supplier-inquiry.md) · [Compare individual and shared costs](https://nestramarket.vercel.app/?lang=en#/shared-quote)
 
 ## What we changed because of it
 
-- The board in the founding case is now 0.90 × 2.40 m in every document.
-- We stopped saying we had no interviews. We say what we have, which is short conversations with three classmates.
-- We wrote down what a person gains besides the price. [What you gain is more than the discount](business-model.md#what-you-gain-is-more-than-the-discount).
-- We decided to start only with shops that sell and cut in the same place, or with a workshop very near. [Where we start](business-model.md#where-we-start).
-- We added what a cut at ARS 2,500 would do to our numbers. [The weak points](business-model.md#the-weak-points).
-- We wrote down that leftover is not everyone's problem. [The weak points](business-model.md#the-weak-points).
+- **Start with the pieces.** Buyers specify dimensions and quantities. The cutting plan checks that the pieces fit, including space for the saw blade.
+- **Make local knowledge available to first-time buyers.** We prioritize suppliers who cut on site or have a workshop nearby so buyers can plan pickup before committing.
+- **Compare the full cost.** We include cutting charges in our estimates and show fees alongside the material price so buyers can judge whether sharing makes sense.
+- **Give offcuts a second buyer.** A usable piece left after one deadline can be the starting point for someone else’s next project.
 
-## What comes next
-
-More conversations outside this class, about the last purchase and before we explain the idea. Then one shop and one workshop, asked with a real cutting plan. The stages are in the [roadmap](roadmap.md).
+The same opportunity extends beyond the faculty. A small workshop and a self-taught maker may never meet, yet their orders can fit on the same board. **NESTRA turns a shared need into a shared purchase.**
