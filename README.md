@@ -103,7 +103,7 @@ All the money is test money. **Inspire** suggests what to make from the 42 ideas
 
 A shop sells boards bigger than a door and a project needs a piece the size of a tray. Lucía's team built this with the wood of [that purchase](docs/field-notes.md#lucías-own-purchase). One classmate [wrote](docs/field-notes.md#what-lucía-asked-other-students) "I had to buy the whole board" (translated).
 
-<img src="docs/images/vertice.jpg" width="220" alt="VÉRTICE, a small wooden work table with a green drawer and green legs">
+<img src="web/public/vertice-estudio.webp" width="220" alt="VÉRTICE, a small wooden work table with a green drawer and green legs">
 
 Lucía asked three first-year classmates about their last purchase. Makers already split sheets by hand in [Austin](https://yo.asmbly.org/t/14462), [Vancouver](https://talk.vanhack.ca/t/acrylic-sheet-group-buy/11538) and [London](https://discourse.southlondonmakerspace.org/t/buying-wood-gang-up/24887/11). In one furniture factory in Ecuador [19% of the chipboard](docs/business-model.md#how-much-of-a-board-is-wasted) did not become a part, counting reusable offcuts.
 
