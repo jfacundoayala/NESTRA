@@ -1,45 +1,46 @@
-# Supplier inquiry, 28 December 2026
+# Supplier inquiry, December 28–29, 2026
 
-Shops in Resistencia said they would accept the way NESTRA buys: one joint order with one payment. Of the 17 shops that answered in person, 9 said yes and none refused. The pain is real where a shop sells only whole or half sheets, because a person who needs one piece pays for material they will not use.
+We reviewed responses from shops in Resistencia, Chaco, Argentina. The six categories were wood, metal, plastics, glass, tiles and textiles. This local convenience sample describes supplier practices. It does not measure market share or adoption.
 
 ## Key numbers
 
-- 37 shops contacted
-- 17 answered in person
-- 9 said yes to one joint order with one payment
-- 0 refused
-- 4 of the 9 sell nothing smaller than a whole or half sheet
-- Materials covered: boards, metal sheet, acrylic, glass, floor tiles, textiles
+Twenty suppliers replied. We analyzed 19 responses and excluded one pending review. Fourteen confirmed combined orders. The other five did not give a conclusive answer on that point. We counted each shop once.
+
+Among those 14, five require at least half a unit, four described potential discounts, and one reported both. That gives **eight distinct suppliers** worth investigating for potential savings. Across all 19 analyzed replies, six shops reported whole or half unit minimums. [How the sample informs the pilot](market-validation.md)
 
 ## What this means for NESTRA
 
-Whole or half-sheet minimums mean a person who needs one piece pays for material they will not use. NESTRA splits one sheet so each person takes and pays only for their part.
+- **Share material first.** One supplier recommended combining cuts on the same sheet. Confirm the layout and number of billable units before locking a price.
+- **Plan for volume pricing.** Two textile shops described 10% off at 10 meters with a coordinated pickup.
+- **Plan for combined orders.** A tile shop allows products in stock to count toward ARS 610,000 after discounts. Its estimated 24% saving applied to one product. Another supplier mentioned up to 25% depending on total spend and payment method.
+- **Check alternatives.** Two glass shops reported no price advantage for the same work grouped together. A suitable offcut may also beat a group order.
 
-One shop that sells whole boards only already recommends combining several orders to use a full board. That is NESTRA's model.
+These are operating conditions. A combined order alone does not establish acceptance of platform fees, settlement terms or a partnership.
 
-A textile shop gives a discount every 10 meters and said one joint order all together is much better. That matches NESTRA's price, which can drop for everyone as the order fills. No board shop confirmed a quantity discount in this inquiry. The saving we show for boards comes from sharing the sheet.
+## Local MDF quote and modeled savings
 
-The scraps alternative is poor: ARS 9,000 per kg, with small and sometimes stained cuts that you have to dig through.
+The material quote came from a supplier. The three buyers and the cutting plan are hypothetical. **Percentages in this table cover material only**, before cutting, delivery and fees. Each buyer is compared with buying a whole board at this shop.
 
-## Real price, real saving
-
-The board price is a real quote from one shop. The three people and their pieces are an example.
-
-One white 18 mm MDF board, 2.60 x 1.83 m, costs ARS 135,978.57. This shop sells whole boards only.
+One white 18 mm MDF board, 2.60 × 1.83 m, costs ARS 135,978.57. This shop sells whole boards only.
 
 | | Pieces | Buying alone | Sharing one board | Less |
 |---|---|---|---|---|
-| Person 1 | 2 of 120 x 60 cm | ARS 135,979 | ARS 45,326 | 67% |
-| Person 2 | 1 of 120 x 60 cm, 1 of 120 x 40 cm | ARS 135,979 | ARS 37,772 | 72% |
-| Person 3 | 4 of 60 x 70 cm | ARS 135,979 | ARS 52,881 | 61% |
+| Person 1 | 2 of 120 × 60 cm | ARS 135,979 | ARS 45,326 | 67% |
+| Person 2 | 1 of 120 × 60 cm, 1 of 120 × 40 cm | ARS 135,979 | ARS 37,772 | 72% |
+| Person 3 | 4 of 60 × 70 cm | ARS 135,979 | ARS 52,881 | 61% |
 
 The board price is split by the area of each person's pieces. By our own layout, the eight pieces use about 91% of the board. Cutting is quoted separately and is not included. The shop has not yet confirmed the layout or the final price.
 
-## Next
+## Including costs
 
-Today the inquiry continues by WhatsApp and phone.
-The pilot starts with shops that sell whole sheets and cut in the same place.
+This scenario models a future buyer-only fee. In the [first pilot](pilot.md), buyers would pay the shop directly. The Testnet demo uses [a different fee structure](business-model.md).
 
-How we asked: one city, WhatsApp on 28 December 2026. These are answers to a question, not sales or agreements.
+Assume one board, ARS 12,000 for cutting and ARS 9,000 in personal pickup expenses across three buyers, split evenly for this example. The buyer fee is 4% of material plus cutting, rounded up per buyer to cents. Buyers cover their travel directly. NESTRA collects only material, cutting and the fee. Only the material price is quoted. The alternative below conservatively assumes free cutting and pickup of a full board at this supplier. A cheaper equivalent alternative must replace it if available.
 
-Lucía Paz and Juan Facundo Ayala have built NESTRA together since day one.
+| Buyer | Material | Cut | Fee | Deposit ARS | Personal pickup | All-in cost ARS |
+|---|---:|---:|---:|---:|---:|---:|
+| A | 45,326.19 | 4,000 | 1,973.05 | 51,299.24 | 3,000 | 54,299.24 |
+| B | 37,771.83 | 4,000 | 1,670.88 | 43,442.71 | 3,000 | 46,442.71 |
+| C | 52,880.55 | 4,000 | 2,275.23 | 59,155.78 | 3,000 | 62,155.78 |
+
+The modeled deposits add up to ARS 153,897.73. Personal pickup brings the combined cost to ARS 162,897.73. The shop would receive ARS 135,978.57 for material and the cutting provider ARS 12,000. Gross fees would be ARS 5,919.16. Assuming ARS 3,000 in combined variable operating costs, including processing, conversion, support, taxes and failed orders, the contribution would be ARS 2,919.16 before fixed costs. These are assumptions for a sensitivity test. A live quote requires confirmed expenses, stock, layout, pickup and buyer consent.

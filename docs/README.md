@@ -1,5 +1,12 @@
 # NESTRA documentation
 
+## Start here
+
+1. **Try the product.** [Take the last spot as Mary](https://nestramarket.vercel.app/?lang=en#/last-spot) or [run two orders](https://nestramarket.vercel.app/?lang=en#/judge) by pressing **Start**. Follow the [test guide](test-guide.md) to check both outcomes.
+2. **Trace the money.** See [a completed order and a refund](transactions.md), the [contract rules](contract.md) and the [evidence behind each claim](claims.md).
+3. **Check the business case.** Read the [market analysis and pilot metrics](market-validation.md), [local quote](supplier-inquiry.md#including-costs) and [fee scenarios](business-model.md).
+4. **Evaluate the plan.** Compare [what runs today](technical-overview.md#what-is-real-and-what-is-not) with [the first 30 days](pilot.md) and the [longer-term roadmap](roadmap.md#commercial-expansion).
+
 ## Business
 
 | I want to… | Read |

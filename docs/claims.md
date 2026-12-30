@@ -60,7 +60,7 @@ Everything the README says the product does and where to see that it is true. Mo
 | There were 1,605 formal furniture companies in Argentina in 2021 | [Ministry of Economy, March 2023](https://www.argentina.gob.ar/sites/default/files/documento_resumen_de_misiones_1.pdf), page 360. It is a ceiling for formal companies and not our customers. It leaves out unregistered workshops |
 | Lucía's own purchase and what other students answered | [Field notes](field-notes.md). Our recollection and three short chats. No receipts and no study |
 | Three first-year classmates told Lucía about their last purchase of materials | **Answers by chat, copied by Lucía on 24 December 2026.** They are not users and not a study. Lucía says they told her they would use NESTRA. We have no written answer about that. [Field notes](field-notes.md#what-lucía-asked-other-students) |
-| On 28 December 2026, 9 of the 17 shops in Resistencia that replied in person said they would accept one joint order with one payment, and 0 refused | [Supplier inquiry](supplier-inquiry.md). These are answers to an inquiry, not sales or agreements |
+| Of the 19 supplier replies we analyzed in Resistencia, 14 confirmed that buyers can combine orders. | [Supplier inquiry](supplier-inquiry.md). These are answers to an inquiry, not sales or agreements |
 | All the code in this repository was written during the hackathon | We started on 21 December 2026 in a folder on our own computer, which we cannot show with a link. Public history starts on 23 December 2026 at [commit `4e8ac20`](https://github.com/jfacundoayala/nestra/commit/4e8ac200951416666ab59fedb2218f57ae2f0a0b). The AI tools are listed in [AI and prior work](../README.md#ai-and-prior-work) |
 
 ## The six contracts

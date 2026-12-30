@@ -13,12 +13,11 @@
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-1B1B1D"></a>
 </p>
 
-**Our cofounder Lucía needed part of a board for a university project and had to buy all of it.** Transport cost about half as much as the wood. Close to half of the board was left over and is still at her home. [Her account](docs/field-notes.md#lucías-own-purchase), without receipts.
+**Our cofounder Lucía needed part of a board for a university project and had to buy all of it.** The wood cost about ARS 60,000 and transport added about ARS 40,000. Close to half of the board was left over and is still at her home. [Her account](docs/field-notes.md#lucías-own-purchase), without receipts.
 
-**NESTRA started there.** Several people buy that board together. Each one makes one trip, takes home only their piece and pays only for that.
+**NESTRA started there.** Makers, students, workshops and small businesses can share one purchase. Each buyer takes home the pieces they need. The supplier can sell a full unit in one order.
 
-9 of the 17 shops that answered said they would accept one joint order with one payment. None refused.
-[Supplier inquiry](docs/supplier-inquiry.md).
+**14 of 19 suppliers** whose responses we analyzed in Resistencia confirmed they could combine orders. [What we learned](docs/market-validation.md) · [Full project guide](docs/README.md)
 
 **In our demo you play Mary. Her piece, already cut, costs 14.68.**
 
@@ -31,27 +30,29 @@
 
 **No stranger holds your money.** It waits in a contract on Stellar and we have no key to take it. If the group does not fill up you can take it all back.
 
-**Why one small piece lowers everybody's price.** Shops call the board a **sheet** and one person's part is a **spot**. Two companies buy two sheets each. Anna and John share the fifth and Mary takes its last spot. Now that sheet is full, so it counts as number 5 and this shop's lower price starts there. The price does not drop each time somebody joins. It drops when a full sheet reaches one of the shop's price steps.
+**One shared material, three pieces.** Anna and John each need one cut. Mary takes the last spot. All three cuts come from a single unit of MDF.
+
+**Why the price drops.** Two businesses each ordered two full units of MDF. The three cuts count as one more unit when all spots are funded. That makes **2 + 2 + 1 = 5**. Each business pays 81.12 instead of 87.36 test USDC for its pair.
 
 ## Judge this in 60 seconds
 
-No wallet, registration or real money. Open **[the last spot](https://nestramarket.vercel.app/?lang=en#/last-spot)** and tap these buttons. Test network slow or down? Use [the simulation](https://nestramarket.vercel.app/?simulation&lang=en#/last-spot) and start at step 2.
+No wallet setup or real funds required. **[Take the last spot as Mary](https://nestramarket.vercel.app/?lang=en#/last-spot)**. Look for “You” in the price breakdown. Test network slow or down? Use [the simulation](https://nestramarket.vercel.app/?simulation&lang=en#/last-spot) and start at step 2.
 
 | Tap | You see |
 |---|---|
 | 1. **Try it without an account** | A test account with test money |
-| 2. **Deposit 20.00 USDC** | The 5th sheet is full and the price drops |
+| 2. **Deposit 20.00 USDC** | All three pieces are funded, bringing the group to five units and lowering the price |
 | 3. **See my order**, then **Close the group order** | The final price is fixed |
 | 4. **Get 5.32 USDC back** | You take back what you did not spend |
 | 5. **Play the shop and say it’s ready**, then **I picked it up** | The shop and the workshop are paid. **Check it on Stellar** has a link for each step |
 
 ![One open spot, the full sheet with a lower price and where the money went](docs/images/last-spot.png)
 
-*Screens of the simulation with made-up people and prices. In the live demo each step is a real transaction.*
+*Screens from the simulation. In the live demo, people and prices are illustrative. Deposits, closing, claims and settlement are transactions on Stellar Testnet.*
 
 With more time ([full guide](docs/test-guide.md)):
 
-- **[Watch it run by itself](https://nestramarket.vercel.app/?lang=en#/judge)** and tap **Start**. A program plays one order that works and one that fails.
+- **[Run two orders on Stellar Testnet](https://nestramarket.vercel.app/?lang=en#/judge)**. Tap **Start** to watch a successful pickup and a full refund after the shop misses its deadline.
 - **[What if something goes wrong?](https://nestramarket.vercel.app/?lang=en#/what-if)** Tap **Let the shop miss the deadline**. Mary gets her 20.00 back and the shop is not paid.
 - **[Try to cheat](https://nestramarket.vercel.app/?lang=en#/cheat)** and tap **Try the six**. The live contract refuses each one and says why.
 - **[Cut](https://nestramarket.vercel.app/?lang=en#/cut).** Enter your pieces, go to **Share material** and tap **Create shared order**. A second account takes the rest if you open your link in a private window.
@@ -59,20 +60,15 @@ With more time ([full guide](docs/test-guide.md)):
 
 ## Market validation
 
-On 28 December 2026 we asked material shops in Resistencia if they would accept one joint order with one payment.
+On December 28–29, 2026, we asked material suppliers in Resistencia, northeastern Argentina, how they handle small orders.
 
-- 37 shops contacted
-- 17 answered in person
-- 9 said they would accept one joint order with one payment
-- 0 refused
-- 4 of the 9 sell nothing smaller than a whole or half sheet
+- **20 suppliers replied** across six categories. Our analysis covers 19 responses.
+- **14 of 19 (74%)** confirmed they could combine orders. Five replies were inconclusive on this question.
+- **8 of those 14 (57%)** also reported a minimum size or a potential price break. Five require at least half a unit, four described discounts and one meets both conditions.
 
-One textile shop said: "One order all together is much better. The more of us, the better, because every 10 meters there is a discount."
+We chose shared materials for the first pilot. A minimum order can make sharing worthwhile even without a discount. Two glass suppliers reported equal prices for separate and combined orders. That is why we would compare each buyer's total cost with the best equivalent alternative, including pickup. We test a 4% savings threshold in [pricing examples](scripts/prices.py). Live comparison of supplier quotes is a roadmap item.
 
-- **The pain is real where the minimum is large.** A person who needs one piece pays for material they will not use.
-- **Some shops already recommend combining orders.** One whole-board shop said that is the best way to use a full board.
-
-These are answers to an inquiry, not sales or agreements. [Supplier inquiry](docs/supplier-inquiry.md) and [field notes](docs/field-notes.md).
+[Market evidence and pilot metrics](docs/market-validation.md) · [Local quote and modeled costs](docs/supplier-inquiry.md) · [Buyer interviews](docs/field-notes.md) · [Expansion plan](docs/roadmap.md#commercial-expansion)
 
 ## What is real and what is simulated
 
@@ -154,6 +150,11 @@ On the test network our team is the arbiter. [Path to mainnet](docs/roadmap.md#p
 
 ## Business model
 
+**How NESTRA earns money.** The Testnet demo models a fee on completed purchases. For every 100 of material and cutting, the buyer pays 104, providers receive 96 in total and NESTRA earns 8 in gross fees, all in test money. The table below describes this configuration.
+
+**What we would test.** The [first pilot](docs/pilot.md) would group orders with direct payments to the shop. A [later pricing option](docs/business-model.md) would charge a visible 4% buyer fee and preserve the supplier's quoted price. Consolidating supplier payouts would be a separate step.
+
+
 | Who | What they get | What they pay |
 |---|---|---|
 | Buyer | A piece of the size they need | 4%, already inside the price they see |
@@ -169,7 +170,7 @@ We come from Chaco. With Corrientes, Formosa and Misiones it forms the northeast
 
 ## Who it is for
 
-Anyone who needs less than shops sell at a time. The same contract works for wood, acrylic (a hard plastic), stone, glass, metal, fabric and leather. Their school has 5,453 students, 364 of them in Industrial Design. The first pilot is 12 of those students for 30 days, after the hackathon. [A real pilot](docs/pilot.md). Small workshops come next.
+Anyone who needs less than shops sell at a time. The same contract works for wood, acrylic (a hard plastic), stone, glass, metal, fabric and leather. Potential customers include students, self-taught makers, sculptors, craftspeople, designers, architects, entrepreneurs, workshops, manufacturers, small businesses and people renovating their homes. The three UNNE programs have 5,453 students, 364 of them in Industrial Design. The first pilot is 12 of those students for 30 days, after the hackathon. [A real pilot](docs/pilot.md). Small workshops come next.
 
 ## How to run it
 
@@ -212,6 +213,6 @@ NESTRA follows a web prototype Lucía made. [Brand files](docs/brand).
 
 ## Team
 
-**Lucía Paz and Juan Facundo Ayala have built NESTRA together since day one.** We are two students from Resistencia, Chaco. Lucía studies Industrial Design and Business Administration and leads design, product and sales. Juan Facundo studies Law and leads the engineering. [The project](docs/project.md#13-team).
+Lucía Paz and Juan Facundo Ayala are NESTRA’s cofounders, based in Resistencia, Argentina. Lucía studies Industrial Design and Business Administration and leads product design and sales. Juan Facundo studies law, leads engineering, and founded [chaco.dev](https://chaco.dev.ar), a developer community in Chaco. In December 2026, their previous project, [UMBRAL](https://github.com/jfacundoayala/umbral), was selected for the BAF × Stellar Argentina Instawards. [The project](docs/project.md#13-team).
 
 [Hard questions](docs/questions.md) · [Glossary](docs/glossary.md) · [Docs index](docs/README.md) · [Third-party code](THIRD_PARTY.md)

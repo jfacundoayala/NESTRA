@@ -6,7 +6,7 @@ The pilot would come after the hackathon, if the project gets good feedback ther
 
 ## With whom
 
-The first public is the students of **Industrial Design, Graphic Design and Architecture** at UNNE, the public university of the region, in Resistencia. The school had [5,453 students in 2025](https://www.unne.edu.ar/wp-content/uploads/Estudiantes2025.pdf). There were 364 in Industrial Design, 1,646 in Graphic Design and 3,443 in Architecture.
+The first group we plan to invite includes students of **Industrial Design, Graphic Design and Architecture** at UNNE, the public university of the region, in Resistencia. The school had [5,453 students in 2025](https://www.unne.edu.ar/wp-content/uploads/Estudiantes2025.pdf). There were 364 in Industrial Design, 1,646 in Graphic Design and 3,443 in Architecture.
 
 - They make models, furniture and signs. We think they often need part of a sheet and not all of it.
 - We assume that a class has the same assignment on the same date. The pilot would test it.
@@ -14,6 +14,10 @@ The first public is the students of **Industrial Design, Graphic Design and Arch
 - Our cofounder Lucía studies there and [lived the problem](field-notes.md#lucías-own-purchase).
 
 We would start with 12 people from outside the team and from more than one class. That is enough for three sheets of 4.
+
+## Beyond the first cohort
+
+We plan to extend buyer testing to self-taught makers, sculptors, craftspeople, entrepreneurs, workshops, small businesses, furniture makers, designers, architects and people renovating homes. For each segment we will measure repeat orders, savings after pickup and the time to fill a group. These are prospective customers.
 
 ## Why start with shops
 

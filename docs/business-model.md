@@ -1,6 +1,10 @@
 # Business model
 
-**With NESTRA people buy materials together, pay less and waste less. Each one takes and pays only for the part they need. It earns 4% from the buyer and 4% from the seller, only when an order is paid.** It can be one sheet for four people or ten sheets for several workshops.
+**First pilot.** Test whether buyers can fill an order for one shared material. In this [first stage](pilot.md) the shop receives payment directly in pesos. We would show the fee scenario separately to measure willingness to pay.
+
+**Pricing option to test later.** A visible 4% fee on material and cutting, paid by buyers, would preserve each provider's quoted amount. Buyers arrange pickup. Their travel expenses count toward savings and stay outside the payment. We would test a higher preset fee only with an explicit new quote, positive contribution and at least 4% savings for every buyer. Any supplier fee would require a separate agreement. [Illustrative calculation](supplier-inquiry.md#including-costs) · [Decision rules](market-validation.md#how-to-evaluate-an-order).
+
+**Current Testnet configuration.** The tables below model 4% per side. On a base of 80 for material and 20 for cutting, a buyer pays 104. The shop receives 76.80 and the workshop receives 19.20. Gross fees total 8. The proposed buyer-only scenario would instead pay the providers 80 and 20, leaving 4 in gross fees. Both examples use round numbers before variable costs.
 
 This is our longest document. Every number has its source next to it. If you have two minutes read these.
 
@@ -281,7 +285,7 @@ Cutting a small piece costs almost as much as cutting a large one, so for small 
 
 That last row is our strongest competitor: a group chat and a cheap sheet. NESTRA makes sense when the people do not know each other, when nobody wants to be the one who pays first, or when the material is expensive or hard to cut.
 
-That gives us our listing rule: **a group order should be offered only if each buyer saves at least 4%, everything included.** GitHub checks it for everything the page lists, with the cutting rate for ordinary board. The contract cannot check it, because it does not know the price of a single piece.
+Our proposed listing rule is **at least 4% savings for each buyer after all costs**. The [pricing script](../scripts/prices.py) checks examples with published prices and assumed cutting costs. A live comparison would also need equivalent local offers and individual pickup costs. The contract cannot check those off-chain prices.
 
 It also gives us the order in which to grow: expensive materials first, then medium and large pieces of board.
 
@@ -383,7 +387,7 @@ The 4% + 4% pays for finding the people, planning the sheet, protecting the paym
 
 | Risk | How we would notice | What we would do |
 |---|---|---|
-| Shops do not accept 4% | Two out of three say no | Try 6% from the buyer and 2% from the seller |
+| Shops do not accept a seller fee | A supplier needs its full quoted price | Start with a disclosed buyer fee and zero seller fee. Revisit only by agreement after repeat orders |
 | Shops dislike waiting to be paid | They ask for part of it in advance | Shorter deadlines, or a deposit for the material |
 | Sheets do not fill up | Less than half are completed | One material and one day a week when orders close. Start with 4 spots and try 3 if they do not fill. With 4 spots, more than half of the sheets fill up only if each spot has about an 85% chance of being taken. That gives 52%. At 80% a sheet with 4 fills up 41% of the time and one with 6, 26%. With 3 spots 80% is enough and gives 51% |
 | The wait is too long: up to 11 days, 4 until the order closes and 7 for the shop | More than 2 in 10 people need the piece sooner | Show the pickup day before the deposit, and agree on cutting within 48 hours |

@@ -2,6 +2,20 @@
 
 Each stage starts only if the one before it worked. The limits we already know are in the [technical overview](technical-overview.md#known-limits).
 
+## Commercial expansion
+
+1. **Shared materials first.** Start with a shop that confirms stock, price, cutting, expiration and pickup. Reserve compatible pieces and verify the layout. Bring the shop one order. Buyers pay the shop directly in the first pilot and arrange their own pickup.
+2. **Expand buyer testing.** Start with the UNNE cohort and expand to self-taught makers, sculptors, entrepreneurs, trade workshops, small businesses, architects, designers and home renovators. Observe orders without coaching. Measure [acceptance, savings, time, contribution and repeat purchases](market-validation.md#what-the-pilot-would-measure).
+3. **Volume purchasing.** Two local textile suppliers described a 10-meter threshold. The demo already supports quantity tiers. Expand commercially only where the supplier confirms unit, variant, payment and pickup rules.
+4. **Combined purchasing.** Local suppliers described spend thresholds. Sum eligible discounted lines at a single supplier, excluding platform fees and unrelated transport. Recheck availability, per-item prices and thresholds after any cancellation. Never pool unrelated shops without a specific agreement.
+5. **The future of autonomous purchasing.** The Testnet prototype already supports delegated purchases with limits and x402 payments. Next, compare participating suppliers' offers as stock or prices change. Keep order submission independent of AI. A new price or supplier requires renewed consent unless the buyer explicitly authorized those terms.
+
+### Future pricing and settlement
+
+The Testnet contract currently takes a maximum deposit and settles by buyer. A fixed-price flow would [check each buyer's savings and order contribution](market-validation.md#how-to-evaluate-an-order) before requesting funds. Count personal travel in the comparison without collecting it. Reconfirm any changed quote. If funding falls short, cancel or regroup with consent.
+
+After all buyers fund an accepted quote, an order service could send one purchase order to the supplier, using its ID to prevent duplicate dispatch. This step needs no AI. A payment provider could later make one reconciled payout per supplier while preserving individual refund and dispute rights. That would require agreed terms and the [mainnet checks](#path-to-mainnet).
+
 ## Finish what is open
 
 | What | What is missing |
