@@ -10,6 +10,11 @@ const covered = (page: Page) => page.evaluate(() => [...document.querySelectorAl
 }))
 
 export async function readableAmounts(page: Page) {
+  // Open the separate volume breakdown when testing all five buyers.
+  if (!(await page.getByTestId('maker').isVisible())) {
+    await page.getByText(/^(Ver cómo se activó el descuento|See how you unlocked the discount)$/).click()
+  }
+  await expect(page.getByTestId('maker')).toBeVisible()
   // The five of the table, so that an empty list means that all were read.
   await expect(page.locator('.last-spot td')).toHaveCount(5)
   await expect.poll(() => covered(page), { timeout: 5_000 }).toEqual([])

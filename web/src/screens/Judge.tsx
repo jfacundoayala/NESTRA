@@ -102,6 +102,7 @@ export function Judge({ go }: { go: Go }) {
             className={({ piece }) => (piece !== EMILY ? '' : told.length < IN ? 'open' : 'arrives')}
           />
           <Count full={told.length >= FULL} />
+          <small className="notice">{t('volumeContext')}</small>
         </div>
         <div>
           <h2 id="own">{t('pathOwn')}</h2>

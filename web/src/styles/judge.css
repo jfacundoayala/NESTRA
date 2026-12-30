@@ -136,12 +136,18 @@ html:has(.last-spot) { scroll-padding-bottom: 90px; }
   .last-spot td small { display: inline; margin-right: 3px; }
   .last-spot th + td { padding-left: 8px; }
   /* Once it is full the new prices matter more, so the drawing takes only what they leave. */
-  .last-spot.complete .board .plan { max-width: clamp(96px, (100svh - 610px) * 1.5, 420px); }
+  .last-spot.complete .board .plan { max-width: clamp(120px, (100svh - 626px) * 1.5, 420px); }
+  .last-spot.complete .lead { font-size: 1rem; }
+  .last-spot.complete .counter { margin-bottom: 6px; }
   /* On a narrow one the header takes one more line. */
   @media (max-width: 380px) { .last-spot:not(.complete) .board .plan { max-width: clamp(170px, (100svh - 690px) * 1.5, 420px); } .last-spot .counter { font-size: 0.875rem; } }
   @media (max-height: 700px) {
     .last-spot.complete .board figcaption { display: none; }
     .last-spot.complete :is(th, td) { padding-block: 4px; }
+    .last-spot.complete .board .plan { max-width: clamp(120px, (100svh - 553px) * 1.5, 160px); }
+    .last-spot.complete .counter { margin-bottom: 5px; }
+    .last-spot.complete .counter .marks { display: none; }
+    .last-spot.complete .fold > summary { min-height: 40px; }
   }
   main:has(> .last-spot.complete) > .pretend { display: none; }
 }

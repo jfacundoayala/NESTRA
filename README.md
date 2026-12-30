@@ -66,6 +66,8 @@ With more time ([full guide](docs/test-guide.md)):
 
 ## Market fit
 
+[Compare three buyers’ costs in Argentine pesos](https://nestramarket.vercel.app/?lang=en#/shared-quote). This simulation shows the exact amount each buyer would deposit, with pickup costs listed separately. The Stellar Testnet demo still uses a maximum deposit and returns the difference.
+
 **14 suppliers in Resistencia, Argentina, confirmed they could accept a combined order.** We grouped their December 28–29 responses by the materials they sell, from MDF and acrylic to fabric and stone.
 
 Five require at least half a unit. Four described potential discounts. One supplier reported both, giving us **eight distinct suppliers with a minimum size or a price break**. Two glass shops quoted the same price either way. This is why NESTRA compares costs for each buyer in its pricing example.
@@ -215,7 +217,7 @@ The web tests need Node 24 and the contract tests need Rust 1.99.1.
 (cd contracts/nestra && cargo test --locked)
 ```
 
-The main contract has 81 tests and all the contracts have 114 passing tests, plus 1 ignored. The web has 1,245 unit tests and 142 simulated browser tests. CI repeats them on every push. The 33 tests of the other contracts need `sh contracts/build.sh` first, with Stellar CLI 30.0.1. [All the commands](docs/testing.md) · [Every claim with its proof](docs/claims.md)
+The main contract has 82 tests and all the contracts have 115 passing tests, plus 1 ignored. The web has 1,248 unit tests and 143 simulated browser tests. CI repeats them on every push. The 33 tests of the other contracts need `sh contracts/build.sh` first, with Stellar CLI 30.0.1. [All the commands](docs/testing.md) · [Every claim with its proof](docs/claims.md)
 
 ## Documentation
 

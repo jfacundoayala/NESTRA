@@ -69,18 +69,11 @@ export function LastSpot({ go }: { go: Go }) {
       />
       {/* Apart from the title and the drawing, so that the next step can stay in view along all of it. */}
       <div className="side">
-        <Count full={joined} />
         {/* The prices come first: on a phone they are all seen without scrolling, before and after the drop. */}
         {/* On a phone the rows are not laid out as a table, so each part says what it is. */}
         <table role="table">
-          <caption>{t('whoPays')}, {t('testMoney')}</caption>
+          <caption>{t('whoPays')} · {t('testMoney')}</caption>
           <tbody role="rowgroup">
-            {now.orders.map((order, i) => (
-              <tr role="row" key={order.who} data-testid={order.who}>
-                <th role="rowheader" scope="row">{t(order.who as TextKey)}</th>
-                <td role="cell">{joined && <s>{amount(BEFORE.orders[i]!.deal.cost)}</s>} <b>{amount(order.deal.cost)}</b></td>
-              </tr>
-            ))}
             {ON_SHEET.map((who, i) => (
               <tr role="row" key={who} data-testid={who}>
                 <th role="rowheader" scope="row">{names[i]} · {sizeText(PIECES[i]!)}</th>
@@ -94,6 +87,21 @@ export function LastSpot({ go }: { go: Go }) {
             </tr>
           </tbody>
         </table>
+        <Fold key={joined ? 'after' : 'before'} title={t(joined ? 'volumeTitle' : 'volumeBefore')}>
+          {!joined && <p className="terms">{t('volumeContext')}</p>}
+          <Count full={joined} />
+          <table aria-label={t('wholeOrders')}>
+            <tbody>
+              {now.orders.map((order, i) => (
+                <tr role="row" key={order.who} data-testid={order.who}>
+                  <th role="rowheader" scope="row">{t(order.who as TextKey)}</th>
+                  <td role="cell">{joined && <s>{amount(BEFORE.orders[i]!.deal.cost)}</s>} <b>{amount(order.deal.cost)}</b></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {joined ? <p className="terms">{t('volumeContext')}</p> : <p className="terms" data-testid="step">{t('lastSpotStep', { now: amount(withFee(BEFORE.price)), next: amount(withFee(AFTER.price)), two: amount(BEFORE.orders[0]!.deal.cost), twoNext: amount(AFTER.orders[0]!.deal.cost) })}</p>}
+        </Fold>
         {!joined && <DemoSavings />}
         {fit && <FitTold state={fit.state} drawn={mine.length > 0} />}
         {/* Who says so. After her deposit the page asks the contract for the price, and stops if it is another (stellar/visit.ts). */}
@@ -104,8 +112,7 @@ export function LastSpot({ go }: { go: Go }) {
           </p>
         )}
         {joined && <p className="terms" data-testid="largest">{t('largestPiece', { cost: amount(ANNA_COST), work: amount(ANNA_WORK), whole: amount(WHOLE), worked: amount(WHOLE_WORKED) })}</p>}
-        {/* The cause of the drop, after the prices. */}
-        {!joined && <p className="terms" data-testid="step">{t('lastSpotStep', { now: amount(withFee(BEFORE.price)), next: amount(withFee(AFTER.price)), two: amount(BEFORE.orders[0]!.deal.cost), twoNext: amount(AFTER.orders[0]!.deal.cost) })}</p>}
+
         {joined ? (
           <>
             <button className="cta wide" onClick={() => go('purchase')}>{t('seeMyPurchase')}</button>
@@ -162,6 +169,7 @@ export function LastSpot({ go }: { go: Go }) {
         </Fold>
         <Share />
         <div className="actions">
+          <button className="small" onClick={() => go('shared-quote')}>{t('quoteExample')}</button>
           <button className="small" onClick={() => go('what-if')}>{t('whatIfTitle')}</button>
           <button className="small" onClick={() => go('seller')}>{t('sellerSee')}</button>
           <button className="small" onClick={() => go('agent')}>{t('agentTitle')}</button>

@@ -30,6 +30,30 @@ const turnIt = (page: Page) => page.getByRole('dialog').getByRole('button', { na
 const toPrice = async (page: Page) => { for (let step = 0; step < 2; step++) await page.getByRole('button', { name: 'Continuar', exact: true }).click() }
 
 /** The demo, step by step, on the smallest phone (docs/test-guide.md). */
+test('A new quote separates three cuts, volume pricing and travel from the deposit', async ({ page }) => {
+  await page.goto('/?simulation&lang=es#/last-spot')
+  await expect(page.locator('.last-spot .side > table tbody tr')).toHaveCount(3)
+  await expect(page.getByTestId('signShop')).toBeHidden()
+  await page.getByText('Ver el descuento por volumen', {exact:true}).click()
+  await expect(page.getByTestId('signShop')).toBeVisible()
+  await expect(page.getByTestId('maker')).toBeVisible()
+  await page.getByRole('button', {name:'Ejemplo de precio exacto en pesos'}).click()
+  await expect(page.locator('.quote-due dd').first()).toHaveText('$51.299,24')
+  await expect(page.locator('.quote-buyer').first()).toContainText('$54.299,24')
+  await page.locator('.quote-actions .cta').click()
+  await expect(page.locator('.quote-decision')).toContainText('Simulación completa')
+  await page.locator('.quote-actions .outline').click()
+  await expect(page.locator('.quote-decision')).toContainText('Pedido bloqueado')
+  await expect(page.locator('.quote-actions .cta')).toBeDisabled()
+  await page.locator('.fixed-price summary').click()
+  await expect(page.locator('.fixed-price details')).toContainText('$8.838,29')
+  await expect(page.locator('.fixed-price details')).toContainText('$5.919,13')
+  await expect(page.locator('.fixed-price details')).toContainText('$5.919,16')
+  await page.locator('.quote-actions .outline').click()
+  await expect(page.locator('.quote-actions .cta')).toBeEnabled()
+  await expect(page.locator('.quote-decision')).not.toContainText('Simulación completa')
+})
+
 test('A1: Emily takes the last spot, the price drops for everyone and she picks up her piece', async ({ page }) => {
   await page.goto('/#/explore')
   const favourite = page.getByRole('button', { name: /^Guardar en favoritos: / }).first()
@@ -46,6 +70,11 @@ test('A1: Emily takes the last spot, the price drops for everyone and she picks 
   await page.getByRole('button', { name: 'Depositar 20,00' }).click()
   await expect(page.getByTestId('units')).toHaveText('5')
   await expect(page.getByRole('button', { name: 'Ver mi compra' })).toBeInViewport({ ratio: 1 })
+  // Show the three cuts first. The volume breakdown has its own disclosure.
+  await expect(page.getByTestId('signShop')).toBeHidden()
+  await expect(page.getByTestId('maker')).toBeHidden()
+  await unfold(page, 'Ver cómo se activó el descuento')
+  await expect(page.getByText(/En total, 2 .* = 5/)).toBeVisible()
   // The drop has to be seen without scrolling.
   for (const who of ['units', 'signShop', 'maker', 'Sarah', 'Mike', 'emily']) await expect(page.getByTestId(who)).toBeInViewport({ ratio: 1 })
   for (const [width, height] of [[360, 640], [375, 667], [393, 873], [360, 740]]) {
@@ -918,6 +947,7 @@ test('Judge: under the run, the real case, the saving and the gains are read one
   await expect(real.getByRole('row')).toHaveText(['MaterialCompraSobrante', 'MDFTuvo que comprar la placa completaEstá en su casa sin uso', 'Cartón grisCompra de más por si se equivocaTiró lo chico y guarda lo grande', 'Plástico corrugadoSe arregló con lo que teníaNada. No le alcanzó'])
   await expect(real).toContainText('Son tres experiencias iniciales. Queremos probar la propuesta con más estudiantes de diseño y arquitectura de Resistencia.')
   await expect(real.getByRole('link', { name: 'Leer las notas de campo, en inglés' })).toHaveAttribute('href', 'https://github.com/jfacundoayala/nestra/blob/main/docs/field-notes.md')
+  await expect(real.getByTestId('supplier-evidence')).toHaveCount(0)
   await expect(problem).toBeHidden()
 
   await part(page, 'El ahorro')
@@ -3090,18 +3120,18 @@ test('Judges: the example shows the problem and what the person pays, then the r
 
 test('Audit: the last spot says why the price drops, before and after', async ({ page }) => {
   await page.goto('/#/last-spot')
-  const rule = 'El comercio cobra menos por placa cuando el pedido llega a 5. La que comparten los tres es la número 5 y cuenta recién cuando los tres lugares están pagos.'
+  const rule = 'El descuento empieza en cinco unidades. Las tres piezas del dibujo cuentan como una sola unidad cuando los tres pagan su parte.'
   await expect(page.getByTestId('rule')).toHaveText(rule)
   // What she pays comes first. The step per sheet is the reason and goes with the rule.
   await expect(page.locator('.lead')).toHaveText('Tu pieza ya cortada · 460 × 304 mm 14,68 USDC')
   await checkSavings(page.locator(".last-spot .side"), false)
-  await expect(page.getByTestId('step')).toHaveText('Con tu pieza el pedido llega a 5 placas y el precio por placa baja de 43,68 USDC a 40,56 USDC. Quien pide 2 placas pasa de 87,36 USDC a 81,12 USDC.')
+  await expect(page.getByTestId('step')).toHaveText('Con tu pieza el precio por unidad baja de 43,68 USDC a 40,56 USDC. Cada pedido de dos unidades baja de 87,36 USDC a 81,12 USDC.')
   await expect(page.getByTestId('no-leftover')).toHaveText('Te llevás solo tu pieza, sin sobrante en tu casa.')
   await page.getByRole('button', { name: 'Depositar 20,00' }).click()
   await expect(page.getByTestId('units')).toHaveText('5')
   await expect(page.getByTestId('rule')).toHaveText(rule)
   await page.getByRole('button', { name: 'View in English' }).click()
-  await expect(page.getByTestId('rule')).toHaveText('The shop charges less per unit when the order reaches 5. The one the three of you share is number 5 and it counts only when all three spots are paid.')
+  await expect(page.getByTestId('rule')).toHaveText('The discount starts at five units. The three pieces in the diagram count as one unit once all three spots are funded.')
   await expect(page.getByTestId('no-leftover')).toHaveText('You take home only your piece, with no leftover at your home.')
   await page.addStyleTag({ content: 'html { font-size: 200% }' })
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
@@ -3361,7 +3391,7 @@ test('Audit: the agent screen is one tap away from the last spot and from My ord
   await expect(page.locator('.actions').getByRole('button', { name: 'Buy with your AI agent' })).toBeVisible()
   await expect(page.locator('.lead')).toHaveText('Your piece, already cut · 460 × 304 mm 14.68 USDC')
   await checkSavings(page.locator(".last-spot .side"), true)
-  await expect(page.getByTestId('step')).toHaveText('Your piece takes the order to 5 units and the price per unit drops from 43.68 USDC to 40.56 USDC. Whoever orders 2 units goes from 87.36 USDC to 81.12 USDC.')
+  await expect(page.getByTestId('step')).toHaveText('Your piece brings the unit price down from 43.68 USDC to 40.56 USDC. Each two-unit order drops from 87.36 USDC to 81.12 USDC.')
   await fits()
   await page.getByRole('button', { name: /Ver en español/ }).click()
   await big.evaluate((style) => (style as HTMLElement).remove())
