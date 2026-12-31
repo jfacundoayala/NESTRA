@@ -14,7 +14,7 @@ The NESTRA page and its three server functions. React 19 and TypeScript, built w
 | `src/data` | Materials, the example shops, the ideas written for Inspire and how a request is understood |
 | `src/i18n` | Every visible text in Spanish and English (`texts.ts` and `parts/`) |
 | `src/stellar` | Reads, signs and sends. No other folder of the page talks to Stellar |
-| `src/styles` | One style sheet per area. `src/styles.css` holds the shared colours and type |
+| `src/styles` | One style sheet per area. `src/styles.css` holds the shared colors and type |
 | `server` | `agents.ts`, `inspire.ts` and `picture.ts`, served as `/api/agents`, `/api/inspire` and `/api/picture`. The other files are their parts |
 | `e2e` | Browser tests with Playwright. `emily` and `screens` run as a simulation. `chain`, `agent` and `trouble` need a deployment and send real transactions. `exact` and `waits` have tests of both kinds, and the ones that need Stellar are skipped in a simulation |
 | `public` | Fonts, icons, the link preview, the pictures of materials (`materials`) and of finished ideas (`ideas`, `photos`), and the demo video |

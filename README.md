@@ -157,7 +157,7 @@ Open `http://localhost:5173/?lang=en#/last-spot`. Use `VITE_NETWORK=none` for a 
 
 ## Verify the build
 
-From the repository root, `node scripts/judge.mjs` checks the six deployed contracts, traces Mary's payment and asks the live contract for ten things it must refuse. On December 31, 2026 it printed `27 ok, 0 FAIL` after `npm ci` in `web`, with a difference of 0 between what the contract holds and what it owes. Run `npm test` (1,250 unit tests) and `npm run build` inside `web`.
+From the repository root, `node scripts/judge.mjs` checks the six deployed contracts, traces Mary's payment and asks the live contract for ten things it must refuse. On December 31, 2026 it printed `27 ok, 0 FAIL` after `npm ci` in `web`, with a difference of 0 between what the contract holds and what it owes. Run `npm test` (1,266 unit tests) and `npm run build` inside `web`.
 
 [Inspect the NESTRA contract](https://stellar.expert/explorer/testnet/contract/CDPDANCHNY6O6YGKH32OCAA5G4WV2O6MXEUT63NLHA56TRMCAPTM5RMQ) or [Mary's pickup](https://stellar.expert/explorer/testnet/tx/2fc084665281401210f15703b0b29978649d3fc827a14edf90a038f061ceeffc) · [all the test commands](docs/testing.md) · [latest CI results](https://github.com/jfacundoayala/nestra/actions/workflows/ci.yml) · [what our own reviews found](docs/audits/reviews.md)
 
