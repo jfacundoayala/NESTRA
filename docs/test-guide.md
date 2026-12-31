@@ -117,7 +117,7 @@ These commands are for a machine with Node 24. Contract commands also need Rust 
 | `node scripts/judge.mjs` (nothing to install) | `26 ok, 0 FAIL, 0 could not be checked, 1 skipped`. After `npm ci` in `web` it also runs the solvency check and says `27 ok` and `0 skipped` |
 | `node scripts/solvency.mjs` after `npm ci` in `web` | What the contract on testnet holds and what it owes, with a difference of 0, or more if someone sent it USDC |
 | `python scripts/prices.py` (`python3` on Linux and Mac) | Printed savings for acrylic, MDF and melamine, from 17.5% to 41.0% for the three board cases. Shared MDF 5.5 mm fee line `NESTRA charges 4,068`. Shared melamine fee line `NESTRA charges 9,087`. Ten melamine units fee line `NESTRA charges 69,724`. The script exits 0 |
-| `(cd web && npm ci && npm test)` | `Test Files  105 passed (105)` and `Tests  1250 passed (1250)` |
+| `(cd web && npm ci && npm test)` | `Test Files  105 passed (105)` and `Tests  1253 passed (1253)` |
 | `(cd contracts/nestra && cargo test --locked)` from the repository root | `test result: ok. 82 passed; 0 failed; 1 ignored` |
 | `(cd web && npx playwright install chromium)` | Chromium downloads. Only the first time |
 | `(cd web && CI=1 VITE_NETWORK=none npm run e2e)` | The simulation runs without a wallet. Network tests are skipped. Run the receipt check against Testnet with `VITE_NETWORK=testnet npm run e2e -- exact.spec.ts` in `web` |
