@@ -1,6 +1,6 @@
 # Pay the quoted amount on Stellar Testnet
 
-**Five buyers funded an order with exactly the amount each owed.** Mary deposited 14.6848 test USDC. Her final cost was 14.6848. No buyer needed to claim change. A second order shows how buyers recover their deposits when the group falls short.
+**Five test accounts, all created by our script, funded an order with exactly the amount each owed.** Mary deposited 14.6848 test USDC. Her final cost was 14.6848. No buyer needed to claim change. A second order shows how buyers recover their deposits when the group falls short.
 
 The same deployed NESTRA contract supports two ways of purchasing. The [interactive walkthrough](https://nestramarket.vercel.app/?lang=en#/last-spot) lets buyers commit before they know the final volume price. Mary deposits 20 and recovers 5.3152. The separate integration test below offers a single conditional price that applies only once the group reaches five boards. It has no more expensive fallback.
 

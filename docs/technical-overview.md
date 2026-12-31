@@ -150,7 +150,7 @@ NESTRA takes 4% from the buyer and 4% from the seller, only when an order is pai
 
 Those fee figures are also printed by `scripts/prices.py` and listed in [what NESTRA keeps](business-model.md#what-nestra-keeps). They are sums from published prices.
 
-Who it is for, in three steps, is in [the business model](business-model.md#who-it-is-for-and-what-each-group-brings). First market: students of Industrial Design, Graphic Design and Architecture at National University of the Northeast (Universidad Nacional del Nordeste, UNNE) in Resistencia. [First market](pilot.md).
+Who it is for, in three steps, is in [the business model](business-model.md#who-it-is-for-and-what-each-group-brings). First market: Industrial Design students at the Faculty of Architecture and Urbanism of National University of the Northeast (Universidad Nacional del Nordeste, UNNE), known as FAU-UNNE, in Resistencia. Graphic Design and Architecture students in the same school could come next, which is still a hypothesis. [First market](pilot.md).
 
 ## Architecture
 

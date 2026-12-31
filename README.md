@@ -10,17 +10,17 @@
 
 ## Verify NESTRA in 60 seconds
 
-No install, no wallet and no keys. The first four rows lead to results already on Stellar Testnet.
+No install, no wallet and no keys.
 
 | See | Open |
 |---|---|
-| A completed group order | [Receipt of order 1673](https://nestramarket.vercel.app/?lang=en#/receipt/1673). Five payments, 243.36 test USDC, zero change |
+| A completed group order | [Receipt of order 1673](https://nestramarket.vercel.app/?lang=en#/receipt/1673). Five payments from our own test accounts, 243.36 test USDC, zero change |
 | A refund when the group fell short | [Order 1672](docs/exact-deposit.md#check-the-two-orders). Mary took back all 14.6848 test USDC |
 | The contract that holds the money | [`nestra` on Stellar Expert](https://stellar.expert/explorer/testnet/contract/CDPDANCHNY6O6YGKH32OCAA5G4WV2O6MXEUT63NLHA56TRMCAPTM5RMQ) |
 | An agent that pays with x402, and its cap | [Order 1670](docs/agents.md#verify-an-x402-purchase) · [the cap](docs/agents.md#check-the-spending-cap) |
 | What shops and students told us | [Market validation](docs/market-validation.md) |
 
-To make a purchase of your own, follow the [5-minute guide](docs/test-guide.md). Also for judges: [evidence on one page](docs/evidence.md) · [every claim and its proof](docs/claims.md) · [transactions](docs/transactions.md) · one command, `node scripts/judge.mjs`
+To make a purchase of your own, follow the [5-minute guide](docs/test-guide.md). [evidence on one page](docs/evidence.md) · [every claim and its proof](docs/claims.md) · [transactions](docs/transactions.md) · one command, `node scripts/judge.mjs`
 
 ## Who it is for
 
@@ -41,13 +41,13 @@ Two businesses order two full boards each. Three people need smaller pieces of M
 | Sign shop, two boards | 87.36 | 81.12 | 6.24 |
 | Small business, two boards | 87.36 | 81.12 | 6.24 |
 
-Example prices in test USDC. Mary's cost includes cutting and the buyer fee. The businesses ordered earlier and still pay less.
+Example prices in test USDC. Mary's cost includes cutting and the buyer fee. The 43.68 is the group's price per board before the last spot fills. The businesses ordered earlier and still pay less. [What each figure includes](docs/business-model.md#what-you-gain-is-more-than-the-discount).
 
 <a id="what-is-new"></a>
 
 ## What makes NESTRA different
 
-**Splitting a bill divides a price that is already set. NESTRA lowers the price itself, before the shop is paid.** It turns separate needs into one larger order.
+**Splitting a bill divides a price that is already set. NESTRA lowers the price itself, before the shop is paid.**
 
 | | Buying alone | Splitting a bill | NESTRA |
 |---|---|---|---|
@@ -64,8 +64,6 @@ General descriptions, not measurements. [The longer comparison](docs/technical-o
 
 ## Try the product
 
-**[Pay the exact price](https://nestramarket.vercel.app/?lang=en#/exact)** or [read a receipt of five payments](https://nestramarket.vercel.app/?lang=en#/receipt/1673). Compare the same piece at 22 USDC alone and 14.6848 USDC together. Press **Deposit 14.6848 USDC**, keep the tab open for about three minutes, then press **Confirm simulated pickup**. The page reads all five payments from Stellar Testnet. No installation, wallet or real money.
-
 **[Take the last spot as Mary](https://nestramarket.vercel.app/?lang=en#/last-spot)** to see the price drop after others have committed.
 
 1. Press **Try it without an account**, then **Deposit 20.00 USDC**. Open **See how you unlocked the discount** to see what the other two orders gain.
@@ -73,6 +71,8 @@ General descriptions, not measurements. [The longer comparison](docs/technical-o
 3. Press **Play the shop and say it’s ready**. The money stays in the contract until you press **I picked it up**. Under the heading **Check it on Stellar**, open the link **Payment to shop and workshop**.
 
 ![Screens from the simulation: Mary chooses a piece, completes the group, and checks her purchase](docs/images/last-spot.png)
+
+**Another way to pay: [the exact price](https://nestramarket.vercel.app/?lang=en#/exact).** One price that applies only if the group fills, so there is no change to take back. Compare the same piece at 22 USDC alone and 14.6848 USDC together. Press **Deposit 14.6848 USDC**, keep the tab open for about three minutes, then press **Confirm simulated pickup**. The page reads all five payments from Stellar Testnet. No installation, wallet or real money.
 
 Prefer to watch? Open [the automatic demo](https://nestramarket.vercel.app/?lang=en#/judge) and press **Start**. One order reaches pickup. In the other the shop misses its deadline and the buyer gets the full deposit back. If Testnet is down, use the [simulation](https://nestramarket.vercel.app/?simulation&lang=en#/last-spot).
 
@@ -101,7 +101,7 @@ Three pieces that went live on Stellar in 2026: x402, Protocol 26 and Protocol 2
 
 | Piece | How NESTRA uses it | See it |
 |---|---|---|
-| [x402 on Stellar](https://developers.stellar.org/docs/build/agentic-payments/x402) | An outside agent pays its deposit over HTTP and pays no network fee. Our server is the facilitator, on Testnet only. With a 15 USDC cap per payment, the x402 client refused a 20 USDC deposit request before any transaction | [Order 1670](docs/agents.md#verify-an-x402-purchase) · [the cap](docs/agents.md#check-the-spending-cap) |
+| [x402 on Stellar](https://developers.stellar.org/docs/build/agentic-payments/x402) | Our test agent, built with the official x402 client, pays its deposit over HTTP and pays no network fee. Our server is the facilitator, on Testnet only. With a 15 USDC cap per payment, the x402 client refused a 20 USDC deposit request before any transaction | [Order 1670](docs/agents.md#verify-an-x402-purchase) · [the cap](docs/agents.md#check-the-spending-cap) |
 | [Protocol 26](https://developers.stellar.org/docs/tokens/stellar-asset-contract#creating-trustlines-from-a-contract): a contract can create a trustline | A new test account receives USDC and gets its order ready in one transaction | [Transaction](https://stellar.expert/explorer/testnet/tx/1f62bc08cfdbb8327d584872140490164d7b9cd8307bf71853528ae735e2707a) |
 | [Protocol 27](https://developers.stellar.org/docs/networks/software-versions): address-bound credentials | Each fingerprint approval also signs the address of its account. The page checks that address first | [`guard.ts`](web/src/stellar/guard.ts) |
 

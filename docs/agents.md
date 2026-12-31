@@ -8,7 +8,7 @@ Open [the agent demo](https://nestramarket.vercel.app/?lang=en#/agent) and expan
 
 | What happened | Stellar Testnet evidence |
 |---|---|
-| An external client requested the last piece, received HTTP 402, then paid the deposit | [20.0000 USDC deposited, ledger 6,527,109](https://stellar.expert/explorer/testnet/tx/e9a2a52b8fb484b0274e22bfd223320a69bfea9c3bd3aa00cea80f00eabb3a6f) |
+| Our test client, built with `@x402/fetch`, requested the last piece, received HTTP 402, then paid the deposit | [20.0000 USDC deposited, ledger 6,527,109](https://stellar.expert/explorer/testnet/tx/e9a2a52b8fb484b0274e22bfd223320a69bfea9c3bd3aa00cea80f00eabb3a6f) |
 | The order contract placed the deposit into the shared purchase | [Piece reserved, ledger 6,527,110](https://stellar.expert/explorer/testnet/tx/437a7fb2f9b6ec8cf110af2863a7ed7ab21b3198620caedb20942dc162a76ffc) |
 | The group price was set and the difference returned | [5.3152 USDC returned, ledger 6,527,112](https://stellar.expert/explorer/testnet/tx/5033c4be3b378ce648b24ea3b0648bf6929a11b0d70a8b9b6238a28081a56250) |
 
