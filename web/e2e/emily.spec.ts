@@ -769,7 +769,7 @@ test('W1: every price on the page is in USDC, also in what is folded', async ({ 
       // What each fold and each tab holds is read too.
       for (const tab of [undefined, ...await page.getByRole('tab').all()]) {
         await tab?.click()
-        expect(await page.locator('body').evaluate((body) => body.textContent!.match(/\$\s?\d|\bARS\b|\bpesos\b/g)), `${language} ${screen}`).toBeNull()
+        expect(await page.locator('body').evaluate((body) => body.textContent!.match(/\$|\bARS\b|\bpesos\b/gi)), `${language} ${screen}`).toBeNull()
       }
     }
   }
