@@ -45,7 +45,6 @@ async function proceed() {
 
 export function Exact({ go }: { go: Go }) {
   const { english, t } = useLanguage()
-  const say = (en: string, es: string) => english ? en : es
   const { stage, id, seconds, deposit, settlement, pickup } = useSyncExternalStore(subscribe, () => current)
   const money = (value: bigint) => (Number(value) / Number(UNIT)).toLocaleString(english ? 'en-US' : 'es-AR', { maximumFractionDigits: 7 }) + ' USDC'
   const price = money(EMILY_DEAL.cost)
@@ -54,39 +53,35 @@ export function Exact({ go }: { go: Go }) {
     <button className="way-back" onClick={() => go('last-spot')}>← {t('back')}</button>
     <section className="fixed-price">
       <small>Stellar Testnet {id != null && '#' + id}</small>
-      <h1>{say('Pay exactly what you owe', 'Depositá solo lo que te corresponde')}</h1>
-      <p>{say('Two businesses buy four boards. Three people share the fifth. Your piece completes the order and locks in the group price.',
-        'Dos negocios compran cuatro tableros en total. Tres personas comparten el quinto. Tu pieza completa el pedido y asegura el precio grupal.')}</p>
+      <h1>{t('exactTitle')}</h1>
+      <p>{t('exactGroup')}</p>
       <div className="quote-buyer">
-        <h2>{say('The same MDF wood piece', 'La misma pieza de madera MDF')}</h2>
+        <h2>{t('exactPiece')}</h2>
         <dl>
-          <div><dt>{say('Buying alone', 'Por tu cuenta')}</dt><dd>{money(EMILY_ALONE)}</dd></div>
-          <div className="quote-due"><dt>{say('Together, cutting and fee included', 'En grupo, con corte y comisión')}</dt><dd>{price}</dd></div>
-          <div><dt>{say('You save', 'Ahorrás')}</dt><dd>{money(EMILY_ALONE - EMILY_DEAL.cost)}</dd></div>
+          <div><dt>{t('exactAlone')}</dt><dd>{money(EMILY_ALONE)}</dd></div>
+          <div className="quote-due"><dt>{t('exactTogether')}</dt><dd>{price}</dd></div>
+          <div><dt>{t('exactSaving')}</dt><dd>{money(EMILY_ALONE - EMILY_DEAL.cost)}</dd></div>
         </dl>
       </div>
-      <p>{say('One fixed price. No change to claim. If the group misses its target, the full deposit is refundable.',
-        'Un precio fijo, sin vuelto que reclamar. Si el grupo no llega al mínimo, podés recuperar todo el depósito.')}</p>
-      <p>{say('Example prices and simulated participants. Only test funds move. Keep this tab open for about three minutes and confirm the simulated pickup when ready.',
-        'Precios de ejemplo y participantes simulados. Solo se usan fondos de prueba. Dejá la pestaña abierta unos tres minutos y confirmá el retiro simulado cuando esté listo.')}</p>
+      <p>{t('exactTerms')}</p>
+      <p>{t('exactGuide')}</p>
       <div role="status">
-        {!live && say('Payments require Stellar Testnet.', 'Los pagos requieren Stellar Testnet.')}
-        {stage === 'running' && (settlement ? say('Preparing pickup…', 'Preparando el retiro…') :
-          deposit ? say('Deposit confirmed. Closing the group… ', 'Depósito confirmado. Cerrando el grupo… ') + (seconds ? seconds + ' s' : '') :
-          id != null ? say('Adding the other buyers…', 'Sumando a los demás compradores…') : say('Preparing test accounts…', 'Preparando cuentas de prueba…'))}
-        {stage === 'checking' && say('Verifying all five payments…', 'Verificando los cinco pagos…')}
-        {stage === 'complete' && say('All five payments verified. No change due.', 'Cinco pagos verificados. Sin vuelto pendiente.')}
-        {stage === 'error' && say('Verification stopped. Check any receipts below before starting a new test in a fresh tab.',
-          'La verificación se interrumpió. Revisá los comprobantes disponibles antes de iniciar otra prueba en una pestaña nueva.')}
+        {!live && t('exactOffline')}
+        {stage === 'running' && (settlement ? t('exactPreparing') :
+          deposit ? t('exactClosing') + (seconds ? seconds + ' s' : '') :
+          id != null ? t('exactAdding') : t('exactFunding'))}
+        {stage === 'checking' && t('exactChecking')}
+        {stage === 'complete' && t('exactComplete')}
+        {stage === 'error' && t('exactError')}
       </div>
       {live && (stage === 'ready' || stage === 'collect') && <div className="quote-actions">
-        <button className="cta" onClick={proceed}>{stage === 'ready' ? say('Deposit ', 'Depositar ') + price : say('Confirm simulated pickup', 'Confirmar retiro simulado')}</button>
+        <button className="cta" onClick={proceed}>{stage === 'ready' ? t('exactPay') + price : t('exactConfirm')}</button>
       </div>}
       <div className="quote-actions">
-        <TxLink hash={deposit}>{say('Deposit', 'Depósito')}</TxLink>
-        <TxLink hash={settlement}>{say('Settlement', 'Cierre')}</TxLink>
-        <TxLink hash={pickup}>{say('Pickup', 'Retiro')}</TxLink>
-        <a href="https://github.com/jfacundoayala/nestra/blob/main/docs/exact-deposit.md">{say('Previous run and refund proof', 'Prueba anterior y devolución')}</a>
+        <TxLink hash={deposit}>{t('exactDeposit')}</TxLink>
+        <TxLink hash={settlement}>{t('exactSettlement')}</TxLink>
+        <TxLink hash={pickup}>{t('exactPickup')}</TxLink>
+        <a target="_blank" rel="noreferrer" href="https://github.com/jfacundoayala/nestra/blob/main/docs/exact-deposit.md">{t('exactProof')}</a>
       </div>
     </section>
   </article>
