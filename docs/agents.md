@@ -22,6 +22,17 @@ npm ci
 SITE=https://nestramarket.vercel.app VITE_NETWORK=testnet npm run e2e -- agent.spec.ts --grep 'A14: an agent'
 ```
 
+## Check the spending cap
+
+The [A14 test](../web/e2e/agent.spec.ts) checks the official x402 client against a 20 USDC deposit request from NESTRA. It replays the real HTTP 402 response locally for the lower cap, then makes a live Testnet purchase at the higher cap.
+
+| Per-payment cap | What happened | Evidence |
+|---|---|---|
+| 15 USDC | The client stopped before submitting a payment. The balance stayed at 50 USDC. | A14 checks the client error, request count and balance. A blocked request has no transaction hash. |
+| 20 USDC | Order 1671 received 20 USDC. The buyer recovered 5.3152 USDC and retained 35.3152 USDC. | [Payment](https://stellar.expert/explorer/testnet/tx/a6f0253d05df9416cbdef4fb9de9d2389f0b1a268be223c5466dc4d66c17c601) · [Reservation](https://stellar.expert/explorer/testnet/tx/326f48162c1a436b019013dba31e9719623bca0f4fde812f37e798108a9e2a95) · [Return](https://stellar.expert/explorer/testnet/tx/cd43ff2f70de425716afd3930c471a9942ad554187155d8b12370aca119b1421) |
+
+The cap applies to the amount requested up front, even if the final cost is lower. It limits one payment in this client. For a cumulative budget enforced on Stellar, see [delegated spending](#with-a-limit) and test A19.
+
 ## Two ways to participate
 
 | | [Its own money](#its-own-money) | [With a limit](#with-a-limit) |
