@@ -22,8 +22,21 @@ flowchart LR
 | [`contracts/nestra`](../contracts/nestra) | The group order. It holds the deposits until the pickup |
 | [`contracts/gate`](../contracts/gate), [`mailbox`](../contracts/mailbox), [`permit`](../contracts/permit) | Orders paid by AI agents and a person's limit for theirs |
 | [`contracts/demo`](../contracts/demo) and [`person`](../contracts/person) | Prepare a group order for each visitor and play the other people |
-| [`web`](../web) | The page. The functions for agents and Inspire are in `web/server` |
-| [`scripts`](../scripts) | Publish everything with one command and check our savings and fees again |
+| [`contracts/build.sh`](../contracts/build.sh), [`mutants.txt`](../contracts/mutants.txt), [`rust-toolchain.toml`](../contracts/rust-toolchain.toml) | The build of the six contracts, the rules that are broken on purpose and the pinned Rust version. See the [contracts README](../contracts/README.md) |
+| [`deployments`](../deployments) | `testnet.json`: the addresses and the hashes of the deployed contracts. The page and the scripts read it |
+| [`web/src`](../web/src) | The page. Its folders are [below](#the-page) |
+| [`web/server`](../web/server) | The [three server functions](#the-server), for agents, Inspire and its pictures, with their parts and tests |
+| [`web/e2e`](../web/e2e) | The demo, tested in a real browser |
+| [`web/public`](../web/public) | Fonts, icons, the pictures of materials and ideas, the link preview and the demo video |
+| `web/vite.config.ts`, `web/vercel.mjs`, `web/playwright.config.ts` | The dev server, the build for Vercel and the browser test settings. See the [web README](../web/README.md) |
+| [`scripts`](../scripts), judge checks | `judge.mjs` and `solvency.mjs` read Testnet, `exact-deposit.mjs` opens two new test orders and `mutants.py` breaks the rules of the contracts one at a time |
+| [`scripts`](../scripts), money arithmetic | `prices.py` repeats the published savings, `fees.mjs` and `costs.mjs` read the network fees |
+| [`scripts`](../scripts), deployment | `deploy.sh` builds the six contracts, tests the compiled `demo`, `gate` and `permit`, deploys `nestra`, `gate`, `permit` and `demo`, uploads the code of `mailbox` and `person`, and writes the deployment record |
+| [`scripts`](../scripts), pictures and previews | `idea_pictures.py` and `material_samples.py` render the pictures of ideas and materials, `preview.html` is the page behind the link preview |
+| [`scripts`](../scripts), other entries | `unique.mjs` searches the public list of entries of the hackathon for the same subject. What each script needs and printed is in the [scripts README](../scripts/README.md) |
+| [`docs`](README.md) | Every document, with the question it answers. `docs/audits` has our reviews, `docs/images` and `docs/brand` the pictures and the logo |
+| [`.github/workflows`](../.github/workflows) | `ci.yml` on every pull request and every push to main, `verify-contracts.yml` compares the build with Testnet, `published-site.yml` buys on the published site and `deep-checks.yml` breaks the rules of the contracts one at a time |
+| Root | `README.md`, [`AGENTS.md`](../AGENTS.md) with the short instructions, [`CONTRIBUTING.md`](../CONTRIBUTING.md), [`SECURITY.md`](../SECURITY.md), [`THIRD_PARTY.md`](../THIRD_PARTY.md), `LICENSE`, `vercel.json` and `.nvmrc` with the Node version |
 
 There is no database. Open purchases, open spots and balances are read from the contract. The browser remembers which purchase belongs to this visit, and [a new phone can find it](#accounts).
 

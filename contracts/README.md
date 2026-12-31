@@ -1,0 +1,61 @@
+# contracts
+
+Six Soroban contracts in Rust, each one its own crate with its own `Cargo.lock`. They run on Stellar Testnet only, with test USDC, and have not been audited. None of them has an administrator and none can be upgraded after it is deployed.
+
+| Contract | Role | Holds money | Tests |
+|---|---|---|---|
+| [`nestra`](nestra) | The group order: price steps, shared units, deposits, pickups, complaints, refunds and payments. See [The contract](../docs/contract.md) | Yes, until the pickup | 82 passed, 1 ignored |
+| [`gate`](gate) | Gives the address of the mailbox of an agent's order and creates it once the payment is there | No | 9 passed |
+| [`mailbox`](mailbox) | One per agent's order. Takes one spot with the x402 payment it received, or sends the payment back | Only on the way | Run compiled by the tests of `gate` and `permit` |
+| [`permit`](permit) | A person's spending limit for their agent, in one shop. It moves the person's USDC only to the mailbox of that person's own order | No | 16 passed |
+| [`demo`](demo) | Prepares a purchase for each visitor in one transaction. To `nestra` it is just another shop | Test USDC for visitors | 8 passed |
+| [`person`](person) | One automatic buyer of the demo | Test USDC | Run compiled by the tests of `demo` |
+
+That is 115 tests passing and 1 ignored. The counts are the ones in [Testing](../docs/testing.md#counts), which names the CI job that runs each suite. [`mutants.txt`](mutants.txt) lists the rules that [`scripts/mutants.py`](../scripts/README.md) breaks on purpose, one at a time, and the results are in [Rules broken on purpose](../docs/audits/broken-rules.md).
+
+## Build
+
+You need Rust 1.99.1 with the `wasm32v1-none` target, which [`rust-toolchain.toml`](rust-toolchain.toml) pins, and the Stellar CLI 30.0.1.
+
+```sh
+sh contracts/build.sh
+```
+
+[`build.sh`](build.sh) runs `stellar contract build --locked` for the six crates and leaves the files in `contracts/wasm`, which Git ignores. A plain `cargo build` for Wasm fails. On Windows use Git Bash and a short `CARGO_TARGET_DIR`, such as `C:/t/nestra`.
+
+## Test
+
+Build first, because the tests of `demo`, `gate` and `permit` load the compiled files.
+
+```sh
+(cd contracts/nestra && cargo test --locked)      # 82 pass, 1 ignored
+(cd contracts/demo && cargo test --locked)        # 8 pass
+(cd contracts/gate && cargo test --locked)        # 9 pass
+(cd contracts/permit && cargo test --locked)      # 16 pass
+```
+
+## The deployed contracts
+
+[`deployments/testnet.json`](../deployments/testnet.json) holds the addresses of `nestra`, `demo`, `gate` and `permit`, and under `wasm` the SHA-256 of the six compiled files. `mailbox` and `person` have no fixed address: the gate creates one mailbox per agent's order and the demo one person per automatic buyer. [`scripts/deploy.sh`](../scripts/README.md) writes that file, and the page reads it.
+
+## Check that the deployed code is this code
+
+1. **Without installing Rust.** `node scripts/judge.mjs`, from the repository root, asks Testnet which code each of the six contracts runs and compares its hash with the ones in `deployments/testnet.json`. It only reads.
+2. **From this source.** Build, then compare the hash of your file with the one of the contract on Testnet:
+
+   ```sh
+   sh contracts/build.sh
+   sha256sum contracts/wasm/nestra.wasm
+   stellar contract fetch --network testnet --id CDPDANCHNY6O6YGKH32OCAA5G4WV2O6MXEUT63NLHA56TRMCAPTM5RMQ --out-file published.wasm
+   sha256sum published.wasm
+   ```
+
+   Both lines should print the `nestra` hash recorded in `deployments/testnet.json`. The other contracts and their hashes are in [Transactions](../docs/transactions.md#the-code-here-is-the-code-on-stellar).
+3. **On GitHub.** The [Verify contracts](https://github.com/jfacundoayala/nestra/actions/workflows/verify-contracts.yml) workflow ([source](../.github/workflows/verify-contracts.yml)) does step 2 for the six contracts on every push to `main` that touches this folder or the deployment record. It also fails if any contract contains a call that replaces its own code.
+
+## Read more
+
+- [The contract](../docs/contract.md): the life of a purchase, every function, how the price is worked out, limits and deadlines.
+- [Security](../docs/security.md): who can do what with the money, what must never break and the known risks.
+- [Architecture](../docs/architecture.md#the-contracts): how the six contracts fit with the page and the server.
+- [Rules and acceptance tests](../docs/rules.md): what the rule names in the tests, such as `P8` or `E3`, mean.
