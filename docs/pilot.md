@@ -1,23 +1,61 @@
 # First market: Resistencia and National University of the Northeast (Universidad Nacional del Nordeste, UNNE)
 
-NESTRA starts with people in Resistencia who need part of a unit, and with the shops that already sell that material. This page says who that first market is, why shops are the door, and why we start in this region.
+NESTRA starts with people in Resistencia who need part of a unit, and with the shops that already sell that material. This page says who that first market is, what the planned pilot would be, why shops are the door, and why we start in this region.
+
+**The pilot is planned. It has not started and it has no results.**
 
 ## With whom
 
-The first public is the students of **Industrial Design, Graphic Design and Architecture** at UNNE, the public university of the region, in Resistencia. The school had [5,453 students in 2025](https://www.unne.edu.ar/wp-content/uploads/Estudiantes2025.pdf). There were 364 in Industrial Design, 1,646 in Graphic Design and 3,443 in Architecture.
+The first users are **Industrial Design students** at the Faculty of Architecture and Urbanism of UNNE (FAU-UNNE), the public university of the region, in Resistencia. Industrial Design had [364 students in 2025](https://www.unne.edu.ar/wp-content/uploads/Estudiantes2025.pdf). The whole school at its main campus had 5,453, with Graphic Design (1,646) and Architecture (3,443) included. Those counts say how many people study there. They do not say how many have this problem or would buy.
 
-- They make models, furniture and signs. We think they often need part of a unit and not all of it.
-- We assume that a class has the same assignment on the same date. We have not tested that.
+- They make models, prototypes and furniture. We think they often need part of a unit and not all of it.
+- We assume that a class has the same assignment on the same date. Lucía recalls it that way in [her own course](field-notes.md#why-start-at-the-faculty). We have not tested it.
 - They already go to the same building, so one pickup point can be enough.
 - Our cofounder Lucía studies there and [lived the problem](field-notes.md#lucías-own-purchase).
+
+**Who could come later.** Graphic Design and Architecture students of the same school. Then makers and self-taught builders, small workshops, and small and medium businesses in north-east Argentina. Each of these is a hypothesis. No workshop and no business has been interviewed yet. [What we have for each group](market-validation.md#who-comes-first)
+
+## The planned pilot
+
+| | The plan |
+|---|---|
+| Who | 12 Industrial Design students at FAU-UNNE, outside the team |
+| Where | Resistencia, with one shop that sells and cuts in the same place, or with a workshop very near. [Why](business-model.md#where-we-start) |
+| How long | 30 days |
+| What they do | Each student names the pieces they need. Pieces that fit share one unit. Each one takes and pays only for their part |
+| When | No date is set. It starts when the two conditions below are met |
+
+**What has to be true first**
+
+1. **A shop agrees to terms.** Material, stock, price, how long that price holds, cutting charge, our 4%, when the shop is paid and the pickup window, in writing. No shop has agreed to any of this. [What shops were asked and what they were not](supplier-inquiry.md#what-we-asked-and-what-we-did-not)
+2. **There is a way to pay.** The demo uses test USDC, which buys nothing. Paying in pesos is not built, and real money in the contract waits for an external audit and a legal review. In the early stages of the [roadmap](roadmap.md#stages) people still pay the shop in pesos while the order is followed on Testnet. How the 12 students would pay is not decided.
+
+**What we would measure.** The same measures as in the [market research](market-validation.md#what-we-would-measure).
+
+| Measure | How to count it |
+|---|---|
+| Quote acceptance | Buyers accepting a fee-inclusive quote divided by buyers who saw a valid quote. Record stated interest separately. |
+| Completion and speed | Groups completed before expiry divided by groups opened. Record median time to fill and the share canceled. |
+| Buyer value | Report the minimum and median realized saving against matched alternatives. Track pickup trips, minutes and unused material separately. |
+| Supplier value | Compare time spent handling one group with equivalent separate orders. Ask whether the supplier would take another order under the same terms. |
+| Repeat use | Buyers completing another purchase within 60 days divided by first-time buyers who had 60 days of follow-up. |
+| Economics | Track settled purchases, refunds, collected fees and variable costs separately. Report contribution per completed order and include failed-order costs. |
+
+**What counts as success.** We publish no pass marks for these measures. Three conditions are already written in this repository and the pilot would use them as they are.
+
+- **Buyer value.** Every buyer saves at least the proposed 4% against their own matched alternative, fee included. A group where one person falls below it is rejected or regrouped. [How to evaluate an order](market-validation.md#how-to-evaluate-an-order)
+- **Economics.** The contribution of an order is above zero after its variable costs. The same evaluation rejects an order at zero or below.
+- **Completion and supplier value.** We go on to the next stage if the first orders fill and the shop wants to continue. [Stages](roadmap.md#stages)
+
+Repeat use needs 60 days of follow-up, so 30 days cannot answer it. We would keep counting after the pilot ends.
 
 ## Why start with shops
 
 People do not wake up wanting a blockchain. They need a piece of material for Friday. A shop already has that person at the counter with a reason to pay.
 
-- **The reason to try it is the price.** With the prices that shops publish a quarter of a shared unit of MDF 5.5 mm would cost [41% less](business-model.md#what-people-really-save) than the same piece bought alone. That is our best case and a calculation without delivery.
+- **The reason to try it is the price.** In the demo Mary's part costs 14.68 test USDC, which is 66% less than a whole uncut unit at 43.68. Those prices are examples. With the prices that shops publish a quarter of a shared unit of MDF 5.5 mm would cost [41% less](business-model.md#what-people-really-save) than the same piece bought alone. That is our best case and a calculation without delivery.
 - **Later Stellar will do its work out of sight.** Once people can pay in pesos through a partner, the person will approve with a fingerprint and the contract will hold the deposit. If the order does not fill, they will be able to take all of it back. That path is not built yet.
-- **One shop reaches many people.** It sells every week to schools, workshops and carpenters. Each open unit can bring a few more of them.
+- **One shop could reach many people.** We assume a shop sells every week to schools, workshops and carpenters, and that each open unit can bring a few more of them. We have not measured that.
 
 ## Why here
 
