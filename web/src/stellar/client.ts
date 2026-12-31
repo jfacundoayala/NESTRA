@@ -127,7 +127,7 @@ export async function chargedFor(hash: string): Promise<bigint> {
  * An answer that gets lost is not a lost transaction: it is sent and asked for again, until the network
  * cannot take it any more. A page that was asleep wakes up after that, so what counts is an answer from after it.
  */
-async function submit(signer: Keypair, transaction: Transaction, what: string, leaving?: (sent: Sent) => void) {
+export async function submit(signer: Keypair, transaction: Transaction, what: string, leaving?: (sent: Sent) => void) {
   transaction.sign(signer)
   const hash = Array.from(transaction.hash(), (byte) => byte.toString(16).padStart(2, '0')).join('')
   const end = Number(transaction.timeBounds!.maxTime) * 1000 + 10_000
