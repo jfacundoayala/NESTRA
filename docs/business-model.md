@@ -75,7 +75,7 @@ In all of Argentina there were [1,605 formal furniture companies](https://www.ar
 
 ## What people really save
 
-[Explore the pricing example](https://nestramarket.vercel.app/?lang=en#/shared-quote) to compare individual alternatives, cutting, fees, and pickup.
+[Explore the pricing example](https://nestramarket.vercel.app/?lang=en#/shared-quote), in example USDC, to compare individual alternatives, cutting, fees, and pickup.
 
 <details>
 <summary>View supporting evidence and assumptions</summary>

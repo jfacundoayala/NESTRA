@@ -140,4 +140,4 @@ The [English walkthrough](https://nestramarket.vercel.app/video/nestra-demo-en.m
 
 ## Compare prices before payment
 
-Open the [shared quote](https://nestramarket.vercel.app/?lang=en#/shared-quote). Compare the three individual purchases with a shared order. Check the cutting charge, both fees and the cost of pickup. This simulation in Argentine pesos does not send a payment or change the Testnet deposit flow.
+Open the [shared quote](https://nestramarket.vercel.app/?lang=en#/shared-quote). Compare the three individual purchases with a shared order. Check the cutting charge, both fees and the cost of pickup. This simulation in example USDC does not send a payment or change the Testnet deposit flow.

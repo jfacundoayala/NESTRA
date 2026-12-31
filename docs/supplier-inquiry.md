@@ -2,7 +2,7 @@
 
 **Three projects, eight pieces, one MDF board.** A supplier in Resistencia quoted ARS 135,978.57 for a full board and required buyers to take the whole unit. In our proposed layout, three projects use roughly 91% of that board. Sharing lets buyers divide a minimum purchase even when the supplier offers no additional discount.
 
-[Check the dimensions](#local-mdf-quote-and-modeled-savings) · [Follow the costs and fees](#including-costs) · [Compare individual and shared prices](https://nestramarket.vercel.app/?lang=en#/shared-quote)
+[Check the dimensions](#local-mdf-quote-and-modeled-savings) · [Follow the costs and fees](#including-costs) · [Try the same rules on the site, in example USDC](https://nestramarket.vercel.app/?lang=en#/shared-quote)
 
 ## Which suppliers can combine orders?
 
