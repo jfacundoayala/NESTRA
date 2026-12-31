@@ -1,7 +1,10 @@
 import { afterEach, expect, test, vi } from 'vitest'
+import { TEXTS } from '../i18n/texts'
+import { PASS_EXAMPLE, passes, passPrice } from '../layout/cuts'
+import { pack, SHEET } from '../layout/pack'
 import { EMILY, EMILY_DEAL, PIECES, TIERS } from './demo'
 import { money, withFee } from './money'
-import { allBack, askAfter, canFill, cannotGetIn, closesAt, costFor, depositFor, GROUP_DEPOSIT, groupsOf, holds, lastsOf, MARGIN, mayForget, momentOf, QUICK, SETTLED, sureAt, MOST_OPEN_MINUTES, OPEN_CHOICES, OPEN_MINUTES, OWN_MOST, OWN_STOCK, OWN_TIERS, piecesIn, piecesWrong, sayOf, spotsOf, tooMuch, type KeptSheet, type PurchaseState } from './own'
+import { allBack, askAfter, canFill, cannotGetIn, closesAt, costFor, depositFor, GROUP_DEPOSIT, groupsOf, holds, lastsOf, MARGIN, mayForget, MINE, momentOf, QUICK, SETTLED, sureAt, MOST_OPEN_MINUTES, OPEN_CHOICES, OPEN_MINUTES, OWN_MOST, OWN_STOCK, OWN_TIERS, piecesIn, piecesWrong, sayOf, spotsOf, tooMuch, type KeptSheet, type PurchaseState } from './own'
 import { forgetOwn, keepOwn, keptOwn, watchOwn } from '../ownStore'
 import { seatDeal } from './prices'
 
@@ -215,4 +218,37 @@ test('whoever opens a sheet chooses how long it stays open: a quarter of an hour
   expect(MOST_OPEN_MINUTES * 60).toBeLessThanOrEqual(30 * 86_400)
   expect(OPEN_CHOICES.map(lastsOf)).toEqual([{ text: 'ownMinutes', n: 15 }, { text: 'ownHours', n: 24 }, { text: 'ownDays', n: 7 }])
   expect(lastsOf(3)).toEqual({ text: 'ownMinutes', n: 3 }) // the local network of CI
+})
+
+test('the smallest piece of the example has two prices, and each one is what the page says is in it', () => {
+  const size = PIECES.map(({ w, h }) => ({ w, h, count: 1 }))
+  const placed = pack(size, false)!
+  // The order somebody starts: the 3.50 of seven straight cuts at the example price, split by area like the sheet.
+  expect(passes(placed, SHEET)).toBe(7)
+  const cutting = passPrice(PASS_EXAMPLE)! * 7n
+  const spots = spotsOf(groupsOf(PIECES, [EMILY]), cutting)
+  expect(spots[MINE]).toEqual({ who: '0', weight: 139_840n, work: money('0.56') })
+  // 16 % of 39 is 6.24. With 0.56 of cutting and 4 % it is 7.072, and at the first price 7.5712.
+  expect([costFor(spots, MINE), depositFor(spots, MINE)]).toEqual([money('7.072'), money('7.5712')])
+  // The group order of the demo: the same 6.24, plus 7.88 for the setup and the cutting of that piece, plus 4 %.
+  expect(EMILY_DEAL.cost).toBe(withFee(money('6.24') + money('7.88')))
+  expect(EMILY_DEAL.cost).toBe(money('14.6848'))
+  // The part of the sheet is the same in both, so the whole difference is the work of the workshop with its service.
+  expect(seatDeal(spots, MINE, OWN_TIERS[1]!.price).shop).toBe(EMILY_DEAL.shop)
+  expect(EMILY_DEAL.cost - costFor(spots, MINE)).toBe(withFee(money('7.88') - money('0.56')))
+  // Their own rates in Costs keep the three people, at the 42 before the group discount and with only the cuts: 7.5712 again.
+  const three = spotsOf([[PIECES[EMILY]!], [PIECES[0]!], [PIECES[1]!]], cutting)
+  expect(three[0]!.work).toBe(money('0.56'))
+  expect(seatDeal(three, 0, OWN_TIERS[0]!.price).cost).toBe(withFee(money('6.72') + money('0.56')))
+  expect(seatDeal(three, 0, OWN_TIERS[0]!.price).cost).toBe(money('7.5712'))
+  expect(TEXTS.cutCustomWhy).toEqual(['Acá pagás solo por corte recto y sin el descuento grupal, por eso cambia el precio de la demo.', 'Here you pay only per straight cut and without the group discount, so the demo price changes.'])
+  // Each line names the other way of buying as its button does, and the amounts are filled in from these sums.
+  for (const language of [0, 1] as const) {
+    expect(TEXTS.cutDemoIncludes[language]).toContain(TEXTS.cutCreate[language])
+    expect(TEXTS.ownVersus[language]).toContain('{group}')
+  }
+  expect(TEXTS.cutDemoIncludes).toEqual([
+    'Precio de la compra grupal de ejemplo, con 3 personas en esta placa. En Crear compra el taller de ejemplo cobra solo por corte recto, por eso ahí esta pieza tiene otro precio.',
+    'Price of the example group order, with 3 people on this unit. In Start an order the example workshop charges only per straight cut, so this piece has another price there.',
+  ])
 })
