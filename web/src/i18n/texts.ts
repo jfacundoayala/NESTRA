@@ -9,10 +9,6 @@ import { PROJECTS } from './parts/projects'
 /** Every visible text, as [Spanish, English]. {name} is filled in by the screen. */
 export const TEXTS = {
   ...HOME,
-  capProof: ['Ver cómo se respeta el límite x402', 'Check the x402 spending cap'],
-  capLow: ['Tope de 15 USDC. El cliente frenó el depósito de 20 antes de enviar fondos. El saldo quedó en 50.', '15 USDC cap. The client stopped the 20 USDC deposit before payment. The balance stayed at 50.'],
-  capHigh: ['Tope de 20 USDC. En el pedido 1671 se depositaron 20 y se devolvieron 5,3152 USDC. El límite se aplica a cada pago.', '20 USDC cap. Order 1671 received 20 and returned 5.3152 USDC. The cap applies to each payment.'],
-  capTests: ['Ver la prueba y las transacciones', 'View the test and transactions'],
   receiptView: ['Ver comprobante del grupo', 'View group receipt'],
   receiptExample: ['Ver comprobante del pedido 1673', 'View receipt for order 1673'],
   receiptTitle: ['Comprobante de prueba', 'Test payment receipt'],
