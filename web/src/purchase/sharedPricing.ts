@@ -1,5 +1,5 @@
 import { withFee, afterFee } from './money'
-// Local ARS model. All amounts in cents. No network or custody.
+// Local model of one shared order. Every amount is a whole number of cents. No network or custody.
 type ProviderTerms = 'standard' | 'buyer-covers' | 'unavailable' | 'pending'
 export type SharedQuote = {
   supplierTerms: ProviderTerms
@@ -79,8 +79,18 @@ export function plan(q:SharedQuote,now:number,accepted:ReadonlyMap<string,string
   return {deposits:r.rows.map(b=>b.deposit),supplier:r.supplier,cutting:r.workshop,fees:r.revenue}
 }
 
+/** What the other offer for buyer A costs in the example, in cents of test USDC. Close enough to leave A under the minimum saving. */
+export const OTHER_OFFER = 3000n
+
+/**
+ * The example the page shows, in cents of test USDC. The unit (42.00) and its
+ * preparation and cutting (39.00) are the made-up prices of the demo
+ * (purchase/demo.ts). The three projects, their areas, the pickup of 1.00 each
+ * and the costs of 1.00 are assumptions of this example. Each provider accepts
+ * exactly what is left after its 4%.
+ */
 export function mdf(now:number):SharedQuote {
-  return {supplierTerms:'standard',workshopTerms:'standard',version:'MDF-18-example',expires:now+900000,confirmed:false,material:13597857n,
-    cutting:1200000n,costs:300000n,supplierMinimum:13053944n,workshopMinimum:1152000n,
-    buyers:[14400n,12000n,16800n].map((area,i)=>({id:'ABC'[i],area,pickup:300000n,alternatives:[13597857n]}))}
+  return {supplierTerms:'standard',workshopTerms:'standard',version:'MDF-example',expires:now+900000,confirmed:false,material:4200n,
+    cutting:3900n,costs:100n,supplierMinimum:4033n,workshopMinimum:3744n,
+    buyers:[14400n,12000n,16800n].map((area,i)=>({id:'ABC'[i],area,pickup:100n,alternatives:[4200n]}))}
 }
