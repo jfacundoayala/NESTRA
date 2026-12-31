@@ -154,7 +154,7 @@ As an extra, your own AI agent can take that spot while you are not looking, wit
 
 NESTRA is a prototype (MVP) on Stellar testnet with test money. [Supplier inquiry](supplier-inquiry.md). The first market is Resistencia and UNNE students.
 
-Lucía asked six Industrial Design classmates how they bought materials, informally, by message and in person. We kept three written answers. One had to buy a whole MDF board and has the rest at home with no use, one threw away the small pieces of gray cardboard and kept the large ones, and one ran short of corrugated plastic and managed with what was there. Lucía says those three told her they would use NESTRA. We have no written detail from the other three. [What was asked and answered](field-notes.md#what-lucía-asked-other-students).
+Lucía asked six Industrial Design classmates how they bought materials, informally, by message and in person. We kept three written answers. One had to buy a whole MDF board and has the rest at home with no use, one threw away the small pieces of gray cardboard and kept the large ones, and one ran short of corrugated plastic and managed with what was there. Lucía says those three told her they would use NESTRA, but we have no written answer about that. We have no written detail from the other three. [What was asked and answered](field-notes.md#what-lucía-asked-other-students).
 
 ## 12. Where it stands today
 

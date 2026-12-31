@@ -60,7 +60,7 @@ The web app uses React, TypeScript, and the Stellar SDK. Rust contracts implemen
 
 A local supplier quoted ARS 135,978.57 for a full board of white 18 mm MDF. Our proposed layout fits eight pieces for three projects onto about 91% of the material. The supplier provided the material price. Our [cost breakdown](docs/supplier-inquiry.md) identifies the estimates for cutting, pickup, and fees separately.
 
-Lucía also asked six Industrial Design classmates about buying materials, informally, by message and in person. We kept three written answers, about MDF, gray cardboard and corrugated plastic. Lucía says those three told her they would use NESTRA. Our [market research](docs/market-validation.md) distinguishes stated interest, supplier terms, and modeled savings. The next milestone is a completed local group order followed by a repeat purchase.
+Lucía also asked six Industrial Design classmates about buying materials, informally, by message and in person. We kept three written answers, about MDF, gray cardboard and corrugated plastic. Lucía says those three told her they would use NESTRA, but we have no written answer about that. Our [market research](docs/market-validation.md) distinguishes stated interest, supplier terms, and modeled savings. The next milestone is a completed local group order followed by a repeat purchase.
 
 <details>
 <summary>How local buying conditions compare with published prices</summary>
