@@ -38,17 +38,19 @@ test('A new quote separates three cuts, volume pricing and travel from the depos
   await expect(page.getByTestId('signShop')).toBeVisible()
   await expect(page.getByTestId('maker')).toBeVisible()
   await page.getByRole('button', {name:'Simular un precio exacto'}).click()
-  await expect(page.locator('.quote-due dd').first()).toHaveText('$51.299,24')
-  await expect(page.locator('.quote-buyer').first()).toContainText('$54.299,24')
+  await expect(page.locator('.fixed-price')).toContainText('Simulación · USDC de ejemplo')
+  await expect(page.locator('.fixed-price')).toContainText('Precio de ejemplo de una unidad completa de MDF: 42,00 USDC.')
+  await expect(page.locator('.quote-due dd').first()).toHaveText('28,08 USDC')
+  await expect(page.locator('.quote-buyer').first()).toContainText('29,08 USDC')
   await page.locator('.quote-actions .cta').click()
   await expect(page.locator('.quote-decision')).toContainText('Simulación completa')
-  await page.locator('.quote-actions .outline').click()
+  await page.getByRole('button', {name:'Probar otra oferta para A por 30,00 USDC'}).click()
   await expect(page.locator('.quote-decision')).toContainText('Pedido bloqueado')
   await expect(page.locator('.quote-actions .cta')).toBeDisabled()
   await page.locator('.fixed-price summary').click()
-  await expect(page.locator('.fixed-price details')).toContainText('$8.838,29')
-  await expect(page.locator('.fixed-price details')).toContainText('$5.919,13')
-  await expect(page.locator('.fixed-price details')).toContainText('$5.919,16')
+  await expect(page.locator('.fixed-price details')).toContainText('5,48 USDC')
+  await expect(page.locator('.fixed-price details')).toContainText('3,23 USDC')
+  await expect(page.locator('.fixed-price details')).toContainText('3,25 USDC')
   await page.locator('.quote-actions .outline').click()
   await expect(page.locator('.quote-actions .cta')).toBeEnabled()
   await expect(page.locator('.quote-decision')).not.toContainText('Simulación completa')
@@ -760,14 +762,14 @@ test('I5: the picture of an idea is made only when asked, says it is a concept, 
 })
 
 test('W1: every price on the page is in USDC, also in what is folded', async ({ page }) => {
-  for (const [language, screens] of [['es', ['', 'bulk', 'explore', 'judge', 'compare', 'last-spot', 'cut', 'glossary', 'seller']], ['en', ['', 'bulk', 'judge', 'compare']]] as const) {
+  for (const [language, screens] of [['es', ['', 'bulk', 'explore', 'judge', 'compare', 'last-spot', 'shared-quote', 'cut', 'glossary', 'seller']], ['en', ['', 'bulk', 'judge', 'compare', 'shared-quote']]] as const) {
     for (const screen of screens) {
       await page.goto(`/?lang=${language}#/${screen}`)
       await expect(page.locator('main')).toContainText('USDC')
       // What each fold and each tab holds is read too.
       for (const tab of [undefined, ...await page.getByRole('tab').all()]) {
         await tab?.click()
-        expect(await page.locator('body').evaluate((body) => body.textContent!.match(/\$\s?\d|\bARS\b|\bpesos\b/g)), `${language} ${screen}`).toBeNull()
+        expect(await page.locator('body').evaluate((body) => body.textContent!.match(/\$|\bARS\b|\bpesos\b/gi)), `${language} ${screen}`).toBeNull()
       }
     }
   }

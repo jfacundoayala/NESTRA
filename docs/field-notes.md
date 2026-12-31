@@ -55,7 +55,7 @@ These terms give buyers two ways to save. They can share a minimum purchase even
 
 A local supplier quoted **ARS 135,978.57** for a full MDF board. In NESTRA’s worked example, eight pieces for three projects fit on one board and use roughly **91%** of its surface. The supplier sells the full unit it requires. Three buyers divide the cost and collect pieces sized for their projects.
 
-[See the supplier responses and cutting plan](supplier-inquiry.md) · [Compare individual and shared costs](https://nestramarket.vercel.app/?lang=en#/shared-quote)
+[See the supplier responses and cutting plan](supplier-inquiry.md) · [Compare individual and shared costs on the site, in example USDC](https://nestramarket.vercel.app/?lang=en#/shared-quote)
 
 ## What we changed because of it
 
