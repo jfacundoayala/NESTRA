@@ -102,12 +102,12 @@ These are kinds of products and not a review of any one of them. A product of on
 | | Buying alone | Splitting a bill | Paying as a group | A shared order in NESTRA |
 |---|---|---|---|---|
 | When it acts | At the sale | After someone paid | When the money is collected | Before the price is final |
-| Use of the material | The buyer takes a whole unit | Not its job | Not its job | Pieces of different sizes are placed on one unit |
-| The price before paying | The shop's price for one buyer | Unchanged | Unchanged | The price step the whole group reaches |
+| Use of the material | The buyer often takes a whole unit | Not its job | Not its job | Pieces of different sizes are placed on one unit |
+| The final price | The shop's price for one buyer | Unchanged | Unchanged | The price step the whole group reaches |
 | A discount for quantity | Only if one buyer needs that quantity | No | Only if the seller already gave one | A full shared unit counts as one unit of the order |
 | Finding the other buyers | Not needed | They already know each other | They already know each other | Open spots that anyone with a fitting piece can take |
 | Who holds the money | The shop | The person who paid | An organizer or the product | A contract with no administrator |
-| If the group does not fill | Does not apply | Does not apply | It depends on the organizer | Each buyer takes the deposit back |
+| If the shared unit does not fill | Does not apply | Does not apply | It depends on the organizer | After closing, its buyers can take their deposits back and the rest of the order can go on. If the whole order misses its minimum, everyone can |
 | Leftover material | Stays with the buyer | Not its job | Not its job | Smaller, because the unit is planned for several pieces |
 
 The rows about NESTRA link to code and transactions in the table above and in [every claim and its proof](claims.md). The other columns describe each kind in general, and we did not measure them.

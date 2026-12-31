@@ -14,7 +14,7 @@ Write down the phone model, the system version and the browser. Keep a screensho
 |---|---|
 | Open [the receipt of order 1673](https://nestramarket.vercel.app/?lang=en#/receipt/1673) | **Test payment receipt** with five payments and a total of 243.36 USDC. **Save** |
 | Tap **Copy public link** | **Link copied**. Paste it in a note to check it is the same address |
-| Read **How this is verified** | The whole explanation fits the screen and no text is cut |
+| Tap **How this is verified** | A page on GitHub opens in a new tab and explains the check. Go back to the receipt and check that no text is cut |
 
 ## 2. Buy as Mary without an account
 
@@ -40,11 +40,11 @@ If the phone locks or the tab reloads, the temporary accounts are lost and the s
 
 | Do this | You should see |
 |---|---|
-| Open [the last spot](https://nestramarket.vercel.app/?lang=en#/last-spot) in a new tab and tap **Create your Stellar account with your fingerprint or face** | The phone asks for a fingerprint, a face or the screen lock |
+| Open [the last spot](https://nestramarket.vercel.app/?lang=en#/last-spot) in a new tab. Your order from part 2 is still there, so tap **Start another order**. Then tap **Create your Stellar account with your fingerprint or face** | The phone asks for a fingerprint, a face or the screen lock |
 | Approve it | The account exists and **Deposit 20.00 USDC** can be tapped. **Save** |
 | Tap **Deposit 20.00 USDC** and approve when the phone asks | The deposit is confirmed |
 
-If the phone answers **This browser cannot ask for your fingerprint or face**, write down the browser and stop this part. That is a result too.
+If the button to create the account is not there, the browser cannot ask for a fingerprint or a face. Write down the browser and stop this part. If a message appears after you approve or cancel, copy it. That is a result too.
 
 ## 5. Look at every screen
 
