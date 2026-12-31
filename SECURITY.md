@@ -6,6 +6,10 @@ NESTRA runs **only on Stellar testnet**, with test money, and has **not been aud
 
 The version we maintain is the one in `main`, which is also the one on [nestramarket.vercel.app](https://nestramarket.vercel.app).
 
+## Temporary checkout accounts
+
+The fixed-price checkout uses disposable Testnet accounts in browser memory. Keep the tab open until pickup is confirmed. Reloading or closing the tab loses access to those keys. Share only public transaction links in reports. Never post private keys, recovery phrases or browser storage.
+
 ## Known limits on testnet
 
 - The demo contract gives test USDC to anyone who calls `prepare`. That is on purpose and only on testnet. The site tops it up when it runs low.
