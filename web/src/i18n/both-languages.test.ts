@@ -81,8 +81,8 @@ test('what a person reads of the ideas and the materials follows the same rules 
   for (const [where, ...texts] of told) for (const text of texts) expect(text, where).not.toMatch(/[;—]|\bhueco|\bgratis\b|\bfree\b|entrenad|\btrained\b|\baquí\b/i)
 })
 
-test('no text names Lucía’s university project or says which year the students are in', () => {
-  for (const [where, ...texts] of told) for (const text of texts) expect(text, where).not.toMatch(/v[ée]rtice\b|primer a[ñn]o|first[- ]year|fresh(?:man|men)/i)
+test('no text says which year the students are in', () => {
+  for (const [where, ...texts] of told) for (const text of texts) expect(text, where).not.toMatch(/primer a[ñn]o|first[- ]year|fresh(?:man|men)/i)
 })
 
 test('no text is missing in a language or left in the other one', () => {

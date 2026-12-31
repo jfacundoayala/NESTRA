@@ -59,6 +59,9 @@ test('the real case says what the field notes say', () => {
   expect(TEXTS.caseMates[1]).toContain('informally, by message and in person')
   expect(TEXTS.caseMates[0]).toContain('tres respuestas por escrito, sobre MDF, cartón gris y plástico corrugado')
   expect(TEXTS.caseMates[1]).toContain('three written answers, about MDF, gray cardboard and corrugated plastic')
+  // The purchase that started it is told as a university project, with no other name.
+  expect(TEXTS.caseText[0]).toContain('un proyecto universitario, una estación portátil de trabajo')
+  expect(TEXTS.caseText[1]).toContain('a university project, a portable workstation')
   // No amount in pesos and no saving that nobody measured.
   for (const text of [TEXTS.caseText, TEXTS.caseWoodText, TEXTS.caseTripsText, TEXTS.caseLeftText, TEXTS.caseWith, TEXTS.caseMates].flat()) expect(text).not.toMatch(/\$|%|ARS|pesos/)
 })
