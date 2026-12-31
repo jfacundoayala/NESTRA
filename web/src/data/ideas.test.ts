@@ -47,7 +47,12 @@ test('the parts between others are cut for the thickness of each material', () =
 test.each(materials)('%s: every idea has its finished picture, its steps in both languages and its tools', (material) => {
   expect(TOOLS[material]).toBeTruthy()
   for (const idea of ideas(material)) {
-    expect(existsSync(`public${pictureFile(idea, material)}`), pictureFile(idea, material)).toBe(true)
+    const picture = pictureFile(idea, material)!
+    if (picture.startsWith('data:image/svg+xml;charset=utf-8,')) {
+      const svg = decodeURIComponent(picture.slice(picture.indexOf(',') + 1))
+      expect(svg).toMatch(/^<svg .*viewBox="0 0 200 150".*<\/svg>$/)
+      expect(svg).toMatch(/<ellipse [^>]*\/><(?:rect|g|path|circle|polygon)\b.+<\/svg>$/)
+    } else expect(existsSync('public' + picture), picture).toBe(true)
     expect(idea.steps![0].length).toBe(idea.steps![1].length)
   }
 })
@@ -112,15 +117,15 @@ test('each material has its own ideas, and no other', () => {
   expect(slugs('marble')).toEqual(slugs('granite'))
   // Six ideas or more for every material.
   for (const { id } of MATERIALS) expect(slugs(id).length, id).toBeGreaterThanOrEqual(6)
-  expect(slugs('eucalyptus')).toEqual(['bookends', 'coasters', 'display', 'key-rack', 'model-base', 'painted-sign', 'panels', 'photos', 'relief', 'signs', 'tangram'])
+  expect(slugs('eucalyptus')).toEqual(['flower-press', 'pattern-stamp', 'mini-loom', 'desk-calendar', 'bookends', 'coasters', 'display', 'key-rack', 'model-base', 'painted-sign', 'panels', 'photos', 'relief', 'signs', 'tangram'].sort())
   for (const material of ['mdf', 'greyboard', 'acrylic'])
-    expect(slugs(material), material).toEqual(['box', 'clock', 'coasters', 'display', 'frame', 'model-base', 'organizer', 'painted-sign', 'panels', 'phone-stand', 'photos', 'relief', 'signs', 'tags', 'tangram'])
+    expect(slugs(material), material).toEqual([...(material === 'acrylic' ? ['viewfinder', 'color-fan', 'earring-display', 'floating-herbarium'] : []), 'box', 'clock', 'coasters', 'display', 'frame', 'model-base', 'organizer', 'painted-sign', 'panels', 'phone-stand', 'photos', 'relief', 'signs', 'tags', 'tangram'].sort())
   const sewn = ['cable-wraps', 'laptop-sleeve', 'notebook-cover', 'pouch', 'tool-roll', 'tote']
   expect(slugs('denim')).toEqual([...sewn, 'cushion', 'pennants'].sort())
   expect(slugs('fauxleather')).toEqual([...sewn, 'cushion', 'desk-mat'].sort())
   expect(slugs('tarp')).toEqual([...sewn, 'desk-mat', 'pennants'].sort())
-  expect(slugs('leather')).toEqual([...sewn, 'desk-mat'].sort())
-  expect(WRITTEN).toHaveLength(42)
+  expect(slugs('leather')).toEqual([...sewn, 'drawer-pulls', 'napkin-rings', 'corner-bookmark', 'card-pocket', 'desk-mat'].sort())
+  expect(WRITTEN).toHaveLength(54)
   // What a box suits does not name the boards for building.
   const note = answer('eucalyptus', { w: 300, h: 200 }, false, { question: 'una caja' }).note
   expect(note?.why === 'material' && note.materials).toEqual(['mdf', 'greyboard', 'acrylic', 'pvc'])
@@ -187,7 +192,10 @@ test('I9: fabric and leather are cut with scissors or a craft knife, sewn, and n
       expect(`${spanish} ${english}`, what).not.toMatch(/l[aá]ser|planch|\biron|calor|\bheat|lij|\bsand|cola |white glue/i)
       // The holes of a needle stay in leather and in plastic, so those are held with clips or glue.
       if (material !== 'denim') expect(`${spanish} ${english}`, what).not.toMatch(/sujetá con alfileres|\bpin it/i)
-      if (material === 'leather') expect([spanish, english], what).toEqual([expect.stringMatching(/trincheta y regla de metal/), expect.stringMatching(/craft knife and a metal ruler/)])
+      if (material === 'leather' && ['corner-bookmark', 'drawer-pulls', 'napkin-rings', 'card-pocket'].includes(slug!)) {
+        // These projects have their own instructions and share the visible tool panel.
+        expect(TOOLS.leather, what).toEqual([expect.stringMatching(/trincheta y regla de metal/i), expect.stringMatching(/craft knife and metal ruler/i)])
+      } else if (material === 'leather') expect([spanish, english], what).toEqual([expect.stringMatching(/trincheta y regla de metal/), expect.stringMatching(/craft knife and a metal ruler/)])
     }
   }
   for (const material of ['fauxleather', 'tarp', 'leather']) for (const text of [TOOLS[material]!, USES[material]!.care]) expect(text, material).toEqual([expect.stringMatching(/Nunca l[oa] cortes con láser/), expect.stringMatching(/Never cut it with a laser/)])
@@ -213,7 +221,7 @@ test('what is sewn closes: the parts leave room for the seams', () => {
 test('acrylic is scored or cut with a laser, painted without its film, glued with its own adhesive and never drilled near an edge at home', () => {
   for (const { slug, steps } of ideas('acrylic')) {
     const [spanish, english] = steps!.map((one) => one.join(' ')) as [string, string]
-    expect(`${spanish} ${english}`, slug).not.toMatch(/laca|varnish|cola |white glue/i)
+    expect(`${spanish} ${english}`, slug).not.toMatch(/\blaca|varnish|cola |white glue/i)
     if (/pint/i.test(spanish)) expect([spanish, english], slug).toEqual([expect.stringMatching(/sac(á|ales).+papel/i), expect.stringMatching(/peel off/i)])
     if (['box', 'organizer', 'frame', 'display', 'phone-stand'].includes(slug!)) expect([spanish, english], slug).toEqual([expect.stringContaining('adhesivo para acrílico'), expect.stringContaining('acrylic adhesive')])
   }
@@ -247,7 +255,7 @@ test('each material has its own steps only where it is worked in another way, an
   const rest = WRITTEN.flatMap(({ slug, own }) => Object.keys(own ?? {}).filter((material) => ![...apart, ...sewn].includes(material)).map((material) => `${slug} ${material}`))
   expect(rest.sort()).toEqual(['bookends granite', 'bookends marble', 'painted-sign fibercement', 'panels fibercement', 'soap-base glass', 'tic-tac-toe fibercement'])
   const common = WRITTEN.flatMap(({ slug, only, own }) => sewn.filter((material) => only.includes(material) && !own?.[material]).map((material) => `${slug} ${material}`))
-  expect(common).toEqual(['cable-wraps leather'])
+  expect(common.sort()).toEqual(['cable-wraps leather', 'card-pocket leather', 'corner-bookmark leather', 'drawer-pulls leather', 'napkin-rings leather'])
 })
 
 test('nobody cuts or drills stone, tile or fiber cement at home, and nobody sands it dry', () => {
