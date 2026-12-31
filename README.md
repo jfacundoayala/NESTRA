@@ -26,7 +26,7 @@ All prices are illustrative USDC on Stellar Testnet. Mary’s final cost include
 
 ## Try the product
 
-**[Pay the exact price](https://nestramarket.vercel.app/?lang=en#/exact)** or [check a completed order](docs/exact-deposit.md) immediately. Compare the same piece at 22 USDC alone and 14.6848 USDC together. Select **Deposit 14.6848 USDC**, keep the tab open for about three minutes, then confirm the simulated pickup. The app verifies all five payments on Stellar Testnet. No installation, wallet setup, or real money is required.
+**[Pay the exact price](https://nestramarket.vercel.app/?lang=en#/exact)** or [verify five payments](https://nestramarket.vercel.app/?lang=en#/receipt/1673) immediately. Compare the same piece at 22 USDC alone and 14.6848 USDC together. Select **Deposit 14.6848 USDC**, keep the tab open for about three minutes, then confirm the simulated pickup. The app verifies all five payments on Stellar Testnet. No installation, wallet setup, or real money is required.
 
 **[Try flexible pricing as Mary](https://nestramarket.vercel.app/?lang=en#/last-spot)** to see how a price drop works after buyers have committed.
 
@@ -48,7 +48,7 @@ Buyers can commit independently without giving a group organizer control of thei
 
 **What if the group falls short?** In [order 1672](docs/exact-deposit.md), Mary recovered her entire 14.6848 USDC deposit when the group missed its target.
 
-The web app uses React, TypeScript, and the Stellar SDK. Rust contracts implement the purchase rules. The [agent integration](docs/agents.md#verify-an-x402-purchase) supports x402 payments and delegated spending limits. [See the architecture and contract roles](docs/technical-overview.md).
+The web app uses React, TypeScript, and the Stellar SDK. Rust contracts implement the purchase rules. The [agent integration](docs/agents.md#verify-an-x402-purchase) supports x402 payments and delegated spending limits. [Check how a 15 USDC cap stopped a 20 USDC deposit](docs/agents.md#check-the-spending-cap). [See the architecture and contract roles](docs/technical-overview.md).
 
 **Live on Testnet.** The purchase, collection of unused funds, pickup, and refund paths use test assets with no real-world value. The app also offers an explicit simulation mode. The demo participants, shops, prices, and physical pickup are examples. Bulk and Explore use illustrative listings, apart from the live last-spot flow. Inspire combines a curated idea library with optional AI suggestions.
 
