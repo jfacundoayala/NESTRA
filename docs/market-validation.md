@@ -41,6 +41,19 @@ The two supplier datasets answer different questions and may overlap. We do not 
 
 ## What changed because of the research
 
+Shared units, price steps and cutting plans were already built when we asked the shops on December 28 and 29, 2026. The table shows which finding supports each decision.
+
+| Market finding | Product decision it supports | Economic benefit | Evidence |
+|---|---|---|---|
+| Five of the 14 shops set a minimum size, and three of them sell whole units only | One unit is split into spots of different sizes, and each buyer pays for their own area and cutting | A buyer stops paying for material they do not need. In the demo example the piece costs 14.68 test USDC against 43.68 for the whole board | [What we learned](supplier-inquiry.md#what-we-learned) · [the rule and its test](technical-overview.md#what-is-new) |
+| Four of the 14 described a possible discount for quantity | A full shared unit counts as one unit of the group order, so it can reach the next price step | Buyers who ordered earlier pay less too. In the demo example two units go from 87.36 to 81.12 | [What we learned](supplier-inquiry.md#what-we-learned) · [the price drop, step by step](test-guide.md#1-take-the-last-spot) |
+| One local shop quoted a whole MDF board at ARS 135,978.57 and does not sell less | A cutting plan in **Cut** places several people's pieces on one board. Our layout uses about 91% of it | Each of the three example buyers would pay 61% to 72% less for material than for a whole board. Cutting is not included | [Local quote](supplier-inquiry.md#local-mdf-quote-and-modeled-savings) |
+| Two glass suppliers said the price is the same grouped or separate | The pricing evaluator refuses a group when any buyer saves less than 4% against their own alternative | The goal is that nobody joins an order that does not pay off for them. Today this check runs in a local example and not in the contract | [`sharedPricing.ts`](../web/src/purchase/sharedPricing.ts) · [worked example](#worked-example) |
+| All 14 said yes to one combined order with a single payment | The demo's shop screen shows one group order with each buyer's piece size. Showing the shop its cutting plan and paying it once are not built. Today the contract pays buyer by buyer | Less work for each sale at the shop. We have not measured it | [What we asked and what we did not](supplier-inquiry.md#what-we-asked-and-what-we-did-not) |
+| Of three classmates with written answers, one bought a whole board, one ran short and one bought extra | Spots are sized to the pieces, and a buyer takes the deposit back if the group does not fill | No spending on a board that stays half unused | [Field notes](field-notes.md#what-lucía-asked-other-students) · [order 1672](exact-deposit.md#check-the-two-orders) |
+
+The prices in test USDC are examples of the demo. The figures in pesos come from one quote and our own layout. None is a sale.
+
 - **Start with shared materials.** One supplier recommended grouping compatible cuts. A full-unit minimum creates a reason to cooperate even without a discount. Start with a local supplier that can sell and cut in the same place.
 - **Keep the supplier's job simple.** Agree on stock, permitted cuts, a price, expiry and pickup in advance. Present one confirmed order with its cutting plan. A single payout is a later commercial goal. The [first market](pilot.md) is Resistencia.
 - **Check each buyer's alternative.** Two glass suppliers reported equal prices for the same work whether grouped or separate. An offcut, another shop or a shorter trip can also be cheaper. Exclude a combination if anyone loses money.

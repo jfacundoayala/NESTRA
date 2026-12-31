@@ -58,6 +58,7 @@ Four pages for whoever judges NESTRA, in this order.
 |---|---|
 | [Roadmap](roadmap.md) | What comes next, in which order, and what has to be true before mainnet? |
 | [Testing](testing.md) | How do I run each suite, how many tests are there and where did they run? |
+| [Test on a real phone](phone-test.md) | What do I tap on my own phone, what should I see and what do I save? Not run yet |
 | [Rules and acceptance tests](rules.md) | What do names such as `W3`, `P8` or `A18` in tests and comments mean? |
 | [Publishing](publishing.md) | How are the contracts deployed and the site published, and which variables does it read? |
 
