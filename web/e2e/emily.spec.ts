@@ -402,6 +402,18 @@ test('A20: Inspire shows the thing finished, answers what the person asks and sa
   await picture.scrollIntoViewIfNeeded()
   await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
   await expect(page.getByTestId('idea')).toHaveCount(1) // only what they asked for
+  // WebKit can render several batches between two Playwright polls. Record each
+  // size as it appears, so skipping a batch still fails the test.
+  const batches = await page.evaluateHandle(() => {
+    const sizes = [1]
+    const observer = new MutationObserver(() => {
+      const count = document.querySelectorAll('[data-testid="idea"]').length
+      if (count !== sizes.at(-1)) sizes.push(count)
+      if (count >= 10) observer.disconnect()
+    })
+    observer.observe(document.body, { childList: true, subtree: true })
+    return sizes
+  })
   await box.getByText('Cómo se hace').click()
   await expect(box).toContainText('Pegá las paredes largas')
   await expect(box).toContainText('Usá mascarilla')
@@ -409,8 +421,10 @@ test('A20: Inspire shows the thing finished, answers what the person asks and sa
   const ideas = page.getByTestId('idea')
   for (const expected of [4, 7, 10]) {
     await ideas.last().evaluate(card => card.scrollIntoView({ block: 'end', behavior: 'instant' }))
-    await expect(ideas).toHaveCount(expected)
+    await expect.poll(() => batches.jsonValue()).toContain(expected)
   }
+  expect(await batches.jsonValue()).toEqual([1, 4, 7, 10])
+  await batches.dispose()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360)
 
   for (const [question, says] of [['una silla', 'no es seguro'], ['un robot', 'Todavía no tenemos una idea'], ['sujetalibros', 'Va mejor en Eucalipto']] as const) {
