@@ -4,17 +4,28 @@
 
 Our model charges buyers 4% on materials and cutting. Each provider pays 4% on its share of a completed order. To evaluate an opportunity, we compare what each buyer would pay alone with the shared cost including fees, cutting, and pickup. We then check provider payouts and subtract variable costs from NESTRA’s fees.
 
-**Follow the money.** This [three-project example](supplier-inquiry.md#including-costs) uses a local MDF quote. We model cutting and ARS 3,000 in variable costs. Buyers arrange pickup separately. Contribution is the amount available toward fixed costs.
+**Follow the money.** This [three-project example](supplier-inquiry.md#including-costs) uses a local MDF quote. Cutting is our estimate and buyers arrange pickup separately. Every line is in pesos, and `python scripts/prices.py` repeats the lines from the gross fees down.
 
-| Three projects sharing one order | ARS |
-|---|---:|
-| Quoted board | 135,978.57 |
-| Estimated cutting | 12,000.00 |
-| Buyer fees | 5,919.16 |
-| Deposits | **153,897.73** |
-| Supplier and workshop payouts | 142,059.44 |
-| Gross fees, including ARS 5,919.13 from providers | **11,838.29** |
-| Contribution after estimated variable costs | **8,838.29** |
+| Three projects sharing one order | ARS | Where the line comes from |
+|---|---:|---|
+| Quoted board | 135,978.57 | The one supplier quote we have |
+| Estimated cutting | 12,000.00 | Our assumption |
+| Buyer fees | 5,919.16 | 4% of each buyer's material and cutting, rounded up to cents |
+| Deposits | **153,897.73** | The three lines above |
+| Supplier and workshop payouts | 142,059.44 | Board and cutting, less 4% each |
+| Gross fees, including ARS 5,919.13 from providers | **11,838.29** | Deposits less payouts |
+| VAT inside the fee | −2,054.58 | 21%, the general rate ([Law 23,349](https://servicios.infoleg.gob.ar/infolegInternet/anexos/40000-44999/42701/texact.htm), article 28). 11,838.29 less 11,838.29 ÷ 1.21 |
+| Turnover tax | −548.87 | 5.61% of the 9,783.71 that is left. It is our assumption for Chaco and an accountant still has to confirm it |
+| Left after those two taxes | **9,234.84** | The same rate as in [what NESTRA keeps](#what-nestra-keeps) |
+| Bringing in the three deposits through a peso ramp | −1,568.98 | 1% and ARS 10 for each deposit, the fee [one anchor publishes](#how-a-student-would-get-usdc) |
+| Paying out to the two providers through it | −2,861.19 | 2% and ARS 10 for each withdrawal, from the same file |
+| Left if NESTRA paid the ramp for everyone | **4,804.67** | |
+
+So one order like this leaves between ARS 4,804.67 and ARS 9,234.84 toward fixed costs. The first figure is NESTRA paying the ramp for everyone. The second is each buyer and each shop paying their own, which costs each buyer about 1% of the deposit and each shop about 2% of what it receives.
+
+**What these lines leave out.** Income tax, the tax on bank debits and credits, the swap from that anchor's peso token to USDC, support, complaints and failed orders. None of them has been estimated. The network fee is in [what it costs to run](#what-it-costs-to-run). On Testnet a whole purchase cost less than half a US cent. The ramp fees are applied to the amounts of the example as they are. No real order has been run, so this is a calculation and not a result.
+
+**Two separate examples.** The amounts in test USDC come from the Testnet demo and the amounts in pesos come from published prices and one quote. They are different purchases and no exchange rate between them is implied.
 
 ## What each participant gets
 
@@ -33,7 +44,10 @@ Our model charges buyers 4% on materials and cutting. Each provider pays 4% on i
 - **Why it is new.** [What makes it different](#what-makes-it-different).
 - **When buying alone costs less.** [Small pieces of inexpensive material](#where-it-does-not-work) and [operating metrics](#what-we-will-measure).
 - **How order size affects revenue.** [Compare gross fees and estimated proceeds](#what-nestra-keeps) across MDF, acrylic, and melamine orders.
-- **Who comes first.** [Design and architecture students](#who-it-is-for-and-what-each-group-brings).
+- **Who comes first.** [Industrial Design students](#who-it-is-for-and-what-each-group-brings).
+- **What covers a fixed cost.** [Break-even](#break-even), as a sensitivity table. Students alone are a small market.
+- **What the fee buys.** [What the 4% buys](#what-the-4-buys) over sharing by hand.
+- **Real money.** [How a student would get USDC](#how-a-student-would-get-usdc) and [the registry and the invoice](#virtual-assets-the-registry-and-the-invoice). None of it is built.
 
 NESTRA earns its fee when the order settles. Buyers can recover their deposits if the group misses its target.
 
@@ -48,6 +62,18 @@ NESTRA earns its fee when the order settles. Buyers can recover their deposits i
 
 **This is what we compared.** We searched the other entries of this hackathon on December 25 and 26, 2026 and the Stellar projects we could list. We did not search every shop or app in the world. Circuit board makers already put orders from several customers on one panel. [How we searched and what we found](technical-overview.md#what-is-new).
 
+## What the 4% buys
+
+Sharing a unit by hand costs nothing, and NESTRA adds 4% to what the buyer pays. On the quarter of MDF 5.5 mm in [our tables](#what-people-really-save) that is ARS 509 of the ARS 13,221. In the Testnet demo it is 0.56 of Mary's 14.68 test USDC. The shop and the workshop pay their own 4%.
+
+| What the fee pays for | By hand | With NESTRA | What it does not do |
+|---|---|---|---|
+| **A deposit with a way out** | One person pays the shop first and collects from the others | A contract holds each deposit until that person confirms the pickup. If the unit does not fill or the shop does not deliver in time, each person can take their deposit back by pressing a button | It does not send the money back by itself. It does not cut the board or deliver it. If the shop says it is ready and the buyer says nothing in time, the shop is paid ([rule E7](rules.md)) |
+| **Finding the other buyers** | Somebody has to know enough people who need the same material that week | The page lists each open unit with the spots that are left and gives a link and a QR code to share it | It does not promise that a unit fills. No unit has been filled by real buyers yet |
+| **The price rule** | A group gets the price for more units only if one of them buys them all | A unit shared by several people counts as one unit of a larger order once every spot is paid, and everybody pays the best step that the order reached | It lowers the price only if the shop publishes a lower price for more units |
+
+Friends who already trust each other, near a shop that cuts at no charge, pay less without us. [Where it does not work](#where-it-does-not-work). The planned pilot can show whether people who do not know each other fill a unit together. It cannot show whether they pay 4% for the deposit, because in it people pay the shop in pesos and the contract holds only test USDC. That comes with [stage 4](roadmap.md#stages).
+
 ## Who it is for, and what each group brings
 
 <details>
@@ -57,13 +83,13 @@ NESTRA earns its fee when the order settles. Buyers can recover their deposits i
 
 | Step | Who | What they need from us | What they bring |
 |---|---|---|---|
-| **1. Try it** | Students of Industrial Design, Graphic Design and Architecture at National University of the Northeast (Universidad Nacional del Nordeste, UNNE), Resistencia, from more than one class. The school had [5,453 students](https://www.unne.edu.ar/wp-content/uploads/Estudiantes2025.pdf) in 2025 (364, 1,646 and 3,443) | One piece before a deadline | Proof. We assume a class has the same assignment on the same date |
+| **1. Try it** | Industrial Design students at the Faculty of Architecture and Urbanism of the National University of the Northeast (Universidad Nacional del Nordeste, FAU-UNNE), Resistencia, then Graphic Design and Architecture, from more than one class. The school had [5,453 students](https://www.unne.edu.ar/wp-content/uploads/Estudiantes2025.pdf) in 2025 (364, 1,646 and 3,443) | One piece before a deadline | Proof. We assume a class has the same assignment on the same date |
 | **2. Fill the units** | More classes of the same school. Then student unions, technical schools, artists and makers | Pieces and spots | Full units. About ARS 793 for each person on a unit of MDF 5.5 mm and 1,772 on one of melamine |
 | **3. Keep it going** | Furniture workshops, sign shops, small businesses and people fixing their home. There were 93 registered furniture companies in Chaco, [2020 data](http://biblioteca.cfi.org.ar/wp-content/uploads/sites/2/2025/01/informe-final-obra-oferta-y-demanda-de-habilidades-digitales-ex-2022-00136476-cfi-gesdc-1.pdf) | Whole units, at the price for ten | Income. About ARS 54,391 for each order of 10 melamine units |
 
 **The first real orders in Resistencia.** The first market is UNNE students who need a piece, not a full unit. A few shared units are enough to see whether people who did not plan it together buy together. [First market](pilot.md).
 
-**Why they need each other.** Without the first two groups there is nobody to fill a unit. Without the third there is not enough money. NESTRA keeps the same share of any purchase. It is about ARS 6,241 of every ARS 100,000 of material at the shop's price, after estimated sales taxes. To be left with ARS 406,400 a month, [the legal minimum wage](https://www.boletinoficial.gob.ar/detalleAviso/primera/346775/20260902) in December 2026, people would have to buy about ARS 6.5 million a month through NESTRA. One mix gets there with 4 orders of 10 melamine units, 12 shared units of melamine, 15 of MDF and 4 of acrylic. With cheap board alone it would take 129 units of MDF 5.5 mm, so the mix matters.
+**Why they need each other.** Without the first two groups there is nobody to fill a unit. Without the third there is not enough money. NESTRA keeps the same share of any purchase. It is about ARS 6,241 of every ARS 100,000 of material at the shop's price, after estimated sales taxes. To be left with ARS 406,400 a month, [the legal minimum wage](https://www.boletinoficial.gob.ar/detalleAviso/primera/346775/20260902) in December 2026, people would have to buy about ARS 6.5 million a month through NESTRA. One mix gets there with 4 orders of 10 melamine units, 12 shared units of melamine, 15 of MDF and 4 of acrylic. With cheap board alone it would take 129 units of MDF 5.5 mm, so the mix matters. [Break-even](#break-even) has the table.
 
 **Who it is not for:** someone who needs the piece today, someone who already buys in quantity, and a group of friends who can get a unit cut at no charge.
 
@@ -285,7 +311,7 @@ The step from 43.68 to 40.56 per unit explains part of it. Without that step her
 
 **What inspired NESTRA.** While studying Industrial Design, Lucía and her classmates purchased a 0.90 × 2.40 m board of 15 mm eucalyptus for a university project. She recalls spending about ARS 60,000 on wood and ARS 40,000 on transportation. Nearly half the board remained unused. These are her estimates. The team may still use the remaining wood for another project.
 
-**What classmates said.** Lucía asked six Industrial Design classmates about buying materials, informally, by message and in person. We kept three written answers. One had to buy a whole MDF board and has the rest at home with no use, one threw away the small pieces of gray cardboard and kept the large ones, and one ran short of corrugated plastic and managed with what was there. We have no written detail from the other three. [Field notes](field-notes.md#what-lucía-asked-other-students).
+**What her classmates said.** Lucía asked six Industrial Design classmates about buying materials, informally, by message and in person. We keep written answers from three of them. One had to buy the whole board and has the rest at home with no use, one threw away small pieces of cardboard and one ran short of material. We do not report what the other three said. [Field notes](field-notes.md#what-lucía-asked-other-students).
 
 ### How much of a board is wasted
 
@@ -392,7 +418,7 @@ And in Buenos Aires, [a lumberyard states it as a condition of sale](https://ven
 
 In all of them somebody has to order, collect the money or cut. San Rafael says it openly: the municipality did not want to hold the money. That is the part NESTRA does. The contract holds each deposit until the pickup or gives it back and a workshop cuts the pieces. The site shows each open unit and gives a link to share it. We have not shown yet that this is enough to fill a unit with real buyers.
 
-They show that some people have the need, that somebody has to volunteer to organize it and that the hard part is finding enough people. They do **not** show that people would pay 4% for it, that they would do it with strangers, or that it would work with boards in Resistencia. That is still open. [Field notes](field-notes.md) document one purchase by our cofounder and informal conversations with six classmates, three of them with written answers.
+They show that some people have the need, that somebody has to volunteer to organize it and that the hard part is finding enough people. They do **not** show that people would pay 4% for it, that they would do it with strangers, or that it would work with boards in Resistencia. That is still open. [Field notes](field-notes.md) document one purchase by our cofounder and the written answers of three of the six classmates she asked.
 
 </details>
 
@@ -447,6 +473,52 @@ The 4% + 4% pays for finding the people, planning the unit, protecting the payme
 
 </details>
 
+## Break-even
+
+This is a sensitivity table and not a forecast. It asks one question: how many completed orders a month would leave one legal minimum wage, and how many buyers that means.
+
+**The assumptions, each one labeled.**
+
+- **Fixed cost.** One legal minimum wage, ARS 406,400 a month from December 1, 2026 ([Resolution 4/2026](https://www.boletinoficial.gob.ar/detalleAviso/primera/346775/20260902) of the national wage council, published on September 2, 2026 and read on December 31, 2026). It is a yardstick and not a budget. Hosting, support, an outside arbiter and an audit have not been estimated, and two founders would need two wages.
+- **What an order leaves.** The fee of 4% from each side, less 21% VAT and 5.61% turnover tax, as in [what NESTRA keeps](#what-nestra-keeps). That is ARS 6,241 of every ARS 100,000 of material and cutting.
+- **Order sizes.** The three-project order from the top of this page and the units of [our price tables](#what-people-really-save). The prices are published ones and one quote. The orders are made up.
+- **Buyers.** Each buyer takes one spot in one order that month, and every order fills.
+- **The ramp.** The last three columns take out what [the one peso ramp we could read](#how-a-student-would-get-usdc) charges, as if NESTRA paid it for everyone. That ramp takes at most ARS 500,000 in one transaction, so the payout of the 10 units is counted as two withdrawals.
+
+| One order of this kind | Buyers in it | Left after taxes, ARS | Orders a month for one wage | Buyers a month | Share of the school's 5,453 students | Orders for two wages | Buyers for two wages | Left if NESTRA paid the ramp, ARS | Orders for one wage | Buyers a month |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Three projects on one board of MDF 18 mm | 3 | 9,235 | 45 | 135 | 2.5% | 89 | 267 | 4,805 | 85 | 255 |
+| One unit of MDF 5.5 mm | 4 | 3,173 | 129 | 516 | 9.5% | 257 | 1,028 | 1,608 | 253 | 1,012 |
+| One unit of melamine | 4 | 7,089 | 58 | 232 | 4.3% | 115 | 460 | 3,667 | 111 | 444 |
+| One unit of acrylic | 6 | 14,908 | 28 | 168 | 3.1% | 55 | 330 | 7,757 | 53 | 318 |
+| 10 units of melamine | Workshops, 10 deposits assumed | 54,391 | 8 | | | 15 | | 28,473 | 15 | |
+
+`python scripts/prices.py` prints every cell and stops if this table says something else. One wage needs about ARS 6.5 million of purchases a month through NESTRA.
+
+**What it implies.** Students alone are a small market. With cheap MDF only, one wage takes 516 buyers every month. That is 9.5% of the school and more than the 364 students that Industrial Design had in 2025. A student does not buy board every month, and the first units will not all fill. Eight orders of 10 units from workshops leave the same wage as 129 student units. So the model needs larger buyers: workshops and small and medium businesses. That part is still a hypothesis, because we have not talked with a workshop or a business about it yet. The student units are how people would get to know NESTRA. On these numbers they do not pay for it.
+
+## How a student would get USDC
+
+Today nobody has to. NESTRA runs on Stellar Testnet only, and [the demo contract](technical-overview.md) supplies the test USDC, which has no value. Nobody changes pesos to use it. This section is about what real money would need. None of it is built and we have no agreement with any ramp.
+
+**What we could verify on December 31, 2026.** On Stellar, a business that changes local money for tokens and back is called an [anchor](https://developers.stellar.org/docs/learn/fundamentals/anchors).
+
+| Ramp | What we could verify | What we could not |
+|---|---|---|
+| Anclap | The [Stellar Light partner directory](https://stellarlight.xyz/partners/anchor-anclap), which we reached through Stellar Raven, lists it as an anchor from Argentina with on-ramp and off-ramp, SEP-6 and SEP-24, for the assets ARS and PEN. Its own [stellar.toml](https://api.anclap.com/.well-known/stellar.toml) lists a live peso token called ARS, and its own [info file](https://api.anclap.com/transfer24/info) publishes 1% and ARS 10 for a deposit, 2% and ARS 10 for a withdrawal, and from ARS 11 to ARS 500,000 for each transaction | It delivers a peso token and not USDC, so a swap is still needed and we have not priced it. We did not open an account, so we have not seen the identity checks, the waiting time or a real transfer. The directory says it is registered with the regulator as number 95, and it marks that profile as stale. [The list the regulator lets anyone download](https://www.cnv.gov.ar/SitioWeb/Reportes/ListadoRegistrosPsav) from [its registry page](https://www.cnv.gov.ar/SitioWeb/ProveedoresServiciosActivosVirtuales/RegistrosPSAV), read on December 31, 2026, has 83 companies. It shows neither that number nor its name, Anclap or the Grupo Anchor S.A. of its stellar.toml. We do not know why, so we do not count it as a registered provider |
+| MoneyGram Ramps | The [Stellar documentation](https://developers.stellar.org/docs/tools/ramps/moneygram) describes it as cash-in and cash-out of USDC on Stellar inside wallets and exchanges that integrate it | That page names no country and no fee. We could not confirm that it works with pesos in Argentina or what it costs |
+| Other providers | That directory showed one more company from Argentina, with no SEP and no ramp recorded | Exchanges and wallets in Argentina that sell USDC may or may not send it on Stellar. We verified none of them, so we name none |
+
+So we found one path with published fees, and it ends in a peso token. One ramp is not enough to build on. A second one, and one that delivers USDC, is something we still have to find.
+
+**What it would cost on a typical order.** Take buyer A of the order at the top of this page, with a deposit of ARS 51,299.24. At that anchor's published fee, bringing the pesos in costs ARS 522.99, about 1%. The supplier's payout of ARS 130,539.44 costs ARS 2,620.79 to take out, about 2%. For the whole order that is ARS 4,430.17, against ARS 9,234.84 that NESTRA keeps after taxes. The swap to USDC is extra. A ramp at these prices takes a large part of a saving or a large part of our fee. Our two smallest savings are 5.2% on the larger acrylic piece and 6.4% on ten units of melamine. If the buyer paid the ramp to bring the pesos in, they would be 4.2% and 5.5%. If the shop also raised its price by what the ramp takes to pay it out, they would be 2.5% and 3.7%, below the 4% we ask for, before the swap. That is why [stage 4](roadmap.md#stages) goes on only if the saving is still at least 4% after the exchange.
+
+**The plan while NESTRA is on Testnet.**
+
+1. Keep every real payment outside Stellar. In the planned pilot people would pay the shop in pesos, as they do today. [Roadmap](roadmap.md#stages).
+2. Try login, deposit and withdrawal with the [Stellar test anchor](https://testanchor.stellar.org/.well-known/stellar.toml), which has no pesos. It needs nobody's permission.
+3. Ask at least two ramps for their real cost on an order of ARS 50,000, identity checks and waiting time included, before any stage that touches real money.
+
 <a id="the-weak-points"></a>
 
 ## What we will measure
@@ -469,7 +541,7 @@ The 4% + 4% pays for finding the people, planning the unit, protecting the payme
 | In an order of 10 units the shop receives ARS 83,669 for a unit that it lists at 96,839. That is 13.6% less. Of that, 10 points are the discount it already publishes for 10 or more units and 3.6 are our 4% | The shop says its price for 10 is for one buyer and not for a group | Ask before listing a group order. At the price for one unit each buyer would pay our 4% on top and save nothing, so we would not list it |
 | A cut costs more than the published rate we use | One seller quoted ARS 2,500 per cut, against the ARS 2,094.03 in our tables. At 2,500 MDF 5.5 mm would save 37.3% and not 41.0%. Melamine 18 mm would save 16.3% and not 18.6%. MDF 18 mm would save 15.0% and not 17.5%. All three stay over our 4% minimum | Ask each shop for its rate and apply the 4% rule with that rate before listing. The headline figures stay on published prices. `python scripts/prices.py` prints this as a labeled extra |
 | Leftover is not everyone's problem | Of the three students whose answers we keep, one ran short of material and one buys extra in case of mistakes | Ask about the last purchase before explaining the idea. Do not assume every leftover can be avoided. [Field notes](field-notes.md) |
-| Turning pesos into USDC is expensive | [Anclap](https://api.anclap.com/transfer24/info) charges 1% to deposit and 2% to withdraw, and it delivers digital pesos, which still have to be exchanged | In this first version people pay in USDC, so nobody pays for an exchange inside NESTRA. Look for a better rate before [taking pesos](roadmap.md#stages) |
+| Turning pesos into USDC is expensive | [Anclap](https://api.anclap.com/transfer24/info) charges 1% and ARS 10 to deposit and 2% and ARS 10 to withdraw, and it delivers digital pesos, which still have to be exchanged. On our worked order that is ARS 4,430.17 of the ARS 9,234.84 we would keep. [How a student would get USDC](#how-a-student-would-get-usdc) | The demo uses test USDC, so nobody pays for an exchange today. Ask at least two ramps for their real cost before [taking pesos](roadmap.md#stages) |
 
 The thresholds are starting points for deciding, not measurements.
 
@@ -487,3 +559,18 @@ Two more rules matter before real money is involved. NESTRA may have to answer t
 This is our own reading: a lawyer and an accountant have to review it first.
 
 </details>
+
+### Virtual assets, the registry and the invoice
+
+We read these rules at their official sources on December 31, 2026. This is not legal advice. The team has not consulted a lawyer.
+
+| Question | What the source says | What it means for NESTRA |
+|---|---|---|
+| Who is a virtual asset service provider | [Law 27,739](https://www.boletinoficial.gob.ar/detalleAviso/primera/304764/20240315), published on March 15, 2024, added the definition to the anti-money-laundering law. It is whoever, as a business, does one or more of five things "for or on behalf of another" person: exchanging virtual assets and legal tender, exchanging virtual assets with each other, transferring them, keeping or administering them or the instruments that give control over them, and financial services tied to an issuer's offer or sale. Its article 37 puts the registry of these providers at the securities regulator, the National Securities Commission (Comisión Nacional de Valores, CNV) | The CNV's resolution lists USDC among its defined terms, as the dollar stablecoin issued by Circle |
+| Who has to register | [CNV General Resolution 1172/2026](https://www.boletinoficial.gob.ar/detalleAviso/primera/348986/20261015), published on October 15, 2026, is the latest text of that chapter that we found. People who live in Argentina and companies set up in Argentina that do any of those activities have to register before they do them. Individuals register only when these operations add up to more than 35,000 UVA in a calendar month, at the value of the last day of that month. The UVA is a unit that the central bank updates every day. At [its value for December 31, 2026](https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/31?desde=2026-12-31&hasta=2026-12-31), ARS 2,263.41, that is ARS 79,219,350 a month. Category 3 is transfer. Category 4 is custody or administration, "excluding services in which the user keeps exclusive control over those assets". The minimum net worth is USD 150,000 for categories 1, 2 and 4, USD 75,000 for category 3 and USD 35,000 for category 5, and half of that for a provider in categories 1 to 4 with less than USD 2.5 million transacted or in custody over the last twelve months | See the next row |
+| Does a marketplace that holds deposits in a contract have to register | The resolution does not name marketplaces or deposits held by a contract. Its article 2 leaves out decentralized protocols only when no person "exercising sufficient control or influence over its operation" provides those services, and software for wallets where the user keeps control | **We do not know, and we think it may.** In NESTRA the contract holds each deposit until the pickup, our team runs the page, and on Testnet our team is also the arbiter. So the buyer does not keep exclusive control, and we cannot count on those two exceptions. With real money NESTRA might have to register for transfer or custody, or work through a provider that is registered. The answer also depends on whether NESTRA operates as individuals or as a company. The monthly threshold is written for individuals only, and it is about twelve times the ARS 6.5 million of purchases a month in our [break-even](#break-even) table. Whether two people who run one page can rely on it is another question for the lawyer. For a company, a net worth of that size would be a high barrier for a team of two. These are the first questions for a lawyer |
+| Is a shop that is paid in USDC inside the registry | Article 2 ii) of the same resolution says that the definition does not cover people or companies that "receive or deliver virtual assets as consideration for the sale or provision of their products or services, whatever the amount" | By that text, a shop that only receives USDC for what it sells is outside the registry. Whether it can deduct that payment or has to invoice it in a special way is a different question, and it is still open |
+| What the financial intelligence unit asks of a registered provider | Law 27,739 also made these providers reporting entities (item 13 of article 20 of Law 25,246). [UIF Resolution 49/2024](https://www.boletinoficial.gob.ar/detalleAviso/primera/305109/20240325), published on March 25, 2024, applies to providers registered at the CNV. Among other things they appoint a compliance officer and a substitute, apply customer due diligence, keep the documents of each operation for at least 10 years and report every month the operations with virtual assets of 6 minimum wages or more. A provider that was already operating registers with the unit within 30 days of its CNV registration (article 42) | If NESTRA had to register, it would have to identify its buyers and shops and keep those records. The fingerprint account of the demo asks for no name, so that flow would change. Six minimum wages are ARS 2,438,400 in December 2026, far above any single order in our tables |
+| How the fee is invoiced | The fee is a service. The general VAT rate is 21% ([Law 23,349](https://servicios.infoleg.gob.ar/infolegInternet/anexos/40000-44999/42701/texact.htm), article 28). Electronic invoices follow [General Resolution 4291/2018](https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-4291-2018-313088/texto) of the tax agency, for whoever has to issue them under its General Resolution 4290 | Our working assumption is one invoice for each fee: one to the buyer and one to each provider. Which kind of invoice, and whether VAT is shown apart, depends on how NESTRA registers for tax. That is not decided, and an accountant has to define it. Our tables take 21% VAT and 5.61% turnover tax out of the fee, and the second rate is our unconfirmed assumption for Chaco |
+
+**What we could not confirm.** Whether a later resolution changed any of this, whether NESTRA's contract counts as custody, whether the monthly threshold for individuals would apply to us, why the one ramp we read is missing from the regulator's list, the turnover tax rate for this activity in Chaco, and how a fee charged in USDC is invoiced and valued in pesos.
