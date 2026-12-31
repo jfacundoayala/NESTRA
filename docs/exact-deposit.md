@@ -4,7 +4,13 @@
 
 The same deployed NESTRA contract supports two ways of purchasing. The [interactive walkthrough](https://nestramarket.vercel.app/?lang=en#/last-spot) lets buyers commit before they know the final volume price. Mary deposits 20 and recovers 5.3152. The separate integration test below offers a single conditional price that applies only once the group reaches five boards. It has no more expensive fallback.
 
+## Share a payment receipt
+
+[Open the public receipt for order 1673](https://nestramarket.vercel.app/?lang=en#/receipt/1673). The URL contains only a public order number and language. Each visit reads the campaign from Stellar Testnet and checks the fixed tier, quantities, cutting costs, five paid positions and zero change before displaying the total. An incomplete order or an unavailable ledger record cannot produce a verified receipt. This is a test payment summary, not a tax invoice.
+
 ## Try the browser checkout
+
+The example price is valid for opening an order for 15 minutes. The browser checks the quote version and expiration again against local time and Stellar ledger time after funding the temporary accounts. Refreshing an expired example requires a new click to deposit. Once opened, the contract fixes the price and sets a separate two-minute deadline for the group. Commercial suppliers would provide their own terms and expiration dates.
 
 [Open the fixed-price order](https://nestramarket.vercel.app/?lang=en#/exact). The browser prepares temporary Testnet accounts for all participants. Deposit the displayed amount, wait for the closing deadline, then confirm the simulated pickup. Keep the tab open. Reloading discards the temporary keys. The app checks the five paid positions and verifies that each returned amount is zero.
 
