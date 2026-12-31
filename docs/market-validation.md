@@ -59,7 +59,7 @@ The [pricing evaluator](../web/src/purchase/sharedPricing.ts) checks quoted cost
 
 ### Worked example
 
-Using the [local quote and explicit assumptions](supplier-inquiry.md#including-costs), the material and cutting total ARS 147,978.57. Buyer fees add ARS 5,919.16. Deposits total ARS 153,897.73, with ARS 9,000 in personal pickup outside the payment. The providers would receive ARS 142,059.44 after ARS 5,919.13 in provider fees. Both sides together generate ARS 11,838.29 in modeled gross fees. Subtracting ARS 3,000 in assumed variable costs leaves ARS 8,838.29 before fixed costs. This illustrates a completed purchase with a 4% fee on each side.
+Using the [local quote and explicit assumptions](supplier-inquiry.md#including-costs), the material and cutting total ARS 147,978.57. Buyer fees add ARS 5,919.16. Deposits total ARS 153,897.73, with ARS 9,000 in personal pickup outside the payment. The providers would receive ARS 142,059.44 after ARS 5,919.13 in provider fees. Both sides together generate ARS 11,838.29 in modeled gross fees. After the two taxes we assume on those fees, ARS 9,234.84 is left toward fixed costs, or ARS 4,804.67 if NESTRA paid the conversion between pesos and USDC for everyone. [The arithmetic](business-model.md). This illustrates a completed purchase with a 4% fee on each side.
 
 Buyer C's all-in cost would be ARS 62,155.78. If an equivalent individual offer cost ARS 64,000, this buyer would save only 2.88%. The group would fail the proposed threshold even if the other two buyers saved much more. The ARS 64,000 counterexample is hypothetical.
 

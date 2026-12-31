@@ -90,6 +90,6 @@ The modeled deposits add up to ARS 153,897.73. Personal pickup brings the combin
 | Cutting provider | 12,000.00 | 480.00 | 11,520.00 |
 | Total | 147,978.57 | 5,919.13 | 142,059.44 |
 
-The ARS 5,919.16 in buyer fees and ARS 5,919.13 in provider fees yield ARS 11,838.29 in gross fees. The difference of three cents comes from rounding. Net payouts plus fees reconcile to the deposits. Assuming ARS 3,000 in variable costs for processing, conversion, support, taxes and failed orders, contribution would be ARS 8,838.29 before fixed costs. Only the material price is a supplier quote. A live order requires confirmed stock, layout, expenses and acceptance by all parties.
+The ARS 5,919.16 in buyer fees and ARS 5,919.13 in provider fees yield ARS 11,838.29 in gross fees. The difference of three cents comes from rounding. Net payouts plus fees reconcile to the deposits. After the two taxes we assume on those fees, ARS 9,234.84 would be left toward fixed costs, or ARS 4,804.67 if NESTRA paid the conversion between pesos and USDC for everyone. [The arithmetic](business-model.md). Only the material price is a supplier quote. A live order requires confirmed stock, layout, expenses and acceptance by all parties.
 
 Lucía Paz and Juan Facundo Ayala have built NESTRA together since day one.
