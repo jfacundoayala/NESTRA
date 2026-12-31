@@ -15,10 +15,9 @@ Our first users are Industrial Design students at the Faculty of Architecture an
 
 **Lucía’s account of her studio course.** This is what she recalls. We wrote it down on December 31, 2026. Nobody counted or measured it.
 
-- The class had two groups of about twenty students each.
-- That course set one physical project a month.
-- She estimates that 15 to 20 teams can be working on a single assignment.
-- Industrial Design spans four years with around six courses per year.
+- The class worked in about twenty teams.
+- That course set one physical project a month, so about twenty teams can be working on a single assignment at the same time.
+- Industrial Design spans four years with around six year-long courses per year.
 - Graphic Design and Architecture students in the same school also build models and prototypes to deadlines every month.
 
 If that holds, a shared brief gives many teams a reason to look for similar materials in the same area at the same time. We have not checked it against the faculty’s own timetables.
