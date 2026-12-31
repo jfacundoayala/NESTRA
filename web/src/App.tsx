@@ -11,6 +11,7 @@ import { useVisit } from './visit'
 // Only the home comes with the page. The rest of the screens weigh more than it does.
 // They arrive one by one in this order, so the one the main button of the home opens comes first.
 const LastSpot = late(() => import('./screens/LastSpot').then((file) => file.LastSpot))
+const Exact = late(() => import('./screens/Exact').then((file) => file.Exact))
 const SharedQuote = late(() => import('./screens/SharedQuote').then((file) => file.SharedQuote))
 const Agent = late(() => import('./screens/Agent').then((file) => file.Agent))
 const Bulk = late(() => import('./screens/Bulk').then((file) => file.Bulk))
@@ -32,7 +33,7 @@ const SheetDetail = late(() => import('./screens/SheetDetail').then((file) => fi
 const ShopDetail = late(() => import('./screens/ShopDetail').then((file) => file.ShopDetail))
 const WhatIf = late(() => import('./screens/WhatIf').then((file) => file.WhatIf))
 
-export type Screen = 'shared-quote' | 'home' | 'cut' | 'bulk' | 'explore' | 'inspire' | 'last-spot' | 'purchase' | 'seller' | 'project' | `project/${string}` | 'post' | 'what-if' | 'judge' | 'cheat' | 'agent' | 'glossary' | 'compare' | `bulk/${string}` | `cut/${string}` | `inspire/${string}` | 'explore/shops' | 'explore/open' | `offer/${string}` | `shop/${string}` | `sheet/${string}` | `order/${string}` | `join/${string}` | 'happened' | `happened/${string}`
+export type Screen = 'exact' | 'shared-quote' | 'home' | 'cut' | 'bulk' | 'explore' | 'inspire' | 'last-spot' | 'purchase' | 'seller' | 'project' | `project/${string}` | 'post' | 'what-if' | 'judge' | 'cheat' | 'agent' | 'glossary' | 'compare' | `bulk/${string}` | `cut/${string}` | `inspire/${string}` | 'explore/shops' | 'explore/open' | `offer/${string}` | `shop/${string}` | `sheet/${string}` | `order/${string}` | `join/${string}` | 'happened' | `happened/${string}`
 export type Go = (screen: Screen) => void
 
 const CODE = 'https://github.com/jfacundoayala/nestra'
@@ -75,6 +76,7 @@ function Current({ screen, go }: { screen: Screen; go: Go }) {
     case 'explore/open': return <Explore go={go} />
     case 'inspire': return <Inspire go={go} />
     case 'last-spot': return <LastSpot go={go} />
+    case 'exact': return <Exact go={go} />
     case 'shared-quote': return <SharedQuote go={go} />
     case 'purchase': return <MyPurchase go={go} />
     case 'seller': return <Seller go={go} />
