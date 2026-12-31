@@ -56,7 +56,13 @@ For later we built an account that opens with a fingerprint or face. It is a con
 
 ## 6. Has a real shop agreed to this?
 
-On December 28 and 29, 2026 we asked material shops in Resistencia. Fourteen suppliers confirmed they could accept one combined order. [Supplier inquiry](supplier-inquiry.md). We plan to start with shops that sell and cut in the same place, or with a workshop very near. [Where we start](business-model.md#where-we-start) and [why a shop would say yes](business-model.md#why-would-a-shop-say-yes).
+Not yet. No shop has signed an agreement, accepted our fee or taken an order.
+
+What exists is an inquiry. On December 28 and 29, 2026 we contacted 37 material shops in Resistencia. 19 replied and 18 did not. 14 answered the question about one combined order with a single payment, and all 14 said yes. That is 14 answers to one question and not an acceptance rate.
+
+It is also not yet what the product does. Today the contract pays the shop buyer by buyer, at each pickup or after the time to report a problem ends, and not once for the whole order. No shop was asked about the 4% provider fee, about being paid after pickup or about USDC. Those are [the next questions](supplier-inquiry.md#what-we-asked-and-what-we-did-not).
+
+We plan to start with shops that sell and cut in the same place, or with a workshop very near. [Where we start](business-model.md#where-we-start) and [why a shop would say yes](business-model.md#why-would-a-shop-say-yes).
 
 ## 7. How is each price worked out?
 
@@ -92,7 +98,9 @@ A known case, covered by a test. Twenty accounts that ask for one unit each can 
 
 ## 12. How much does a buyer save?
 
-By [our calculation](business-model.md#what-people-really-save) a quarter of a full unit of board costs 17.5% to 41% less than the same piece cut alone.
+In the demo Mary pays 14.68 test USDC for her spot. That is 66% less than a whole uncut unit at 43.68 and 33% less than the same piece cut on its own at 22.00. Those prices are examples.
+
+At the prices that shops publish, by [our calculation](business-model.md#what-people-really-save) a quarter of a full unit of board costs 17.5% to 41% less than the same piece cut alone. Nobody has saved anything through NESTRA yet, because there has been no real purchase.
 
 ## 13. Group buying already exists on Stellar, what is different?
 
