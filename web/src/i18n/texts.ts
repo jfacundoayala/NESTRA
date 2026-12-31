@@ -26,7 +26,7 @@ export const TEXTS = {
   quoteOut: ['El precio venció. Revisá el precio nuevo antes de depositar.', 'Price expired. Review the new price before depositing.'],
   refreshOffer: ['Renovar precio de ejemplo', 'Refresh example price'],
   exactTitle: ['Depositá solo lo que te corresponde', 'Pay exactly what you owe'],
-  exactGroup: ['Dos negocios compran cuatro tableros en total. Tres personas comparten el quinto. Tu pieza completa el pedido y asegura el precio grupal.', 'Two businesses buy four boards. Three people share the fifth. Your piece completes the order and locks in the group price.'],
+  exactGroup: ['Dos negocios compran cuatro placas en total. Tres personas comparten el quinto. Tu pieza completa el pedido y asegura el precio grupal.', 'Two businesses buy four boards. Three people share the fifth. Your piece completes the order and locks in the group price.'],
   exactPiece: ['La misma pieza de madera MDF', 'The same MDF wood piece'],
   exactAlone: ['Por tu cuenta', 'Buying alone'],
   exactTogether: ['En grupo, con corte y comisión', 'Together, cutting and fee included'],

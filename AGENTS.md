@@ -33,7 +33,7 @@ Open the address it prints. It uses the contracts already deployed on Stellar te
 
 ## Verify a fixed-price order
 
-Open `/?lang=en#/exact` on the running site. Deposit 14.6848 test USDC, keep the tab open through settlement and confirm pickup. Check that all five positions are paid with zero change. See [the receipts and full refund test](docs/exact-deposit.md). To check the interface without sending transactions, run `npm run e2e -- exact.spec.ts` in `web`.
+Open `/?lang=en#/exact` on the running site. Deposit 14.6848 test USDC, keep the tab open through settlement and confirm pickup. Check that all five positions are paid with zero change. See [the receipts and full refund test](docs/exact-deposit.md). To check the interface without sending transactions, run `CI=1 VITE_NETWORK=none npm run e2e -- exact.spec.ts` in `web`.
 
 ## Test it
 
