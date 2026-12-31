@@ -2,6 +2,10 @@
 
 Each stage starts only if the one before it worked. The limits we already know are in the [technical overview](technical-overview.md#known-limits).
 
+## Formalize supplier agreements
+
+Before the first commercial order, sign an agreement with a local supplier and document material specifications, available stock, price breaks, quote expiration, cutting charges, fees, payout timing, pickup and returns. Give buyers a final price before they commit. Track signed agreements separately from supplier interviews.
+
 ## From one shared purchase to repeat orders
 
 | Opportunity | Next step | Measure of progress |

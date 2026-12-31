@@ -120,6 +120,7 @@ export function LastSpot({ go }: { go: Go }) {
           </>
         ) : (
           <>
+            {network?.network === 'testnet' && !busy && !prepared && <button className="outline wide" onClick={() => go('exact')}>{t('exactOrder')}</button>}
             <dl className="sums" data-testid="deposit">
               <div><dt>{t('pathDeposit')}</dt><dd>{amount(EMILY_DEPOSIT)}</dd></div>
               <div><dt>{t('pathBack')}</dt><dd>{amount(EMILY_REFUND)}</dd></div>

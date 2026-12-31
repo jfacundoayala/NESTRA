@@ -4,6 +4,12 @@
 
 The same deployed NESTRA contract supports two ways of purchasing. The [interactive walkthrough](https://nestramarket.vercel.app/?lang=en#/last-spot) lets buyers commit before they know the final volume price. Mary deposits 20 and recovers 5.3152. The separate integration test below offers a single conditional price that applies only once the group reaches five boards. It has no more expensive fallback.
 
+## Try the browser checkout
+
+[Open the fixed-price order](https://nestramarket.vercel.app/?lang=en#/exact). The browser prepares temporary Testnet accounts for all participants. Deposit the displayed amount, wait for the closing deadline, then confirm the simulated pickup. Keep the tab open. Reloading discards the temporary keys. The app checks the five paid positions and verifies that each returned amount is zero.
+
+Follow a completed browser run from [deposit](https://stellar.expert/explorer/testnet/tx/815149d6efc29d41757dfdc467374c2f94d513e2c2b77112b204918dc06716e7) through [settlement](https://stellar.expert/explorer/testnet/tx/18f50b3e378996661c9b86e7abe4fd33d86d7f2d61f3b68b2ad562ab7fbda752) and [pickup](https://stellar.expert/explorer/testnet/tx/1ce6e8ed5d9f9c4057576655b5262210deffcbe18352541e50f75c0fe7348695). The separate script below also tests an incomplete group.
+
 ## Check the two orders
 
 | Testnet order | Evidence | Result |
