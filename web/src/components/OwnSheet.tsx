@@ -64,7 +64,7 @@ export function useNamed() {
  * the person marks are their spot, and the rest are the spot of whoever comes with their link.
  * Without the network it does the same sums and says that it is a simulation.
  */
-export function OwnSheet({ split, room, plan, material, surface, sheet, placed, labels, cutting }: { split: ReturnType<typeof useSplit>; /** There is space left for one more piece. */ room: boolean; plan: string; material: string; surface?: string; sheet: Size; placed: Placed[] | null; labels: string[]; cutting: Money }) {
+export function OwnSheet({ split, room, plan, material, surface, sheet, placed, labels, cutting, versus }: { split: ReturnType<typeof useSplit>; /** There is space left for one more piece. */ room: boolean; plan: string; material: string; surface?: string; sheet: Size; placed: Placed[] | null; labels: string[]; cutting: Money; /** Their piece is the one of the example group order, which shows another price for it: that price, and what a straight cut costs here. */ versus?: { group: Money; pass: Money } }) {
   const { t, amount } = useLanguage()
   const say = useSheetText(material)
   const { visit } = useStore()
@@ -108,6 +108,7 @@ export function OwnSheet({ split, room, plan, material, surface, sheet, placed, 
                     <Line label={t('ownCost')}>{amount(costFor(seats, MINE))}</Line>
                     <Line label={t('cutBack')}>{amount(deposit! - costFor(seats, MINE))}</Line>
                     <small style={{ display: 'block' }}>{say('cutBackWhy')} {t(cutting > 0n ? 'ownDepositNote' : 'ownDepositNoCut')}</small>
+                    {versus && <small style={{ display: 'block' }} data-testid="own-versus">{t('ownVersus', { group: amount(versus.group), pass: amount(versus.pass) })}</small>}
                     {over && <p className="warn">{t('ownTooMuch', { max: amount(MOST_DEPOSIT) })}</p>}
                   </>
                 )}

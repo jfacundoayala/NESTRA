@@ -229,6 +229,8 @@ export function Cut({ from, go }: { from?: string; go: Go }) {
       <b className="big">{amount(EMILY_DEAL.cost)}</b>
       <DemoSavings />
       <small>{t('cutDemoGroup')}</small>
+      {/* Starting an order shows another price for this piece, so this one says which offer it is. */}
+      <small data-testid="group-includes">{t('cutDemoIncludes')}</small>
       {there.map(({ name, placed: parts }) => <span key={name}>{name} · {parts.map(inUnit).join(' + ')}</span>)}
     </div>
   )
@@ -343,7 +345,7 @@ export function Cut({ from, go }: { from?: string; go: Go }) {
       )}
       {/* An order under way stays in the page while they look at another way of buying. */}
       <div hidden={way !== 'create'} className="way">
-        <OwnSheet split={split} room={!!strip} plan={plan} material={material} surface={surfaceOf(look)} sheet={sheet} placed={placed} labels={labels} cutting={cutting} />
+        <OwnSheet split={split} room={!!strip} plan={plan} material={material} surface={surfaceOf(look)} sheet={sheet} placed={placed} labels={labels} cutting={cutting} versus={demoReady && cost.rate !== undefined ? { group: EMILY_DEAL.cost, pass: cost.rate } : undefined} />
         {strip && <><button className="outline wide" aria-describedby="leave-note" onClick={() => leave(strip)}>{t('cutLeave')}</button><small id="leave-note">{t('cutLeaveNote', { size: inUnit(strip) })}</small></>}
       </div>
       {way === 'alone' && <BuyAlone told={alone} price={price} onSave={placed ? save : undefined} onPost={() => go('post')} />}

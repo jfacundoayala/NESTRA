@@ -3897,6 +3897,62 @@ test('Cut: in Costs the example people come and go, and every number is worked o
 
 })
 
+test('Cut: the piece of the example has one price in the group order and another in an order of their own, and each one says which it is', async ({ page }) => {
+  const sum = (name: string) => page.locator('.sums > div').filter({ has: page.getByText(name, { exact: true }) }).locator('dd')
+  const [mine, own] = [page.getByTestId('your-part'), page.getByTestId('own')]
+  const [group, versus] = [page.getByTestId('group-includes'), page.getByTestId('own-versus')]
+  const fits = async () => expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+  await page.goto('/#/cut')
+  // The group order of the demo: three people on the sheet, with the setup and the cutting of that workshop.
+  await part(page, 'Costos')
+  await expect(mine).toContainText('Vos · 460 × 304 mm')
+  await expect(mine.locator('.big')).toHaveText('14,68 USDC')
+  await expect(sum('Personas')).toHaveText('3')
+  await expect(mine).toContainText('Tu pieza incluye preparación, corte y servicio.')
+  await expect(group).toHaveText('Precio de la compra grupal de ejemplo, con 3 personas en esta placa. Crear compra es otro ejemplo: 2 personas y un taller que cobra por corte recto, por eso ahí la misma pieza tiene otro precio.')
+  await fits()
+  // Joining is that same order, so it says the same.
+  await part(page, 'Compartir material')
+  await expect(mine.locator('.big')).toHaveText('14,68 USDC')
+  await expect(group).toBeVisible()
+  await expect(versus).toBeHidden()
+  // An order of their own: 16 % of 39 and of the 3.50 of seven cuts, plus 4 %. It names the other price and says what changes.
+  await way(page, 'Crear compra')
+  await expect(group).toBeHidden()
+  await expect(own.getByTestId('two')).toHaveText('En esta modalidad compartís con una sola persona. Vos te llevás C y la otra persona se lleva A y B.')
+  await expect(own.locator('.line')).toHaveText([/^Depositás7,57\sUSDC$/, /^Si se completa, pagás7,07\sUSDC$/, /^Podés recuperar0,50\sUSDC$/])
+  await expect(sum('Personas')).toHaveText('2')
+  await expect(sum('Tu parte si se completa')).toHaveText('7,07 USDC')
+  await expect(versus).toHaveText('En la compra grupal de ejemplo esta misma pieza sale 14,68 USDC. Tu parte de la placa es la misma cuando esta compra se completa. Cambia el taller de ejemplo: allá cobra la preparación y el corte de cada pieza, y acá 0,50 USDC por corte recto, sin preparación.')
+  await fits()
+  // The same in English.
+  await page.getByRole('button', { name: /View in English/ }).click()
+  await expect(own.locator('.line')).toHaveText([/^You deposit7\.57\sUSDC$/, /^If it fills up, you pay7\.07\sUSDC$/, /^You can get back0\.50\sUSDC$/])
+  await expect(versus).toHaveText('In the example group order this same piece is 14.68 USDC. Your part of the unit is the same once this order fills up. The example workshop is what changes: there it charges setup and the cutting of each piece, and here 0.50 USDC per straight cut with no setup.')
+  await fits()
+  await page.getByRole('group', { name: 'How you buy it' }).getByRole('button', { name: 'Join' }).click()
+  await expect(mine.locator('.big')).toHaveText('14.68 USDC')
+  await expect(group).toHaveText('Price of the example group order, with 3 people on this unit. Start an order is another example: 2 people and a workshop that charges per straight cut, so the same piece has another price there.')
+  await page.getByRole('button', { name: /Ver en español/ }).click()
+  // Another piece is not the one of the group order, and a price somebody typed is not the example: nothing is compared then.
+  await way(page, 'Crear compra')
+  await own.getByLabel('C · 460 × 304 mm').uncheck()
+  await own.getByLabel('B · 460 × 456 mm').check()
+  await expect(own.getByTestId('two')).toContainText('Vos te llevás B')
+  await expect(versus).toHaveCount(0)
+  await own.getByLabel('B · 460 × 456 mm').uncheck()
+  await own.getByLabel('C · 460 × 304 mm').check()
+  await expect(versus).toBeVisible()
+  await part(page, 'Costos')
+  await page.getByRole('button', { name: 'Simular con mis propias tarifas' }).click()
+  await page.getByText('Cambiar el precio del taller').click()
+  await page.getByLabel('Precio por corte (en USDC de prueba)').fill('1')
+  await part(page, 'Compartir material')
+  await way(page, 'Crear compra')
+  await expect(own.locator('.line').nth(1)).toHaveText(/^Si se completa, pagás7,65\sUSDC$/)
+  await expect(versus).toHaveCount(0)
+})
+
 test('Cut: joining shows a real open order where the pieces go in, and starting one can leave the rest for somebody else', async ({ page }) => {
   await page.goto('/#/cut/eucalyptus/300x200,200x150')
   await part(page, 'Compartir material')
