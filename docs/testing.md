@@ -76,4 +76,4 @@ On every pull request and every push to main [CI](https://github.com/jfacundoaya
 
 ## Independent Testnet checks
 
-The [exact-deposit script](exact-deposit.md) creates a completed order and a second order that returns the full deposit. The [x402 receipts](agents.md#verify-an-x402-purchase) trace an external agent’s payment, reservation, and change. These checks are separate from local unit test totals.
+The [exact-deposit script](exact-deposit.md) creates a completed order and a second order that returns the full deposit. The [x402 receipts](agents.md#verify-an-x402-purchase) trace our test agent’s payment, reservation, and change. These checks are separate from local unit test totals.
