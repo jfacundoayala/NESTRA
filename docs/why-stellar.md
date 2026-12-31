@@ -63,6 +63,8 @@ The cents use XLM at 0.115 dollars (CoinGecko, December 23, 2026). The main netw
 | A shared unit for three people, from opening it to the last pickup | 0.233 XLM | 2.7 | 95% |
 | A whole visit to our demo, with its made-up buyers | 0.329 XLM | 3.8 | 97% |
 
+On December 31, 2026 the same script printed 0.523 XLM for the shared unit and 0.650 XLM for a whole visit, with 0.010 XLM for each buyer, so the totals move with recent traffic and the cost of each buyer does not.
+
 Almost everything we pay is storage. Stellar charges rent for keeping data, and each step that changes a purchase pays to keep it for 110 days or more. The work itself is small. The heaviest step, preparing the demo, asks for about 13 million instructions, and [the limit of the main network](https://developers.stellar.org/docs/networks/resource-limits-fees) is 400 million for one transaction. So a cheaper version would store less, not calculate less.
 
 **Is it efficient?** On Mary's piece NESTRA charges 1.13 and in that run the network charged about 0.004 dollars. So the network costs around 0.4% of what we earn on that order. That is why a purchase of 14.68 can be split among three recipients, with the change sent back, and still make sense.
