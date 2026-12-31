@@ -9,6 +9,9 @@ import { PROJECTS } from './parts/projects'
 /** Every visible text, as [Spanish, English]. {name} is filled in by the screen. */
 export const TEXTS = {
   ...HOME,
+  quoteUntil: ['Precio de ejemplo válido para iniciar el pedido hasta las ', 'Sample price valid for opening an order until '],
+  quoteOut: ['El precio venció. Revisá la nueva cotización antes de depositar.', 'Price expired. Review the new quote before depositing.'],
+  refreshOffer: ['Renovar precio de ejemplo', 'Refresh sample price'],
   exactTitle: ['Depositá solo lo que te corresponde', 'Pay exactly what you owe'],
   exactGroup: ['Dos negocios compran cuatro tableros en total. Tres personas comparten el quinto. Tu pieza completa el pedido y asegura el precio grupal.', 'Two businesses buy four boards. Three people share the fifth. Your piece completes the order and locks in the group price.'],
   exactPiece: ['La misma pieza de madera MDF', 'The same MDF wood piece'],
