@@ -323,7 +323,9 @@ test('A20: Inspire makes something out of several materials, shows it apart to s
   await expect(large(page)).toContainText('Idea de ejemplo')
   await expect(page.locator('.others')).toContainText(/Portafotos.*Bandeja de escritorio.*Etiqueta de equipaje/)
   await expect(page.getByTestId('no-laser')).toHaveCount(1) // of its leather
-  await page.getByRole('tab', { name: 'Piezas', exact: true }).click()
+  await expect(page.getByTestId('material-use')).toContainText('Eucalipto 48% · Acrílico 57% · Cuero 9%')
+  await page.getByRole('button', { name: 'Ver plano de corte' }).click()
+  await expect(page.getByRole('tab', { name: 'Piezas', exact: true })).toBeFocused()
   for (const size of ['300 × 160 mm', '240 × 80 mm', '260 × 65 mm']) await expect(large(page).locator('.plans')).toContainText(size)
   await expect(large(page).locator('.plans .piece')).toHaveCount(4)
 
@@ -403,16 +405,22 @@ test('A20: Inspire shows the thing finished, answers what the person asks and sa
   await box.getByText('Cómo se hace').click()
   await expect(box).toContainText('Pegá las paredes largas')
   await expect(box).toContainText('Usá mascarilla')
-  await page.getByRole('button', { name: 'Ver más ideas' }).click()
-  expect(await page.getByTestId('idea').count()).toBeGreaterThan(8)
+  // Reaching the end loads the next three ideas without another button.
+  const ideas = page.getByTestId('idea')
+  for (const expected of [4, 7, 10]) {
+    await ideas.last().evaluate(card => card.scrollIntoView({ block: 'end', behavior: 'instant' }))
+    await expect(ideas).toHaveCount(expected)
+  }
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360)
 
   for (const [question, says] of [['una silla', 'no es seguro'], ['un robot', 'Todavía no tenemos una idea'], ['sujetalibros', 'Va mejor en Eucalipto']] as const) {
+    await expect(page.getByRole('button', { name: 'Pedir ideas a la IA' })).toBeEnabled()
     await wish.fill(question)
     await wish.press('Enter')
     await expect(page.getByTestId('note')).toContainText(says)
     await expect(page.getByTestId('idea')).toHaveCount(4) // and what can be made instead
   }
+  await expect(page.getByRole('button', { name: 'Pedir ideas a la IA' })).toBeEnabled()
   await page.getByLabel('Ancho (mm)').fill('150')
   await wish.fill('una caja')
   await wish.press('Enter')
@@ -625,8 +633,9 @@ test('A20: Inspire is a chat that remembers what was said about this piece', asy
   await wish.fill('una base para mi planta')
   await page.keyboard.press('Enter')
   await expect(said).toHaveText(['Regalo', 'una base para mi planta'])
-  await expect(page.getByTestId('idea')).toHaveCount(1)
-  await expect(page.getByTestId('idea')).toContainText('Base para plantas')
+  // The answer stays first even when scrolling through the chat loads more suggestions.
+  await expect(page.getByTestId('idea').first()).toContainText('Base para plantas')
+  await expect(page.getByTestId('idea').getByRole('heading', { name: 'Base para plantas', exact: true })).toHaveCount(1)
   await expect(page.locator('.talk')).toContainText('Te mostré posavasos, número para la puerta y base para plantas.')
   // Another material starts another chat, and going back to the first one finds what was said.
   await pick(page, 'Mármol')

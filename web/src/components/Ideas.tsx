@@ -109,6 +109,17 @@ export function ProjectView({ project, table, view, onView, next, onCare, go }: 
           <h2>{title}</h2>
           <p>{pick(idea.how)}</p>
           <small>{count ? t(count === 1 ? 'inspToCutOne' : 'inspToCut', { n: count }) : t('inspireWhole')}</small>
+          {count > 0 && (
+            <small data-testid="material-use">
+              {pick(['Superficie usada', 'Area used'])} · {parts.map((part) =>
+                `${name(part.from.material)} ${part.pieces.length ? usedOf(part) : 100}%`,
+              ).join(' · ')}{' '}
+              <button type="button" className="link" onClick={() => {
+                onView('pieces')
+                document.getElementById('tab-pieces')?.focus()
+              }}>{pick(['Ver plano de corte', 'View cutting plan'])}</button>
+            </small>
+          )}
           <button className={saved ? 'outline kept' : 'cta'} aria-pressed={saved} onClick={keep}>{t(saved ? 'inspDrop' : 'inspSave')}</button>
           <div role="status">{saved && <small>{t('inspSavedIn')} <button className="link" onClick={() => go('project')}>{t('inspSeeProjects')}</button></small>}</div>
           {next && <button className="outline" onClick={next.go}>{next.text}</button>}

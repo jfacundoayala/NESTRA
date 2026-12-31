@@ -1,6 +1,28 @@
 # Agents
 
-**NESTRA works fully without any AI.** This is an extra for people who already use an agent. The last spot can open while you are not looking, so your agent watches for it. We have no agent of our own. There are two ways in.
+Buyers can reserve a piece themselves or delegate the purchase. A buyer who uses an external agent can ask it to check for an opening and pay through x402. The practice agent in the web app uses a spending limit instead. NESTRA does not run a continuous shopping service.
+
+## Verify an x402 purchase
+
+Open [the agent demo](https://nestramarket.vercel.app/?lang=en#/agent) and expand **Verify an x402 payment on Stellar Testnet**. These are public receipts for order **1670**. Reading them requires no account or payment.
+
+| What happened | Stellar Testnet evidence |
+|---|---|
+| An external client requested the last piece, received HTTP 402, then paid the deposit | [20.0000 USDC deposited, ledger 6,527,109](https://stellar.expert/explorer/testnet/tx/e9a2a52b8fb484b0274e22bfd223320a69bfea9c3bd3aa00cea80f00eabb3a6f) |
+| The order contract placed the deposit into the shared purchase | [Piece reserved, ledger 6,527,110](https://stellar.expert/explorer/testnet/tx/437a7fb2f9b6ec8cf110af2863a7ed7ab21b3198620caedb20942dc162a76ffc) |
+| The group price was set and the difference returned | [5.3152 USDC returned, ledger 6,527,112](https://stellar.expert/explorer/testnet/tx/5033c4be3b378ce648b24ea3b0648bf6929a11b0d70a8b9b6238a28081a56250) |
+
+The buyer's balance fell by **14.6848 test USDC**. The page rounds this to 14.68. Requesting the same receipt again left the balance unchanged. This test ended before the buyer confirmed pickup. All funds are test assets.
+
+To repeat [test A14](../web/e2e/agent.spec.ts) from the repository root, use Node.js 24 and a POSIX shell. The test creates temporary accounts using Friendbot. It submits a new Testnet order and verifies the receipts through Stellar RPC. No personal account or wallet is needed.
+
+```sh
+cd web
+npm ci
+SITE=https://nestramarket.vercel.app VITE_NETWORK=testnet npm run e2e -- agent.spec.ts --grep 'A14: an agent'
+```
+
+## Two ways to participate
 
 | | [Its own money](#its-own-money) | [With a limit](#with-a-limit) |
 |---|---|---|

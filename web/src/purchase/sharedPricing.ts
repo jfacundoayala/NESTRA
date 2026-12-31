@@ -1,6 +1,9 @@
 import { withFee, afterFee } from './money'
 // Local ARS model. All amounts in cents. No network or custody.
-export type Pilot = {
+type ProviderTerms = 'standard' | 'buyer-covers' | 'unavailable' | 'pending'
+export type SharedQuote = {
+  supplierTerms: ProviderTerms
+  workshopTerms: ProviderTerms
   version: string
   expires: number
   confirmed: boolean
@@ -24,7 +27,7 @@ function split(total: bigint, weights: bigint[]) {
   return parts
 }
 
-export function compare(q: Pilot, now: number) {
+export function compare(q: SharedQuote, now: number) {
   const buyers = q.buyers
   if (!q.version.trim() || !Number.isSafeInteger(q.expires) || !Number.isSafeInteger(now) ||
       buyers.length<2 || new Set(buyers.map(b=>b.id.trim())).size!==buyers.length ||
@@ -36,17 +39,27 @@ export function compare(q: Pilot, now: number) {
   const errors:string[]=[]
   if (q.expires<=now) errors.push('expired')
   if (!q.confirmed) errors.push('pending')
+  // Only confirmed commercial terms can enter a quote.
+  const approvedTerms = (terms: ProviderTerms) => terms === 'standard' || terms === 'buyer-covers'
+  if (!approvedTerms(q.supplierTerms)) errors.push('supplier-terms')
+  if (q.cutting > 0n && !approvedTerms(q.workshopTerms)) errors.push('workshop-terms')
   const rows = buyers.map((buyer,i)=>{
     const solo = buyer.alternatives.reduce((x,y)=>x<y?x:y)
     const base = material[i]+cutting[i]
-    const deposit = withFee(base)
+    // Allocate each fee once, using the agreed terms.
+    const materialFee = material[i] - afterFee(material[i])
+    const cuttingFee = cutting[i] - afterFee(cutting[i])
+    const supplierTransfer = q.supplierTerms === 'buyer-covers' ? materialFee : 0n
+    const workshopTransfer = q.workshopTerms === 'buyer-covers' ? cuttingFee : 0n
+    const extraFee = supplierTransfer + workshopTransfer
+    const deposit = withFee(base) + extraFee
     const fee = deposit-base
     const total = deposit+buyer.pickup
     if (material[i]===0n || total*100n>solo*96n) errors.push('saving '+buyer.id)
-    return {id:buyer.id,solo,material:material[i],cut:cutting[i],pickup:buyer.pickup,fee,deposit,total,saved:solo-total}
+    return {id:buyer.id,solo,material:material[i],cut:cutting[i],pickup:buyer.pickup,extraFee,fee,deposit,total,saved:solo-total}
   })
-  const supplier = rows.reduce((a,b)=>a+afterFee(b.material),0n)
-  const workshop = rows.reduce((a,b)=>a+afterFee(b.cut),0n)
+  const supplier = rows.reduce((a,b)=>a+(q.supplierTerms === 'buyer-covers' ? b.material : afterFee(b.material)),0n)
+  const workshop = rows.reduce((a,b)=>a+(q.workshopTerms === 'buyer-covers' ? b.cut : afterFee(b.cut)),0n)
   if (supplier<q.supplierMinimum) errors.push('supplier')
   if (workshop<q.workshopMinimum) errors.push('workshop')
   const buyerFees = rows.reduce((a,b)=>a+b.fee,0n)
@@ -59,15 +72,15 @@ export function compare(q: Pilot, now: number) {
   return {rows,supplier,workshop,buyerFees,providerFees,revenue,contribution,errors,revision}
 }
 
-export function plan(q:Pilot,now:number,accepted:ReadonlyMap<string,string>) {
+export function plan(q:SharedQuote,now:number,accepted:ReadonlyMap<string,string>) {
   const r=compare(q,now)
   if (r.errors.length || accepted.size!==r.rows.length || r.rows.some(b=>accepted.get(b.id)!==r.revision))
     throw Error('Blocked')
   return {deposits:r.rows.map(b=>b.deposit),supplier:r.supplier,cutting:r.workshop,fees:r.revenue}
 }
 
-export function mdf(now:number):Pilot {
-  return {version:'MDF-18-example',expires:now+900000,confirmed:false,material:13597857n,
+export function mdf(now:number):SharedQuote {
+  return {supplierTerms:'standard',workshopTerms:'standard',version:'MDF-18-example',expires:now+900000,confirmed:false,material:13597857n,
     cutting:1200000n,costs:300000n,supplierMinimum:13053944n,workshopMinimum:1152000n,
     buyers:[14400n,12000n,16800n].map((area,i)=>({id:'ABC'[i],area,pickup:300000n,alternatives:[13597857n]}))}
 }

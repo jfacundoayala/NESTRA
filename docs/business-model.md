@@ -4,23 +4,38 @@
 
 Our model charges buyers 4% on materials and cutting. Each provider pays 4% on its share of a completed order. To evaluate an opportunity, we compare what each buyer would pay alone with the shared cost including fees, cutting, and pickup. We then check provider payouts and subtract variable costs from NESTRA’s fees.
 
-**Follow the money.** In our [worked example with a local MDF quote](supplier-inquiry.md#including-costs), three buyers deposit ARS 153,897.73 in total. Providers receive ARS 142,059.44. The remaining ARS 11,838.29 covers NESTRA’s fees. After ARS 3,000 in assumed variable costs, ARS 8,838.29 remains toward fixed costs. Only the material price was quoted by the supplier. [Try the pricing simulation](https://nestramarket.vercel.app/?lang=en#/shared-quote) to see what happens when one buyer finds a better alternative.
+**Follow the money.** This [three-project example](supplier-inquiry.md#including-costs) uses a local MDF quote. We model cutting and ARS 3,000 in variable costs. Buyers arrange pickup separately. Contribution is the amount available toward fixed costs.
+
+| Three projects sharing one order | ARS |
+|---|---:|
+| Quoted board | 135,978.57 |
+| Estimated cutting | 12,000.00 |
+| Buyer fees | 5,919.16 |
+| Deposits | **153,897.73** |
+| Supplier and workshop payouts | 142,059.44 |
+| Gross fees, including ARS 5,919.13 from providers | **11,838.29** |
+| Contribution after estimated variable costs | **8,838.29** |
+
+## What each participant gets
+
+| Participant | Value | Terms in the demo |
+|---|---|---|
+| Buyer | A custom piece at a group price | 4% on materials and cutting, included in the price |
+| Supplier | Enough demand to sell a whole unit | 4% on the material share |
+| Workshop | Several cuts on one plan | 4% on the cutting share |
+| NESTRA | Revenue from completed purchases | Provider fees apply only to the amount each provider earns |
+
+**Start in Resistencia.** Agree on stock, cuts, prices, pickup windows, and minimum quantities before publishing an offer. Concentrate orders around one material and one weekly deadline. Track whether buyers save after pickup, whether the group fills on time, and whether buyers and providers return. The [market evidence](market-validation.md) separates supplier terms from estimates.
 
 ## Evaluate the business
 
 - **What a buyer saves.** [17.5% to 41% less](#what-people-really-save) than the same piece cut alone in three calculations with published prices. [Supplier inquiry](supplier-inquiry.md).
 - **Why it is new.** [What makes it different](#what-makes-it-different).
-- **When buying alone costs less.** [Small pieces of inexpensive material](#where-it-does-not-work) and [operating risks](#the-weak-points).
+- **When buying alone costs less.** [Small pieces of inexpensive material](#where-it-does-not-work) and [operating metrics](#what-we-will-measure).
 - **How order size affects revenue.** [Compare gross fees and estimated proceeds](#what-nestra-keeps) across MDF, acrylic, and melamine orders.
 - **Who comes first.** [Design and architecture students](#who-it-is-for-and-what-each-group-brings).
 
-| Who | What they gain | What they pay |
-|---|---|---|
-| Buyer | Pays for a piece and not for the full unit | 4%, already inside the price they see |
-| Shop | Sells a full unit, with the money already deposited | 4% of what it receives |
-| Workshop | All the cuts of a unit in one job | 4% of what it receives |
-
-If the group does not fill up, the shop does not deliver or the money is returned, NESTRA earns nothing.
+NESTRA earns its fee when the order settles. Buyers can recover their deposits if the group misses its target.
 
 ## What makes it different
 
@@ -28,12 +43,15 @@ If the group does not fill up, the shop does not deliver or the money is returne
 |---|---|---|---|
 | What each person gets | Usually the same thing | Whatever they agree on | A part of the size they need |
 | Who finds the others | The site | One of the friends | The site |
-| Who holds the money | Usually the company | One of the friends | A contract that nobody can change |
+| Who holds the money | Usually the company | One of the friends | A Soroban contract with published rules |
 | Can one unit shared by several people lower the price of a bigger order | Not in the ones we read | Only among themselves | Yes, when it is full |
 
 **This is what we compared.** We searched the other entries of this hackathon on December 25 and 26, 2026 and the Stellar projects we could list. We did not search every shop or app in the world. Circuit board makers already put orders from several customers on one panel. [How we searched and what we found](technical-overview.md#what-is-new).
 
 ## Who it is for, and what each group brings
+
+<details>
+<summary>View supporting evidence and assumptions</summary>
 
 **Anyone who needs less material than shops sell at a time.** That is wide on purpose, because the same contract works for all of them. What changes is the job each group does in the business.
 
@@ -53,7 +71,14 @@ The student and company counts are public. They say how many people exist, not h
 
 In all of Argentina there were [1,605 formal furniture companies](https://www.argentina.gob.ar/sites/default/files/documento_resumen_de_misiones_1.pdf) in 2021 with 8 registered jobs each on average (page 360, Ministry of Economy, March 2023). That is a ceiling for formal companies and not our customers. It leaves out unregistered workshops and it does not say how many of them cut boards.
 
+</details>
+
 ## What people really save
+
+[Explore the pricing example](https://nestramarket.vercel.app/?lang=en#/shared-quote) to compare individual alternatives, cutting, fees, and pickup.
+
+<details>
+<summary>View supporting evidence and assumptions</summary>
 
 These are calculations and not savings measured with real users. In each row, the piece bought alone and the full unit come from the same shop. The price includes cutting and our 4%. Delivery is not included. For the three board cases a quarter of a full unit would cost 17.5% to 41% less than the same piece cut alone. With the cut at ARS 2,500 that one seller quoted the range is 15% to 37%.
 
@@ -74,7 +99,7 @@ The first two rows are what is new in NESTRA: a unit shared by four people count
 **What these numbers assume**
 
 - They are not prices from our city. The lumberyards we checked there do not publish theirs.
-- Each piece pays for two cuts, at the most expensive of the three published rates we found for ordinary board. One seller quoted more. [What changes at that rate](#the-weak-points).
+- Each piece pays for two cuts, at the most expensive of the three published rates we found for ordinary board. One seller quoted more. [What changes at that rate](#what-we-will-measure).
 - **For acrylic, the cutting price is still to be confirmed.** San Francisco charges ARS 4,083.39 per cut for glossy, hard or delicate boards. At that rate the four small pieces would save 27%, not 35%, and the two large ones would cost 1% more than bought alone. By our own rule we would not list that unit. Also, two people who buy one 120 × 60 cm piece from the acrylic shop and cut it in half pay about the same as with us.
 - We start with units for 4 people, because fewer spots fill up sooner. The contract allows 2 to 6, and the acrylic example has 6.
 - Units are 94% to 97% full. That is what changes the result the most, as the next table shows.
@@ -219,7 +244,12 @@ Published online and read on December 23, 2026, in pesos.
 | One cut | 2,094.03 | [San Francisco](https://sanfrancisco-tienda.ar/catalogue/servicio-de-corte_6) |
 | One cut, on glossy, hard or delicate boards | 4,083.39 | [San Francisco](https://sanfrancisco-tienda.ar/catalogue/servicio-de-cortes-especiales_7/) |
 
+</details>
+
 ## What you gain is more than the discount
+
+<details>
+<summary>View supporting evidence and assumptions</summary>
 
 The price difference is only one of six costs. Someone who buys a full unit to get one piece pays all six. One spot on a shared unit removes each of them. Three are sums anyone can repeat. Three are what the design avoids and nobody has measured them yet.
 
@@ -250,7 +280,7 @@ The step from 43.68 to 40.56 per unit explains part of it. Without that step her
 
 - This is not a discount per square meter. Per square meter your part costs more than the full unit, in every case we calculated. You pay less because you take less. [The table](#if-the-shop-sells-only-whole-units).
 - A leftover is not always lost. It can be used later, sold or given away. Someone with room, transport and a use for the rest does better with the full unit. NESTRA is [not for them](#who-it-is-for-and-what-each-group-brings).
-- Sharing has a cost of its own. The wait can be up to 11 days and a unit may not fill. [The weak points](#the-weak-points).
+- Sharing has a cost of its own. The wait can be up to 11 days and a unit may not fill. [The weak points](#what-we-will-measure).
 - Delivery to your home at a lower cost is a possibility. It depends on an agreement with a shop. There is no shop agreement and no delivery today.
 
 **What inspired NESTRA.** During her first year studying industrial design, Lucía and her classmates purchased a 0.90 × 2.40 m board of 15 mm eucalyptus for a university project. She recalls spending about ARS 60,000 on wood and ARS 40,000 on transportation. Nearly half the board remained unused. These are her estimates. The team may still use the remaining wood for another project.
@@ -274,7 +304,12 @@ In the simulation 16 of 21 board types wasted less when different pieces of furn
 
 **Limits.** The simulation and the Maryland figures are calculations and not real cuts. Each study uses one company and none tests strangers who share a unit. The 19% cannot be compared with the simulation because they count offcuts in different ways. Both studies show that putting parts together can also waste more. That fits our rule of not listing a unit whose plan is not full enough.
 
+</details>
+
 ## Where it does not work
+
+<details>
+<summary>View supporting evidence and assumptions</summary>
 
 Cutting a small piece costs almost as much as cutting a large one, so for small pieces of cheap board the cutting cost cancels out the savings.
 
@@ -289,7 +324,12 @@ That gives us our listing rule: **a group order should be offered only if each b
 
 It also gives us the order in which to grow: expensive materials first, then medium and large pieces of board.
 
+</details>
+
 ## Why would a shop say yes?
+
+<details>
+<summary>View supporting evidence and assumptions</summary>
 
 It is a fair question. A shop that already sells the same pieces one at a time earns more that way: the 6 pieces of acrylic bring in ARS 324,900 one by one, and ARS 205,200 through NESTRA, or 229,323 if it also does the cutting.
 
@@ -310,7 +350,7 @@ Before NESTRA existed Lucía asked sellers of online listings as a buyer. We do 
 | One seller | It does not cut. It sells whole boards only |
 | Another seller | ARS 2,500 for each cut, on a 16 mm pine board it quoted at ARS 55,000 |
 
-**The limits.** These are two supplier answers about pine boards. A third response, about MDF, gave only the size of the full unit and said nothing about cutting. They are not written quotes and they are not a survey of the city. Two of the responses do not show the year. The answers about pine do not give the size of the board. We do not know if the price per cut includes tax or drops with many cuts. Nobody asked these sellers about NESTRA and none of them agreed to anything. At ARS 2,500 a cut costs 19% more than the published rate in our tables. [What that changes](#the-weak-points). More in [the field notes](field-notes.md#seller-responses).
+**The limits.** These are two supplier answers about pine boards. A third response, about MDF, gave only the size of the full unit and said nothing about cutting. They are not written quotes and they are not a survey of the city. Two of the responses do not show the year. The answers about pine do not give the size of the board. We do not know if the price per cut includes tax or drops with many cuts. These are reference prices for materials and cutting. At ARS 2,500 a cut costs 19% more than the published rate in our tables. [What that changes](#what-we-will-measure). More in [the field notes](field-notes.md#seller-responses).
 
 ### Where we start
 
@@ -320,7 +360,12 @@ The reason is Lucía's own purchase. As she recalls it, transport was about ARS 
 
 A shop that sells whole units and does not cut can still be a first shop if a workshop is very near. This is a decision of ours. It is not an agreement with any shop.
 
+</details>
+
 ## Who does this by hand today
+
+<details>
+<summary>View supporting evidence and assumptions</summary>
 
 People already share units, or group their orders, without us. These public threads and news stories are about people who make things. None of them has any relation with NESTRA:
 
@@ -347,9 +392,14 @@ And in Buenos Aires, [a lumberyard states it as a condition of sale](https://ven
 
 In all of them somebody has to order, collect the money or cut. San Rafael says it openly: the municipality did not want to hold the money. That is the part NESTRA does. The contract holds each deposit until the pickup or gives it back and a workshop cuts the pieces. The site shows each open unit and gives a link to share it. We have not shown yet that this is enough to fill a unit with real buyers.
 
-They show that some people have the need, that somebody has to volunteer to organize it and that the hard part is finding enough people. They do **not** show that people would pay 4% for it, that they would do it with strangers, or that it would work with boards in Resistencia. That is still open. The first four conversations are in [the field notes](field-notes.md).
+They show that some people have the need, that somebody has to volunteer to organize it and that the hard part is finding enough people. They do **not** show that people would pay 4% for it, that they would do it with strangers, or that it would work with boards in Resistencia. That is still open. [Field notes](field-notes.md) document one purchase by our cofounder and interviews with three classmates.
+
+</details>
 
 ## Who brings the buyers
+
+<details>
+<summary>View supporting evidence and assumptions</summary>
 
 Each open unit has a button to share it, with a link, a messaging app and a QR code. The person who joined first has a reason to use it: the unit is not bought until it is full, and the price drops for them too. In a school, one link in a class group may be enough. We have not measured it.
 
@@ -357,7 +407,12 @@ Each open unit has a button to share it, with a link, a messaging app and a QR c
 
 If we had to pay to find buyers, we could not spend much: one unit of MDF 5.5 mm leaves us ARS 3,173 from 4 buyers, about **ARS 793 for each buyer**. That is not enough for advertising. It is enough for sharing, schools and large orders.
 
+</details>
+
 ## What it costs to run
+
+<details>
+<summary>View supporting evidence and assumptions</summary>
 
 | One run of each | What that run cost on the test network |
 |---|---:|
@@ -366,7 +421,12 @@ If we had to pay to find buyers, we could not spend much: one unit of MDF 5.5 mm
 
 These are the fees of the [transactions we published](transactions.md), not counting the cost of opening accounts, and `node scripts/fees.mjs` asks Stellar for them again. With XLM at 0.115 dollars (CoinGecko, December 23, 2026), Mary's purchase cost less than half a US cent. This is what that run cost and not a fixed price. On December 25, 2026 the same five steps without a fingerprint account cost 0.015 XLM, 0.0077 of it for [the deposit](https://stellar.expert/explorer/testnet/tx/a632354a192a70003b19570ff0f840af06a5a31d31332733d739946646c5a5ac). The real network may charge a different amount. Today a test account pays it and not the buyer. [Who pays the network](why-stellar.md#who-pays-the-network). Hosting, support, the arbiter and an audit have not been estimated yet.
 
+</details>
+
 ## What NESTRA keeps
+
+<details>
+<summary>View supporting evidence and assumptions</summary>
 
 | Purchase | NESTRA charges | Left after estimated sales taxes |
 |---|---:|---:|
@@ -383,11 +443,20 @@ The estimate takes 21% VAT and 5.61% turnover tax out of the fee. An accountant 
 
 The 4% + 4% pays for finding the people, planning the unit, protecting the payment and organizing the pickup.
 
-## The weak points
+
+
+</details>
+
+<a id="the-weak-points"></a>
+
+## What we will measure
+
+<details>
+<summary>View supporting evidence and assumptions</summary>
 
 | Risk | How we would notice | What we would do |
 |---|---|---|
-| Shops do not accept 4% | Two out of three say no | Try 6% from the buyer and 2% from the seller |
+| Provider economics | Net proceeds per completed order | Agree on prices, payout terms and pickup windows before listing |
 | Shops dislike waiting to be paid | They ask for part of it in advance | Shorter deadlines, or a deposit for the material |
 | Units do not fill up | Less than half are completed | One material and one day a week when orders close. Start with 4 spots and try 3 if they do not fill. With 4 spots, more than half of the units fill up only if each spot has about an 85% chance of being taken. That gives 52%. At 80% a unit with 4 fills up 41% of the time and one with 6, 26%. With 3 spots 80% is enough and gives 51% |
 | The wait is too long: up to 11 days, 4 until the order closes and 7 for the shop | More than 2 in 10 people need the piece sooner | Show the pickup day before the deposit, and agree on cutting within 48 hours |
@@ -395,7 +464,7 @@ The 4% + 4% pays for finding the people, planning the unit, protecting the payme
 | The shop copies the idea with a form and a group chat | It announces its own shared units | More than one shop, and buyers who come through their school and not through the shop |
 | A cut comes out wrong and nobody agrees who pays | More than 1 complaint for every 20 pieces | A one-page agreement: the shop replaces it, and takes a photo before saying the goods are ready |
 | Single pieces are already cheap | Their price is similar to ours | More expensive materials, or whole units in groups |
-| Shops prefer to sell single pieces | They say no after seeing the numbers above | Start with shops that sell only whole units and that cut in the same place or have a workshop very near. [Where we start](#where-we-start) |
+| Product selection | Compare the individual offer with the total shared cost | Prioritize full units and meaningful volume discounts |
 | The shop raises its price to cover its 4% | The same unit costs more on NESTRA. The savings on melamine would fall from 6.4% to 2.5% | Charge the shop less, and compare with its published price before listing |
 | In an order of 10 units the shop receives ARS 83,669 for a unit that it lists at 96,839. That is 13.6% less. Of that, 10 points are the discount it already publishes for 10 or more units and 3.6 are our 4% | The shop says its price for 10 is for one buyer and not for a group | Ask before listing a group order. At the price for one unit each buyer would pay our 4% on top and save nothing, so we would not list it |
 | A cut costs more than the published rate we use | One seller quoted ARS 2,500 per cut, against the ARS 2,094.03 in our tables. At 2,500 MDF 5.5 mm would save 37.3% and not 41.0%. Melamine 18 mm would save 16.3% and not 18.6%. MDF 18 mm would save 15.0% and not 17.5%. All three stay over our 4% minimum | Ask each shop for its rate and apply the 4% rule with that rate before listing. The headline figures stay on published prices. `python scripts/prices.py` prints this as a labeled extra |
@@ -404,10 +473,17 @@ The 4% + 4% pays for finding the people, planning the unit, protecting the payme
 
 The thresholds are starting points for deciding, not measurements.
 
+</details>
+
 ## The law
+
+<details>
+<summary>View supporting evidence and assumptions</summary>
 
 In Argentina, someone who buys online or by phone has 10 days to change their mind ([Civil and Commercial Code](https://servicios.infoleg.gob.ar/infolegInternet/anexos/235000-239999/235975/texact.htm), article 1110). Custom-made goods are an exception (article 1116), which would cover a cut piece but not a full unit.
 
 Two more rules matter before real money is involved. NESTRA may have to answer together with the shop for a defective product, because the law makes the whole sales chain responsible to the consumer ([Law 24,240](https://www.argentina.gob.ar/normativa/nacional/638/actualizacion), article 40). And a workshop may not be able to deduct a payment in USDC, because payments over ARS 1,000 have to go through a bank or another authorized method ([Law 25,345](https://www.argentina.gob.ar/normativa/nacional/norma-65015/actualizacion)).
 
 This is our own reading: a lawyer and an accountant have to review it first.
+
+</details>

@@ -1,5 +1,5 @@
 import {test,expect} from 'vitest'
-import {compare,plan,mdf} from './sharedPilot'
+import {compare,plan,mdf} from './sharedPricing'
 test('MDF figures match the documented example and every cent reconciles',()=>{
  const q=mdf(0)
  expect(compare(q,1).errors).toEqual(['pending'])
@@ -43,4 +43,44 @@ test('both providers must accept their net proceeds, even when all buyers save',
  const approvals=new Map(r.rows.map(row=>[row.id,r.revision]))
  expect(()=>plan({...q,costs:0n},2,approvals)).toThrow()
  expect(()=>plan({...q,confirmed:false},2,approvals)).toThrow()
+})
+
+test('a supplier can receive its full price only after buyers accept the revised total', () => {
+  const q = mdf(0)
+  q.confirmed = true
+  const before = compare(q, 1)
+  const previous = new Map(before.rows.map(row => [row.id, before.revision]))
+  q.supplierTerms = 'buyer-covers'
+  const after = compare(q, 1)
+  expect(after.errors).toEqual([])
+  expect(after.supplier).toBe(q.material)
+  expect(after.workshop).toBe(before.workshop)
+  expect(after.buyerFees - before.buyerFees).toBe(543913n)
+  expect(after.revenue).toBe(before.revenue)
+  expect(after.contribution).toBe(before.contribution)
+  expect(() => plan(q, 1, previous)).toThrow('Blocked')
+  const revised = new Map(after.rows.map(row => [row.id, after.revision]))
+  const paid = plan(q, 1, revised)
+  expect(paid.deposits.reduce((x,y) => x+y)).toBe(paid.supplier + paid.cutting + paid.fees)
+  q.workshopTerms = 'buyer-covers'
+  const both = compare(q, 1)
+  expect(both.providerFees).toBe(0n)
+  expect(both.revenue).toBe(before.revenue)
+  expect(both.workshop).toBe(q.cutting)
+  expect(() => plan(q, 1, revised)).toThrow('Blocked')
+})
+
+test('unavailable or unknown terms, insufficient savings and invalid deadlines block payment', () => {
+  const q = mdf(0)
+  q.confirmed = true
+  q.buyers[0].alternatives.push(5700000n)
+  expect(compare(q,1).errors).toEqual([])
+  q.supplierTerms = 'buyer-covers'
+  expect(compare(q,1).errors).toContain('saving A')
+  q.supplierTerms = 'unavailable'
+  q.workshopTerms = 'pending'
+  const r = compare(q,1)
+  expect(r.errors).toEqual(['supplier-terms', 'workshop-terms'])
+  expect(() => plan(q,1,new Map(r.rows.map(row => [row.id,r.revision])))).toThrow('Blocked')
+  expect(() => compare({...q,expires:NaN},1)).toThrow('Invalid quote')
 })

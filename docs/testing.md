@@ -13,7 +13,7 @@ The counts on this page are for the current code. [CI](https://github.com/jfacun
 | `contracts/gate` | 9 passed | Same deploy step |
 | `contracts/permit` | 16 passed | Same deploy step |
 | **Contract tests** | **115 passing, plus 1 ignored** | 82 + 8 + 9 + 16 |
-| Web unit tests (`npm test`) | 1,248 passed | CI job **Web (types, tests, build and simulated demo)** |
+| Web unit tests (`npm test`) | 1,250 passed | CI job **Web (types, tests, build and simulated demo)** |
 | Simulated browser demo, Chromium | 143 passed | Same web job, `VITE_NETWORK=none` |
 | Simulated browser demo, WebKit | 139 passed | Same web job, Safari's engine |
 | Chain and agent browser tests | 30 passed | CI job **Whole demo on a Stellar network of its own** |
@@ -29,7 +29,7 @@ sh contracts/build.sh                             # Rust 1.99.1, wasm32v1-none a
 (cd contracts/demo && cargo test --locked)        # 8 pass
 (cd contracts/gate && cargo test --locked)        # 9 pass
 (cd contracts/permit && cargo test --locked)      # 16 pass
-(cd web && npm test)                              # 1248 pass
+(cd web && npm test)                              # 1250 pass
 (cd web && npx playwright install chromium)       # the first time
 (cd web && CI=1 VITE_NETWORK=none npm run e2e)    # 143 pass, the simulated demo in a browser
 ```
@@ -73,3 +73,7 @@ On every pull request and every push to main [CI](https://github.com/jfacundoaya
 ## Prices
 
 `python scripts/prices.py` repeats the savings and fee figures published in the README and in [the business model](business-model.md). CI runs it too. Its last print is a labeled extra. It repeats the three board cases with a cut at ARS 2,500, which one seller quoted. No headline figure uses it.
+
+## Independent Testnet checks
+
+The [exact-deposit script](exact-deposit.md) creates a completed order and a second order that returns the full deposit. The [x402 receipts](agents.md#verify-an-x402-purchase) trace an external agent’s payment, reservation, and change. These checks are separate from local unit test totals.
