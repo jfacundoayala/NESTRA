@@ -15,7 +15,7 @@ export function RealCase() {
       <h2>{t('caseTitle')}</h2>
       <div className="lived">
         <figure>
-          <img src="/vertice-estudio.webp" alt={t('casePhoto')} width={1122} height={1402} loading="lazy" />
+          <img src="/workstation-studio.webp" alt={t('casePhoto')} width={1122} height={1402} loading="lazy" />
           <figcaption>{t('casePhoto')}.</figcaption>
         </figure>
         <div>

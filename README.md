@@ -65,7 +65,7 @@ Lucía also interviewed three first-year industrial design classmates about buyi
 <details>
 <summary>How local buying conditions compare with published prices</summary>
 
-<img src="web/public/vertice-estudio.webp" width="220" alt="Lucía’s university project, a wooden table with a green drawer">
+<img src="web/public/workstation-studio.webp" width="220" alt="Lucía’s university project, a wooden table with a green drawer">
 
 **Why share a full board?** In 17 of the 24 shops with comparable published prices, a smaller piece always cost more per square meter. In 4 it never does and in 3 it depends on the product. This price comparison is separate from the supplier interviews.
 
