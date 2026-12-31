@@ -426,6 +426,78 @@ export const WRITTEN: Written[] = [
     },
     versions: () => [10, 6, 4].map((count) => [one(120, 180, count)]),
   },
+  {
+    slug: 'flower-press', only: ['eucalyptus'], purposes: ["gift","study"], words: 'prensa botanica flower press',
+    title: ["Prensa botánica","Flower press"], how: ["Conservá flores para un herbario entre dos tapas de madera.","Preserve flowers for a herbarium between two wooden covers."],
+    steps: [["Lijá las dos tapas y redondeá los cantos.","Intercalá flores secas al tacto entre papeles absorbentes y cartón corrugado.","Cerrá con dos bandas elásticas anchas. Cambiá el papel húmedo hasta que las flores estén secas."],["Sand both covers and ease the edges.","Layer surface-dry flowers between absorbent paper and corrugated cardboard.","Secure with two wide rubber bands. Replace damp paper until the flowers are dry."]],
+    versions: () => [[one(180, 130, 2)]],
+  },
+  {
+    slug: 'pattern-stamp', only: ['eucalyptus'], purposes: ["play","sell","gift"], words: 'sellos para estampar telas fabric printing blocks',
+    title: ["Sellos para estampar telas","Fabric printing blocks"], how: ["Combiná dos módulos para diseñar una guarda sobre algodón.","Pair two blocks to print a repeating border on cotton."],
+    steps: [["Lijá las bases y dibujá un arco y un círculo en goma EVA.","Recortá y pegá un motivo en cada base. Dejá secar.","Aplicá pintura textil con esponja y alterná los sellos sobre un retazo de prueba."],["Sand the blocks and draw an arch and a circle on craft foam.","Cut out and glue one shape to each block. Let dry.","Sponge on fabric paint and alternate the stamps on scrap cotton."]],
+    versions: () => [[one(70, 70, 2)]],
+  },
+  {
+    slug: 'mini-loom', only: ['eucalyptus'], purposes: ["play","study"], words: 'telar de bolsillo pocket loom',
+    title: ["Telar de bolsillo","Pocket loom"], how: ["Tejé muestras de color y textura para tus proyectos.","Weave color and texture swatches for your projects."],
+    steps: [["Lijá la madera y marcá dos hileras enfrentadas de 12 puntos cada 10 mm.","Colocá clavitos de 10 mm en los puntos, dejando 4 mm afuera.","Pasá hilo en zigzag entre hileras y cruzá lana por arriba y por abajo de los hilos alternadamente."],["Sand the board and mark two opposing rows of 12 dots spaced 10 mm apart.","Set 10 mm pins at the dots with 4 mm exposed.","Zigzag thread between rows and weave yarn over and under alternate threads."]],
+    versions: () => [[one(200, 150, 1)]],
+  },
+  {
+    slug: 'desk-calendar', only: ['eucalyptus'], purposes: ["desk","gift"], words: 'calendario perpetuo de escritorio perpetual desk calendar',
+    title: ["Calendario perpetuo de escritorio","Perpetual desk calendar"], how: ["Cambiá el día y el mes con tarjetas intercambiables.","Flip individual cards for the day and month."],
+    steps: [["Lijá la placa y pegá tres pinzas pequeñas en línea cerca del borde superior.","Prepará tres pilas de tarjetas de 45 × 65 mm con decenas de 0 a 3, unidades de 0 a 9 y meses.","Sujetá una tarjeta por pinza y apoyá la placa en un atril de fotos."],["Sand the panel and glue three mini clips near the top edge.","Make three sets of 45 × 65 mm cards for tens from 0 to 3, units from 0 to 9 and months.","Clip up one card per set and put the panel on a photo easel."]],
+    versions: () => [[one(180, 120, 1)]],
+  },
+  {
+    slug: 'viewfinder', only: ['acrylic'], purposes: ["study","play"], words: 'visor de composicion composition viewfinder',
+    title: ["Visor de composición","Composition viewfinder"], how: ["Encuadrá una escena con la regla de los tercios antes de dibujar.","Frame a scene with a rule-of-thirds grid before sketching."],
+    steps: [["Pedí acrílico transparente con cantos pulidos.","Marcá divisiones a 50 y 100 mm en los lados largos y a 33 y 67 mm en los cortos.","Uní las marcas con regla y marcador fino permanente. Mirá a través del visor con un ojo."],["Order clear acrylic with polished edges.","Mark 50 and 100 mm along the long edges and 33 and 67 mm along the short edges.","Join the marks with a ruler and permanent fine liner. Look through with one eye."]],
+    versions: () => [[one(150, 100, 1)]],
+  },
+  {
+    slug: 'color-fan', only: ['acrylic'], purposes: ["study","desk"], words: 'abanico de paletas color palette fan',
+    title: ["Abanico de paletas","Color palette fan"], how: ["Superponé transparencias para explorar mezclas de color.","Overlap transparent swatches to explore color blends."],
+    steps: [["Pedí cinco tiras transparentes pulidas con un orificio de 5 mm centrado a 12 mm de un extremo.","Aplicá una película translúcida de distinto color en cada punta libre.","Pasá una argolla de encuadernación por los orificios y abrí el abanico."],["Order five polished clear strips with a centered 5 mm hole 12 mm from one end.","Apply a different translucent film to each free end.","Thread a binder ring through the holes and spread the fan."]],
+    versions: () => [[one(120, 35, 5)]],
+  },
+  {
+    slug: 'earring-display', only: ['acrylic'], purposes: ["sell","gift"], words: 'exhibidor de aros earring display',
+    title: ["Exhibidor de aros","Earring display"], how: ["Una vidriera de sobremesa para seis pares de aros de gancho.","A tabletop display for six pairs of hook earrings."],
+    steps: [["Pedí cantos pulidos y dos filas de seis perforaciones de 3 mm separadas 20 mm entre sí.","Dejá 50 mm entre filas y probá que los ganchos pasen.","Colocá la placa en un pie ranurado del mismo espesor que el acrílico y distribuí los pares."],["Order polished edges and two rows of six 3 mm holes spaced 20 mm apart.","Allow 50 mm between rows and check the hooks fit.","Seat the panel in a display base with a matching slot and arrange the pairs."]],
+    versions: () => [[one(150, 120, 1)]],
+  },
+  {
+    slug: 'floating-herbarium', only: ['acrylic'], purposes: ["home","gift"], words: 'herbario flotante floating herbarium',
+    title: ["Herbario flotante","Floating herbarium"], how: ["Enmarcá una hoja prensada entre dos placas transparentes.","Frame a pressed leaf between two clear panels."],
+    steps: [["Pedí dos placas transparentes con bordes pulidos.","Limpiá las caras internas y centrá una hoja prensada completamente seca.","Alineá las placas y sujetalas con dos clips anchos de oficina en los bordes."],["Order two clear panels with polished edges.","Clean the inside faces and center a fully dry pressed leaf.","Align the panels and clamp the edges with two wide binder clips."]],
+    versions: () => [[one(150, 100, 2)]],
+  },
+  {
+    slug: 'corner-bookmark', only: ['leather'], purposes: ["study","gift"], words: 'senalador de esquina corner bookmark',
+    title: ["Señalador de esquina","Corner bookmark"], how: ["Un bolsillo triangular que abraza la esquina de la página.","A triangular pocket that slips over the page corner."],
+    steps: [["Cortá ambos cuadrados por la diagonal para obtener cuatro triángulos.","Superponé los triángulos de a dos y marcá los lados cortos a 4 mm del borde.","Perforá sobre las marcas y cosé los lados cortos con hilo encerado. Dejá abiertas las diagonales."],["Cut both squares diagonally to get four triangles.","Pair up the triangles and mark the short sides 4 mm from the edge.","Punch along the marks and stitch the short sides with waxed thread. Leave the diagonals open."]],
+    versions: () => [[one(60, 60, 2)]],
+  },
+  {
+    slug: 'drawer-pulls', only: ['leather'], purposes: ["home","sell"], words: 'tiradores de cuero leather drawer pulls',
+    title: ["Tiradores de cuero","Leather drawer pulls"], how: ["Renová cuatro cajones livianos con lazos de cuero.","Refresh four light drawers with leather loops."],
+    steps: [["Redondeá las puntas de cada tira.","Doblá por la mitad y perforá ambos extremos juntos a 12 mm del borde.","Fijá cada lazo al agujero existente del cajón con tornillo pasante, arandelas y tuerca. Probá el agarre."],["Round the ends of each strip.","Fold in half and punch both ends together 12 mm from the edge.","Bolt each loop through an existing drawer hole with washers and a nut. Test the grip."]],
+    versions: () => [[one(120, 25, 4)]],
+  },
+  {
+    slug: 'napkin-rings', only: ['leather'], purposes: ["home","gift","sell"], words: 'servilleteros con iniciales monogram napkin rings',
+    title: ["Servilleteros con iniciales","Monogram napkin rings"], how: ["Personalizá cuatro lugares en la mesa con anillos reutilizables.","Make four reusable place settings with personalized rings."],
+    steps: [["Redondeá los extremos y probá el ajuste sobre una servilleta enrollada.","Marcá el solape y colocá un broche a presión con su matriz.","Escribí una inicial en cada frente con pintura para cuero y dejá secar."],["Round the ends and test around a rolled napkin.","Mark the overlap and fit a snap using its setting die.","Paint an initial on each front with leather paint and let dry."]],
+    versions: () => [[one(160, 35, 4)]],
+  },
+  {
+    slug: 'card-pocket', only: ['leather'], purposes: ["desk","gift","sell"], words: 'tarjetero con frente escalonado stepped card wallet',
+    title: ["Tarjetero con frente escalonado","Stepped card wallet"], how: ["Guardá tarjetas de presentación en un bolsillo de dos tonos.","Keep business cards in a pocket with a contrasting edge."],
+    steps: [["Recortá 15 mm del borde superior del frente y teñí ese canto con pintura para cuero.","Alineá las bases y marcá los dos laterales y el fondo a 4 mm del borde.","Perforá ambas capas y cosé en U con hilo encerado. Dejá la boca libre."],["Trim 15 mm off the front top edge and color the edge with leather paint.","Align the bottoms and mark the sides and base 4 mm in.","Punch both layers and stitch a U with waxed thread. Leave the top open."]],
+    versions: () => [[one(110, 70, 2)]],
+  },
 ]
 export const SLUGS = WRITTEN.map((idea) => idea.slug)
 
@@ -564,8 +636,26 @@ export const turnOf = (material: string) => ({ slug }: Pick<Written, 'slug'>) =>
 }
 
 /** The finished thing, if there is a picture of it in this material. */
+const sketches: Record<string, string> = {
+  'flower-press': '<rect x="37" y="42" width="126" height="80" rx="4" fill="#433431"/><rect x="37" y="37" width="126" height="80" rx="4" fill="#faf6e9"/><rect x="37" y="30" width="126" height="80" rx="4" fill="#d79b60"/><path d="M97 110Q70 71 111 44Q139 80 97 110" fill="#60794b"/><path d="M90 121L110 57" stroke="#433431" fill="none"/><rect x="52" y="29" width="9" height="94" rx="4" fill="#433431"/><rect x="139" y="29" width="9" height="94" rx="4" fill="#433431"/>',
+  'pattern-stamp': '<rect x="30" y="34" width="65" height="65" rx="4" fill="#d79b60"/><rect x="106" y="58" width="65" height="65" rx="4" fill="#d79b60"/><circle cx="139" cy="90" r="24" fill="#60794b"/><path d="M44 88V63a18 18 0 0 1 36 0V88" fill="none" stroke="#a64634" stroke-width="13"/>',
+  'mini-loom': '<rect x="54" y="13" width="92" height="124" rx="4" fill="#d79b60"/><rect x="61" y="21" width="2" height="108" rx="4" fill="#faf6e9"/><rect x="68" y="21" width="2" height="108" rx="4" fill="#faf6e9"/><rect x="75" y="21" width="2" height="108" rx="4" fill="#faf6e9"/><rect x="82" y="21" width="2" height="108" rx="4" fill="#faf6e9"/><rect x="89" y="21" width="2" height="108" rx="4" fill="#faf6e9"/><rect x="96" y="21" width="2" height="108" rx="4" fill="#faf6e9"/><rect x="103" y="21" width="2" height="108" rx="4" fill="#faf6e9"/><rect x="110" y="21" width="2" height="108" rx="4" fill="#faf6e9"/><rect x="117" y="21" width="2" height="108" rx="4" fill="#faf6e9"/><rect x="124" y="21" width="2" height="108" rx="4" fill="#faf6e9"/><rect x="131" y="21" width="2" height="108" rx="4" fill="#faf6e9"/><rect x="138" y="21" width="2" height="108" rx="4" fill="#faf6e9"/><rect x="59" y="54" width="83" height="5" rx="4" fill="#60794b"/><rect x="59" y="59" width="83" height="5" rx="4" fill="#60794b"/><rect x="59" y="64" width="83" height="5" rx="4" fill="#60794b"/><rect x="59" y="69" width="83" height="5" rx="4" fill="#60794b"/><rect x="59" y="74" width="83" height="5" rx="4" fill="#60794b"/><rect x="59" y="79" width="83" height="5" rx="4" fill="#ebba50"/><rect x="59" y="84" width="83" height="5" rx="4" fill="#ebba50"/><rect x="59" y="89" width="83" height="5" rx="4" fill="#ebba50"/><rect x="59" y="94" width="83" height="5" rx="4" fill="#ebba50"/><rect x="59" y="99" width="83" height="5" rx="4" fill="#ebba50"/><rect x="59" y="104" width="83" height="5" rx="4" fill="#a85331"/><rect x="59" y="109" width="83" height="5" rx="4" fill="#a85331"/><rect x="59" y="114" width="83" height="5" rx="4" fill="#a85331"/><rect x="59" y="119" width="83" height="5" rx="4" fill="#a85331"/>',
+  'desk-calendar': '<rect x="28" y="28" width="144" height="95" rx="4" fill="#d79b60"/><rect x="35" y="48" width="39" height="57" rx="4" fill="#faf6e9"/><rect x="47" y="37" width="15" height="17" rx="4" fill="#433431"/><text x="55" y="84" font-size="18" text-anchor="middle" fill="#433431">2</text><rect x="80" y="48" width="39" height="57" rx="4" fill="#faf6e9"/><rect x="92" y="37" width="15" height="17" rx="4" fill="#433431"/><text x="100" y="84" font-size="18" text-anchor="middle" fill="#433431">4</text><rect x="125" y="48" width="39" height="57" rx="4" fill="#faf6e9"/><rect x="137" y="37" width="15" height="17" rx="4" fill="#433431"/><text x="145" y="84" font-size="18" text-anchor="middle" fill="#433431">JUN</text>',
+  'viewfinder': '<rect x="25" y="25" width="150" height="100" rx="4" fill="#b9dedc"/><circle cx="135" cy="51" r="15" fill="#ebba50"/><path d="M25 94L68 52L105 102L124 79L175 111V125H25Z" fill="#60794b"/><rect x="75" y="25" width="1" height="100" rx="4" fill="#433431"/><rect x="25" y="58" width="150" height="1" rx="4" fill="#433431"/><rect x="125" y="25" width="1" height="100" rx="4" fill="#433431"/><rect x="25" y="91" width="150" height="1" rx="4" fill="#433431"/>',
+  'color-fan': '<g transform="rotate(-58 100 119)" opacity=".84"><rect x="85" y="21" width="30" height="109" rx="4" fill="#b9dedc"/><rect x="86" y="22" width="28" height="68" rx="4" fill="#a85331"/></g><g transform="rotate(-29 100 119)" opacity=".84"><rect x="85" y="21" width="30" height="109" rx="4" fill="#b9dedc"/><rect x="86" y="22" width="28" height="68" rx="4" fill="#ebba50"/></g><g transform="rotate(0 100 119)" opacity=".84"><rect x="85" y="21" width="30" height="109" rx="4" fill="#b9dedc"/><rect x="86" y="22" width="28" height="68" rx="4" fill="#60794b"/></g><g transform="rotate(29 100 119)" opacity=".84"><rect x="85" y="21" width="30" height="109" rx="4" fill="#b9dedc"/><rect x="86" y="22" width="28" height="68" rx="4" fill="#39718d"/></g><g transform="rotate(58 100 119)" opacity=".84"><rect x="85" y="21" width="30" height="109" rx="4" fill="#b9dedc"/><rect x="86" y="22" width="28" height="68" rx="4" fill="#975074"/></g><circle cx="100" cy="119" r="6" fill="#433431"/>',
+  'earring-display': '<rect x="39" y="18" width="122" height="103" rx="4" fill="#b9dedc"/><rect x="32" y="115" width="136" height="14" rx="4" fill="#d79b60"/><circle cx="55" cy="34" r="2" fill="#433431"/><rect x="54" y="34" width="2" height="15" rx="4" fill="#433431"/><circle cx="55" cy="50" r="6" fill="#a85331"/><circle cx="73" cy="34" r="2" fill="#433431"/><rect x="72" y="34" width="2" height="15" rx="4" fill="#433431"/><circle cx="73" cy="50" r="6" fill="#a85331"/><circle cx="91" cy="34" r="2" fill="#433431"/><rect x="90" y="34" width="2" height="15" rx="4" fill="#433431"/><circle cx="91" cy="50" r="6" fill="#60794b"/><circle cx="109" cy="34" r="2" fill="#433431"/><rect x="108" y="34" width="2" height="15" rx="4" fill="#433431"/><circle cx="109" cy="50" r="6" fill="#60794b"/><circle cx="127" cy="34" r="2" fill="#433431"/><rect x="126" y="34" width="2" height="15" rx="4" fill="#433431"/><circle cx="127" cy="50" r="6" fill="#ebba50"/><circle cx="145" cy="34" r="2" fill="#433431"/><rect x="144" y="34" width="2" height="15" rx="4" fill="#433431"/><circle cx="145" cy="50" r="6" fill="#ebba50"/><circle cx="55" cy="76" r="2" fill="#433431"/><rect x="54" y="76" width="2" height="15" rx="4" fill="#433431"/><circle cx="55" cy="92" r="6" fill="#a85331"/><circle cx="73" cy="76" r="2" fill="#433431"/><rect x="72" y="76" width="2" height="15" rx="4" fill="#433431"/><circle cx="73" cy="92" r="6" fill="#a85331"/><circle cx="91" cy="76" r="2" fill="#433431"/><rect x="90" y="76" width="2" height="15" rx="4" fill="#433431"/><circle cx="91" cy="92" r="6" fill="#60794b"/><circle cx="109" cy="76" r="2" fill="#433431"/><rect x="108" y="76" width="2" height="15" rx="4" fill="#433431"/><circle cx="109" cy="92" r="6" fill="#60794b"/><circle cx="127" cy="76" r="2" fill="#433431"/><rect x="126" y="76" width="2" height="15" rx="4" fill="#433431"/><circle cx="127" cy="92" r="6" fill="#ebba50"/><circle cx="145" cy="76" r="2" fill="#433431"/><rect x="144" y="76" width="2" height="15" rx="4" fill="#433431"/><circle cx="145" cy="92" r="6" fill="#ebba50"/>',
+  'floating-herbarium': '<rect x="25" y="26" width="150" height="99" rx="4" fill="#b9dedc"/><path d="M97 110Q70 71 111 44Q139 80 97 110" fill="#60794b"/><path d="M90 121L110 57" stroke="#433431" fill="none"/><rect x="18" y="56" width="18" height="36" rx="4" fill="#433431"/><rect x="164" y="56" width="18" height="36" rx="4" fill="#433431"/>',
+  'corner-bookmark': '<rect x="48" y="17" width="104" height="119" rx="4" fill="#faf6e9"/><rect x="60" y="50" width="74" height="2" rx="4" fill="#d0c6b2"/><rect x="60" y="59" width="74" height="2" rx="4" fill="#d0c6b2"/><rect x="60" y="68" width="74" height="2" rx="4" fill="#d0c6b2"/><rect x="60" y="77" width="74" height="2" rx="4" fill="#d0c6b2"/><rect x="60" y="86" width="74" height="2" rx="4" fill="#d0c6b2"/><rect x="60" y="95" width="74" height="2" rx="4" fill="#d0c6b2"/><rect x="60" y="104" width="74" height="2" rx="4" fill="#d0c6b2"/><rect x="60" y="113" width="74" height="2" rx="4" fill="#d0c6b2"/><path d="M83 17H152V86Z" fill="#a85331"/><path d="M96 22H147V73" fill="none" stroke="#faf6e9" stroke-dasharray="3 2"/>',
+  'drawer-pulls': '<g transform="translate(21 17)"><rect x="0" y="0" width="78" height="57" rx="4" fill="#d79b60"/><rect x="29" y="12" width="20" height="40" rx="9" fill="#a85331"/><circle cx="39" cy="20" r="5" fill="#433431"/></g><g transform="translate(101 17)"><rect x="0" y="0" width="78" height="57" rx="4" fill="#d79b60"/><rect x="29" y="12" width="20" height="40" rx="9" fill="#a85331"/><circle cx="39" cy="20" r="5" fill="#433431"/></g><g transform="translate(21 77)"><rect x="0" y="0" width="78" height="57" rx="4" fill="#d79b60"/><rect x="29" y="12" width="20" height="40" rx="9" fill="#a85331"/><circle cx="39" cy="20" r="5" fill="#433431"/></g><g transform="translate(101 77)"><rect x="0" y="0" width="78" height="57" rx="4" fill="#d79b60"/><rect x="29" y="12" width="20" height="40" rx="9" fill="#a85331"/><circle cx="39" cy="20" r="5" fill="#433431"/></g>',
+  'napkin-rings': '<g transform="translate(20 25)"><rect x="0" y="0" width="33" height="92" rx="14" fill="#faf6e9"/><rect x="-2" y="27" width="37" height="35" rx="4" fill="#a85331"/><text x="16" y="50" text-anchor="middle" fill="#faf6e9">L</text></g><g transform="translate(61 36)"><rect x="0" y="0" width="33" height="92" rx="14" fill="#faf6e9"/><rect x="-2" y="27" width="37" height="35" rx="4" fill="#a85331"/><text x="16" y="50" text-anchor="middle" fill="#faf6e9">U</text></g><g transform="translate(102 25)"><rect x="0" y="0" width="33" height="92" rx="14" fill="#faf6e9"/><rect x="-2" y="27" width="37" height="35" rx="4" fill="#a85331"/><text x="16" y="50" text-anchor="middle" fill="#faf6e9">F</text></g><g transform="translate(143 36)"><rect x="0" y="0" width="33" height="92" rx="14" fill="#faf6e9"/><rect x="-2" y="27" width="37" height="35" rx="4" fill="#a85331"/><text x="16" y="50" text-anchor="middle" fill="#faf6e9">A</text></g>',
+  'card-pocket': '<rect x="33" y="35" width="134" height="86" rx="4" fill="#433431"/><rect x="42" y="27" width="116" height="73" rx="4" fill="#faf6e9"/><rect x="33" y="55" width="134" height="66" rx="4" fill="#a85331"/><path d="M39 59V115H161V59" stroke="#ebba50" fill="none" stroke-dasharray="3 3"/>',
+}
 export function pictureFile({ slug }: Idea, material: string): string | undefined {
   const written = WRITTEN.find((idea) => idea.slug === slug)
+  if (written && suits(written, material) && slug && sketches[slug]) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150"><rect width="200" height="150" fill="#ede7d9"/><ellipse cx="100" cy="132" rx="70" ry="6" fill="#dcd3c2"/>${sketches[slug]}</svg>`
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)
+  }
   return written && suits(written, material) ? `/ideas/${slug}-${material}.webp` : undefined
 }
 
