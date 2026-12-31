@@ -8,7 +8,7 @@ You need one piece of wood and not the whole board. NESTRA organizes one purchas
 
 | To check | Open |
 |---|---|
-| The new rule: a shared sheet counts as one unit only when every spot is paid | `complete_count`, `demand_at` and `clearing_price` in [`contracts/nestra/src/lib.rs`](contracts/nestra/src/lib.rs) |
+| The new rule: a shared board counts as one unit only when every spot is paid | `complete_count`, `demand_at` and `clearing_price` in [`contracts/nestra/src/lib.rs`](contracts/nestra/src/lib.rs) |
 | Each claim and the test or transaction that proves it | [`docs/claims.md`](docs/claims.md) |
 | Real transactions, failures and refunds included | [`docs/transactions.md`](docs/transactions.md) |
 | That the contracts on Stellar are this code | `sh contracts/build.sh`, then compare with the hashes in [`deployments/testnet.json`](deployments/testnet.json) |

@@ -97,7 +97,7 @@ What that adds, in our calculation with published prices of melamine. A quarter 
 
 ### How we counted the subjects
 
-Payments, wallets and finance are the most common and typical subjects of this hackathon. That is natural, because they are the base of decentralized finance. The table comes from the public list of the hackathon as it was on December 26, 2026, with 1,150 entries besides ours. It supports [our position](../README.md#blockchain-for-the-real-economy).
+Payments, wallets and finance are the most common and typical subjects of this hackathon. That is natural, because they are the base of decentralized finance. The table comes from the public list of the hackathon as it was on December 26, 2026, with 1,150 entries besides ours. It supports [our position](../README.md#why-stellar).
 
 | Main subject | Entries |
 |---|---:|
@@ -255,7 +255,7 @@ If the agent names its user as the owner, only that person can confirm the picku
 
 ## Tests
 
-82 tests pass in `nestra`. That makes 115 contract tests. The web has 1,248 unit tests. [CI](https://github.com/jfacundoayala/nestra/actions/workflows/ci.yml) repeats them on every pull request and every push to main. Commands, Safari counts and the claim map are in [Testing](testing.md). Every public claim and its proof is in [claims](claims.md).
+82 tests pass in `nestra`. That makes 115 contract tests. The web has 1,250 unit tests. [CI](https://github.com/jfacundoayala/nestra/actions/workflows/ci.yml) repeats them on every pull request and every push to main. Commands, Safari counts and the claim map are in [Testing](testing.md). Every public claim and its proof is in [claims](claims.md).
 
 ## AI and prior work
 

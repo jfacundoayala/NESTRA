@@ -95,6 +95,15 @@ test('A14: an agent finds the open spot, pays with x402 and is in the purchase',
 
   // The purchase closed and the change came back, without anyone asking.
   expect(receipt.change).toBe('5.32 USDC')
+  expect(receipt.purchase).toBe(spot.purchase)
+  if (net.network === 'testnet') {
+    // Keep the three public receipts together for judges. No signing keys or headers.
+    for (const link of [receipt.payment, receipt.spotTaken, receipt.changeSent]) {
+      expect(link).toMatch(/^https:\/\/stellar\.expert\/explorer\/testnet\/tx\/[0-9a-f]{64}$/)
+      expect((await server().pollTransaction(link.split('/').at(-1), { attempts: 16 })).status).toBe('SUCCESS')
+    }
+    console.log('x402 Testnet', spot.purchase, receipt.payment, receipt.spotTaken, receipt.changeSent)
+  }
 
   // What the contract says, and not what the receipt says.
   const seat = (await ask(net.nestra, 'get', nativeToScVal(spot.purchase, { type: 'u32' }))).shared[0].seats[2]

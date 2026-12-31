@@ -27,7 +27,7 @@ The sections below are the same steps by hand.
 | Open [the last spot](https://nestramarket.vercel.app/?lang=en#/last-spot) | One open spot on a unit that Anna and John already share |
 | Tap **Try it without an account**. If you prefer a passkey, tap **Create your Stellar account with your fingerprint or face**. The passkey account is tested in desktop browsers with a simulated fingerprint and not yet on a real phone | After a few seconds, a test account exists on Stellar and **Deposit 20.00 USDC** is available |
 | Look at the unit | Anna's and John's pieces are there, and the last spot is Mary's size |
-| Tap **Deposit 20.00 USDC** | The group goes from 4 units to 5. The price per unit drops from 43.68 to 40.56 for everyone. The sign shop's two units drop from 87.36 to 81.12. They did not have to do anything |
+| Tap **Deposit 20.00 USDC** | Open **See how you unlocked the discount**. The group goes from 4 units to 5. The price per unit drops from 43.68 to 40.56 for everyone. The sign shop's two units drop from 87.36 to 81.12. They did not have to do anything |
 
 ## 2. Finish the purchase
 
@@ -117,7 +117,7 @@ These commands are for a machine with Node 24. Contract commands also need Rust 
 | `node scripts/judge.mjs` (nothing to install) | `26 ok, 0 FAIL, 0 could not be checked, 1 skipped`. After `npm ci` in `web` it also runs the solvency check and says `27 ok` and `0 skipped` |
 | `node scripts/solvency.mjs` after `npm ci` in `web` | What the contract on testnet holds and what it owes, with a difference of 0, or more if someone sent it USDC |
 | `python scripts/prices.py` (`python3` on Linux and Mac) | Printed savings for acrylic, MDF and melamine, from 17.5% to 41.0% for the three board cases. Shared MDF 5.5 mm fee line `NESTRA charges 4,068`. Shared melamine fee line `NESTRA charges 9,087`. Ten melamine units fee line `NESTRA charges 69,724`. The script exits 0 |
-| `(cd web && npm ci && npm test)` | `Test Files  105 passed (105)` and `Tests  1248 passed (1248)` |
+| `(cd web && npm ci && npm test)` | `Test Files  105 passed (105)` and `Tests  1250 passed (1250)` |
 | `(cd contracts/nestra && cargo test --locked)` from the repository root | `test result: ok. 82 passed; 0 failed; 1 ignored` |
 | `(cd web && npx playwright install chromium)` | Chromium downloads. Only the first time |
 | `(cd web && CI=1 VITE_NETWORK=none npm run e2e)` | `143 passed` and `45 skipped` for the simulated demo. The 45 need a deployment. CI runs 30 of them on a network of its own and we run the other 15 by hand on testnet |
@@ -133,6 +133,10 @@ The [English walkthrough](https://nestramarket.vercel.app/video/nestra-demo-en.m
 - **It could not set up the test account.** It depends on Stellar's test network and its faucet, Friendbot. Wait a moment and tap **Try again**.
 - **You want to start over.** Tap **Restart demo** at the bottom.
 - **You prefer to run it on your computer.** See [How to run](../README.md#how-to-run). You need Node 24 and no keys. Run `cd web && npm ci && npm run dev`. It prints a local address, usually `http://localhost:5173`. Open `http://localhost:5173/#/last-spot` and tap **Try it without an account**. The page talks to the contracts already on Stellar testnet, so it needs internet. To watch one order that works and one that fails, open `#/judge` and tap **Start**. Add `?simulation` before the `#` to use no network. There the first button is **Deposit 20.00 USDC**, because no account is needed.
+
+## Verify a fixed price and an agent payment
+
+[Compare two exact-deposit orders](exact-deposit.md) and [trace a separate x402 payment](agents.md#verify-an-x402-purchase). Both checks use Stellar Testnet. You can inspect the receipts without creating a new order.
 
 ## Compare prices before payment
 

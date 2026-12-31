@@ -126,7 +126,7 @@ So the person who takes the last spot can lower the price for people they never 
 
 [The rule in the code, its tests and what else we looked at](technical-overview.md#what-is-new).
 
-It is also made to take blockchain to a trade. Payments, wallets and finance are the most common and typical subjects of this hackathon and the base of decentralized finance. NESTRA builds on them. We think blockchain will also reach the real economy through shops, workshops and regions like ours. [Our position](../README.md#blockchain-for-the-real-economy).
+It is also made to take blockchain to a trade. Payments, wallets and finance are the most common and typical subjects of this hackathon and the base of decentralized finance. NESTRA builds on them. We think blockchain will also reach the real economy through shops, workshops and regions like ours. [Our position](../README.md#why-stellar).
 
 As an extra, your own AI agent can take that spot while you are not looking, within a limit you sign. [Agents](agents.md).
 
@@ -145,16 +145,16 @@ As an extra, your own AI agent can take that spot while you are not looking, wit
 | Fabric is already bought this way too. In Olavarría seven textile workers bought it together with help from the municipality. In a rug hooking group one person orders a bolt of linen and cuts it for the others. None of these purchases has any relation with NESTRA | [The sources and their limits](business-model.md#who-does-this-by-hand-today) |
 | One fixed order works from deposit to pickup on Stellar testnet | [Transactions](transactions.md) and the tests |
 
-| We assume, and have not tested yet | How we will find out |
+| Next commercial milestone | How we will measure it |
 |---|---|
 | Other people have the same problem as Lucía | More conversations about their last purchase, not about our idea, and outside one class. The first three are in the [field notes](field-notes.md) |
-| A shop that sells only whole units will accept our 4% fee and being paid at pickup | Asking three shops in Resistencia |
+| A coordinated order can save a supplier time | Compare handling time, net proceeds, and pickup arrangements on the same order |
 | A workshop will cut pieces for several people from one unit | Showing a real cutting plan to three workshops |
 | Strangers will deposit money together | The first real purchase |
 
 NESTRA is a prototype (MVP) on Stellar testnet with test money. [Supplier inquiry](supplier-inquiry.md). The first market is Resistencia and UNNE students.
 
-What we do have is small. On December 24, 2026 Lucía asked three first-year classmates about buying materials. One had bought MDF and wrote, in our translation, "I had to buy the whole board" and "The material is at my home, with no use." One ran short of material and one buys extra in case of mistakes. They told Lucía that they would use NESTRA. That is her account, with no written answer yet. [What was asked, what was answered and the limits](field-notes.md).
+Three industrial design students described how they bought materials. One purchased a full board, another ran short, and a third allowed extra material for mistakes. All three expressed interest in NESTRA. [Interview methods and findings](field-notes.md).
 
 ## 12. Where it stands today
 
@@ -164,7 +164,7 @@ What we do have is small. On December 24, 2026 Lucía asked three first-year cla
 
 ## 13. Team
 
-**Lucía Paz and Juan Facundo Ayala have built NESTRA together since day one.** We are two students from Resistencia, Chaco, Argentina. Lucía studies Industrial Design and Business Administration. She brought the idea from her own purchase and her creativity from the start. She leads design, graphics, product and sales. Juan Facundo studies Law. He leads the engineering and all the technical side and works on product and sales. [Why us](../README.md#team) and [why now](../README.md#why-now-and-why-here).
+**Lucía Paz and Juan Facundo Ayala have built NESTRA together since day one.** We are two students from Resistencia, Chaco, Argentina. Lucía studies Industrial Design and Business Administration. She brought the idea from her own purchase and her creativity from the start. She leads design, graphics, product and sales. Juan Facundo studies Law. He leads the engineering and all the technical side and works on product and sales. [Why us](../README.md#team-and-prior-work) and [why now](../README.md#market-fit).
 
 - **Lucía Paz** studies Industrial Design and Business Administration. She brought the idea after having this problem with her own materials for university. She is the creative side of the team and leads design, graphics, product and sales.
 - **Juan Facundo Ayala** studies Law. He leads the engineering and all the technical side and works on product and sales. He is a Stellar Ambassador and founded [chaco.dev](https://chaco.dev.ar), a developer community in Chaco.

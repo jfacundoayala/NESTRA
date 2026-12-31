@@ -1,7 +1,7 @@
 import { TEXTS } from '../i18n/texts'
 import { BUYER_FEE_BPS } from '../purchase/money'
 import { useEffect, useState } from 'react'
-import { compare, mdf, plan } from '../purchase/sharedPilot'
+import { compare, mdf, plan } from '../purchase/sharedPricing'
 import '../styles/fixed-price.css'
 
 /** Local illustration. Neither a quote acceptance endpoint nor a payment instruction. */

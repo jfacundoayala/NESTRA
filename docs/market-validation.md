@@ -26,14 +26,14 @@ The two supplier datasets answer different questions and may overlap. We do not 
 
 ## How to evaluate an order
 
-These are proposed commercial checks. The live [Testnet flow](test-guide.md) uses a maximum deposit followed by a claim for the difference. The [pricing script](../scripts/prices.py) checks published examples. Neither performs a live search for local quotes.
+The [pricing evaluator](../web/src/purchase/sharedPricing.ts) checks quoted costs, minimum savings, provider proceeds, and contribution in a local example. It uses integer cents and requires fresh approval when terms change. The live [Testnet flow](test-guide.md) uses a maximum deposit followed by a claim for the difference. The [pricing script](../scripts/prices.py) checks published examples. The examples use stated inputs rather than a live market feed.
 
 1. Match the material, thickness, quality, dimensions, quantity and pickup window. Verify stock, usable layout, cutting losses and the expiry of the supplier's terms.
 2. For each buyer, find the lowest available equivalent standalone cost, including cutting and pickup. Use a whole unit as a baseline only if the buyer would actually need to purchase it. If a comparable cost is missing, leave the saving unverified.
 3. Allocate the actual material and cutting costs once. Reconcile rounding to the supplier quote. Add the 4% buyer fee to compute the amount due. Deduct 4% from each provider’s gross share and confirm that each accepts its net proceeds. Add the buyer's own travel separately for the economic comparison.
 4. Calculate **savings = (standalone cost − shared all-in cost) / standalone cost** for each buyer. Compare with a proposed 4% minimum for each person. This threshold is independent of the two 4% fee rates. A positive average can hide a loss for one person.
 5. Calculate **order contribution = collected fees − variable costs**, counting processing, conversion, applicable taxes, support and expected failed-order costs once. Reject or regroup when any buyer falls below the threshold or contribution is zero or negative.
-6. For a future fixed-price flow, reserve first, confirm the final group and show each person the exact amount due. Request payment after acceptance. A change in price, supplier, quantity or deadline requires a new decision. A fixed quote would remove the routine excess deposit. Failed orders would still need a refund path.
+6. [Two Testnet orders](exact-deposit.md) demonstrate exact funding and full recovery if the target is missed. For the future buyer interface, reserve first, confirm the final group and show each person the exact amount due. Request payment after acceptance. A change in price, supplier, quantity or deadline requires a new decision. A fixed quote would remove the routine excess deposit. Failed orders would still need a refund path.
 
 ### Worked example
 

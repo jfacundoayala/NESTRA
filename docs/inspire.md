@@ -1,6 +1,10 @@
 # Inspire: what to make with it
 
-Material is also wasted when nobody knows what to do with it. [Inspire](https://nestramarket.vercel.app/#/inspire) is a specialized assistant that only knows about materials. It is a worktable. On one side is what you have, with the size and the thickness of each piece. On the other, large, is what you can make with it.
+After a shared purchase, an offcut may still be useful. [Open Inspire](https://nestramarket.vercel.app/?lang=en#/inspire) to see what fits the material you already have. Start with the desk organizer in the example, then choose **View cutting plan** to check the dimensions.
+
+The example uses **48% of the eucalyptus, 57% of the acrylic, and 9% of the leather**. Each percentage compares the area of the required parts with its own starting piece and rounds to a whole percent. The spaces between cuts and around the edges are excluded. These are layout estimates. The shape of the remaining material determines what you can make next.
+
+The built-in catalog works without an AI key. When available, the AI can suggest additional ideas for the first selected material. Editing dimensions and opening the cutting plan do not place an order.
 
 The table opens with three materials as an example: eucalyptus, acrylic and leather. You can change their sizes, leave out the ones you do not have and add any of our 18, grouped in seven families that go from wood and boards to fabric and leather. A piece posted in the market arrives with its own size.
 

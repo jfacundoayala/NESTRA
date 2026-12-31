@@ -328,3 +328,23 @@ html:has(.last-spot) { scroll-padding-bottom: 90px; }
   .last-spot.complete .counter { margin-block: 3px; }
   .last-spot.complete > .board { margin-block: 4px; }
 }
+
+/* Keep the comparison above the action bar on short phones. */
+@media (max-width: 480px) and (max-height: 700px) {
+  .last-spot:not(.complete) > .board { margin-block: 6px 14px; }
+  .last-spot:not(.complete) .board .plan { max-width: 152px; }
+  .last-spot.complete > .board { margin-bottom: 12px; }
+}
+/* At 320px, put the cut diagram beside the price instead of above the table. */
+@media (max-width: 350px) and (max-height: 700px), (max-width: 480px) and (max-height: 630px) {
+  article.last-spot { display: grid; grid-template-columns: minmax(0, 1fr) 124px; gap: 0 8px; margin-top: 4px; }
+  .last-spot > .top { align-self: center; }
+  .last-spot .top h1 { font-size: 1.25rem; }
+  .last-spot .lead .price { font-size: 1.45rem; }
+  .last-spot.complete .lead { font-size: .875rem; }
+  .last-spot > .board { align-self: center; }
+  .last-spot > .board figcaption { font-size: .6875rem; }
+  .last-spot .side > * { grid-column: 1 / -1; min-width: 0; }
+  .last-spot :is(th,td) { padding-block: 3px; }
+  .last-spot:not(.complete) > .board { margin-bottom: 19px; }
+}

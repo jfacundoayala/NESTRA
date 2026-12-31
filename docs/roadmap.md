@@ -2,6 +2,18 @@
 
 Each stage starts only if the one before it worked. The limits we already know are in the [technical overview](technical-overview.md#known-limits).
 
+## From one shared purchase to repeat orders
+
+| Opportunity | Next step | Measure of progress |
+|---|---|---|
+| Shared materials | Agree on a material, a pickup point, and a closing date with a local supplier | A group completes an order and each buyer saves after fees, cutting, and pickup |
+| Customer expansion | Invite independent makers, workshops, and small businesses alongside students | Completed orders and repeat purchases by customer group |
+| Volume purchasing | Apply the volume rule demonstrated on Testnet to confirmed supplier prices | Savings unlocked for earlier buyers when the group crosses a threshold |
+| Combined purchasing | Combine eligible products from one supplier under a single spending threshold | Actual savings against separate orders and time spent processing the group |
+| Autonomous purchasing | Extend x402 and delegated limits to monitoring eligible offers | Purchases within the authorized budget, material requirements, and deadline |
+
+The supplier receives a coordinated request in the proposed commercial workflow. Today the contract settles individual pickups. A consolidated payout is a separate milestone.
+
 ## Finish what is open
 
 | What | What is missing |
@@ -34,7 +46,7 @@ Each stage starts only if the one before it worked. The limits we already know a
 
 **With whom, why with shops and why in our region.** [First market](pilot.md).
 
-**Before the first real orders.** More conversations about the last purchase, outside Lucía's team and her class. So far we have [four short ones](field-notes.md).
+**Before the first real orders.** More conversations about the last purchase, outside Lucía's team and her class. Our [field notes](field-notes.md) cover one cofounder’s purchase and three student interviews.
 
 ## From pesos to USDC and back
 

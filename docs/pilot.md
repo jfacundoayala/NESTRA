@@ -40,4 +40,4 @@ NESTRA comes from Chaco, in the northeast of Argentina. We think there is a lot 
 
 **Our hypothesis.** Someone who would never open an account at an exchange may still use Stellar to buy a quarter of a unit, if it costs less and there is no new word to learn. We have not proved it.
 
-See also [where we start](business-model.md#where-we-start), [the weak points](business-model.md#the-weak-points) and [what people told us](field-notes.md).
+See also [where we start](business-model.md#where-we-start), [the weak points](business-model.md#what-we-will-measure) and [what people told us](field-notes.md).

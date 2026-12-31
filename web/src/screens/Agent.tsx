@@ -48,6 +48,29 @@ export function Agent({ order, go }: { order?: string; go: Go }) {
   )
 }
 
+/** A historical Testnet order, separate from the open spot that changes on every purchase. */
+function AgentReceipt({ explorer }: { explorer: string }) {
+  const { pick } = useLanguage()
+  const steps = [
+    [pick(['Depósito de 20,00 USDC', '20.00 USDC deposit']), 'e9a2a52b8fb484b0274e22bfd223320a69bfea9c3bd3aa00cea80f00eabb3a6f'],
+    [pick(['Reserva del corte', 'Piece reserved']), '437a7fb2f9b6ec8cf110af2863a7ed7ab21b3198620caedb20942dc162a76ffc'],
+    [pick(['Devolución de 5,32 USDC', '5.32 USDC returned']), '5033c4be3b378ce648b24ea3b0648bf6929a11b0d70a8b9b6238a28081a56250'],
+  ] as const
+  return (
+    <details className="panel other" data-testid="x402-receipt">
+      <summary>{pick(['Ver un pago x402 en Stellar Testnet', 'Verify an x402 payment on Stellar Testnet'])}</summary>
+      <p>{pick([
+        'Pedido de prueba 1670. Un agente externo reservó una pieza por 14,68 USDC después de la devolución. El retiro quedó pendiente.',
+        'Test order 1670. An external agent reserved a piece for 14.68 USDC after the refund. Pickup was still pending.',
+      ])}</p>
+      <ol>{steps.map(([label, hash]) => (
+        <li key={hash}><a href={txLink(explorer, hash)} target="_blank" rel="noreferrer">{label} ↗</a></li>
+      ))}</ol>
+      <small>{pick(['Los importes se redondean a dos decimales. Abrir estos comprobantes no genera pagos.', 'Amounts are rounded to two decimals. Opening these receipts makes no payment.'])}</small>
+    </details>
+  )
+}
+
 function Account() {
   const { t } = useLanguage()
   const { busy, doing, problem, openAccount, fingerprint } = useVisit()
@@ -90,6 +113,7 @@ function Invite({ go }: { go: Go }) {
       <p>{t('agentExtra')}</p>
       <p>{t('agentTwoWays')}</p>
       <small className="notice" data-testid="real-practice">{t('agentRealPractice')}</small>
+      {network?.network === 'testnet' && <AgentReceipt explorer={network.explorer} />}
       {account ? <Limit go={go} /> : (
         <div className="panel agent">
           <div className="who"><Bot /><h2>{t('limitTitle')}</h2><small className="state">{t('example')}</small></div>
