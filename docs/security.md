@@ -2,6 +2,8 @@
 
 **NESTRA has not been audited and runs only on Stellar testnet.** Do not use it with real money.
 
+No third party has audited the contracts. Every review listed here was done by our own team with AI tools, except two that the repository calls outside reviews and that are [described below](#how-it-was-reviewed).
+
 ## Who can do what with the money
 
 | Who | Can | Cannot |
@@ -50,7 +52,9 @@ Accounts that cannot receive USDC have their own tests: `a_workshop_that_cannot_
 
 ## How it was reviewed
 
-These were our own reviews, done with AI agents that did not see each other's conclusions. **They do not replace an audit.**
+These were our own reviews, done with AI agents that did not see each other's conclusions. **They do not replace an audit.** No security firm and no independent auditor has audited the contracts.
+
+**The two outside reviews.** [What we found](audits/reviews.md) has two entries from December 25, 2026 that say "an outside review". [The first](audits/reviews.md#an-outside-review) read the project. [The second](audits/reviews.md#links-the-simulation-and-the-phone) used the page on a phone and on a computer. The repository does not record who did them or how, so do not read them as an independent review. Neither is a security audit of the contracts. Both entries say that no contract changed, and we checked each finding against the code or the page before changing anything.
 
 They found three serious problems, all fixed:
 
