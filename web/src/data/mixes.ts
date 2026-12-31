@@ -98,11 +98,11 @@ export const MIXES: Mix[] = [
 /** About how many minutes of work each idea takes, and whether it asks for some practice. Our own estimate, without drying times or the workshop. */
 export const EFFORT: Record<string, { minutes: number; easy: boolean }> = Object.fromEntries((
   [
-    [30, true, 'model-base tags garden-labels stone-coasters plant-base show-base glass-top glass-coasters soap-base cable-wraps desk-mat'],
-    [45, true, 'signs phone-stand tangram key-rack photos house-number tic-tac-toe memo-board glass-frame'],
+    [30, true, 'model-base tags garden-labels stone-coasters plant-base show-base glass-top glass-coasters soap-base cable-wraps desk-mat viewfinder floating-herbarium corner-bookmark'],
+    [45, true, 'signs phone-stand tangram key-rack photos house-number tic-tac-toe memo-board glass-frame flower-press pattern-stamp desk-calendar color-fan earring-display drawer-pulls napkin-rings'],
     [45, false, 'door-plate'],
     [60, true, 'coasters panels bookends painted-sign pennants'],
-    [60, false, 'frame notebook-cover'],
+    [60, false, 'frame notebook-cover mini-loom card-pocket'],
     [90, false, 'organizer box crate planter display clock riser terrarium pouch cushion'],
     [120, false, 'relief tool-roll tote laptop-sleeve'],
   ] as const).flatMap(([minutes, easy, slugs]) => slugs.split(' ').map((slug) => [slug, { minutes, easy }])))
