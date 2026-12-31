@@ -16,7 +16,7 @@
 
 **The problem as we live it.** Materials for course projects are hard to find, expensive and sold in sizes larger than one project needs. The rest is wasted. Lucía, our cofounder, studies Industrial Design there. Her team bought a full board for a university project and took nearly half of it home unused. [Field notes](docs/field-notes.md).
 
-**Next, as a hypothesis we have not tested:** makers and self-taught builders, small workshops and SMEs in north-east Argentina. We have not yet talked with a workshop or an SME.
+**Next, as a hypothesis we have not tested:** makers and self-taught builders, small workshops and SMEs in north-east Argentina. We have not yet talked with a workshop or an SME as a buyer.
 
 ## How one small piece lowers the price
 
@@ -54,11 +54,11 @@ Prefer to watch? Open [the automatic demo](https://nestramarket.vercel.app/?lang
 
 ## What works, what is simulated, what is missing
 
-| Works on Testnet today | Simulated or example | Not built yet |
+| Works on Testnet today | Simulated or example | Not built or not proved yet |
 |---|---|---|
 | Deposit, close, refund on request, pickup and payment to shop and workshop ([five transactions](docs/transactions.md#a-whole-purchase)) | People, shops, workshops and every price in the demo | A real purchase. No real money has moved and there are no users |
 | Full refund when the group does not fill or the shop is late ([proof](docs/evidence.md#what-is-proved)) | The shop saying the goods are ready. You press a button for it | A third-party audit. Nobody outside the team has audited the contracts |
-| Exact deposit with zero change, orders 1673 and 1672 ([receipts](docs/exact-deposit.md)) | The physical cut and pickup | Paying in pesos. No anchor is connected |
+| Exact deposit with zero change in order 1673, and a full refund in order 1672 when the group fell short ([receipts](docs/exact-deposit.md)) | The physical cut and pickup | Paying in pesos. No anchor is connected |
 | Your own plan in **Cut**, shared by link between two accounts | Listings in **Bulk** and **Explore**, apart from the live last spot | A relayer that pays network fees for buyers |
 | An agent buys with x402 or within a limit its person signed ([agents](docs/agents.md)) | The practice agent, which is a program run by the page | An independent arbiter. On Testnet it is our team |
 | Passkey account, tested in desktop browsers with a simulated fingerprint | Pictures in **Inspire**, which are illustrations | Passkeys on real phones, still to be tested |
@@ -73,13 +73,18 @@ Strangers pay before anyone knows if the group will fill, so somebody has to hol
 
 ### Built with Stellar's 2026 stack
 
+Three pieces that went live on Stellar in 2026: x402, Protocol 26 and Protocol 27.
+
 | Piece | How NESTRA uses it | See it |
 |---|---|---|
 | [x402 on Stellar](https://developers.stellar.org/docs/build/agentic-payments/x402) | An outside agent pays its deposit over HTTP and pays no network fee. Our server is the facilitator, on Testnet only. A 15 USDC cap in the client stopped a 20 USDC deposit | [Order 1670](docs/agents.md#verify-an-x402-purchase) · [the cap](docs/agents.md#check-the-spending-cap) |
-| Passkeys with [Smart Account Kit](https://github.com/stellar/smart-account-kit) and OpenZeppelin smart accounts | The account opens with a fingerprint or face. No wallet to install and no secret words | [Accounts](docs/architecture.md#accounts) |
 | [Protocol 26](https://developers.stellar.org/docs/tokens/stellar-asset-contract#creating-trustlines-from-a-contract): a contract can create a trustline | A new test account receives USDC and gets its order ready in one transaction | [Transaction](https://stellar.expert/explorer/testnet/tx/1f62bc08cfdbb8327d584872140490164d7b9cd8307bf71853528ae735e2707a) |
-| [Protocol 27](https://developers.stellar.org/docs/networks/software-versions): address-bound credentials | Before a fingerprint signs, the page checks the address inside what it is asked to sign | [`guard.ts`](web/src/stellar/guard.ts) |
-| USDC [allowance](https://developers.stellar.org/docs/tokens/token-interface#allowances) with an amount and an end date | The limit a person gives an agent is enforced by the token, not only by our code | [With a limit](docs/agents.md#with-a-limit) |
+| [Protocol 27](https://developers.stellar.org/docs/networks/software-versions): address-bound credentials | Each fingerprint approval also signs the address of its account. The page checks that address first | [`guard.ts`](web/src/stellar/guard.ts) |
+
+Also from Stellar:
+
+- **Passkeys** with [Smart Account Kit](https://github.com/stellar/smart-account-kit) and OpenZeppelin smart accounts. The account opens with a fingerprint or face. No wallet to install and no secret words. [Accounts](docs/architecture.md#accounts).
+- **USDC [allowance](https://developers.stellar.org/docs/tokens/token-interface#allowances)** with an amount and an end date. The limit a person gives an agent is enforced by the token, not only by our code. [With a limit](docs/agents.md#with-a-limit).
 
 ### Contracts on Testnet
 
