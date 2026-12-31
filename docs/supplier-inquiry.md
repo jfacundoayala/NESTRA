@@ -4,9 +4,24 @@
 
 [Check the dimensions](#local-mdf-quote-and-modeled-savings) · [Follow the costs and fees](#including-costs) · [Compare individual and shared prices](https://nestramarket.vercel.app/?lang=en#/shared-quote)
 
-## Which suppliers can combine orders?
+## What shops answered about a combined order
 
-On December 28–29, 2026, **14 suppliers across seven material categories** in Resistencia, Argentina, confirmed they could accept a combined order. Each supplier appears once below. The responses describe purchasing terms. Our next step is to agree on eligible materials, volume prices, and pickup arrangements with participating suppliers.
+On December 28 and 29, 2026 we contacted material shops in Resistencia, Argentina, by WhatsApp and phone. We asked one practical question: if several people place a single order with a single payment, would you accept it?
+
+| Step | Shops |
+|---|---:|
+| Contacted | 37 |
+| Replied | 19 |
+| Did not reply | 18 |
+| Answered the question about one combined order | 14 |
+| Said yes to it | 14 |
+| Replied without answering that question | 5 |
+
+**14 of the 37 shops we contacted said yes.** This is not an acceptance rate. The other 23 gave no answer to the question, nobody picked the 37 at random and all of them are in one city. The first day's tally counted a shop that sent only an automatic message as not replying.
+
+The 14 answered a question. None of them has joined NESTRA, signed an agreement, accepted a fee or taken an order. We name no shop on this page.
+
+The table groups the 14 by the material discussed, in seven categories. Each supplier appears once.
 
 | Material discussed | Suppliers | What they reported |
 |---|---:|---|
@@ -18,9 +33,26 @@ On December 28–29, 2026, **14 suppliers across seven material categories** in 
 | Glass | 2 | Both accept combined orders. Neither reported a price advantage for the same work. |
 | Granite and marble | 1 | Custom cuts and combined orders are available. No discount was confirmed. |
 
+## What we asked and what we did not
+
+**What we asked.** Whether the shop would take one combined order with a single payment. The shops also told us their minimum sizes, cutting and discounts, which the table above records.
+
+**The product does not do that yet.** The contract on Stellar Testnet does not pay the shop once. It settles buyer by buyer. After the shop says the goods are ready, each pickup confirmation pays the shop and the cutting workshop for that buyer's part. So a yes to one order with one payment is not a yes to the way NESTRA pays today. One consolidated payout is a future goal.
+
+**What we did not ask.** No shop was asked about the 4% provider fee, about being paid after pickup or about USDC.
+
+**The next questions to ask a shop**
+
+1. Would you accept receiving 4% less than your price on an order that reaches you through NESTRA?
+2. Would you accept being paid when each buyer confirms the pickup and not at the sale, with the deposits already held by a contract?
+3. Would you accept USDC, or only pesos through a partner that exchanges them? That path is [not built](roadmap.md#from-pesos-to-usdc-and-back).
+4. Would you confirm stock, a cutting plan, a price and a pickup window for one real board?
+
+Until a shop answers these, we count no shop as agreeing to NESTRA's terms.
+
 ## What we learned
 
-Five suppliers require at least a half unit, including three that require full units. Four described potential discounts. One of those four also reported a minimum size, so the two groups cover eight distinct suppliers. These conditions show where to look for savings. Actual savings depend on each buyer's alternative, cutting and pickup.
+Of the 14, five suppliers require at least a half unit, including three that require full units. Four described potential discounts. One of those four also reported a minimum size, so the two groups cover eight distinct suppliers. These conditions show where to look for savings. Actual savings depend on each buyer's alternative, cutting and pickup.
 
 Start with shared materials where minimum sizes matter. Test volume pricing where quantities unlock a discount, then combinations of eligible products at a single supplier. Today the contract settles by buyer. A consolidated supplier payout is a future goal.
 
