@@ -77,7 +77,7 @@ Three pieces that went live on Stellar in 2026: x402, Protocol 26 and Protocol 2
 
 | Piece | How NESTRA uses it | See it |
 |---|---|---|
-| [x402 on Stellar](https://developers.stellar.org/docs/build/agentic-payments/x402) | An outside agent pays its deposit over HTTP and pays no network fee. Our server is the facilitator, on Testnet only. A 15 USDC cap in the client stopped a 20 USDC deposit | [Order 1670](docs/agents.md#verify-an-x402-purchase) · [the cap](docs/agents.md#check-the-spending-cap) |
+| [x402 on Stellar](https://developers.stellar.org/docs/build/agentic-payments/x402) | An outside agent pays its deposit over HTTP and pays no network fee. Our server is the facilitator, on Testnet only. With a 15 USDC cap per payment, the x402 client refused a 20 USDC deposit request before any transaction | [Order 1670](docs/agents.md#verify-an-x402-purchase) · [the cap](docs/agents.md#check-the-spending-cap) |
 | [Protocol 26](https://developers.stellar.org/docs/tokens/stellar-asset-contract#creating-trustlines-from-a-contract): a contract can create a trustline | A new test account receives USDC and gets its order ready in one transaction | [Transaction](https://stellar.expert/explorer/testnet/tx/1f62bc08cfdbb8327d584872140490164d7b9cd8307bf71853528ae735e2707a) |
 | [Protocol 27](https://developers.stellar.org/docs/networks/software-versions): address-bound credentials | Each fingerprint approval also signs the address of its account. The page checks that address first | [`guard.ts`](web/src/stellar/guard.ts) |
 
