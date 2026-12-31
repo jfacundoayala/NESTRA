@@ -4,15 +4,37 @@ A small purchase can face two different prices. A workshop may be able to buy ex
 
 ## Where the idea came from
 
-Lucía's team built VÉRTICE in Resistencia, Argentina. She recalls about ARS 60,000 for eucalyptus, ARS 40,000 for travel, 12 free cuts and roughly half the wood left over. This is a first-hand account. Three classmates also expressed interest. We treat that as a reason to test the product. [Field notes](field-notes.md)
+Lucía's team built a university project in Resistencia, Argentina. She recalls about ARS 60,000 for eucalyptus, ARS 40,000 for travel, 12 cuts at no charge and roughly half the wood left over. This is a first-hand account with no receipts. We treat it as a reason to test the product. [Field notes](field-notes.md)
+
+## Who comes first
+
+**First users.** Industrial Design students at the Faculty of Architecture and Urbanism of National University of the Northeast (Universidad Nacional del Nordeste, UNNE), known as FAU-UNNE, in Resistencia. Industrial Design had [364 students in 2025](https://www.unne.edu.ar/wp-content/uploads/Estudiantes2025.pdf). The 5,453 figure in the same table is the whole school at its main campus, with Graphic Design (1,646) and Architecture (3,443) included. These are enrollment counts. They say how many people study there. They do not say how many have this problem or would buy.
+
+**The path.** Step 1 is where we start. Steps 2 to 5 are hypotheses.
+
+| Step | Who | What we have |
+|---|---|---|
+| 1 | Industrial Design students at FAU-UNNE | One purchase by our cofounder and six classmates asked informally. [Field notes](field-notes.md) |
+| 2 | Graphic Design and Architecture students in the same school | A hypothesis. Lucía's account is that they also build models and prototypes. Nobody from those courses was asked |
+| 3 | Makers and self-taught builders in Resistencia | A hypothesis. Nobody was asked |
+| 4 | Small workshops | A hypothesis. No workshop has been interviewed |
+| 5 | Small and medium businesses in north-east Argentina | A hypothesis. No business has been interviewed |
+
+No workshop and no business has been interviewed yet. The sign shop and the small business in the demo are examples.
+
+## What students told us
+
+Lucía asked six Industrial Design classmates, informally, by message and in person. We keep written answers from three of them, about MDF, gray cardboard and corrugated plastic. We have no record of what the other three said, so we report nothing about them. Lucía says the three with written answers told her they would use NESTRA. That is her account and not a written answer.
+
+There is no waiting list, no commitment and no real purchase. [What each of the three answered](field-notes.md#what-lucía-asked-other-students)
 
 ## What we measured
 
 | Evidence | Result | What it tells us |
 |---|---|---|
 | [Published prices](business-model.md) at 24 Argentine shops offering both formats | At 17, every smaller format we checked cost more per square meter | There is a price gap worth investigating. Area alone cannot tell us the final cost of a cut. |
-| [Suppliers who confirmed combined orders](supplier-inquiry.md) in Resistencia, December 28–29, 2026 | 14 confirmations across seven material categories | Each shop counts once. This is a count of affirmative answers to a specific question. It does not estimate an acceptance rate for all suppliers. |
-| Buying terms | Five minimum sizes and four possible discounts, with one supplier in both groups | Eight distinct suppliers gave us a concrete reason to compare prices. |
+| [Shops asked about one combined order](supplier-inquiry.md) in Resistencia, December 28 and 29, 2026 | 37 contacted. 19 replied and 18 did not. 14 answered the question and all 14 said yes, across seven material categories. 5 replied without answering it. | Each shop counts once. This is a count of affirmative answers to a specific question. It does not estimate an acceptance rate for all suppliers. The question was about one order with a single payment. Nobody asked about the 4% provider fee, being paid after pickup or USDC. |
+| Buying terms among those 14 | Five minimum sizes and four possible discounts, with one supplier in both groups | Eight distinct suppliers gave us a concrete reason to compare prices. |
 | [Local MDF quote](supplier-inquiry.md#local-mdf-quote-and-modeled-savings) | One full unit at ARS 135,978.57. An illustrative layout fits eight pieces for three buyers using about 91% of its area. | Material price is quoted. Layout, cutting, pickup and buyer demand still need confirmation for a real order. |
 
 The two supplier datasets answer different questions and may overlap. We do not add them together or extrapolate these rates to the region. None of these counts measures signed partnerships, orders placed or acceptance of a fee.
@@ -42,6 +64,8 @@ Using the [local quote and explicit assumptions](supplier-inquiry.md#including-c
 Buyer C's all-in cost would be ARS 62,155.78. If an equivalent individual offer cost ARS 64,000, this buyer would save only 2.88%. The group would fail the proposed threshold even if the other two buyers saved much more. The ARS 64,000 counterexample is hypothetical.
 
 ## What we would measure
+
+None of this has been measured. The [planned pilot](pilot.md#the-planned-pilot) with 12 students over 30 days would count it. The pilot has not started.
 
 | Measure | How to count it |
 |---|---|
