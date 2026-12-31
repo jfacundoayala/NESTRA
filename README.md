@@ -8,7 +8,19 @@
 
 **NESTRA lets people buy a material together. Each one takes and pays only for the part they need, and a Soroban contract holds the USDC until pickup.** In the demo the whole board costs 43.68 test USDC and Mary's piece costs 14.68, already cut. That is **66% less** than the whole board and 33% less than the same piece cut on its own at 22.00. The prices are examples. Built for **Stellar Hacks: Full Orbit**, on Stellar Testnet.
 
-**For judges:** [5-minute guide](docs/test-guide.md) · [evidence on one page](docs/evidence.md) · [every claim and its proof](docs/claims.md) · [transactions](docs/transactions.md) · one command, no install and no keys: `node scripts/judge.mjs`
+## Verify NESTRA in 60 seconds
+
+No install, no wallet and no keys. Each link below opens a result that is already on Stellar Testnet.
+
+| See | Open |
+|---|---|
+| A completed group order | [Receipt of order 1673](https://nestramarket.vercel.app/?lang=en#/receipt/1673). Five payments, 243.36 test USDC, zero change |
+| A refund when the group fell short | [Order 1672](docs/exact-deposit.md#check-the-two-orders). Mary took back her whole 14.6848 |
+| The contract that holds the money | [`nestra` on Stellar Expert](https://stellar.expert/explorer/testnet/contract/CDPDANCHNY6O6YGKH32OCAA5G4WV2O6MXEUT63NLHA56TRMCAPTM5RMQ) |
+| An agent that pays with x402, and its cap | [Order 1670](docs/agents.md#verify-an-x402-purchase) · [the cap](docs/agents.md#check-the-spending-cap) |
+| What shops and students told us | [Market validation](docs/market-validation.md) |
+
+A purchase of your own takes about three minutes, because the group has to close first: [5-minute guide](docs/test-guide.md). Also for judges: [evidence on one page](docs/evidence.md) · [every claim and its proof](docs/claims.md) · [transactions](docs/transactions.md) · one command, `node scripts/judge.mjs`
 
 ## Who it is for
 
@@ -31,7 +43,19 @@ Two businesses order two full boards each. Three people need smaller pieces of M
 
 Example prices in test USDC. Mary's cost includes cutting and the buyer fee. The businesses ordered earlier and still pay less.
 
-## What is new
+<a id="what-is-new"></a>
+
+## What makes NESTRA different
+
+**Splitting a bill divides a price that is already set. NESTRA lowers the price before anyone pays.** It turns separate needs into one larger order.
+
+| | Buying alone | Splitting a bill | NESTRA |
+|---|---|---|---|
+| Price | The shop's price for one buyer | The same total, divided | Drops when the group reaches a volume step |
+| Material | A whole unit, with leftovers | Not its job | Each buyer takes the piece they need |
+| Who holds the money | The shop, at the sale | Whoever paid first | A contract, until pickup or refund |
+
+[The longer comparison](docs/technical-overview.md#next-to-other-ways-of-paying-together)
 
 - **A shared unit counts only when it is full.** One board is split into parts of different sizes. It joins the group order as one unit only when every spot is paid, so the last small buyer can move everyone to a cheaper price step. Rule: [`complete`](https://github.com/jfacundoayala/nestra/blob/main/contracts/nestra/src/lib.rs#L286-L288) and [`complete_count`, `demand_at`, `clearing_price`](https://github.com/jfacundoayala/nestra/blob/main/contracts/nestra/src/lib.rs#L324-L341). Test with the demo numbers: [`the_last_place_completes_the_sheet_and_lowers_everyones_price`](https://github.com/jfacundoayala/nestra/blob/main/contracts/nestra/src/test.rs#L768).
 - **An x402 payment that waits for the pickup.** x402 was made to pay a seller right away. Here the agent's [20 USDC go to a contract made for that order](https://stellar.expert/explorer/testnet/tx/9dd33fb3ba63185d971be70151a245931f177156e9b06d97e736baae68ecdeb5), which [moves them into the purchase contract](https://stellar.expert/explorer/testnet/tx/86aabe95f0b8a6b3f93e1863f6f0d0196bbc02d9356f1e81f897fd15b791ca02). The shop is paid when the person confirms the pickup. [All five steps](docs/transactions.md#an-ai-agent-buys-with-x402).
@@ -61,7 +85,7 @@ Prefer to watch? Open [the automatic demo](https://nestramarket.vercel.app/?lang
 | Exact deposit with zero change in order 1673, and a full refund in order 1672 when the group fell short ([receipts](docs/exact-deposit.md)) | The physical cut and pickup | Paying in pesos. No anchor is connected |
 | Your own plan in **Cut**, shared by link between two accounts | Listings in **Bulk** and **Explore**, apart from the live last spot | A relayer that pays network fees for buyers |
 | An agent buys with x402 or within a limit its person signed ([agents](docs/agents.md)) | The practice agent, which is a program run by the page | An independent arbiter. On Testnet it is our team |
-| Passkey account, tested in desktop browsers with a simulated fingerprint | Pictures in **Inspire**, which are illustrations | Passkeys on real phones, still to be tested |
+| Passkey account, tested in desktop browsers with a simulated fingerprint | Pictures in **Inspire**, which are illustrations | Passkeys on real phones, still to be tested ([checklist](docs/phone-test.md)) |
 
 The full list is in [what is real and what is not](docs/technical-overview.md#what-is-real-and-what-is-not), [known limits](docs/technical-overview.md#known-limits) and [security](docs/security.md).
 
