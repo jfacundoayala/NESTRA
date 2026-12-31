@@ -14,8 +14,8 @@ The counts on this page are for the current code. [CI](https://github.com/jfacun
 | `contracts/permit` | 16 passed | Same deploy step |
 | **Contract tests** | **115 passing, plus 1 ignored** | 82 + 8 + 9 + 16 |
 | Web unit tests (`npm test`) | 1,250 passed | CI job **Web (types, tests, build and simulated demo)** |
-| Simulated browser demo, Chromium | 143 passed | Same web job, `VITE_NETWORK=none` |
-| Simulated browser demo, WebKit | 139 passed | Same web job, Safari's engine |
+| Simulated browser demo, Chromium | See the Chromium run | Same web job, `VITE_NETWORK=none` |
+| Simulated browser demo, WebKit | See the WebKit run | Same web job, Safari's engine |
 | Chain and agent browser tests | 30 passed | CI job **Whole demo on a Stellar network of its own** |
 | Lost answers, slow network and long waits | 14 passed | By hand on testnet, because they cut the network on purpose. `trouble.spec.ts` and four tests of `waits.spec.ts` |
 

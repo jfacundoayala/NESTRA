@@ -12,7 +12,7 @@ One page for whoever judges or checks NESTRA. Everything runs on Stellar **testn
 | The contract holds what it owes | `node scripts/solvency.mjs` after `npm ci` in `web` | 1,626 purchases read on December 28, 2026 and a difference of 0. They are tests and demo visits |
 | The contracts on testnet are built from this code | [GitHub verification](https://github.com/jfacundoayala/nestra/actions/runs/51842942854) | The six match |
 | The rules are tested | `cargo test --locked` in `contracts/nestra` | 82 passed and 1 ignored. All the contracts have 115 |
-| The page is tested | `npm test` in `web` and [CI](https://github.com/jfacundoayala/nestra/actions/workflows/ci.yml) | 1,250 unit tests and 143 simulated browser tests |
+| The page is tested | `npm test` in `web` and [CI](https://github.com/jfacundoayala/nestra/actions/workflows/ci.yml) | 1,250 unit tests and browser checks in Chromium and WebKit |
 
 ## What is simulated
 
