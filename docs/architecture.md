@@ -31,7 +31,7 @@ flowchart LR
 | `web/vite.config.ts`, `web/vercel.mjs`, `web/playwright.config.ts` | The dev server, the build for Vercel and the browser test settings. See the [web README](../web/README.md) |
 | [`scripts`](../scripts), judge checks | `judge.mjs` and `solvency.mjs` read Testnet, `exact-deposit.mjs` opens two new test orders and `mutants.py` breaks the rules of the contracts one at a time |
 | [`scripts`](../scripts), money arithmetic | `prices.py` repeats the published savings, `fees.mjs` and `costs.mjs` read the network fees |
-| [`scripts`](../scripts), deployment | `deploy.sh` builds, tests and deploys the six contracts and writes the deployment record |
+| [`scripts`](../scripts), deployment | `deploy.sh` builds the six contracts, tests the compiled `demo`, `gate` and `permit`, deploys `nestra`, `gate`, `permit` and `demo`, uploads the code of `mailbox` and `person`, and writes the deployment record |
 | [`scripts`](../scripts), pictures and previews | `idea_pictures.py` and `material_samples.py` render the pictures of ideas and materials, `preview.html` is the page behind the link preview |
 | [`scripts`](../scripts), other entries | `unique.mjs` searches the public list of entries of the hackathon for the same subject. What each script needs and printed is in the [scripts README](../scripts/README.md) |
 | [`docs`](README.md) | Every document, with the question it answers. `docs/audits` has our reviews, `docs/images` and `docs/brand` the pictures and the logo |
