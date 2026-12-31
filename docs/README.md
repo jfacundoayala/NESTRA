@@ -14,7 +14,7 @@ Start with the [judge’s guide](test-guide.md) for a five-minute walkthrough, i
 
 The [business model](business-model.md) follows the money from buyer deposits to provider payouts. The [market evidence](market-validation.md) explains what the team measured and what each number means.
 
-- [Buyer interviews and the original purchase](field-notes.md)
+- [Conversations with classmates and the original purchase](field-notes.md)
 - [Supplier terms and the local MDF quote](supplier-inquiry.md)
 - [First market in Resistencia](pilot.md)
 

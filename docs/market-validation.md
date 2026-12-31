@@ -4,7 +4,7 @@ A small purchase can face two different prices. A workshop may be able to buy ex
 
 ## Where the idea came from
 
-Lucía's team built VÉRTICE in Resistencia, Argentina. She recalls about ARS 60,000 for eucalyptus, ARS 40,000 for travel, 12 free cuts and roughly half the wood left over. This is a first-hand account. Three classmates also expressed interest. We treat that as a reason to test the product. [Field notes](field-notes.md)
+Lucía's team built a university project in Resistencia, Argentina. She recalls about ARS 60,000 for eucalyptus, ARS 40,000 for travel, 12 free cuts and roughly half the wood left over. This is a first-hand account. Lucía also asked six Industrial Design classmates, informally, by message and in person. We kept three written answers, and Lucía says those three told her they would use NESTRA, but we have no written answer about that. We treat that as a reason to test the product. [Field notes](field-notes.md)
 
 ## What we measured
 

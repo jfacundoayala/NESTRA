@@ -2,12 +2,12 @@ import { FIELD_NOTES } from '../data/gain'
 import { useLanguage } from '../i18n'
 import type { TextKey } from '../i18n/texts'
 
-/** What three of them answered (docs/field-notes.md), without saying who. */
+/** The three written answers we kept (docs/field-notes.md), without saying who. */
 const ASKED: [TextKey, TextKey, TextKey][] = [['pathMdf', 'pathMdfBought', 'pathMdfLeft'], ['pathCardboard', 'pathCardboardBought', 'pathCardboardLeft'], ['pathPlastic', 'pathPlasticBought', 'pathPlasticLeft']]
 
 const COSTS: [TextKey, TextKey][] = [['caseWood', 'caseWoodText'], ['caseTrips', 'caseTripsText'], ['caseLeft', 'caseLeftText']]
 
-/** The purchase NESTRA started from and what three classmates told her. The field notes say what each part does not show (docs/field-notes.md). */
+/** The purchase NESTRA started from and the three written answers kept from the six classmates Lucía asked. The field notes say what each part does not show (docs/field-notes.md). */
 export function RealCase() {
   const { t } = useLanguage()
   return (
@@ -15,7 +15,7 @@ export function RealCase() {
       <h2>{t('caseTitle')}</h2>
       <div className="lived">
         <figure>
-          <img src="/vertice-estudio.webp" alt={t('casePhoto')} width={1122} height={1402} loading="lazy" />
+          <img src="/workstation-studio.webp" alt={t('casePhoto')} width={1122} height={1402} loading="lazy" />
           <figcaption>{t('casePhoto')}.</figcaption>
         </figure>
         <div>

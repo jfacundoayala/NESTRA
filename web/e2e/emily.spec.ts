@@ -964,7 +964,7 @@ test('Judge: under the run, the real case, the saving and the gains are read one
   expect((await page.locator('.run .cta').boundingBox())!.y).toBeLessThan((await page.getByRole('tablist').boundingBox())!.y)
 
   await expect(real.getByRole('heading')).toHaveText(['¿Por qué pagar por material que no vas a usar?', 'La historia detrás de NESTRA', '¿Y si lo que a nosotros nos sobraba era exactamente lo que otra persona necesitaba?', 'Qué nos contaron otros estudiantes'])
-  await expect(real.getByRole('img', { name: /VÉRTICE, estación portátil/ })).toBeVisible()
+  await expect(real.getByRole('img', { name: /El proyecto universitario de Lucía, una estación portátil/ })).toBeVisible()
   await expect(real).toContainText('Aunque los 12 cortes fueron gratuitos, los viajes sumaron un costo importante al de la madera.')
   // What the others answered, without saying who.
   await expect(real.getByRole('row')).toHaveText(['MaterialCompraSobrante', 'MDFTuvo que comprar la placa completaEstá en su casa sin uso', 'Cartón grisCompra de más por si se equivocaTiró lo chico y guarda lo grande', 'Plástico corrugadoSe arregló con lo que teníaNada. No le alcanzó'])
@@ -3115,9 +3115,9 @@ test('Judges: the example shows the problem and what the person pays, then the r
   await part(page, 'El caso real')
   await expect(real.getByRole('heading')).toHaveText(['¿Por qué pagar por material que no vas a usar?', 'La historia detrás de NESTRA', '¿Y si lo que a nosotros nos sobraba era exactamente lo que otra persona necesitaba?', 'Qué nos contaron otros estudiantes'])
   for (const text of ['estación portátil de trabajo', '0,90 × 2,40 m', '12 cortes fueron gratuitos', 'Estimamos que quedó cerca de la mitad de la madera sin usar.', 'Más proyectos. Menos desperdicio.']) await expect(real).toContainText(text)
-  await expect(real.getByRole('img', { name: /VÉRTICE, estación portátil/ })).toBeVisible()
+  await expect(real.getByRole('img', { name: /El proyecto universitario de Lucía, una estación portátil/ })).toBeVisible()
   await expect(real).toContainText('Datos aproximados basados en una experiencia real de compra.')
-  await expect(real).toContainText('Lucía les preguntó a tres compañeros de primer año de Diseño Industrial')
+  await expect(real).toContainText('Lucía les preguntó a seis compañeros de Diseño Industrial de la FAU de la Universidad Nacional del Nordeste (UNNE) por su última compra de materiales. Fue una consulta informal, por mensaje y en persona. Guardamos tres respuestas por escrito, sobre MDF, cartón gris y plástico corrugado.')
   await expect(real).not.toContainText(/\bARS\b|\$|pesos/)
   await expect(real.getByRole('link', { name: 'Leer las notas de campo, en inglés' })).toHaveAttribute('href', 'https://github.com/jfacundoayala/nestra/blob/main/docs/field-notes.md')
   for (const name of ['El ahorro', 'Lo que ganás', 'El caso real']) {
@@ -3144,7 +3144,7 @@ test('Judges: the example shows the problem and what the person pays, then the r
   await part(page, 'The real case')
   await expect(real.getByRole('heading')).toHaveText(['Why pay for material you won’t use?', 'The story behind NESTRA', 'What if the wood we had left over was exactly what someone else needed?', 'What other students told us'])
   for (const text of ['portable workstation', '0.90 × 2.40 m', '12 cuts done at no extra charge', 'We estimate that about half the wood went unused.', 'More projects. Less waste.']) await expect(real).toContainText(text)
-  await expect(real).toContainText('Lucía asked three first-year Industrial Design classmates')
+  await expect(real).toContainText('Lucía asked six Industrial Design classmates at FAU of National University of the Northeast (Universidad Nacional del Nordeste, UNNE) about their last purchase of materials. She asked informally, by message and in person. We kept three written answers, about MDF, gray cardboard and corrugated plastic.')
   await expect(real.getByRole('link', { name: 'Read the field notes' })).toBeVisible()
   // With the letters at twice the size the two sides go one under the other and nothing is cut.
   await part(page, 'The saving')

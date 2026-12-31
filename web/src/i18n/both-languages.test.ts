@@ -26,7 +26,7 @@ const told: Told[] = [
 const SPANISH = /[áéíóúñ¿¡]|\b(el|los|las|una|con|para|que|del|cortá|placa)\b/i
 const ENGLISH = /\b(the|and|with|your|for|of|cut|sheet)\b/i
 /** Without the names that are the same in both languages and without the figures to fill in. */
-const named = (text: string) => text.replace(/\bCut\b|Lucía|VÉRTICE|Olavarría|National University of the Northeast \(Universidad Nacional del Nordeste, UNNE\)|\{\w+\}/g, '')
+const named = (text: string) => text.replace(/\bCut\b|Lucía|Olavarría|National University of the Northeast \(Universidad Nacional del Nordeste, UNNE\)|\{\w+\}/g, '')
 /** It names the other language on purpose. */
 const IN_THE_OTHER = ['otherLanguage', 'otherLanguageLabel']
 
@@ -79,6 +79,10 @@ test('I9: the warnings of faux leather, tarpaulin and leather say the same in bo
 
 test('what a person reads of the ideas and the materials follows the same rules as the rest', () => {
   for (const [where, ...texts] of told) for (const text of texts) expect(text, where).not.toMatch(/[;—]|\bhueco|\bgratis\b|\bfree\b|entrenad|\btrained\b|\baquí\b/i)
+})
+
+test('no text says which year the students are in', () => {
+  for (const [where, ...texts] of told) for (const text of texts) expect(text, where).not.toMatch(/primer a[ñn]o|first[- ]year|fresh(?:man|men)/i)
 })
 
 test('no text is missing in a language or left in the other one', () => {

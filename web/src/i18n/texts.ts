@@ -212,10 +212,10 @@ export const TEXTS = {
     'Money and space are calculations you can check on this page. Transport, time and waste are what we want to avoid.',
   ],
   gainsOthers: ['Y del otro lado del mostrador', 'And on the other side of the counter'],
-  // The purchase NESTRA started from and what three classmates told her. Facts from docs/field-notes.md.
+  // The purchase NESTRA started from and the three written answers kept from the six classmates Lucía asked. Facts from docs/field-notes.md.
   caseTitle: ['¿Por qué pagar por material que no vas a usar?', 'Why pay for material you won’t use?'],
   caseOrigin: ['La historia detrás de NESTRA', 'The story behind NESTRA'],
-  caseText: ['Todo comenzó con VÉRTICE, una estación portátil de trabajo diseñada por Lucía Paz, cofundadora de NESTRA, junto a su equipo de Diseño Industrial en Argentina.', 'It all started with VÉRTICE, a portable workstation that NESTRA cofounder Lucía Paz designed with her industrial design team in Argentina.'],
+  caseText: ['Todo comenzó con un proyecto universitario, una estación portátil de trabajo diseñada por Lucía Paz, cofundadora de NESTRA, junto a su equipo de Diseño Industrial en Argentina.', 'It all started with a university project, a portable workstation that NESTRA cofounder Lucía Paz designed with her industrial design team in Argentina.'],
   caseChallenge: ['Para construirla necesitaban apenas algunas piezas de madera. Conseguirlas terminó siendo uno de los mayores desafíos del proyecto.', 'They only needed a few pieces of wood to build it. Getting them turned out to be one of the biggest challenges of the project.'],
   caseWood: ['Comprar más de lo necesario.', 'Buying more than they needed.'],
   caseWoodText: ['Para conseguir esas piezas tuvieron que adquirir una tabla completa de eucalipto de 0,90 × 2,40 m. No tenían la posibilidad de comprar únicamente lo que necesitaban.', 'To get those few pieces, the team had to buy an entire 0.90 × 2.40 m eucalyptus board. They couldn’t buy just the pieces they needed.'],
@@ -227,7 +227,7 @@ export const TEXTS = {
   caseBorn: ['De esa pregunta nació NESTRA.', 'That question sparked NESTRA.'],
   caseWith: ['Una plataforma que conecta necesidades individuales para convertirlas en compras compartidas, reducir costos y aprovechar mejor cada material.', 'NESTRA brings people together to share material purchases, lower costs and make better use of every material.'],
   caseTagline: ['Más proyectos. Menos desperdicio.', 'More projects. Less waste.'],
-  casePhoto: ['VÉRTICE, estación portátil de trabajo con tapa de eucalipto, cajón y patas telescópicas', 'VÉRTICE, a portable workstation with a eucalyptus top, a drawer and telescopic legs'],
+  casePhoto: ['El proyecto universitario de Lucía, una estación portátil de trabajo con tapa de eucalipto, cajón y patas telescópicas', 'Lucía’s university project, a portable workstation with a eucalyptus top, a drawer and telescopic legs'],
   caseMemory: ['Datos aproximados basados en una experiencia real de compra. Resistencia, Chaco, Argentina.', 'Approximate figures based on a real purchase in Resistencia, Chaco, Argentina.'],
   cutDemoGroup: ['Tu pieza completa la placa que compartís con Ana y Juan. Con esta placa, el grupo llega a cinco unidades y baja el precio para todos.', 'Your piece fills the last spot on the unit you share with Anna and John. This brings the group order to five units, lowering the price for everyone.'],
   cutDemoEdit: ['Simular con mis propias tarifas', 'Use my own rates'],
@@ -239,8 +239,8 @@ export const TEXTS = {
   demoSaved: ["Ahorrás {saved}", "You save {saved}"],
   demoScope: ["Ejemplo en USDC de prueba, sin traslado. Tu pieza incluye preparación, corte y servicio. El material sin cortar se compara al precio previo al descuento grupal.", "Example in test USDC, excluding transport. Your piece includes setup, cutting and service fees. The uncut material is priced before the group discount."],
   caseMates: [
-    'Lucía les preguntó a tres compañeros de primer año de Diseño Industrial de la FAU de la Universidad Nacional del Nordeste (UNNE) por su última compra. Uno todavía tiene MDF sin usar, otro guarda los recortes grandes de cartón gris y el tercero adaptó su trabajo al plástico corrugado que tenía.',
-    'Lucía asked three first-year Industrial Design classmates at FAU of National University of the Northeast (Universidad Nacional del Nordeste, UNNE) about their last purchase. One still has unused MDF, another keeps the large gray cardboard offcuts and the third adapted the project to the corrugated plastic already at hand.',
+    'Lucía les preguntó a seis compañeros de Diseño Industrial de la FAU de la Universidad Nacional del Nordeste (UNNE) por su última compra de materiales. Fue una consulta informal, por mensaje y en persona. Guardamos tres respuestas por escrito, sobre MDF, cartón gris y plástico corrugado.',
+    'Lucía asked six Industrial Design classmates at FAU of National University of the Northeast (Universidad Nacional del Nordeste, UNNE) about their last purchase of materials. She asked informally, by message and in person. We kept three written answers, about MDF, gray cardboard and corrugated plastic.',
   ],
   caseLink: ['Leer las notas de campo, en inglés', 'Read the field notes'],
   /** The measure is one word, so on a phone it goes to the next line whole. */

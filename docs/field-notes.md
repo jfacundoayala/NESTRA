@@ -1,7 +1,7 @@
 # Why a single class can buy together
 
 > “I had to buy the whole board.”  
-> — First-year Industrial Design student, translated from Spanish
+> — Industrial Design student, translated from Spanish
 
 A team needs a few pieces for a model. The lumberyard sells a full board. Across the studio, another team is looking for the same thickness of wood, for the same deadline. Buying separately, both teams can end up paying for material the other could use.
 
@@ -13,25 +13,25 @@ At the Faculty of Architecture and Urbanism at Universidad Nacional del Nordeste
 
 In Lucía’s account, Industrial Design spans four years with around six courses per year. Graphic Design and Architecture students also face multiple deadlines each month for models, prototypes and other projects. Each new assignment creates another opportunity to bring buyers together.
 
-For an 18-year-old starting their first project, even finding a supplier can be expensive. Which nearby lumberyard sells smaller quantities? Who cuts to size? Can I pick up the pieces there, or do I need to transport a full board to a separate workshop?
+For a student starting their first project, even finding a supplier can be expensive. Which nearby lumberyard sells smaller quantities? Who cuts to size? Can I pick up the pieces there, or do I need to transport a full board to a separate workshop?
 
 **The price that matters is what it costs to get usable pieces to the workbench.** That’s why NESTRA’s approach to local sourcing starts with the buyer’s location, the supplier’s minimum quantity, cutting services and pickup options.
 
 ## What Lucía asked other students
 
-On December 24, 2026, NESTRA cofounder Lucía Paz used a five-question questionnaire with three first-year Industrial Design classmates at FAU–UNNE. She asked about their most recent material purchase, the cost, cutting, travel and what happened to unused material. She recorded their answers anonymously.
+NESTRA cofounder Lucía Paz asked six Industrial Design classmates at FAU–UNNE about buying materials. She asked informally, by message and in person. We kept three written answers, which Lucía copied on December 24, 2026, without names. They are about MDF, gray cardboard and corrugated plastic. Those three answered five questions about their most recent material purchase, the cost, cutting, travel and what happened to unused material. We have no written detail from the other three.
 
-The responses reveal a common purchasing problem even when students end up with different amounts of material. One had to buy a whole board. One ran short. One deliberately bought extra to allow for mistakes. Students also described finding the right size and storing offcuts.
+The three written answers reveal a common purchasing problem even when students end up with different amounts of material. One had to buy a whole MDF board and has the rest at home with no use. One threw away the small pieces of gray cardboard, kept the large ones and buys extra to allow for mistakes. One ran short of corrugated plastic and managed with what was there. In Lucía’s account, the three also described trouble finding the right size.
 
 **The common need is control over how much to buy.** A student making a first cut may want a spare piece. Another may need just that piece to finish a model. NESTRA lets each buyer specify the pieces they need, including a margin for mistakes, and checks whether the orders fit together on the same board.
 
-Lucía reports that all three classmates expressed interest in using NESTRA. Their experiences shaped how we designed the buying process.
+Lucía reports that the three classmates who answered in writing told her they would use NESTRA. We have no written answer about that. Their experiences shaped how we designed the buying process.
 
 ## Lucía’s own purchase
 
-Lucía’s team built **VÉRTICE**, a portable workstation, in their first year of Industrial Design. They used 15 mm eucalyptus for the body, top and drawer. By the time they had the wood and had paid for transport, they had spent **about ARS 100,000** before hardware, aluminum or paint.
+Lucía’s team built a portable workstation for a university project in Industrial Design. They used 15 mm eucalyptus for the body, top and drawer. By the time they had the wood and had paid for transport, they had spent **about ARS 100,000** before hardware, aluminum or paint.
 
-| VÉRTICE purchase | Lucía’s estimates |
+| The purchase | Lucía’s estimates |
 |---|---:|
 | Full eucalyptus board | 0.90 × 2.40 m (2.16 m²) |
 | Wood | ARS 60,000 |
