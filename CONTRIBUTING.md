@@ -12,6 +12,10 @@ Read [AGENTS.md](AGENTS.md) first. It is one page. It says how to run the projec
 
 Use Node 24. The file `.nvmrc` says so.
 
+## Commit summaries
+
+Keep each commit focused on one change. Use a short English title that tells readers what changed when they browse the file list. For example, “Show the final deposit before payment” describes the result. Leave chat prompts, task numbers and progress updates out of the title. Keep related files together and preserve individual commits when merging.
+
 ## Run the tests
 
 These three need no compiled contracts.
