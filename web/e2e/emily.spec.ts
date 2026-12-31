@@ -218,6 +218,15 @@ const pick = async (page: Page, name: string) => {
   await page.getByRole('button', { name: '+ Agregar material' }).click()
   await page.getByTestId('pick').filter({ hasText: name }).click()
 }
+/** The link is under the ideas, and more of them load as their end comes into view. It moves down until all are there, so they scroll to the end first. */
+const leftover = async (page: Page) => {
+  const link = page.getByRole('button', { name: '¿Te sobró material?' })
+  await expect(async () => {
+    await link.scrollIntoViewIfNeeded()
+    await expect(page.getByTestId('more-ideas')).toHaveCount(0, { timeout: 1000 })
+  }).toPass({ timeout: 15_000 })
+  await link.click()
+}
 /** What they wish for is written among the preferences, which are folded at first. */
 const wishIn = async (page: Page, english = false) => {
   await page.getByText(english ? 'Customize suggestions' : 'Personalizar sugerencias').click()
@@ -258,7 +267,7 @@ test('A17 without an AI key: Inspire starts from a posted piece, a needed one or
   await pick(page, 'Fenólico')
   await page.getByLabel('Ancho (mm)').fill('350')
   await expect(page.getByTestId('on-table').first()).toContainText('350 × 200 × ')
-  await page.getByRole('button', { name: '¿Te sobró material?' }).click()
+  await leftover(page)
   await page.getByRole('button', { name: 'Publicar en la Materialoteca' }).click()
   await expect(page.getByRole('combobox', { name: 'Material' })).toHaveValue('plywood')
   await expect(page.getByLabel('Ancho (mm)')).toHaveValue('350')
@@ -300,7 +309,7 @@ test('A23: Inspire has all our materials, and each one tells its care, how not t
     await page.reload()
   }
   await pick(page, 'Granito')
-  await page.getByRole('button', { name: '¿Te sobró material?' }).click()
+  await leftover(page)
   await page.getByRole('button', { name: 'Publicar en la Materialoteca' }).click()
   await expect(page.getByRole('combobox', { name: 'Material' })).toHaveValue('granite')
   await expect(page.locator('main')).toContainText('Tu sobrante queda en la Materialoteca')

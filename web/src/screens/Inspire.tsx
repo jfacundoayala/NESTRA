@@ -313,7 +313,7 @@ function Worktable({ start, offers, posts, go }: { start: Kept & { idea?: string
               </div>
             </div>
           )}
-          {hasMore && <div ref={endOfIdeas} aria-hidden="true" style={{ height: 1 }} />}
+          {hasMore && <div ref={endOfIdeas} data-testid="more-ideas" aria-hidden="true" style={{ height: 1 }} />}
         </div>
       </div>
       <div className="foot">
