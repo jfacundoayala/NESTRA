@@ -89,7 +89,7 @@ test('A14: an agent finds the open spot, pays with x402 and is in the purchase',
     if (++requests !== 1) throw Error('Unexpected payment attempt')
     return price.clone()
   })
-  await expect(capped(linkFor(seen, agent.publicKey()))).rejects.toThrow(/maxAmountPerPayment/)
+  await expect(capped(linkFor(seen, agent.publicKey()))).rejects.toThrow(/rejected by spendControls\.allowedAssets maxAmountPerPayment/)
   expect(requests).toBe(1)
   expect(await balance(agent.publicKey())).toBe(50_0000000n)
   console.log('x402 cap 15 USDC, deposit 20 USDC, balance unchanged at 50 USDC')

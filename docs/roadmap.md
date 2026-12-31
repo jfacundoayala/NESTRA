@@ -38,19 +38,36 @@ The supplier receives a coordinated request in the proposed commercial workflow.
 
 ## Stages
 
-| Stage | What we do | We go on if |
-|---|---|---|
-| **1. First real orders in Resistencia** | Students of National University of the Northeast (Universidad Nacional del Nordeste, UNNE) in Industrial Design, Graphic Design and Architecture, and a shop that sells whole units. [First market](pilot.md) | The first orders fill and the shop wants to continue |
-| **2. The shop runs it alone** | It publishes and marks orders as ready on testnet without our help. People still pay the shop in pesos | One shop publishes on its own |
-| **3. Getting ready for real money** | External audit, legal review and a new contract. It has an independent arbiter, more time to report a problem and a limit on small orders | No serious finding is left open |
-| **4. [Pay in pesos](#from-pesos-to-usdc-and-back)** | People pay in pesos and never see USDC. A licensed partner makes the exchange, or NESTRA does it once the law allows us to. The buyer sees the cost before paying. Leftover pieces are sold for real. USDC from other networks comes here too | One payment of each kind arrives correctly, and the saving is still at least 4% after the exchange |
-| **5. Growing** | More schools, materials with special cuts, more cities | |
+Each stage says what moves on Stellar and what does not. Today everything on Stellar is Testnet, with test USDC that has no value.
+
+| Stage | What we do | What moves on Stellar | What does not | We go on if |
+|---|---|---|---|---|
+| **1. First real orders in Resistencia** | Industrial Design students of the Faculty of Architecture and Urbanism of the National University of the Northeast (FAU-UNNE), and a shop that sells whole units. The planned pilot is 12 students for 30 days and has not started. [First market](pilot.md) | The order, its spots and its steps, written on Testnet with test USDC. No real money | The real payment. Each person pays the shop in pesos, the way that shop already takes payments. NESTRA does not hold or move it | The first orders fill and the shop wants to continue |
+| **2. The shop runs it alone** | It publishes and marks orders as ready on Testnet without our help | The same Testnet record. No real money | The real payment. People still pay the shop in pesos | One shop publishes on its own |
+| **3. Getting ready for real money** | External audit, legal review and a new contract. It has an independent arbiter, more time to report a problem and a limit on small orders. The legal review answers whether NESTRA [has to register](business-model.md#virtual-assets-the-registry-and-the-invoice) | Tests of the new contract on Testnet, and login, deposit and withdrawal with the Stellar test anchor | Real money | No serious finding is left open |
+| **4. [Pay in pesos](#from-pesos-to-usdc-and-back)** | People pay in pesos and never see USDC. A licensed partner makes the exchange, or NESTRA does it once the law allows us to. The buyer sees the cost before paying. Leftover pieces are sold for real. USDC from other networks comes here too | **Real money for the first time.** The partner turns each payment into USDC, the contract on the main network holds it until the pickup, and the shop is paid from it | The pesos themselves. They stay with the partner and the banks | One payment of each kind arrives correctly, and the saving is still at least 4% after the exchange |
+| **5. Growing** | More schools, materials with special cuts, more cities | The same as stage 4 | | |
+
+**When real money first touches Stellar.** In stage 4, and not before. It depends on three things that do not exist yet: an agreement with an anchor or another licensed ramp, the audit and legal review of stage 3, and a contract on the main network. We have no agreement with any anchor. [How a student would get USDC](business-model.md#how-a-student-would-get-usdc).
+
+**Why the page says USDC and stages 1 and 2 say pesos.** The page is the Testnet demo, and every amount on it is test USDC. In stages 1 and 2 that record stays on Testnet and the real payment is in pesos at the shop. How the page shows an order that is paid in pesos, and whether NESTRA charges its 4% in those two stages, is not decided yet.
+
+### What changes with each kind of buyer
+
+Students come first. Workshops and small and medium businesses are a hypothesis: we have not talked with one about NESTRA yet. Every cell below is a plan or an open question. Nothing here is agreed with anyone.
+
+| Buyer | How we would reach them | Invoice | Payment terms | Delivery |
+|---|---|---|---|---|
+| **Students** of Industrial Design at FAU-UNNE, then Graphic Design and Architecture | Class groups, with the link and the QR code of each open unit. Lucía studies there | The shop's usual receipt for the piece. A fee invoice to a final consumer | The whole part is paid before the unit is cut | One pickup at the shop or at one point near the school. No delivery |
+| **Makers and self-taught builders** in north-east Argentina | The shop's counter and maker groups. Not tried | The same as students. Some will ask for an invoice for their own activity | The same deposit before the cut | Pickup. A bigger piece may need transport, which the buyer arranges |
+| **Small workshops** | The shop's own customers, one visit at a time. Not tried | An invoice they can deduct. [Law 25,345](business-model.md#the-law) may not let them deduct a payment in USDC, so they would need the peso path of stage 4 | Open question. A workshop may want to pay on delivery or on account, and the contract only knows a deposit paid first | Whole units need a vehicle. The shop's own delivery, if it has one |
+| **Small and medium businesses** | Direct sales. Not tried | An invoice with VAT shown apart, and often a purchase order first | Open question. A business may ask to pay after delivery, which the contract does not offer | Delivery to their address, and one payout to the supplier for the whole order. The contract settles each pickup on its own today |
 
 **Where the first orders start.** We decided to start only with shops that sell and cut in the same place, or with a workshop very near. That keeps transport, cost and time low. It is our decision for now. [Why](business-model.md#where-we-start).
 
 **With whom, why with shops and why in our region.** [First market](pilot.md).
 
-**Before the first real orders.** More conversations about the last purchase, outside Lucía's team and her class. Our [field notes](field-notes.md) cover one cofounder’s purchase and three student interviews.
+**Before the first real orders.** More conversations about the last purchase, outside Lucía's team and her class. Our [field notes](field-notes.md) cover one cofounder’s purchase and the written answers of three of the six classmates Lucía asked.
 
 ## From pesos to USDC and back
 
@@ -64,7 +81,7 @@ A Stellar [anchor](https://developers.stellar.org/docs/learn/fundamentals/anchor
 | Deposit or withdraw | [SEP-24](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0024.md) on the anchor's own page, or [SEP-6](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0006.md) without that page |
 | Know the price first | [SEP-38](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0038.md), also a draft |
 
-The [anchor directory](https://anchors.stellar.org) lists [Anclap](https://api.anclap.com/.well-known/stellar.toml) and others for Argentina. We opened only Anclap's file, on December 25, 2026. It had SEP-24, SEP-6 and SEP-10 for a peso token called ARS, and no SEP-38 or SEP-45. So that ARS would still have to be swapped for USDC, and accounts like ours could not log in there.
+The [anchor directory](https://anchors.stellar.org) lists [Anclap](https://api.anclap.com/.well-known/stellar.toml) and others for Argentina. We opened only Anclap's file, on December 25, 2026. It had SEP-24, SEP-6 and SEP-10 for a peso token called ARS, and no SEP-38 or SEP-45. So that ARS would still have to be swapped for USDC, and accounts like ours could not log in there. On December 31, 2026 we read it again and looked for other ramps. [What we could verify, what it would cost and what we could not confirm](business-model.md#how-a-student-would-get-usdc).
 
 The first step needs nobody's permission. We would try login, deposit and withdrawal on testnet with the [Stellar test anchor](https://testanchor.stellar.org/.well-known/stellar.toml), which has no pesos. A shop could then be paid in pesos the same way, by withdrawing its USDC through an anchor.
 

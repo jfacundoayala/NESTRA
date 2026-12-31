@@ -55,6 +55,17 @@ export const CUT = {
   cutBack: ['Podés recuperar', 'You can get back'],
   cutBackWhy: ['Depositás el precio sin descuento. Cuando se venden las dos placas del ejemplo baja el precio y la diferencia es tuya.', 'You deposit the price without the discount. When both units of the example are sold the price drops and the difference is yours.'],
   cutBackWhySoft: ['Depositás el precio sin descuento. Cuando se venden los dos del ejemplo baja el precio y la diferencia es tuya.', 'You deposit the price without the discount. When both of the example are sold the price drops and the difference is yours.'],
+  // The same piece has two example prices: the group order of the demo and an order somebody starts. Each one says what is in it.
+  cutDemoIncludes: [
+    'Precio de la compra grupal de ejemplo, con 3 personas en esta placa. En Crear compra el taller de ejemplo cobra solo por corte recto, por eso ahí esta pieza tiene otro precio.',
+    'Price of the example group order, with 3 people on this unit. In Start an order the example workshop charges only per straight cut, so this piece has another price there.',
+  ],
+  ownVersus: [
+    'En la compra grupal de ejemplo esta pieza sale {group} porque ese taller cobra la preparación y el corte de cada pieza. Acá pagás solo por corte recto.',
+    'In the example group order this piece is {group} because that workshop charges setup and the cutting of each piece. Here you pay only per straight cut.',
+  ],
+  // Their own rates leave the group order of the demo, so the same piece and the same people show another price.
+  cutCustomWhy: ['Acá pagás solo por corte recto y sin el descuento grupal, por eso cambia el precio de la demo.', 'Here you pay only per straight cut and without the group discount, so the demo price changes.'],
   cutNobodySoft: ['Tus piezas ocupan todo el espacio disponible para este pedido. Podés comprar el {one} por tu cuenta o modificar el plano.', 'Your pieces take up all the space available for this order. You can buy the {one} on your own or change the plan.'],
   cutTestMoney: ['Usás USDC de prueba en Stellar.', 'You use test USDC on Stellar.'],
   cutPlacedOf: ['{n} de {all}', '{n} of {all}'],

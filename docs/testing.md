@@ -13,9 +13,9 @@ The counts on this page are for the current code. [CI](https://github.com/jfacun
 | `contracts/gate` | 9 passed | Same deploy step |
 | `contracts/permit` | 16 passed | Same deploy step |
 | **Contract tests** | **115 passing, plus 1 ignored** | 82 + 8 + 9 + 16 |
-| Web unit tests (`npm test`) | 1,250 passed | CI job **Web (types, tests, build and simulated demo)** |
-| Simulated browser demo, Chromium | See the Chromium run | Same web job, `VITE_NETWORK=none` |
-| Simulated browser demo, WebKit | See the WebKit run | Same web job, Safari's engine |
+| Web unit tests (`npm test`) | 1,266 passed | CI job **Web (types, tests, build and simulated demo)** |
+| Simulated browser demo, Chromium | 149 passed and 46 skipped | Same web job, `VITE_NETWORK=none` |
+| Simulated browser demo, WebKit | See the WebKit step of the [latest CI run](https://github.com/jfacundoayala/nestra/actions/workflows/ci.yml) | Same web job, Safari's engine |
 | Chain and agent browser tests | 30 passed | CI job **Whole demo on a Stellar network of its own** |
 | Lost answers, slow network and long waits | 14 passed | By hand on testnet, because they cut the network on purpose. `trouble.spec.ts` and four tests of `waits.spec.ts` |
 
@@ -29,9 +29,9 @@ sh contracts/build.sh                             # Rust 1.99.1, wasm32v1-none a
 (cd contracts/demo && cargo test --locked)        # 8 pass
 (cd contracts/gate && cargo test --locked)        # 9 pass
 (cd contracts/permit && cargo test --locked)      # 16 pass
-(cd web && npm test)                              # 1250 pass
+(cd web && npm test)                              # 1266 pass
 (cd web && npx playwright install chromium)       # the first time
-(cd web && CI=1 VITE_NETWORK=none npm run e2e)    # 143 pass, the simulated demo in a browser
+(cd web && CI=1 VITE_NETWORK=none npm run e2e)    # 149 pass, the simulated demo in a browser
 ```
 
 Published site, real purchases on testnet:

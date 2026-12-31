@@ -52,9 +52,16 @@ test('the step per sheet is the reason and not the saving of the person', () => 
 test('the real case says what the field notes say', () => {
   for (const text of TEXTS.caseWoodText) expect(text).toMatch(/0[.,]90 × 2[.,]40 m/)
   for (const text of TEXTS.caseTripsText) expect(text).toMatch(/12 (cortes|cuts)/)
-  // Three classmates and nobody else. What it does not show is in the field notes, one link away.
-  expect(TEXTS.caseMates[0]).toContain('tres compañeros de primer año')
-  expect(TEXTS.caseMates[1]).toContain('three first-year Industrial Design classmates')
+  // Six classmates asked, informally. Only three written answers were kept, and nothing is said for the other three. What it does not show is in the field notes, one link away.
+  expect(TEXTS.caseMates[0]).toContain('seis compañeros de Diseño Industrial')
+  expect(TEXTS.caseMates[1]).toContain('six Industrial Design classmates')
+  expect(TEXTS.caseMates[0]).toContain('informal, por mensaje y en persona')
+  expect(TEXTS.caseMates[1]).toContain('informally, by message and in person')
+  expect(TEXTS.caseMates[0]).toContain('tres respuestas por escrito, sobre MDF, cartón gris y plástico corrugado')
+  expect(TEXTS.caseMates[1]).toContain('three written answers, about MDF, gray cardboard and corrugated plastic')
+  // The purchase that started it is told as a university project, with no other name.
+  expect(TEXTS.caseText[0]).toContain('un proyecto universitario, una estación portátil de trabajo')
+  expect(TEXTS.caseText[1]).toContain('a university project, a portable workstation')
   // No amount in pesos and no saving that nobody measured.
   for (const text of [TEXTS.caseText, TEXTS.caseWoodText, TEXTS.caseTripsText, TEXTS.caseLeftText, TEXTS.caseWith, TEXTS.caseMates].flat()) expect(text).not.toMatch(/\$|%|ARS|pesos/)
 })

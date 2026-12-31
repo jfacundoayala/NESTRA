@@ -116,6 +116,7 @@ whole = BOARD_FROM_10 * (1 + FEE)
 print(f'\nMelamine board 18 mm, 10 whole sheets in a group: one sheet {BOARD:,}, with NESTRA {whole:,.0f}, saves {1 - whole / BOARD:.1%}')
 print(f'  NESTRA charges {BOARD_FROM_10 * 10 * 2 * FEE:,.0f}')
 shop = BOARD_FROM_10 * (1 - FEE)
+whole_unit = whole
 print(f'  the shop receives {shop:,.0f} for each sheet, {1 - shop / BOARD:.1%} less than its price for one: {1 - BOARD_FROM_10 / BOARD:.1%} is the discount it publishes and {(BOARD_FROM_10 - shop) / BOARD:.1%} is our fee')
 written(f'{shop:,.0f}', f'{BOARD:,}', f'{1 - shop / BOARD:.1%}')
 
@@ -256,6 +257,103 @@ kept = sum(kinds[name] * many for name, many in month.items()) * LEFT
 print(f'  for example {month}: keeps {kept:,.0f}')
 assert kept >= WAGE
 written('4 orders of 10 melamine units, 12 shared units of melamine, 15 of MDF and 4 of acrylic')
+
+
+# One worked order: what is left of the fees of the three-project example of docs/supplier-inquiry.md, line by line.
+# Every amount is rounded to cents where it appears, as an invoice would. Amounts in the example are in cents there too.
+def cents(amount):
+    return int(amount * 100 + 0.5 + 1e-9) / 100  # half up, and safe against 548.865 stored as 548.86499
+
+MATERIAL, CUTTING, DEPOSITS, PAYOUTS, GROSS = 135_978.57, 12_000.00, 153_897.73, 142_059.44, 11_838.29
+assert cents(DEPOSITS - PAYOUTS) == GROSS
+VAT, TURNOVER = 0.21, 0.0561  # the same two taxes as LEFT above. An accountant still has to confirm them
+# The one peso ramp on Stellar whose fees we could read: 1% + ARS 10 for each deposit and 2% + ARS 10 for each withdrawal.
+# https://api.anclap.com/transfer24/info, read on December 31, 2026
+RAMP_IN, RAMP_OUT, RAMP_FIXED = 0.01, 0.02, 10
+RAMP_MAX = 500_000  # the most that file allows in one deposit or one withdrawal
+ORDER_BUYERS, ORDER_PROVIDERS = 3, 2
+net_of_vat = cents(GROSS / (1 + VAT))
+vat = cents(GROSS - net_of_vat)
+turnover = cents(net_of_vat * TURNOVER)
+after_taxes = cents(GROSS - vat - turnover)
+ramp_in = cents(DEPOSITS * RAMP_IN + ORDER_BUYERS * RAMP_FIXED)
+ramp_out = cents(PAYOUTS * RAMP_OUT + ORDER_PROVIDERS * RAMP_FIXED)
+after_ramp = cents(after_taxes - ramp_in - ramp_out)
+print(f'\nOne worked order, three projects on one board. Gross fees {GROSS:,.2f}')
+print(f'  VAT inside the fee: {vat:,.2f}. Turnover tax on the rest: {turnover:,.2f}. Left after taxes: {after_taxes:,.2f}')
+print(f'  if NESTRA also paid the ramp: {ramp_in:,.2f} to bring in the deposits and {ramp_out:,.2f} to pay out. Left: {after_ramp:,.2f}')
+assert abs(after_taxes - (MATERIAL + CUTTING) * LEFT) < 0.01, 'the worked order and the rate above disagree'
+written(f'{vat:,.2f}')
+written(f'{turnover:,.2f}')
+written(f'**{after_taxes:,.2f}**')
+written(f'{ramp_in:,.2f}')
+written(f'{ramp_out:,.2f}')
+written(f'**{after_ramp:,.2f}**')
+# The same ramp on one deposit and one payout of that example: buyer A and the material supplier.
+BUYER_A, SUPPLIER = 51_299.24, 130_539.44
+written(f'{BUYER_A:,.2f}', f'{cents(BUYER_A * RAMP_IN + RAMP_FIXED):,.2f}', f'{SUPPLIER:,.2f}', f'{cents(SUPPLIER * RAMP_OUT + RAMP_FIXED):,.2f}', f'{cents(ramp_in + ramp_out):,.2f}', f'{after_taxes:,.2f}')
+
+# Break-even, as a sensitivity table and not a forecast: how many completed orders a month leave one legal minimum wage,
+# and two, one for each founder. `ramp` is what the ramp above would take if NESTRA paid it and not the buyers and shops.
+STUDENTS, INDUSTRIAL = 5_453, 364  # the school and Industrial Design in 2025, from the PDF linked in the document
+def ramp(spent, buyers, providers=ORDER_PROVIDERS):
+    return spent * ((1 + FEE) * RAMP_IN + (1 - FEE) * RAMP_OUT) + (buyers + providers) * RAMP_FIXED
+
+assert abs(ramp(MATERIAL + CUTTING, ORDER_BUYERS) - ramp_in - ramp_out) < 0.02
+assert PAYOUTS <= RAMP_MAX, 'a payout of the worked order needs more than one withdrawal'
+orders = {
+    'Three projects on one board of MDF 18 mm': (MATERIAL + CUTTING, 3),
+    'One unit of MDF 5.5 mm': (kinds['shared MDF 5.5 mm'], 4),
+    'One unit of melamine': (kinds['shared melamine'], 4),
+    'One unit of acrylic': (kinds['shared acrylic'], 6),
+}
+print(f'\nOrders a month that leave {WAGE:,} after taxes, with the buyers they need, and the same if NESTRA paid the ramp:')
+up = lambda amount: int(-(-amount // 1))
+for name, (spent, buyers) in orders.items():
+    assert spent * (1 - FEE) <= RAMP_MAX, f'{name}: the payout needs more than one withdrawal'
+    kept, less = spent * LEFT, spent * LEFT - ramp(spent, buyers)
+    one, two, with_ramp = up(WAGE / kept), up(2 * WAGE / kept), up(WAGE / less)
+    print(f'  {name}: keeps {kept:,.0f}, {one} orders and {one * buyers} buyers, {one * buyers / STUDENTS:.1%} of the school. '
+          f'Two wages: {two} and {two * buyers}. Paying the ramp: keeps {less:,.0f}, {with_ramp} orders and {with_ramp * buyers} buyers')
+    written(f'| {name} |', f'| {kept:,.0f} | {one} | {one * buyers:,} |', f'| {two} | {two * buyers:,} |', f'| {less:,.0f} | {with_ramp} | {with_ramp * buyers:,} |')
+spent = kinds['10 melamine sheets']
+# Ten buyers, one deposit each, and one shop. Its payout is over the ramp's limit for one transaction, so it takes two withdrawals.
+withdrawals = up(spent * (1 - FEE) / RAMP_MAX)
+assert withdrawals == 2 and spent * (1 + FEE) / 10 <= RAMP_MAX
+kept, less = spent * LEFT, spent * LEFT - ramp(spent, 10, withdrawals)
+print(f'  10 units of melamine: keeps {kept:,.0f}, {up(WAGE / kept)} orders. Two wages: {up(2 * WAGE / kept)}. Paying the ramp with {withdrawals} withdrawals: keeps {less:,.0f}, {up(WAGE / less)} orders')
+written('| 10 units of melamine | Workshops, 10 deposits assumed |', f'| {kept:,.0f} | {up(WAGE / kept)} |', f'| {up(2 * WAGE / kept)} |', f'| {less:,.0f} | {up(WAGE / less)} |')
+written(f'ARS {RAMP_MAX:,} in one transaction', 'two withdrawals')
+
+# What that ramp would do to our two smallest savings: the larger acrylic piece and one of ten units of melamine.
+# First the buyer pays to bring the pesos in. Then the shop also raises its price by what the ramp takes to pay it out.
+print('\nOur two smallest savings, if the buyer paid the ramp in, and if the shop also passed on the ramp out:')
+squeezed = []
+for name, ours, alone in (('acrylic 119 x 59 cm', price(213_750, 1190 * 590 / 1e6 / acrylic), ACRYLIC[1190]), ('one of 10 units of melamine', whole_unit, BOARD)):
+    bring = ours * RAMP_IN + RAMP_FIXED
+    take = ours / (1 + FEE) * (1 - FEE) * RAMP_OUT
+    squeezed.append((1 - ours / alone, 1 - (ours + bring) / alone, 1 - (ours + bring + take) / alone))
+    print(f'  {name}: saves {squeezed[-1][0]:.1%}, then {squeezed[-1][1]:.1%}, then {squeezed[-1][2]:.1%}')
+assert all(first >= 0.04 and second >= 0.04 and third < 0.04 for first, second, third in squeezed)
+(first, second, third), (first_10, second_10, third_10) = squeezed
+written(f'{first:.1%} on the larger acrylic piece and {first_10:.1%} on ten units of melamine', f'{second:.1%} and {second_10:.1%}', f'{third:.1%} and {third_10:.1%}, below the 4% we ask for')
+
+# The registry's monthly threshold for individuals: 35,000 UVA at the central bank's value for December 31, 2026.
+# https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/31?desde=2026-12-31&hasta=2026-12-31, read on December 31, 2026
+UVA, THRESHOLD = 2_263.41, 35_000
+print(f'\nRegistry threshold for individuals: {THRESHOLD:,} UVA at {UVA:,.2f} is {UVA * THRESHOLD:,.0f} a month, {UVA * THRESHOLD / (WAGE / LEFT):.1f} times the purchases for one wage')
+written(f'{THRESHOLD:,} UVA', f'ARS {UVA:,.2f}', f'ARS {UVA * THRESHOLD:,.0f} a month')
+assert 11.5 < UVA * THRESHOLD / (WAGE / LEFT) < 12.5
+written('about twelve times the ARS 6.5 million')
+cheap = up(WAGE / (kinds['shared MDF 5.5 mm'] * LEFT)) * 4
+assert cheap > INDUSTRIAL
+written(f'{cheap} buyers', f'{cheap / STUDENTS:.1%}', f'{INDUSTRIAL} students')
+
+# What our 4% is on one piece, in pesos: the fee inside the first price of the MDF 5.5 mm table.
+piece = BOARDS[0][1] * BOARDS[0][2] + PASSES * CUT
+assert BOARDS[0][0] == 'MDF 5.5 mm'
+print(f'\nOur 4% on the MDF 5.5 mm piece: {piece * FEE:,.0f} of {piece * (1 + FEE):,.0f}')
+written(f'ARS {piece * FEE:,.0f} of the ARS {piece * (1 + FEE):,.0f}')
 
 # EXTRA, NOT A HEADLINE FIGURE. What the three board cases would save if a cut cost what one seller quoted by chat.
 # The quote was for pine boards and we do not know if it includes tax. The README and the tables stay on published prices.

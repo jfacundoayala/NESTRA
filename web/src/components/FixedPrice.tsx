@@ -1,12 +1,13 @@
+import { useLanguage } from '../i18n'
 import { TEXTS } from '../i18n/texts'
-import { BUYER_FEE_BPS } from '../purchase/money'
+import { BUYER_FEE_BPS, UNIT } from '../purchase/money'
 import { useEffect, useState } from 'react'
-import { compare, mdf, plan } from '../purchase/sharedPricing'
+import { compare, mdf, OTHER_OFFER, plan } from '../purchase/sharedPricing'
 import '../styles/fixed-price.css'
 
-/** Local illustration. Neither a quote acceptance endpoint nor a payment instruction. */
+/** Local illustration in example USDC. Neither a quote acceptance endpoint nor a payment instruction. */
 export function FixedPrice({ english }: { english: boolean }) {
-
+  const { amount, t } = useLanguage()
   const [started, setStarted] = useState(Date.now)
   const [other, setOther] = useState(false)
   const [accepted, setAccepted] = useState('')
@@ -14,7 +15,7 @@ export function FixedPrice({ english }: { english: boolean }) {
   const quote = mdf(started)
   // This example assumes confirmed stock, layout and cutting. No live supplier is involved.
   quote.confirmed = true
-  if (other) quote.buyers[0].alternatives.push(5500000n)
+  if (other) quote.buyers[0].alternatives.push(OTHER_OFFER)
   useEffect(() => {
     const timer = setTimeout(() => setNow(Date.now()), Math.max(0,quote.expires - Date.now()))
     return () => clearTimeout(timer)
@@ -22,7 +23,8 @@ export function FixedPrice({ english }: { english: boolean }) {
   const { rows, errors, revision, supplier, workshop, buyerFees, providerFees, contribution } = compare(quote, now)
   const expired = errors.includes('expired')
   const approved = !errors.length && revision === accepted
-  const money = (n: bigint) => '$' + (Number(n) / 100).toLocaleString(english ? 'en-US' : 'es-AR', {minimumFractionDigits: 2, maximumFractionDigits: 2})
+  // The example counts in whole cents. It is printed like every other amount of the page.
+  const money = (cents: bigint) => amount(cents * (UNIT / 100n))
   const rate = Number(BUYER_FEE_BPS) / 100
   function simulate() {
     const at = Date.now()
@@ -65,7 +67,7 @@ export function FixedPrice({ english }: { english: boolean }) {
       {expired ? <button className="cta" onClick={()=>{const at=Date.now();setStarted(at);setNow(at);setAccepted('')}}>{TEXTS.fixedRefresh[english ? 1 : 0]}</button> :
         <button className="cta" disabled={approved || errors.length>0} onClick={simulate}>{TEXTS.fixedAccept[english ? 1 : 0]}</button>}
       <button className="outline" onClick={()=>{setOther(!other);setAccepted('');setNow(Date.now())}}>
-        {other ? TEXTS.fixedReset[english ? 1 : 0] : TEXTS.fixedAlternative[english ? 1 : 0]}
+        {other ? TEXTS.fixedReset[english ? 1 : 0] : t('fixedAlternative', { amount: money(OTHER_OFFER) })}
       </button>
     </div>
     <details className="fold"><summary>{TEXTS.fixedMath[english ? 1 : 0]}</summary>

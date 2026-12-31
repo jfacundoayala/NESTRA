@@ -12,7 +12,7 @@ One page for whoever judges or checks NESTRA. Everything runs on Stellar **testn
 | The contract holds what it owes | `node scripts/solvency.mjs` after `npm ci` in `web` | 1,626 purchases read on December 28, 2026 and a difference of 0. They are tests and demo visits |
 | The contracts on testnet are built from this code | [GitHub verification](https://github.com/jfacundoayala/nestra/actions/runs/51842942854) | The six match |
 | The rules are tested | `cargo test --locked` in `contracts/nestra` | 82 passed and 1 ignored. All the contracts have 115 |
-| The page is tested | `npm test` in `web` and [CI](https://github.com/jfacundoayala/nestra/actions/workflows/ci.yml) | 1,250 unit tests and browser checks in Chromium and WebKit |
+| The page is tested | `npm test` in `web` and [CI](https://github.com/jfacundoayala/nestra/actions/workflows/ci.yml) | 1,266 unit tests and browser checks in Chromium and WebKit |
 
 ## What is simulated
 
@@ -21,7 +21,7 @@ People, shops, workshops, demo prices and the notice that the goods are ready. *
 ## What is not proved yet
 
 - **Demand.** What we have is one purchase of our own and short conversations. [Field notes](field-notes.md).
-- **Shops.** On December 28 and 29, 2026 we asked shops in Resistencia about one combined order. Fourteen suppliers confirmed they could accept one combined order. [Supplier inquiry](supplier-inquiry.md).
+- **Shops.** On December 28 and 29, 2026 we contacted 37 material shops in Resistencia. 19 replied. 14 answered the question about one combined order with a single payment, and all 14 said yes. These are answers to one question, not agreements. [Supplier inquiry](supplier-inquiry.md).
 - **Savings.** They are calculated at published prices, without delivery. [The sums](business-model.md#what-people-really-save).
 - **Fingerprint.** It is tested in desktop browsers with a simulated one and not yet on a real phone.
 - **Outside review.** Nobody outside the team has audited the contracts.
