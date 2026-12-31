@@ -9,6 +9,17 @@ import { PROJECTS } from './parts/projects'
 /** Every visible text, as [Spanish, English]. {name} is filled in by the screen. */
 export const TEXTS = {
   ...HOME,
+  receiptView: ['Ver comprobante del grupo', 'View group receipt'],
+  receiptExample: ['Ver comprobante del pedido 1673', 'View receipt for order 1673'],
+  receiptTitle: ['Comprobante de prueba', 'Test payment receipt'],
+  receiptLookup: ['Consultando el contrato…', 'Checking the contract…'],
+  receiptFailed: ['No pudimos verificar este pedido de precio fijo. Revisá el número o volvé a intentar.', 'Could not verify this fixed-price order. Check the number or try again.'],
+  receiptRow: ['2 tableros · negocio', '2 boards · business'],
+  receiptPiece: ['Pieza', 'Piece'],
+  receiptTotal: ['Total del grupo', 'Group total'],
+  receiptShare: ['Copiar enlace público', 'Copy public link'],
+  receiptCopied: ['Enlace copiado', 'Link copied'],
+  receiptInfo: ['Pagos de prueba verificados en Stellar. El retiro físico es simulado. Este comprobante no es una factura.', 'Test payments verified on Stellar. Physical pickup is simulated. This receipt is not an invoice.'],
   quoteUntil: ['Precio de ejemplo válido para iniciar el pedido hasta las ', 'Sample price valid for opening an order until '],
   quoteOut: ['El precio venció. Revisá la nueva cotización antes de depositar.', 'Price expired. Review the new quote before depositing.'],
   refreshOffer: ['Renovar precio de ejemplo', 'Refresh sample price'],

@@ -95,6 +95,8 @@ export function Exact({ go }: { go: Go }) {
           }}>{stage === 'ready' ? t('exactPay') + price : t('exactConfirm')}</button>}
       </div>}
       <div className="quote-actions">
+        {live && stage === 'complete' && id && <button className="cta" onClick={() => go(`receipt/${id}`)}>{t('receiptView')}</button>}
+        {live && stage === 'ready' && <a href="#/receipt/1673">{t('receiptExample')}</a>}
         <TxLink hash={deposit}>{t('exactDeposit')}</TxLink>
         <TxLink hash={settlement}>{t('exactSettlement')}</TxLink>
         <TxLink hash={pickup}>{t('exactPickup')}</TxLink>
