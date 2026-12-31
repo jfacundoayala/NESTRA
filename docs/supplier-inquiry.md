@@ -17,7 +17,7 @@ On December 28 and 29, 2026 we contacted material shops in Resistencia, Argentin
 | Said yes to it | 14 |
 | Replied without answering that question | 5 |
 
-**14 of the 37 shops we contacted said yes.** This is not an acceptance rate. The other 23 gave no answer to the question, nobody picked the 37 at random and all of them are in one city. The first day's tally counted a shop that sent only an automatic message as not replying.
+**14 of the 37 shops we contacted said yes.** This is not an acceptance rate. The other 23 gave no answer to the question, nobody picked the 37 at random and all of them are in one city. The record we kept does not say whether any of the 19 replies was only an automatic message.
 
 The 14 answered a question. None of them has joined NESTRA, signed an agreement, accepted a fee or taken an order. We name no shop on this page.
 
@@ -37,14 +37,14 @@ The table groups the 14 by the material discussed, in seven categories. Each sup
 
 **What we asked.** Whether the shop would take one combined order with a single payment. The shops also told us their minimum sizes, cutting and discounts, which the table above records.
 
-**The product does not do that yet.** The contract on Stellar Testnet does not pay the shop once. It settles buyer by buyer. After the shop says the goods are ready, each pickup confirmation pays the shop and the cutting workshop for that buyer's part. So a yes to one order with one payment is not a yes to the way NESTRA pays today. One consolidated payout is a future goal.
+**The product does not do that yet.** The contract on Stellar Testnet does not pay the shop once. It settles buyer by buyer. After the shop says the goods are ready, each pickup confirmation pays the shop and the cutting workshop for that buyer's part. If a buyer neither confirms nor reports a problem in time, the shop can also be paid for that buyer. So a yes to one order with one payment is not a yes to the way NESTRA pays today. One consolidated payout is a future goal.
 
 **What we did not ask.** No shop was asked about the 4% provider fee, about being paid after pickup or about USDC.
 
 **The next questions to ask a shop**
 
 1. Would you accept receiving 4% less than your price on an order that reaches you through NESTRA?
-2. Would you accept being paid when each buyer confirms the pickup and not at the sale, with the deposits already held by a contract?
+2. Would you accept being paid when each buyer confirms the pickup, or after the time to report a problem ends, and not at the sale, with the deposits already held by a contract?
 3. Would you accept USDC, or only pesos through a partner that exchanges them? That path is [not built](roadmap.md#from-pesos-to-usdc-and-back).
 4. Would you confirm stock, a cutting plan, a price and a pickup window for one real board?
 

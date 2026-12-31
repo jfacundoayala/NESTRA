@@ -98,7 +98,7 @@ A local supplier quoted **ARS 135,978.57** for a full MDF board. In NESTRA’s w
 - **They are not users.** Nobody has joined a list, committed to an order or bought anything.
 - **Lucía’s figures are recollections.** The size of her class, the project a month and the cost of her own purchase come from her memory. There are no receipts and no count by the faculty.
 - **Leftover is not everyone’s problem.** One student ran short of material. One buys extra on purpose in case of mistakes.
-- **Nobody was asked about paying.** The written questions did not ask what they would pay, how long they would wait or whether they would share a board with people they do not know.
+- **The written questions did not cover paying.** They did not ask what the classmates would pay, how long they would wait or whether they would share a board with people they do not know.
 - **The shops answered one question.** None of them was asked about our fee, about when it would be paid or about USDC.
 - **Area is not fit.** Two orders with the same area may still not fit on one board.
 

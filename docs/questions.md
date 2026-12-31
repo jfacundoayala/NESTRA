@@ -60,7 +60,7 @@ Not yet. No shop has signed an agreement, accepted our fee or taken an order.
 
 What exists is an inquiry. On December 28 and 29, 2026 we contacted 37 material shops in Resistencia. 19 replied and 18 did not. 14 answered the question about one combined order with a single payment, and all 14 said yes. That is 14 answers to one question and not an acceptance rate.
 
-It is also not yet what the product does. Today the contract pays the shop buyer by buyer, at each pickup, and not once for the whole order. No shop was asked about the 4% provider fee, about being paid after pickup or about USDC. Those are [the next questions](supplier-inquiry.md#what-we-asked-and-what-we-did-not).
+It is also not yet what the product does. Today the contract pays the shop buyer by buyer, at each pickup or after the time to report a problem ends, and not once for the whole order. No shop was asked about the 4% provider fee, about being paid after pickup or about USDC. Those are [the next questions](supplier-inquiry.md#what-we-asked-and-what-we-did-not).
 
 We plan to start with shops that sell and cut in the same place, or with a workshop very near. [Where we start](business-model.md#where-we-start) and [why a shop would say yes](business-model.md#why-would-a-shop-say-yes).
 

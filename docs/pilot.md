@@ -41,7 +41,7 @@ The first users are **Industrial Design students** at the Faculty of Architectur
 | Repeat use | Buyers completing another purchase within 60 days divided by first-time buyers who had 60 days of follow-up. |
 | Economics | Track settled purchases, refunds, collected fees and variable costs separately. Report contribution per completed order and include failed-order costs. |
 
-**What counts as success.** We publish no pass marks for these measures. Three conditions are already written in this repository and the pilot would use them as they are.
+**What counts as success.** We set no new targets for the pilot. It would use three conditions already written in this repository.
 
 - **Buyer value.** Every buyer saves at least the proposed 4% against their own matched alternative, fee included. A group where one person falls below it is rejected or regrouped. [How to evaluate an order](market-validation.md#how-to-evaluate-an-order)
 - **Economics.** The contribution of an order is above zero after its variable costs. The same evaluation rejects an order at zero or below.
