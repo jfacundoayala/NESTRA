@@ -26,7 +26,9 @@ All prices are illustrative USDC on Stellar Testnet. Mary’s final cost include
 
 ## Try the product
 
-[Take the last spot as Mary](https://nestramarket.vercel.app/?lang=en#/last-spot). No installation, wallet setup, or real money is required.
+**[Pay the exact price](https://nestramarket.vercel.app/?lang=en#/exact)** or [check a completed order](docs/exact-deposit.md) immediately. Compare the same piece at 22 USDC alone and 14.6848 USDC together. Select **Deposit 14.6848 USDC**, keep the tab open for about three minutes, then confirm the simulated pickup. The app verifies all five payments on Stellar Testnet. No installation, wallet setup, or real money is required.
+
+**[Try flexible pricing as Mary](https://nestramarket.vercel.app/?lang=en#/last-spot)** to see how a price drop works after buyers have committed.
 
 1. Select **Try it without an account**, then **Deposit 20.00 USDC**. Open the volume breakdown to see how the other two orders benefit.
 2. Choose **See my order** and **Close the group order** to set the final price. Select **Get 5.32 USDC back** to claim the difference between Mary’s deposit and her cost.
@@ -44,7 +46,7 @@ Prefer a guided walkthrough? [Run two orders](https://nestramarket.vercel.app/?l
 
 Buyers can commit independently without giving a group organizer control of their money. A Soroban contract counts a shared board only when every piece is funded. It applies the qualifying price, accounts for each buyer’s contribution, and separates the supplier payout, workshop payout, and fees. A completed order can release funds for one buyer’s pickup while other buyers are still waiting.
 
-**Exact payment is also possible.** In a [separate Testnet run](docs/exact-deposit.md), all five buyers funded a single conditional price. Mary deposited exactly 14.6848 USDC. Nobody needed change. In a second order that missed its target, Mary recovered her entire deposit. The interactive walkthrough above demonstrates the flexible-price option.
+**What if the group falls short?** In [order 1672](docs/exact-deposit.md), Mary recovered her entire 14.6848 USDC deposit when the group missed its target.
 
 The web app uses React, TypeScript, and the Stellar SDK. Rust contracts implement the purchase rules. The [agent integration](docs/agents.md#verify-an-x402-purchase) supports x402 payments and delegated spending limits. [See the architecture and contract roles](docs/technical-overview.md).
 
