@@ -25,3 +25,9 @@ export function show(amount: Money, decimalMark: ',' | '.'): string {
   const cents = (amount + UNIT / 200n) / (UNIT / 100n)
   return `${cents / 100n}${decimalMark}${String(cents % 100n).padStart(2, '0')}`
 }
+
+/** Every decimal that counts, for an amount that is paid to the last unit: 146_848_000n -> "14.6848". */
+export function showExact(amount: Money, decimalMark: ',' | '.'): string {
+  const decimals = String(amount % UNIT).padStart(7, '0').replace(/0+$/, '')
+  return `${amount / UNIT}${decimals && decimalMark + decimals}`
+}

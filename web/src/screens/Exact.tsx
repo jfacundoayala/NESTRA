@@ -1,30 +1,32 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
-import { fixedOffer, validOffer } from '../purchase/fixedOffer'
+import { fixedOffer, PAID_EXAMPLE, validOffer, type Offer } from '../purchase/fixedOffer'
 import type { Go } from '../App'
 import { TxLink } from '../components/TxLink'
 import { useLanguage } from '../i18n'
 import { EMILY_ALONE, EMILY_DEAL } from '../purchase/demo'
-import { UNIT } from '../purchase/money'
+import { showExact } from '../purchase/money'
 import { network } from '../stellar/network'
 import '../styles/fixed-price.css'
 
-type Receipt = {
+type Run = {
   stage: 'ready' | 'running' | 'collect' | 'checking' | 'complete' | 'error'
   id?: number, seconds?: number, deposit?: string, settlement?: string, pickup?: string
+  // Stellar's clock said the price was out of date, whatever this device's clock says.
+  expired?: boolean
 }
 // Keep one run across in-app navigation. No keys leave this tab.
-let current: Receipt = { stage: 'ready' }
+let current: Run = { stage: 'ready' }
 let collect: (() => Promise<void>) | undefined
 const listeners = new Set<() => void>()
 function subscribe(handler: () => void) {
   listeners.add(handler)
   return () => { listeners.delete(handler) }
 }
-function update(data: Partial<Receipt>) {
+function update(data: Partial<Run>) {
   current = { ...current, ...data }
   listeners.forEach(fn => fn())
 }
-async function proceed(offer: ReturnType<typeof fixedOffer>) {
+async function proceed(offer: Offer) {
   if (network?.network !== 'testnet') return
   try {
     if (current.stage === 'ready') {
@@ -40,14 +42,15 @@ async function proceed(offer: ReturnType<typeof fixedOffer>) {
     }
   } catch (error) {
     console.error(error)
-    update({ stage: !current.id && error instanceof Error && error.message === 'Expired quote' ? 'ready' : 'error' })
+    if (!current.id && error instanceof Error && error.message === 'Expired quote') update({ stage: 'ready', expired: true })
+    else update({ stage: 'error' })
   }
 }
 
 export function Exact({ go }: { go: Go }) {
-  const { english, t } = useLanguage()
-  const { stage, id, seconds, deposit, settlement, pickup } = useSyncExternalStore(subscribe, () => current)
-  const money = (value: bigint) => (Number(value) / Number(UNIT)).toLocaleString(english ? 'en-US' : 'es-AR', { maximumFractionDigits: 7 }) + ' USDC'
+  const { english, t, clock } = useLanguage()
+  const { stage, id, seconds, deposit, settlement, pickup, expired } = useSyncExternalStore(subscribe, () => current)
+  const money = (value: bigint) => showExact(value, english ? '.' : ',') + ' USDC'
   const price = money(EMILY_DEAL.cost)
   const live = network?.network === 'testnet'
   const [offer, refresh] = useState(() => fixedOffer(Date.now()))
@@ -58,7 +61,7 @@ export function Exact({ go }: { go: Go }) {
     window.addEventListener('focus', check)
     return () => { clearTimeout(timer); window.removeEventListener('focus', check) }
   }, [offer])
-  const valid = validOffer(offer, now)
+  const valid = !expired && validOffer(offer, now)
   return <article className="path">
     <button className="way-back" onClick={() => go('last-spot')}>← {t('back')}</button>
     <section className="fixed-price">
@@ -84,10 +87,10 @@ export function Exact({ go }: { go: Go }) {
         {stage === 'complete' && t('exactComplete')}
         {stage === 'error' && t('exactError')}
       </div>
-      {live && stage === 'ready' && <p>{valid ? t('quoteUntil') + new Date(offer.expires).toLocaleTimeString(english ? 'en-US' : 'es-AR') : t('quoteOut')}</p>}
+      {live && stage === 'ready' && <p>{valid ? t('quoteUntil') + clock(offer.expires / 1000) : t('quoteOut')}</p>}
       {live && (stage === 'ready' || stage === 'collect') && <div className="quote-actions">
         {stage === 'ready' && !valid
-          ? <button className="outline" onClick={() => { const at = Date.now(); refresh(fixedOffer(at)); tick(at) }}>{t('refreshOffer')}</button>
+          ? <button className="outline" onClick={() => { const at = Date.now(); update({ expired: false }); refresh(fixedOffer(at)); tick(at) }}>{t('refreshOffer')}</button>
           : <button className="cta" onClick={() => {
             const at = Date.now()
             tick(at)
@@ -96,7 +99,7 @@ export function Exact({ go }: { go: Go }) {
       </div>}
       <div className="quote-actions">
         {live && stage === 'complete' && id && <button className="cta" onClick={() => go(`receipt/${id}`)}>{t('receiptView')}</button>}
-        {live && stage === 'ready' && <a href="#/receipt/1673">{t('receiptExample')}</a>}
+        {live && stage === 'ready' && <a href={`#/receipt/${PAID_EXAMPLE}`}>{t('receiptExample', { id: PAID_EXAMPLE })}</a>}
         <TxLink hash={deposit}>{t('exactDeposit')}</TxLink>
         <TxLink hash={settlement}>{t('exactSettlement')}</TxLink>
         <TxLink hash={pickup}>{t('exactPickup')}</TxLink>

@@ -6,11 +6,13 @@ The same deployed NESTRA contract supports two ways of purchasing. The [interact
 
 ## Share a payment receipt
 
-[Open the public receipt for order 1673](https://nestramarket.vercel.app/?lang=en#/receipt/1673). The URL contains only a public order number and language. Each visit reads the campaign from Stellar Testnet and checks the fixed tier, quantities, cutting costs, five paid positions and zero change before displaying the total. An incomplete order or an unavailable ledger record cannot produce a verified receipt. This is a test payment summary, not a tax invoice.
+[Open the public receipt for order 1673](https://nestramarket.vercel.app/?lang=en#/receipt/1673). The URL contains only a public order number and language. Each visit reads the campaign from Stellar Testnet and checks the fixed tier, quantities, cutting costs, five paid positions and zero change before displaying the total. An incomplete order or a missing ledger record cannot produce a verified receipt. If Stellar does not answer, the page says so and offers to try again. This is a test payment summary, not a tax invoice.
+
+Orders 1673 and 1672 live on Stellar Testnet. After a Testnet reset they must be regenerated with the script below, and the order numbers updated here, in the README, in `web/src/purchase/fixedOffer.ts` and in `web/e2e/exact.spec.ts`.
 
 ## Try the browser checkout
 
-The example price is valid for opening an order for 15 minutes. The browser checks the quote version and expiration again against local time and Stellar ledger time after funding the temporary accounts. Refreshing an expired example requires a new click to deposit. Once opened, the contract fixes the price and sets a separate two-minute deadline for the group. Commercial suppliers would provide their own terms and expiration dates.
+The example price is valid for opening an order for 15 minutes. Before funding the temporary accounts, the browser checks the expiration against local time and Stellar ledger time. If either clock says the price expired, the page says so and offers to refresh it. Refreshing an expired example requires a new click to deposit. The price itself is a fixed example and does not change when refreshed. Once opened, the contract fixes the price and sets a separate two-minute deadline for the group. Commercial suppliers would provide their own terms and expiration dates.
 
 [Open the fixed-price order](https://nestramarket.vercel.app/?lang=en#/exact). The browser prepares temporary Testnet accounts for all participants. Deposit the displayed amount, wait for the closing deadline, then confirm the simulated pickup. Keep the tab open. Reloading discards the temporary keys. The app checks the five paid positions and verifies that each returned amount is zero.
 
