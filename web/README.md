@@ -33,7 +33,7 @@ All of them are optional, and the repository holds no value for any of them. The
 | `SITE_URL`, `VERCEL_PROJECT_PRODUCTION_URL` | Build | The address written in link previews. Vercel sets the second one |
 | `PORT`, `SITE`, `BROWSER`, `CI` | Browser tests | The local port (4180 by default), a site that is already running, `webkit` for Safari's engine, and Playwright's own Chromium in place of the installed Edge |
 
-[Publishing](../docs/publishing.md#the-site) says what each one changes on the published site.
+[Publishing](../docs/publishing.md#the-site) says what the ones used on the published site change.
 
 ## Run it
 
