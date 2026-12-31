@@ -236,13 +236,19 @@ test('the smallest piece of the example has two prices, and each one is what the
   // The part of the sheet is the same in both, so the whole difference is the work of the workshop with its service.
   expect(seatDeal(spots, MINE, OWN_TIERS[1]!.price).shop).toBe(EMILY_DEAL.shop)
   expect(EMILY_DEAL.cost - costFor(spots, MINE)).toBe(withFee(money('7.88') - money('0.56')))
+  // Their own rates in Costs keep the three people, at the 42 before the group discount and with only the cuts: 7.5712 again.
+  const three = spotsOf([[PIECES[EMILY]!], [PIECES[0]!], [PIECES[1]!]], cutting)
+  expect(three[0]!.work).toBe(money('0.56'))
+  expect(seatDeal(three, 0, OWN_TIERS[0]!.price).cost).toBe(withFee(money('6.72') + money('0.56')))
+  expect(seatDeal(three, 0, OWN_TIERS[0]!.price).cost).toBe(money('7.5712'))
+  expect(TEXTS.cutCustomWhy).toEqual(['Acá pagás solo por corte recto y sin el descuento grupal, por eso cambia el precio de la demo.', 'Here you pay only per straight cut and without the group discount, so the demo price changes.'])
   // Each line names the other way of buying as its button does, and the amounts are filled in from these sums.
   for (const language of [0, 1] as const) {
     expect(TEXTS.cutDemoIncludes[language]).toContain(TEXTS.cutCreate[language])
-    for (const hole of ['{group}', '{pass}']) expect(TEXTS.ownVersus[language]).toContain(hole)
+    expect(TEXTS.ownVersus[language]).toContain('{group}')
   }
   expect(TEXTS.cutDemoIncludes).toEqual([
-    'Precio de la compra grupal de ejemplo, con 3 personas en esta placa. Crear compra es otro ejemplo: 2 personas y un taller que cobra por corte recto, por eso ahí la misma pieza tiene otro precio.',
-    'Price of the example group order, with 3 people on this unit. Start an order is another example: 2 people and a workshop that charges per straight cut, so the same piece has another price there.',
+    'Precio de la compra grupal de ejemplo, con 3 personas en esta placa. En Crear compra el taller de ejemplo cobra solo por corte recto, por eso ahí esta pieza tiene otro precio.',
+    'Price of the example group order, with 3 people on this unit. In Start an order the example workshop charges only per straight cut, so this piece has another price there.',
   ])
 })

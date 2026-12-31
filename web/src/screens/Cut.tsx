@@ -312,6 +312,8 @@ export function Cut({ from, go }: { from?: string; go: Go }) {
   const costs = !placed || !cuts ? <p>{t('costsNone')}</p> : (
     <>
       {demoReady && custom && <button className="text" onClick={() => { setCustom(false); setWay(undefined) }}>{t('cutDemoReturn')}</button>}
+      {/* The same piece with the same people shows another price here, so it says why. */}
+      {demoReady && custom && <small className="sheet-from" data-testid="custom-why">{t('cutCustomWhy')}</small>}
       <CutCosts
         offer={group ? <>{part === 'costs' && groupInfo}
           <button className="outline wide" onClick={() => setCustom(true)}>{t('cutDemoEdit')}</button>
@@ -345,7 +347,7 @@ export function Cut({ from, go }: { from?: string; go: Go }) {
       )}
       {/* An order under way stays in the page while they look at another way of buying. */}
       <div hidden={way !== 'create'} className="way">
-        <OwnSheet split={split} room={!!strip} plan={plan} material={material} surface={surfaceOf(look)} sheet={sheet} placed={placed} labels={labels} cutting={cutting} versus={demoReady && cost.rate !== undefined ? { group: EMILY_DEAL.cost, pass: cost.rate } : undefined} />
+        <OwnSheet split={split} room={!!strip} plan={plan} material={material} surface={surfaceOf(look)} sheet={sheet} placed={placed} labels={labels} cutting={cutting} versus={demoReady ? EMILY_DEAL.cost : undefined} />
         {strip && <><button className="outline wide" aria-describedby="leave-note" onClick={() => leave(strip)}>{t('cutLeave')}</button><small id="leave-note">{t('cutLeaveNote', { size: inUnit(strip) })}</small></>}
       </div>
       {way === 'alone' && <BuyAlone told={alone} price={price} onSave={placed ? save : undefined} onPost={() => go('post')} />}

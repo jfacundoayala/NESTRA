@@ -57,13 +57,15 @@ export const CUT = {
   cutBackWhySoft: ['Depositás el precio sin descuento. Cuando se venden los dos del ejemplo baja el precio y la diferencia es tuya.', 'You deposit the price without the discount. When both of the example are sold the price drops and the difference is yours.'],
   // The same piece has two example prices: the group order of the demo and an order somebody starts. Each one says what is in it.
   cutDemoIncludes: [
-    'Precio de la compra grupal de ejemplo, con 3 personas en esta placa. Crear compra es otro ejemplo: 2 personas y un taller que cobra por corte recto, por eso ahí la misma pieza tiene otro precio.',
-    'Price of the example group order, with 3 people on this unit. Start an order is another example: 2 people and a workshop that charges per straight cut, so the same piece has another price there.',
+    'Precio de la compra grupal de ejemplo, con 3 personas en esta placa. En Crear compra el taller de ejemplo cobra solo por corte recto, por eso ahí esta pieza tiene otro precio.',
+    'Price of the example group order, with 3 people on this unit. In Start an order the example workshop charges only per straight cut, so this piece has another price there.',
   ],
   ownVersus: [
-    'En la compra grupal de ejemplo esta misma pieza sale {group}. Tu parte de la placa es la misma cuando esta compra se completa. Cambia el taller de ejemplo: allá cobra la preparación y el corte de cada pieza, y acá {pass} por corte recto, sin preparación.',
-    'In the example group order this same piece is {group}. Your part of the unit is the same once this order fills up. The example workshop is what changes: there it charges setup and the cutting of each piece, and here {pass} per straight cut with no setup.',
+    'En la compra grupal de ejemplo esta pieza sale {group} porque ese taller cobra la preparación y el corte de cada pieza. Acá pagás solo por corte recto.',
+    'In the example group order this piece is {group} because that workshop charges setup and the cutting of each piece. Here you pay only per straight cut.',
   ],
+  // Their own rates leave the group order of the demo, so the same piece and the same people show another price.
+  cutCustomWhy: ['Acá pagás solo por corte recto y sin el descuento grupal, por eso cambia el precio de la demo.', 'Here you pay only per straight cut and without the group discount, so the demo price changes.'],
   cutNobodySoft: ['Tus piezas ocupan todo el espacio disponible para este pedido. Podés comprar el {one} por tu cuenta o modificar el plano.', 'Your pieces take up all the space available for this order. You can buy the {one} on your own or change the plan.'],
   cutTestMoney: ['Usás USDC de prueba en Stellar.', 'You use test USDC on Stellar.'],
   cutPlacedOf: ['{n} de {all}', '{n} of {all}'],
