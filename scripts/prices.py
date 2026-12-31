@@ -116,6 +116,7 @@ whole = BOARD_FROM_10 * (1 + FEE)
 print(f'\nMelamine board 18 mm, 10 whole sheets in a group: one sheet {BOARD:,}, with NESTRA {whole:,.0f}, saves {1 - whole / BOARD:.1%}')
 print(f'  NESTRA charges {BOARD_FROM_10 * 10 * 2 * FEE:,.0f}')
 shop = BOARD_FROM_10 * (1 - FEE)
+whole_unit = whole
 print(f'  the shop receives {shop:,.0f} for each sheet, {1 - shop / BOARD:.1%} less than its price for one: {1 - BOARD_FROM_10 / BOARD:.1%} is the discount it publishes and {(BOARD_FROM_10 - shop) / BOARD:.1%} is our fee')
 written(f'{shop:,.0f}', f'{BOARD:,}', f'{1 - shop / BOARD:.1%}')
 
@@ -269,6 +270,7 @@ VAT, TURNOVER = 0.21, 0.0561  # the same two taxes as LEFT above. An accountant 
 # The one peso ramp on Stellar whose fees we could read: 1% + ARS 10 for each deposit and 2% + ARS 10 for each withdrawal.
 # https://api.anclap.com/transfer24/info, read on December 31, 2026
 RAMP_IN, RAMP_OUT, RAMP_FIXED = 0.01, 0.02, 10
+RAMP_MAX = 500_000  # the most that file allows in one deposit or one withdrawal
 ORDER_BUYERS, ORDER_PROVIDERS = 3, 2
 net_of_vat = cents(GROSS / (1 + VAT))
 vat = cents(GROSS - net_of_vat)
@@ -298,6 +300,7 @@ def ramp(spent, buyers, providers=ORDER_PROVIDERS):
     return spent * ((1 + FEE) * RAMP_IN + (1 - FEE) * RAMP_OUT) + (buyers + providers) * RAMP_FIXED
 
 assert abs(ramp(MATERIAL + CUTTING, ORDER_BUYERS) - ramp_in - ramp_out) < 0.02
+assert PAYOUTS <= RAMP_MAX, 'a payout of the worked order needs more than one withdrawal'
 orders = {
     'Three projects on one board of MDF 18 mm': (MATERIAL + CUTTING, 3),
     'One unit of MDF 5.5 mm': (kinds['shared MDF 5.5 mm'], 4),
@@ -307,15 +310,41 @@ orders = {
 print(f'\nOrders a month that leave {WAGE:,} after taxes, with the buyers they need, and the same if NESTRA paid the ramp:')
 up = lambda amount: int(-(-amount // 1))
 for name, (spent, buyers) in orders.items():
+    assert spent * (1 - FEE) <= RAMP_MAX, f'{name}: the payout needs more than one withdrawal'
     kept, less = spent * LEFT, spent * LEFT - ramp(spent, buyers)
     one, two, with_ramp = up(WAGE / kept), up(2 * WAGE / kept), up(WAGE / less)
     print(f'  {name}: keeps {kept:,.0f}, {one} orders and {one * buyers} buyers, {one * buyers / STUDENTS:.1%} of the school. '
           f'Two wages: {two} and {two * buyers}. Paying the ramp: keeps {less:,.0f}, {with_ramp} orders and {with_ramp * buyers} buyers')
     written(f'| {name} |', f'| {kept:,.0f} | {one} | {one * buyers:,} |', f'| {two} | {two * buyers:,} |', f'| {less:,.0f} | {with_ramp} | {with_ramp * buyers:,} |')
 spent = kinds['10 melamine sheets']
-kept, less = spent * LEFT, spent * LEFT - ramp(spent, 10, 1)
-print(f'  10 units of melamine: keeps {kept:,.0f}, {up(WAGE / kept)} orders. Two wages: {up(2 * WAGE / kept)}. Paying the ramp: keeps {less:,.0f}, {up(WAGE / less)} orders')
-written('| 10 units of melamine |', f'| {kept:,.0f} | {up(WAGE / kept)} |', f'| {up(2 * WAGE / kept)} |', f'| {less:,.0f} | {up(WAGE / less)} |')
+# Ten buyers, one deposit each, and one shop. Its payout is over the ramp's limit for one transaction, so it takes two withdrawals.
+withdrawals = up(spent * (1 - FEE) / RAMP_MAX)
+assert withdrawals == 2 and spent * (1 + FEE) / 10 <= RAMP_MAX
+kept, less = spent * LEFT, spent * LEFT - ramp(spent, 10, withdrawals)
+print(f'  10 units of melamine: keeps {kept:,.0f}, {up(WAGE / kept)} orders. Two wages: {up(2 * WAGE / kept)}. Paying the ramp with {withdrawals} withdrawals: keeps {less:,.0f}, {up(WAGE / less)} orders')
+written('| 10 units of melamine | Workshops, 10 deposits assumed |', f'| {kept:,.0f} | {up(WAGE / kept)} |', f'| {up(2 * WAGE / kept)} |', f'| {less:,.0f} | {up(WAGE / less)} |')
+written(f'ARS {RAMP_MAX:,} in one transaction', 'two withdrawals')
+
+# What that ramp would do to our two smallest savings: the larger acrylic piece and one of ten units of melamine.
+# First the buyer pays to bring the pesos in. Then the shop also raises its price by what the ramp takes to pay it out.
+print('\nOur two smallest savings, if the buyer paid the ramp in, and if the shop also passed on the ramp out:')
+squeezed = []
+for name, ours, alone in (('acrylic 119 x 59 cm', price(213_750, 1190 * 590 / 1e6 / acrylic), ACRYLIC[1190]), ('one of 10 units of melamine', whole_unit, BOARD)):
+    bring = ours * RAMP_IN + RAMP_FIXED
+    take = ours / (1 + FEE) * (1 - FEE) * RAMP_OUT
+    squeezed.append((1 - ours / alone, 1 - (ours + bring) / alone, 1 - (ours + bring + take) / alone))
+    print(f'  {name}: saves {squeezed[-1][0]:.1%}, then {squeezed[-1][1]:.1%}, then {squeezed[-1][2]:.1%}')
+assert all(first >= 0.04 and second >= 0.04 and third < 0.04 for first, second, third in squeezed)
+(first, second, third), (first_10, second_10, third_10) = squeezed
+written(f'{first:.1%} on the larger acrylic piece and {first_10:.1%} on ten units of melamine', f'{second:.1%} and {second_10:.1%}', f'{third:.1%} and {third_10:.1%}, below the 4% we ask for')
+
+# The registry's monthly threshold for individuals: 35,000 UVA at the central bank's value for December 31, 2026.
+# https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/31?desde=2026-12-31&hasta=2026-12-31, read on December 31, 2026
+UVA, THRESHOLD = 2_263.41, 35_000
+print(f'\nRegistry threshold for individuals: {THRESHOLD:,} UVA at {UVA:,.2f} is {UVA * THRESHOLD:,.0f} a month, {UVA * THRESHOLD / (WAGE / LEFT):.1f} times the purchases for one wage')
+written(f'{THRESHOLD:,} UVA', f'ARS {UVA:,.2f}', f'ARS {UVA * THRESHOLD:,.0f} a month')
+assert 11.5 < UVA * THRESHOLD / (WAGE / LEFT) < 12.5
+written('about twelve times the ARS 6.5 million')
 cheap = up(WAGE / (kinds['shared MDF 5.5 mm'] * LEFT)) * 4
 assert cheap > INDUSTRIAL
 written(f'{cheap} buyers', f'{cheap / STUDENTS:.1%}', f'{INDUSTRIAL} students')
