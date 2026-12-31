@@ -105,7 +105,9 @@ export function answer(material: string, sheet: Size & { mm?: number }, noCuts: 
   const things = thingsIn(said)
   const whole = noCuts || WHOLE.test(said)
   // "Phone stand" is closer to the stand for the phone than to any other stand, and a "laptop riser" to the one that holds a laptop.
-  const near = ({ words: list, holds = '' }: (typeof WRITTEN)[number]) => { const n = hits(words, list); return n && n + (has(words, holds) ? 0.5 : 0) }
+  // Project titles also contain connectors. They cannot identify a project on their own.
+  const keywords = (list: string) => list.split(' ').filter(word => !['para', 'de', 'con'].includes(word)).join(' ')
+  const near = ({ words: list, holds = '' }: (typeof WRITTEN)[number]) => { const n = hits(words, keywords(list)); return n && n + (has(words, holds) ? 0.5 : 0) }
   const closest = (ideas: typeof WRITTEN) => {
     const most = Math.max(...ideas.map(near))
     return most ? ideas.filter((idea) => near(idea) === most) : []
@@ -118,7 +120,7 @@ export function answer(material: string, sheet: Size & { mm?: number }, noCuts: 
   const aHouse = /\b(una|a) (\w+ )?(casa|casita|house)\b/.test(said)
   const purposes = (Object.keys(FOR) as Purpose[]).filter((one) => one === purpose || (!!FOR[one] && has(words, FOR[one]) && !(one === 'home' && aHouse)))
   // In "a box for letters", the box goes before the letters.
-  const score = (idea: (typeof WRITTEN)[number]) => (wanted.includes(idea) ? (has(things, idea.words) ? 2.5 : 2) : 0) + (idea.purposes.some((one) => purposes.includes(one)) ? 1 : 0)
+  const score = (idea: (typeof WRITTEN)[number]) => (wanted.includes(idea) ? (has(things, keywords(idea.words)) ? 2.5 : 2) : 0) + (idea.purposes.some((one) => purposes.includes(one)) ? 1 : 0)
   const fitting = WRITTEN.filter((idea) => suits(idea, material))
     .map((idea) => ({ points: score(idea), found: fitIn(forMaterial(idea, material, sheet.mm), sheet, whole) }))
     .filter((one): one is { points: number; found: Proposal } => !!one.found)
@@ -158,7 +160,7 @@ export function answer(material: string, sheet: Size & { mm?: number }, noCuts: 
   function unsafe(): Unsafe | undefined {
     const [risky, risks] = [wordsOf(said.replace(SOUNDS, ' ')), thingsIn(said.replace(SOUNDS, ' '))]
     // The bag or the cushion of a fabric does not make a shelf for them safe in wood.
-    const oursIn = (list: string[]) => WRITTEN.filter((idea) => (isSoft(material) || !idea.only.every(isSoft)) && has(list, idea.words))
+    const oursIn = (list: string[]) => WRITTEN.filter((idea) => (isSoft(material) || !idea.only.every(isSoft)) && has(list, keywords(idea.words)))
     const ours = oursIn(things)
     // "A table with a box" is a table, and "a shelf of soaps" a shelf. "A box for the table" is a box.
     const head = said.replace(SOUNDS, ' ').replace(/\b(con|with|de|del|of)\b.*/, ' ')

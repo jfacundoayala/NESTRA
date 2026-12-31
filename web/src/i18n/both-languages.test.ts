@@ -78,7 +78,7 @@ test('I9: the warnings of faux leather, tarpaulin and leather say the same in bo
 })
 
 test('what a person reads of the ideas and the materials follows the same rules as the rest', () => {
-  for (const [where, ...texts] of told) for (const text of texts) expect(text, where).not.toMatch(/[;—]|\bhueco|\bgratis\b|\bfree\b|entrenad|\btrained\b|\baquí\b/i)
+  for (const [where, ...texts] of told) for (const text of texts) expect(text, where).not.toMatch(/[;—]|\bhueco|\bgratis\b|\bfree\b(?! end\.)|entrenad|\btrained\b|\baquí\b/i)
 })
 
 test('no text is missing in a language or left in the other one', () => {

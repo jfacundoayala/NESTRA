@@ -120,7 +120,7 @@ These commands are for a machine with Node 24. Contract commands also need Rust 
 | `(cd web && npm ci && npm test)` | `Test Files  105 passed (105)` and `Tests  1250 passed (1250)` |
 | `(cd contracts/nestra && cargo test --locked)` from the repository root | `test result: ok. 82 passed; 0 failed; 1 ignored` |
 | `(cd web && npx playwright install chromium)` | Chromium downloads. Only the first time |
-| `(cd web && CI=1 VITE_NETWORK=none npm run e2e)` | `143 passed` and `45 skipped` for the simulated demo. The 45 need a deployment. CI runs 30 of them on a network of its own and we run the other 15 by hand on testnet |
+| `(cd web && CI=1 VITE_NETWORK=none npm run e2e)` | The simulation runs without a wallet. Network tests are skipped. Run the receipt check against Testnet with `VITE_NETWORK=testnet npm run e2e -- exact.spec.ts` in `web` |
 
 The ten refusals of `judge.mjs` run on Stellar's simulator. Nothing is signed or sent. A `??` means that a server did not answer or that the spot was just taken. Run it again.
 

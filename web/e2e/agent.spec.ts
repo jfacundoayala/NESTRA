@@ -51,12 +51,12 @@ async function wallet() {
   expect((await server().pollTransaction(hash, { attempts: 60 })).status).toBe('SUCCESS')
   return key
 }
-const payingFetch = (key: Keypair) =>
-  wrapFetchWithPaymentFromConfig(fetch, {
+const payingFetch = (key: Keypair, maxAmountPerPayment = '200000000', request: typeof fetch = fetch) =>
+  wrapFetchWithPaymentFromConfig(request, {
     schemes: [{ network: 'stellar:testnet', client: new ExactStellarScheme(createEd25519Signer(key.secret(), 'stellar:testnet'), { url: net.rpc, horizonUrl: net.network === 'local' ? 'http://localhost:8000' : 'https://horizon-testnet.stellar.org' }) }],
     // The person sets how much their agent may spend: the official client allows
     // 1 dollar. The local USDC is not Circle's, so here it also has to be named.
-    spendControls: { allowedAssets: [{ network: 'stellar:testnet', asset: net.usdc, maxAmountPerPayment: '200000000' }] },
+    spendControls: { allowedAssets: [{ network: 'stellar:testnet', asset: net.usdc, maxAmountPerPayment }] },
   })
 
 type Spot = { purchase: number; order: string }
@@ -82,6 +82,17 @@ test('A14: an agent finds the open spot, pays with x402 and is in the purchase',
   // Without paying there is a price and nothing else.
   const price = await fetch(linkFor(seen, agent.publicKey()))
   expect(price.status).toBe(402)
+  // Replay this exact challenge through the official client. A lower cap must
+  // stop the payment before a second request can leave the agent.
+  let requests = 0
+  const capped = payingFetch(agent, '150000000', async () => {
+    if (++requests !== 1) throw Error('Unexpected payment attempt')
+    return price.clone()
+  })
+  await expect(capped(linkFor(seen, agent.publicKey()))).rejects.toThrow(/maxAmountPerPayment/)
+  expect(requests).toBe(1)
+  expect(await balance(agent.publicKey())).toBe(50_0000000n)
+  console.log('x402 cap 15 USDC, deposit 20 USDC, balance unchanged at 50 USDC')
   // It does not have to believe our server: the contract says where to pay.
   const order = { limit: 200_000_000n, owner: agent.publicKey(), purchase: seen.purchase, refund: agent.publicKey(), seat: 2, shared: 0 }
   const asked = nativeToScVal(order, { type: { limit: ['symbol', 'i128'], owner: ['symbol', 'address'], purchase: ['symbol', 'u32'], refund: ['symbol', 'address'], seat: ['symbol', 'u32'], shared: ['symbol', 'u32'] } })

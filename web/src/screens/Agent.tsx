@@ -114,6 +114,12 @@ function Invite({ go }: { go: Go }) {
       <p>{t('agentTwoWays')}</p>
       <small className="notice" data-testid="real-practice">{t('agentRealPractice')}</small>
       {network?.network === 'testnet' && <AgentReceipt explorer={network.explorer} />}
+      {network?.network === 'testnet' && <details className="panel other">
+        <summary>{t('capProof')}</summary>
+        <p>{t('capLow')}</p>
+        <p>{t('capHigh')}</p>
+        <a href="https://github.com/jfacundoayala/nestra/blob/main/docs/agents.md#check-the-spending-cap" target="_blank" rel="noreferrer">{t('capTests')}</a>
+      </details>}
       {account ? <Limit go={go} /> : (
         <div className="panel agent">
           <div className="who"><Bot /><h2>{t('limitTitle')}</h2><small className="state">{t('example')}</small></div>
