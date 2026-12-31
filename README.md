@@ -10,7 +10,7 @@
 
 **One buyer can lower the price for everyone.** We built NESTRA for **Stellar Hacks: Full Orbit** so students, independent makers, workshops, and small businesses can share materials and qualify for volume prices together. Buyers choose the pieces they need, and a supplier can sell a full board. A cutting workshop earns the cutting charge. NESTRA’s model earns a fee on completed purchases.
 
-During her first year studying industrial design, our cofounder Lucía and her classmates bought wood for a university project. Nearly half went unused. Another maker could have used that wood and shared the cost. NESTRA brings those buyers together before anyone has to buy the whole board.
+While studying Industrial Design, our cofounder Lucía and her classmates bought wood for a university project. Nearly half went unused. Another maker could have used that wood and shared the cost. NESTRA brings those buyers together before anyone has to buy the whole board.
 
 ## How one small piece lowers the price
 
@@ -60,7 +60,7 @@ The web app uses React, TypeScript, and the Stellar SDK. Rust contracts implemen
 
 A local supplier quoted ARS 135,978.57 for a full board of white 18 mm MDF. Our proposed layout fits eight pieces for three projects onto about 91% of the material. The supplier provided the material price. Our [cost breakdown](docs/supplier-inquiry.md) identifies the estimates for cutting, pickup, and fees separately.
 
-Lucía also interviewed three first-year industrial design classmates about buying materials. All three expressed interest. Our [market research](docs/market-validation.md) distinguishes stated interest, supplier terms, and modeled savings. The next milestone is a completed local group order followed by a repeat purchase.
+Lucía also asked six Industrial Design classmates about buying materials, informally, by message and in person. We kept three written answers, about MDF, gray cardboard and corrugated plastic. Lucía says those three told her they would use NESTRA. Our [market research](docs/market-validation.md) distinguishes stated interest, supplier terms, and modeled savings. The next milestone is a completed local group order followed by a repeat purchase.
 
 <details>
 <summary>How local buying conditions compare with published prices</summary>

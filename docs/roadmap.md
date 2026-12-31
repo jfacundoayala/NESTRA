@@ -50,7 +50,7 @@ The supplier receives a coordinated request in the proposed commercial workflow.
 
 **With whom, why with shops and why in our region.** [First market](pilot.md).
 
-**Before the first real orders.** More conversations about the last purchase, outside Lucía's team and her class. Our [field notes](field-notes.md) cover one cofounder’s purchase and three student interviews.
+**Before the first real orders.** More conversations about the last purchase, outside Lucía's team and her class. Our [field notes](field-notes.md) cover one cofounder’s purchase and informal conversations with six classmates, three of them with written answers.
 
 ## From pesos to USDC and back
 

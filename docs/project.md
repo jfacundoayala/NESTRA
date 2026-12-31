@@ -34,7 +34,7 @@ You need a piece of wood the size of a tray. The board in the shop is bigger tha
 | Buy the whole board | They pay for all of it, and the rest ends up stored behind a door |
 | Organize a group chat | One person pays first and then chases the others for the money |
 
-It happened to Lucía in her first year of Industrial Design. Her team built VÉRTICE, a workstation you can carry with one hand. The leftover pieces she found were too small, so she bought a whole 0.90 × 2.40 m board of 15 mm eucalyptus. She also bought a can of paint for the front of one drawer. A lot of both was left over.
+It happened to Lucía while studying Industrial Design. For a university project, her team built a workstation you can carry with one hand. The leftover pieces she found were too small, so she bought a whole 0.90 × 2.40 m board of 15 mm eucalyptus. She also bought a can of paint for the front of one drawer. A lot of both was left over.
 
 As she recalls it, with no receipts, the wood cost about ARS 60,000 and transport about ARS 40,000. The same lumberyard made the 12 cuts, at no charge that time. Close to half of the board was left over. [Field notes](field-notes.md).
 
@@ -147,14 +147,14 @@ As an extra, your own AI agent can take that spot while you are not looking, wit
 
 | Next commercial milestone | How we will measure it |
 |---|---|
-| Other people have the same problem as Lucía | More conversations about their last purchase, not about our idea, and outside one class. The first three are in the [field notes](field-notes.md) |
+| Other people have the same problem as Lucía | More conversations about their last purchase, not about our idea, and outside one class. The first six, three of them with written answers, are in the [field notes](field-notes.md) |
 | A coordinated order can save a supplier time | Compare handling time, net proceeds, and pickup arrangements on the same order |
 | A workshop will cut pieces for several people from one unit | Showing a real cutting plan to three workshops |
 | Strangers will deposit money together | The first real purchase |
 
 NESTRA is a prototype (MVP) on Stellar testnet with test money. [Supplier inquiry](supplier-inquiry.md). The first market is Resistencia and UNNE students.
 
-Three industrial design students described how they bought materials. One purchased a full board, another ran short, and a third allowed extra material for mistakes. All three expressed interest in NESTRA. [Interview methods and findings](field-notes.md).
+Lucía asked six Industrial Design classmates how they bought materials, informally, by message and in person. We kept three written answers. One had to buy a whole MDF board and has the rest at home with no use, one threw away the small pieces of gray cardboard and kept the large ones, and one ran short of corrugated plastic and managed with what was there. Lucía says those three told her they would use NESTRA. We have no written detail from the other three. [What was asked and answered](field-notes.md#what-lucía-asked-other-students).
 
 ## 12. Where it stands today
 

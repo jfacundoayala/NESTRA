@@ -226,13 +226,13 @@ If the agent names its user as the owner, only that person can confirm the picku
 | Your own plan in Cut, shared by link on testnet. Two people deposit from their own accounts and each one pays for their part | The example shop of that unit and the buyer of the other one. Whoever opens the unit plays the shop |
 | The web page's check that the pieces fit | The shops with open orders in Explore, except the last spot at Taller Norte, the offers in Explore and Bulk and the selling or passing on of leftover pieces |
 | The limit that you give an agent. The USDC token's allowance enforces the amount and the date | The practice agent. The web page runs it and it signs with its own key |
-| The sizes, parts and steps of each idea in Inspire | The pictures of the finished objects. They are illustrations and not photos of real products. The pictures of materials on the home page, in Cut and in Explore only show what each material looks like, and not the piece on offer. The samples of the materials you can turn are 3D renders made by [`scripts/material_samples.py`](../scripts/material_samples.py) and not photos either. For twelve surfaces the render uses photographs of real ones that are free to use (CC0). The ideas made of denim and leather use two of them too. The only photo of a real object is VÉRTICE, the table Lucía's team built |
+| The sizes, parts and steps of each idea in Inspire | The pictures of the finished objects. They are illustrations and not photos of real products. The pictures of materials on the home page, in Cut and in Explore only show what each material looks like, and not the piece on offer. The samples of the materials you can turn are 3D renders made by [`scripts/material_samples.py`](../scripts/material_samples.py) and not photos either. For twelve surfaces the render uses photographs of real ones that are free to use (CC0). The ideas made of denim and leather use two of them too. The only photo of a real object is the table Lucía's team built for a university project |
 
 | We know | How |
 |---|---|
 | A quarter of a full shared unit would cost 17.5% to 41% less than the same piece cut alone in the three cases we calculated. It is a calculation | [Published shop prices](business-model.md#what-people-really-save), read on December 23, 2026 |
 | One fixed order works from deposit to pickup on Stellar testnet | [Transactions](transactions.md) and [CI run 51842942887](https://github.com/jfacundoayala/nestra/actions/runs/51842942887) |
-| On December 24, 2026 Lucía asked three first-year classmates about their last purchase of materials | [Field notes](field-notes.md) and [what we know and what we assume](project.md#11-what-we-know-and-what-we-assume) |
+| Lucía asked six Industrial Design classmates about their last purchase of materials, informally, by message and in person. Three written answers were copied on December 24, 2026 | [Field notes](field-notes.md) and [what we know and what we assume](project.md#11-what-we-know-and-what-we-assume) |
 
 ## Known limits
 
@@ -249,7 +249,7 @@ If the agent names its user as the owner, only that person can confirm the picku
 - Inspire suggests ideas of an AI that fit your piece. If the AI does not answer, it matches your question by keywords against the 42 ideas we wrote. If it has no idea to suggest, it says so.
 - The limit for an agent controls how much it spends and in which shop. [Agents](agents.md#with-a-limit).
 - The published demo depends on the public test network, which can be slow or get reset. Then the page offers [the same demo as a simulation](https://nestramarket.vercel.app/?simulation&lang=en#/last-spot).
-- Three first-year classmates told Lucía about their last purchase of materials. [Field notes](field-notes.md).
+- Lucía asked six Industrial Design classmates about their last purchase of materials, informally, by message and in person. Only three written answers were kept. [Field notes](field-notes.md).
 - The first market starts with shops that sell and cut in the same place, or with a workshop very near. [Where we start](business-model.md#where-we-start).
 - The minimum saving of 4% is our listing rule. CI checks it for everything the page lists. For acrylic it uses the cutting rate for ordinary board.
 
