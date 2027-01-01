@@ -196,7 +196,7 @@ The contract does not know whether the goods really exist. It trusts the shop's 
 
 ## Security model
 
-**NESTRA has not been audited and runs only on Stellar testnet.** Do not use it with real money.
+**NESTRA keeps every deposit in a Soroban contract until the order is paid or refunded.** It runs on Stellar Testnet with test funds only. An independent audit is the next step before any version handles real money.
 
 | Who | Can | Cannot |
 |---|---|---|

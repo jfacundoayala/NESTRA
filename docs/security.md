@@ -1,8 +1,8 @@
 # Security
 
-**NESTRA has not been audited and runs only on Stellar testnet.** Do not use it with real money.
+**NESTRA keeps every deposit in a Soroban contract until the order is paid or refunded.** It runs on Stellar Testnet with test funds only.
 
-No third party has audited the contracts. Every review listed here was done by our own team with AI tools, except two that the repository calls outside reviews and that are [described below](#how-it-was-reviewed).
+No third party has audited the contracts. Every review listed here was done by our own team with AI tools, except two that the repository calls outside reviews and that are [described below](#how-it-was-reviewed). An independent audit is the next step before any version handles real money.
 
 The fingerprint account is code by OpenZeppelin, opened with Smart Account Kit. Its audit status is in [Third-party code](../THIRD_PARTY.md).
 
@@ -91,4 +91,4 @@ Our own reviews found three serious problems, all fixed:
 
 ## Reporting a problem
 
-Please open an issue. There is no real money at risk.
+[Open an issue](https://github.com/jfacundoayala/NESTRA/issues/new/choose). The project uses test funds only, so the report can be public.
