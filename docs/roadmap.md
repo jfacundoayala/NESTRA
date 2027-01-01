@@ -87,6 +87,8 @@ A fingerprint account is a contract, and a payment from a contract cannot carry 
 
 The [anchor directory](https://anchors.stellar.org) lists [Anclap](https://api.anclap.com/.well-known/stellar.toml) and others for Argentina. We opened only Anclap's file, on December 25, 2026. It had SEP-24, SEP-6 and SEP-10 for a peso token called ARS, and no SEP-38 or SEP-45. So that ARS would still have to be swapped for USDC, and accounts like ours could not log in there. On December 31, 2026 we read it again and looked for other ramps. [What we could verify, what it would cost and what we could not confirm](business-model.md#how-a-student-would-get-usdc).
 
+We can compare the funding cost of two order totals through the Stellar test anchor. From the repository root, run `python scripts/anchor_prices.py --alone 19.02 --shared 15.69`. These are the [business model](business-model.md) estimates for the same 136 × 90 cm piece of 18 mm MDF (engineered wood), alone and in a four-person order. The script checks for the configured Testnet USDC issuer and a USD wire route, then requests two indicative SEP-38 prices. It compares the USD totals including the anchor fee once. This read-only experiment does not lock a rate, include external bank charges or change checkout. Run `python scripts/test_anchor_prices.py` for offline examples.
+
 The first step needs nobody's permission. We would try login, deposit and withdrawal on testnet with the [Stellar test anchor](https://testanchor.stellar.org/.well-known/stellar.toml), which has no pesos. A shop could then be paid in pesos the same way, by withdrawing its USDC through an anchor.
 
 ## Path to mainnet
