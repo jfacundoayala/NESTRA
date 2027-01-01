@@ -1,6 +1,6 @@
 # Evidence
 
-One page for whoever judges or checks NESTRA. Everything runs on Stellar **testnet** with test money. Each row says what is proved and how to see it. [Every claim with its proof](claims.md) is the long version.
+One page for whoever judges or checks NESTRA. Each row says what is proved and how to see it. [Every claim with its proof](claims.md) is the long version. Everything runs on Stellar **testnet** with test money.
 
 ## What is proved
 

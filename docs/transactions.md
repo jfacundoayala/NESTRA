@@ -30,13 +30,13 @@ The names of the people in the demo changed on December 23, and with them its co
 | 4. The shop says it is ready | The time to report a problem starts | [`1210d8a9…`](https://stellar.expert/explorer/testnet/tx/1210d8a9654f432db5bbc48e54ade7722c80db62541ad61094fd54efeb602820) |
 | 5. Mary picks up and confirms | Of her 14.68 USDC, 13.56 leave the contract in this transaction. The shop gets 5.99 and the workshop 7.56. NESTRA's 1.13 is recorded as a fee and stays in the contract until anyone calls `collect_fees` | [`2fc08466…`](https://stellar.expert/explorer/testnet/tx/2fc084665281401210f15703b0b29978649d3fc827a14edf90a038f061ceeffc) |
 
-These amounts are rounded to two decimals and USDC has seven. Stellar Expert writes the 5.32 that came back as `53152000`, which is 5.3152. To the last decimal 13.5552 of the 14.6848 leave and 1.1296 stay, so the rounded parts look one cent apart. In this demo the shop that is paid is our own Demo contract and not a real shop.
+These amounts are rounded to two decimals and USDC has seven. Stellar Expert writes the 5.32 that came back as `53152000`, which is 5.3152. To the last decimal 13.5552 of the 14.6848 leave and 1.1296 stay, so the rounded parts look one cent apart. In this demo our own Demo contract plays the shop that is paid.
 
-Mary's account was opened with a fingerprint, simulated by the browser. We have not yet tested the fingerprint account on a real phone. The account is [`CCVTQB3HJO4F2AGWDP4R6HWD4NWYW5FN6UZJSOG5I5PLHXS42JZM25AX`](https://stellar.expert/explorer/testnet/contract/CCVTQB3HJO4F2AGWDP4R6HWD4NWYW5FN6UZJSOG5I5PLHXS42JZM25AX).
+Mary's account was opened with a fingerprint simulated by the browser. Next: the same account on a real phone. The account is [`CCVTQB3HJO4F2AGWDP4R6HWD4NWYW5FN6UZJSOG5I5PLHXS42JZM25AX`](https://stellar.expert/explorer/testnet/contract/CCVTQB3HJO4F2AGWDP4R6HWD4NWYW5FN6UZJSOG5I5PLHXS42JZM25AX).
 
 ## The example accounts were renewed
 
-Stellar archives what nobody renews. On December 25, 2026 we renewed the two fingerprint accounts of these examples, [Mary's](https://stellar.expert/explorer/testnet/tx/1b8ae37c19155e6ec2c24866cea121a73b78230b5637380a72dd446558416c77) and [the one of the agent's owner](https://stellar.expert/explorer/testnet/tx/63ce9f4c428cee26de90737628bbc888d18706201dd585a9ac1d56debebb6375). The contract of each account is renewed until late February 2027. One lookup record of each account has already been archived on Testnet. The other records of its key and its rules are renewed only until about January 22, 2027. Archived is not deleted, and a later transaction can [restore it](https://developers.stellar.org/docs/learn/fundamentals/contract-development/storage/state-archival). We have not tested that. The short life is a Testnet setting. A new or restored record lives at least about 7 days there and about 120 days on the main network. A restored record starts again at that minimum, so it has to be renewed after it is restored.
+Stellar archives what nobody renews. On December 25, 2026 we renewed the two fingerprint accounts of these examples, [Mary's](https://stellar.expert/explorer/testnet/tx/1b8ae37c19155e6ec2c24866cea121a73b78230b5637380a72dd446558416c77) and [the one of the agent's owner](https://stellar.expert/explorer/testnet/tx/63ce9f4c428cee26de90737628bbc888d18706201dd585a9ac1d56debebb6375). The contract of each account is renewed until late February 2027. One lookup record of each account has already been archived on Testnet. The other records of its key and its rules are renewed only until about January 22, 2027. Archived is not deleted, and a later transaction can [restore it](https://developers.stellar.org/docs/learn/fundamentals/contract-development/storage/state-archival). A restore is still to be tested. The short life is a Testnet setting. A new or restored record lives at least about 7 days there and about 120 days on the main network. A restored record starts again at that minimum, so it has to be renewed after it is restored.
 
 ## Your own plan in Cut
 
@@ -82,7 +82,7 @@ Anna and John made their deposits for a shared unit, and nobody took the last sp
 
 ## A buyer complains and the arbiter decides
 
-Two purchases with the same complaint and opposite decisions. The buyer's steps were made on the site. The site has no screen for the arbiter: in this prototype the team holds that key and used the command line.
+Two purchases with the same complaint and opposite decisions. The buyer's steps were made on the site. The arbiter's steps were made from the command line with the arbiter key, which the team holds in this demo.
 
 | Step | The arbiter refunds | The arbiter pays the shop |
 |---|---|---|
@@ -108,7 +108,7 @@ The arbiter could also say nothing. The contract gives them a deadline to answer
 | 7. The buyer asks for the other 3.12 before the time is over | The contract refuses it, so there is no transaction |
 | 8. Ten minutes later, nobody has answered. The 3.12 go back to the buyer | [`666158ea…`](https://stellar.expert/explorer/testnet/tx/666158ea6011c60ee09ddf8342fcb3ae66336c86805e352d02981d8a879bb0dc) |
 
-It protects the buyer when the arbiter fails, and it has a cost: someone who complains without a reason gets the money back too. A real service needs an arbiter who answers.
+This rule protects the buyer when the arbiter fails. Its trade-off is that someone who complains without a reason gets the money back too, so a real service needs an arbiter who answers.
 
 ## Taking money back without our site
 

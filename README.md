@@ -70,9 +70,10 @@ The distinctive rule is how the cut plan affects the price. Soroban counts funde
 Our first users are Industrial Design students at the **National University of the Northeast (Universidad Nacional del Nordeste, UNNE)** in Resistencia, Argentina.
 
 - **Price gap.** Smaller formats cost more per square meter in **35 of 43 comparisons (81.4%)**. The median difference across all 43 was **+27.3%**. We matched material and thickness within each shop. Some formats include cutting.
+- **Consistency.** In 17 of the 24 shops every smaller format we checked cost more per square meter. In 4 it never did and in 3 it depends on size or thickness.
 - **Supplier fit.** In Resistencia, 14 shops across seven material categories told us they could receive one combined order. Five set a minimum size, and three of them sell whole units only, which supports splitting one unit into spots. Four described a possible discount.
 - **Local quote.** One supplier quoted USDC 77.70 for a full MDF board. In our layout, eight pieces for three projects use about 91% of it. [Supplier inquiry](docs/supplier-inquiry.md#local-mdf-quote-and-modeled-savings)
-- **Buyer research.** Lucía asked six classmates. Three answered in writing and told her they would use NESTRA. [Research and sources](docs/market-validation.md)
+- **Buyer research.** Lucía asked six classmates. Three answered in writing. [Research and sources](docs/market-validation.md)
 
 ## Business model
 
@@ -109,7 +110,7 @@ Published prices use a [fixed conversion](docs/business-model.md). Figures are c
 - **[Pricing example](https://nestramarket.vercel.app/?lang=en#/shared-quote).** Compare three individual purchases with one shared order, fees included.
 - **[What if something goes wrong?](https://nestramarket.vercel.app/?lang=en#/what-if)** Make a Testnet order fail and claim the deposit back.
 - **[Material library](https://nestramarket.vercel.app/?lang=en#/explore).** Post a leftover piece for someone else to pick up. That person contributes 2.00 USDC, all of it to NESTRA.
-- **[Cut](https://nestramarket.vercel.app/?lang=en#/cut)**, **[Bulk](https://nestramarket.vercel.app/?lang=en#/bulk)** and **[Buy with your AI agent](https://nestramarket.vercel.app/?lang=en#/agent).** Plan pieces on a board, join a volume order or give an agent a spending limit.
+- **[Cut](https://nestramarket.vercel.app/?lang=en#/cut)**, **[Bulk](https://nestramarket.vercel.app/?lang=en#/bulk)** and **[Buy with your AI agent](https://nestramarket.vercel.app/?lang=en#/agent).**
 - **[Inspire](https://nestramarket.vercel.app/?lang=en#/inspire).** See what a leftover piece can become. Ideas from our list and an AI.
 
 [![Explore](docs/images/explore.webp)](https://nestramarket.vercel.app/?lang=en#/explore)
@@ -122,7 +123,7 @@ Published prices use a [fixed conversion](docs/business-model.md). Figures are c
 
 Buyers can join without trusting a stranger to hold their money. A Soroban contract holds test USDC, checks which units qualify and handles payouts and refunds. NESTRA is built to bring real-economy purchases, paid in USDC, to Stellar, starting in the Argentine northeast.
 
-**Who can move the money.** The contract pays only the buyer, the shop, the workshop or the fee account. NESTRA cannot move deposits or change the rules. In a disputed order the arbiter can only approve that payment or refund that buyer. [Who can do what](docs/security.md#who-can-do-what-with-the-money)
+**Who can move the money.** The contract pays only the buyer, the shop, the workshop or the fee account. In a disputed order the arbiter can only approve that payment or refund that buyer. [Who can do what](docs/security.md#who-can-do-what-with-the-money)
 
 <a id="built-with-stellars-2026-stack"></a>
 

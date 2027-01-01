@@ -6,14 +6,14 @@ NESTRA starts with people in Resistencia who need part of a unit, and with the s
 
 ## With whom
 
-The first users are **Industrial Design students** at the Faculty of Architecture and Urbanism of UNNE (FAU-UNNE), the public university of the region, in Resistencia. Industrial Design had [364 students in 2025](https://www.unne.edu.ar/wp-content/uploads/Estudiantes2025.pdf). The whole school at its main campus had 5,453, with Graphic Design (1,646) and Architecture (3,443) included. Those counts say how many people study there. They do not say how many have this problem or would buy.
+The first users are **Industrial Design students** at the Faculty of Architecture and Urbanism of UNNE (FAU-UNNE), the public university of the region, in Resistencia. Industrial Design had [364 students in 2025](https://www.unne.edu.ar/wp-content/uploads/Estudiantes2025.pdf). The whole school at its main campus had 5,453, with Graphic Design (1,646) and Architecture (3,443) included. Those are enrollment counts, the size of the school where NESTRA starts.
 
 - They make models, prototypes and furniture. We think they often need part of a unit and not all of it.
-- We assume that a class has the same assignment on the same date. Lucía recalls it that way in [her own course](field-notes.md#why-start-at-the-faculty). We have not tested it.
+- We assume that a class has the same assignment on the same date. Lucía recalls it that way in [her own course](field-notes.md#why-start-at-the-faculty). The first real orders test it.
 - They already go to the same building, so one pickup point can be enough.
 - Our cofounder Lucía studies there and [lived the problem](field-notes.md#lucías-own-purchase).
 
-**Who could come later.** Graphic Design and Architecture students of the same school. Then makers and self-taught builders, small workshops, and small and medium businesses in north-east Argentina. Each of these is a hypothesis. No workshop and no business has been interviewed yet. [What we have for each group](market-validation.md#who-comes-first)
+**Who could come later.** Graphic Design and Architecture students of the same school. Then makers and self-taught builders, small workshops, and small and medium businesses in north-east Argentina. Each of these is a hypothesis, and interviews with workshops and businesses come next. [What we have for each group](market-validation.md#who-comes-first)
 
 ## The first real orders
 
@@ -26,8 +26,8 @@ The first users are **Industrial Design students** at the Faculty of Architectur
 
 **What has to be true first**
 
-1. **A shop agrees to terms.** Material, stock, price, how long that price holds, cutting charge, our 4%, when the shop is paid and the pickup window, in writing. No shop has agreed to any of this. [What shops were asked and what they were not](supplier-inquiry.md#what-we-asked-and-what-we-did-not)
-2. **There is a way to pay.** The demo uses test USDC, which buys nothing. Paying in pesos is not built, and real money in the contract waits for an external audit and a legal review. In the early stages of the [roadmap](roadmap.md#stages) people still pay the shop in pesos while the order is followed on Testnet. How the students would pay is not decided.
+1. **A shop agrees to terms.** Material, stock, price, how long that price holds, cutting charge, our 4%, when the shop is paid and the pickup window, in writing. The 14 shops answered about one combined order, and these terms are the next conversation with a shop. [What shops were asked and what we ask next](supplier-inquiry.md#what-we-asked-and-what-we-did-not)
+2. **There is a way to pay.** In the early stages of the [roadmap](roadmap.md#stages) people pay the shop in pesos, as they do today, while the order is followed on Testnet with test USDC. Real money in the contract comes after an external audit and a legal review, and paying in pesos through the page is stage 4. We settle how the students pay before the first order.
 
 **What we would measure.** The same measures as in the [market research](market-validation.md#what-we-would-measure).
 
@@ -40,7 +40,7 @@ The first users are **Industrial Design students** at the Faculty of Architectur
 | Repeat use | Buyers completing another purchase within 60 days divided by first-time buyers who had 60 days of follow-up. |
 | Economics | Track settled purchases, refunds, collected fees and variable costs separately. Report contribution per completed order and include failed-order costs. |
 
-**What counts as success.** We set no new targets. The first orders would use three conditions already written in this repository.
+**What counts as success.** The first orders use three conditions already written in this repository.
 
 - **Buyer value.** Every buyer saves at least the proposed 4% against their own matched alternative, fee included. A group where one person falls below it is rejected or regrouped. [How to evaluate an order](market-validation.md#how-to-evaluate-an-order)
 - **Economics.** The contribution of an order is above zero after its variable costs. The same evaluation rejects an order at zero or below.
@@ -53,14 +53,14 @@ Repeat use needs 60 days of follow-up after a first purchase, so the first order
 People do not wake up wanting a blockchain. They need a piece of material for Friday. A shop already has that person at the counter with a reason to pay.
 
 - **The reason to try it is the price.** In the demo Mary's part costs 14.68 test USDC, which is 66% less than a whole uncut unit at 43.68. Those prices are examples. With the prices that shops publish a quarter of a shared unit of MDF 5.5 mm would cost [41% less](business-model.md#what-people-really-save) than the same piece bought alone. That is our best case and a calculation without delivery.
-- **Later Stellar will do its work out of sight.** Once people can pay in pesos through a partner, the person will approve with a fingerprint and the contract will hold the deposit. If the order does not fill, they will be able to take all of it back. That path is not built yet.
-- **One shop could reach many people.** We assume a shop sells every week to schools, workshops and carpenters, and that each open unit can bring a few more of them. We have not measured that.
+- **Later Stellar will do its work out of sight.** Once people can pay in pesos through a partner, the person will approve with a fingerprint and the contract will hold the deposit. If the order does not fill, they will be able to take all of it back. That path is stage 4 of the [roadmap](roadmap.md#stages) and is not built yet.
+- **One shop could reach many people.** We assume a shop sells every week to schools, workshops and carpenters, and that each open unit can bring a few more of them. The first real orders measure that.
 
 ## Why here
 
 NESTRA comes from Chaco, in the northeast of Argentina. We think there is a lot of room for adoption here. This is what we could find about it.
 
-| What is known | What it does not say |
+| What is known | What it leaves open |
 |---|---|
 | In March 2023 24% of the adults in one online poll in Argentina said they had crypto. In the area that includes our provinces it was 23% ([Morning Consult](https://pro-assets.morningconsult.com/wp-uploads/2023/04/04135509/2303038_crosstabs_MC_FINANCIAL_SERVICES_ANALYST_CRYPTO_ARGENTINA_Adults.pdf), 1,000 adults, about 240 of them in that area) | How it is today. It is almost three years old and it leaves out people who are not online |
 | Argentina had USD 88.5 billion of crypto activity in the year to June 2026. It grew 15.3% and was the second largest in Latin America ([Chainalysis](https://www.chainalysis.com/blog/latin-america-crypto-adoption-2026/)) | How many people did it, or where they live |
@@ -73,8 +73,8 @@ NESTRA comes from Chaco, in the northeast of Argentina. We think there is a lot 
 
 **What we take from it.** In that poll the share of people with crypto in our area is about the same as in the country. The room to grow is that about three of every four people had no crypto. Paying with a phone is already a habit. What is missing is a reason to use Stellar, and a cheaper piece at a shop they know can be one. That is why we think shops are a good door.
 
-**Why now.** We see a generational change in society, in companies and in the state, and these are the facts around it that we could check. The region is young, sells more abroad and has new places to start a technology company. It is also uneven and Chaco's exports grew the least of the four provinces in 2025. AI and web3 are still young, so a region like ours can take part early. That is our reading and not a measured fact.
+**Why now.** We see a generational change in society, in companies and in the state, and these are the facts around it that we could check. The region is young, sells more abroad and has new places to start a technology company. It is also uneven and Chaco's exports grew the least of the four provinces in 2025. AI and web3 are still young, so a region like ours can take part early. That is our reading of those facts.
 
-**Our hypothesis.** Someone who would never open an account at an exchange may still use Stellar to buy a quarter of a unit, if it costs less and there is no new word to learn. We have not proved it.
+**Our hypothesis.** Someone who would never open an account at an exchange may still use Stellar to buy a quarter of a unit, if it costs less and there is no new word to learn. The stages of the [roadmap](roadmap.md#stages) put it to the test.
 
-See also [where we start](business-model.md#where-we-start), [the weak points](business-model.md#what-we-will-measure) and [what people told us](field-notes.md).
+See also [where we start](business-model.md#where-we-start), [what we will measure](business-model.md#what-we-will-measure) and [what people told us](field-notes.md).

@@ -66,9 +66,9 @@ We plan to start with shops that sell and cut in the same place, or with a works
 
 The contract takes the cheapest price step the group reached. In the demo a unit costs 42.00 from 3 units and 39.00 from 5. Each spot pays its share of the unit plus its cutting. The buyer pays 4% on top and the shop and the workshop receive 4% less.
 
-Mary, the buyer in our demo, has about 15% of the unit and pays 16%, because the buyers share the waste. That is 6.24. With a made-up 7.88 of cutting and our 4% she pays 14.6848.
+Mary, the buyer in our demo, has about 15% of the unit and pays 16%, because the buyers share the waste. That is 6.24. With an example 7.88 of cutting and our 4% she pays 14.6848.
 
-The contract does not check the shares. The workshop signs them, and in Cut that is a test account made by your browser.
+The workshop signs the shares and the contract takes them as signed. In Cut the workshop is a test account made by your browser.
 
 **Proof.** [The formula](../contract.md#how-the-price-is-worked-out) and [the test with Mary's numbers](../../contracts/nestra/src/test.rs#L768).
 
@@ -76,13 +76,13 @@ The contract does not check the shares. The workshop signs them, and in Cut that
 
 **The same spot.** Stellar runs transactions that write the same data [one after another](https://developers.stellar.org/docs/learn/fundamentals/contract-development/storage/persisting-data#footprints-and-parallel-contention). The contract refuses the later deposit and its USDC does not move. If it reached the ledger its sender still pays [part of the network fee](https://developers.stellar.org/docs/learn/fundamentals/fees-resource-limits-metering).
 
-**Overlapping pieces.** The contract does not block the sale. It has a check, `check_layout`, that Cut [sends first](../../web/src/stellar/own.ts#L148). A workshop outside our page could skip it.
+**Overlapping pieces.** The contract has a check, `check_layout`, that Cut [sends first](../../web/src/stellar/own.ts#L148). It is a separate call from the sale, so a workshop outside our page could skip it.
 
 **Proof.** Tests of [the spot](../../contracts/nestra/src/test.rs#L816) and [the plan](../../contracts/nestra/src/test.rs#L538).
 
 ## 9. What is real and what is simulated?
 
-Deposits, refunds and payments in the last spot and Cut are real testnet transactions. People, shops and prices are made up and you say the goods are ready. Explore, Bulk and leftover pieces show example data, except the last spot at Taller Norte.
+Deposits, refunds and payments in the last spot and Cut are real testnet transactions. People, shops and prices are examples and you say the goods are ready. Explore, Bulk and leftover pieces show example data, except the last spot at Taller Norte.
 
 **Proof.** [Deposit](https://stellar.expert/explorer/testnet/tx/b04f4d8a5e03266743b22586269ec4779c3607eb1aee66651fd279d32791f2ed), [close](https://stellar.expert/explorer/testnet/tx/ff8cf1d488b94062d847e31b523f622fbeed15de0fe009513201da5e899ae2c6), [5.32 back](https://stellar.expert/explorer/testnet/tx/ba01e527bb55b03ec52b644023c1e15a7ca4b898d7c78a78f517a94ad08fe26c), [ready](https://stellar.expert/explorer/testnet/tx/1210d8a9654f432db5bbc48e54ade7722c80db62541ad61094fd54efeb602820) and [pickup](https://stellar.expert/explorer/testnet/tx/2fc084665281401210f15703b0b29978649d3fc827a14edf90a038f061ceeffc). Close and ready move no money. Our Demo contract plays the shop.
 
@@ -132,7 +132,7 @@ Anna has the largest piece of the demo. She pays 44.93 and the full unit costs 4
 
 **When the full unit is better.** If she can carry it, cut it herself and use what is left, she should buy it. NESTRA is [not for that person](../business-model.md#who-it-is-for-and-what-each-group-brings).
 
-**Proof.** The amounts are computed from the prices of the demo and [a test](../../web/src/data/gain.test.ts) checks them. The people and the prices are made up.
+**Proof.** The amounts are computed from the prices of the demo and [a test](../../web/src/data/gain.test.ts) checks them. The people and the prices are examples.
 
 ## 16. The cuts of Lucía's board had no charge. Why does NESTRA count them?
 

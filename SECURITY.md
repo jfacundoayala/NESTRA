@@ -10,7 +10,7 @@ NESTRA keeps every deposit in a Soroban contract until the order is paid or refu
 
 The [threat model](docs/audits/threat-model.md) lists each threat, what stops it, how we checked it and what is still open.
 
-NESTRA runs on Stellar Testnet with test funds only. Our own team did the contract reviews so far. It has no independent audit yet. That is the next step before any version handles real money.
+Our team reviewed the contracts in repeated rounds. The findings, their fixes and the tests that keep them fixed are in [What we found](docs/audits/reviews.md). NESTRA runs on Stellar Testnet with test funds, and an independent audit comes before any version with real money.
 
 ## Report a problem
 
@@ -26,7 +26,7 @@ The fixed-price checkout uses disposable Testnet accounts in browser memory. Kee
 
 - The demo contract gives test USDC to anyone who calls `prepare`. That is on purpose and only on Testnet. The site tops it up when it runs low.
 - One person with many accounts can take several spots with deposits they get back later. Nobody loses money, but the others wait. A version with real money needs a minimum deposit or a list of accounts.
-- In this prototype our team holds the arbiter key. The arbiter can only approve the normal payment of a disputed order or refund that buyer. An independent arbiter is the next step for a real service.
+- The arbiter can only approve the normal payment of a disputed order or refund that buyer. In the demo our team holds the arbiter key. An independent arbiter is the next step for a real service.
 
 ## Where to read more
 

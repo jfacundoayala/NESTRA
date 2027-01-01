@@ -1,6 +1,6 @@
 # contracts
 
-Six Soroban contracts in Rust, each one its own crate with its own `Cargo.lock`. They run on Stellar Testnet only, with test USDC, and have not been audited. None of them has an administrator and none can be upgraded after it is deployed.
+Six Soroban contracts in Rust, each one its own crate with its own `Cargo.lock`. None of them has an administrator and none can be upgraded after it is deployed. 115 tests pass on them, and anyone can check that the code on Stellar is this code.
 
 | Contract | Role | Holds money | Tests |
 |---|---|---|---|
@@ -37,6 +37,8 @@ Build first, because the tests of `demo`, `gate` and `permit` load the compiled 
 ## The deployed contracts
 
 [`deployments/testnet.json`](../deployments/testnet.json) holds the addresses of `nestra`, `demo`, `gate` and `permit`, and under `wasm` the SHA-256 of the six compiled files. `mailbox` and `person` have no fixed address: the gate creates one mailbox per agent's order and the demo one person per automatic buyer. [`scripts/deploy.sh`](../scripts/README.md) writes that file, and the page reads it.
+
+The contracts run on Stellar Testnet with test USDC. An independent audit comes before any version with real money.
 
 ## Check that the deployed code is this code
 

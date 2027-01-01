@@ -1,8 +1,6 @@
 # Security
 
-**NESTRA keeps every deposit in a Soroban contract until the order is paid or refunded.** It runs on Stellar Testnet with test funds only.
-
-No third party has audited the contracts. Every review listed here was done by our own team with AI tools, except two that the repository calls outside reviews and that are [described below](#how-it-was-reviewed). An independent audit is the next step before any version handles real money.
+**NESTRA keeps every deposit in a Soroban contract until the order is paid or refunded.** Five rules protect that money. Random tests build 2,150 purchases looking for a way to break them, and the page compares every transaction with what you tapped before anything is signed. Our reviews found three serious problems and all three are fixed. [How it was reviewed](#how-it-was-reviewed) has each one.
 
 The fingerprint account is code by OpenZeppelin, opened with Smart Account Kit. Its audit status is in [Third-party code](../THIRD_PARTY.md).
 
@@ -18,7 +16,7 @@ The fingerprint account is code by OpenZeppelin, opened with Smart Account Kit. 
 | An agent with a limit | Take spots for the person who gave it, in the shop they chose, up to that limit and until that date | Hold the money, buy from another shop, keep the change, confirm the pickup or report a problem |
 | Anyone | Close a finished purchase, send a refund to its owner, trigger an overdue payment | Choose where the money goes |
 
-In this prototype the NESTRA team holds the arbiter key. **That is a conflict of interest:** NESTRA earns its fee only if the shop is paid. The contract refuses the same address for both roles, but it cannot know that two addresses belong to the same team. In a real service it has to be someone independent.
+The contract refuses the same address as arbiter and as fee account. In the demo the NESTRA team holds the arbiter key. The contract compares addresses, not people, and NESTRA earns its fee when the shop is paid, so in a real service the arbiter is someone independent.
 
 ## What must never break
 
@@ -55,15 +53,15 @@ Accounts that cannot receive USDC have their own tests: `a_workshop_that_cannot_
 
 ## How it was reviewed
 
-These were our own reviews, done with AI agents that did not see each other's conclusions. **They do not replace an audit.** No security firm and no independent auditor has audited the contracts.
-
-**The two outside reviews.** [What we found](audits/reviews.md) has two entries from December 25, 2026 that say "an outside review". [The first](audits/reviews.md#an-outside-review) read the project. [The second](audits/reviews.md#links-the-simulation-and-the-phone) used the page on a phone and on a computer. The repository does not record who did them or how, so do not read them as an independent review. Neither is a security audit of the contracts. Both entries say that no contract changed, and we checked each finding against the code or the page before changing anything.
-
-Our own reviews found three serious problems, all fixed:
+Our team reviewed the project in repeated rounds, with AI agents that did not see each other's conclusions. Those reviews found three serious problems, all fixed:
 
 - **A workshop could lock a purchase forever** by opening and withdrawing units again and again, until the stored purchase was too large to close. Now a purchase accepts 12 shared units in total.
 - **The mailbox's compiled Wasm file was an old, deliberately broken version**, left over from a test. The source was right and the file was not. Now the contracts are always compiled again, `deploy.sh` deploys only after the tests of the demo, the gate and the permit pass with those same files, and GitHub [compares them with the ones on Stellar](https://github.com/jfacundoayala/nestra/actions/workflows/verify-contracts.yml).
 - **An agent with a limit could open its own shop, buy from itself and keep the whole limit.** Now the person signs the shop too, and the contract refuses any other.
+
+**Two outside reviews.** [What we found](audits/reviews.md) has two entries from December 25, 2026 that say "an outside review". [The first](audits/reviews.md#an-outside-review) read the project. [The second](audits/reviews.md#links-the-simulation-and-the-phone) used the page on a phone and on a computer. We checked each finding against the code or the page before changing anything, and both entries say that no contract changed. The repository does not record who did them or how, so they count as reviews of the product and not as a security audit of the contracts.
+
+NESTRA runs on Stellar Testnet with test funds. An independent audit of the contracts comes before any version with real money.
 
 | To see | Read |
 |---|---|

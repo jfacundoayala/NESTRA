@@ -81,7 +81,7 @@ React and TypeScript, built with Vite.
 | `web/src/components` | Pieces used by several screens | No |
 | `web/src/layout` | Fitting parts on a unit | No |
 | `web/src/purchase` | The rules without a network: prices as integers in the smallest unit of USDC (7 decimal places), the state of a purchase, its history and the link that shares a unit | No |
-| `web/src/data` | Materials, the simulated shops, the ideas we wrote for Inspire and how a request is understood | No |
+| `web/src/data` | Materials, the example shops, the ideas we wrote for Inspire and how a request is understood | No |
 | `web/src/i18n` | Every text, in Spanish and English | No |
 | `web/src/stellar` | Reads, signs and sends | **Only here** |
 | `web/server` | The three server functions | Yes |
@@ -105,7 +105,7 @@ Money is never a floating-point number in the code. It is a `bigint` counted in 
 
 Closing the purchase, taking money back and the rest of the steps need no approval, because their outcome is fixed: the money can only go to its owner.
 
-The network fee is paid by a test account that the browser creates, with test XLM. A wallet pays the fees of the steps it signs from its own account. In a real service a relayer would pay it, and that is not built. [Who pays the network today](why-stellar.md#who-pays-the-network).
+The network fee is paid by a test account that the browser creates, with test XLM. A wallet pays the fees of the steps it signs from its own account. On the main network a relayer takes this role, and connecting one is on the roadmap. [Who pays the network today](why-stellar.md#who-pays-the-network).
 
 ## The server
 
@@ -113,7 +113,7 @@ Three functions, each with a single file and no state that matters.
 
 | Function | What it does | If it fails |
 |---|---|---|
-| `/api/agents` | Lists the open spot and acts as its own x402 facilitator. It verifies and settles the payments with a fee account that Friendbot funds, so it runs on testnet only. It also plays the made-up shop for that order. Each request for the list leaves one line in the log with the time of each phase, and no key, signature or address. See [Agents](agents.md) | The money is in the order's mailbox, and anyone can finish the order |
+| `/api/agents` | Lists the open spot and acts as its own x402 facilitator. It verifies and settles the payments with a fee account that Friendbot funds, so it runs on testnet only. It also plays the example shop for that order. Each request for the list leaves one line in the log with the time of each phase, and no key, signature or address. See [Agents](agents.md) | The money is in the order's mailbox, and anyone can finish the order |
 | `/api/inspire` | Asks Gemini or Groq, whichever key is set, for ideas for that material and that request, and keeps only those whose parts fit | The page shows the ideas we wrote, with a picture of each one finished. The same happens when the AI provider has no room for more questions |
 | `/api/picture` | A concept picture of one idea. Off by default | The idea is shown without it |
 

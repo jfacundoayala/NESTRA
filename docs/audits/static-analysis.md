@@ -1,6 +1,6 @@
 # Static analysis
 
-Two programs that read the source looking for common mistakes. They do not know what the contract is for, so each alert needs a person to look at it. This page has every one of them.
+Clippy reports 0 alerts on the six contracts, and we read each of Scout's 80 alerts and explain every one on this page. Both programs read the source looking for common mistakes. They do not know what the contract is for, so each alert needs a person to look at it.
 
 ## Clippy
 

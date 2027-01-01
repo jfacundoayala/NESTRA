@@ -24,7 +24,9 @@ The table groups the 14 by the material discussed, in seven categories. Each sup
 | Glass | 2 | Both accept combined orders. Neither reported a price advantage for the same work. |
 | Granite and marble | 1 | Custom cuts and combined orders are available. No discount was confirmed. |
 
-## What we asked and what we did not
+<a id="what-we-asked-and-what-we-did-not"></a>
+
+## What we asked and what we ask next
 
 **What we asked.** Whether the shop would take one combined order with a single payment. The shops also told us their minimum sizes, cutting and discounts, which the table above records.
 

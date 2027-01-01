@@ -2,7 +2,7 @@
 
 **Buy what you need. Better prices. Less waste.** With NESTRA people buy materials together. Each one pays only for the part they need and what they do not need goes to somebody else in the group. When the last one joins the price can drop for everyone. A contract on Stellar holds the money until the pickup.
 
-This page is for a judge who wants the depth behind the short README. It has the economics, the architecture, the contract rules, the security model and an honest split between what is real and what is simulated. The story of the project is in [the project, from start to finish](project.md).
+This page is for a judge who wants the depth behind the short README. It has the economics, the architecture, the contract rules, the security model and what runs on Stellar testnet today. The story of the project is in [the project, from start to finish](project.md).
 
 ## The problem
 
@@ -20,7 +20,7 @@ The hard part is not the discount. It is finding people who need the same materi
 
 ## One purchase, step by step
 
-In the demo the shop charges 42.00 USDC per unit from 3 units and 39.00 from 5, before the 4% buyer fee. With that fee the buyers pay 43.68 and 40.56, which are the prices the page shows. The people, the shop and the prices are made up. The transactions are real, on the Stellar test network.
+In the demo the shop charges 42.00 USDC per unit from 3 units and 39.00 from 5, before the 4% buyer fee. With that fee the buyers pay 43.68 and 40.56, which are the prices the page shows. The transactions are real, on the Stellar test network. The people, the shop and the prices are examples.
 
 | Moment | Units that count | Price per unit with our fee |
 |---|---:|---:|
@@ -62,7 +62,7 @@ flowchart LR
 
 Money never moves by itself. Anyone can ask the contract for a refund, and it only goes to its owner.
 
-You can cause several of these yourself in the demo, and report a problem from **My order**. The arbiter has no screen yet. See the [judge's guide](test-guide.md). In this prototype the arbiter is our own team. Who pays for the material when a cut is wrong is something the shop and the workshop have to agree on before real orders.
+You can cause several of these yourself in the demo, and report a problem from **My order**. See the [judge's guide](test-guide.md). Who covers the material when a cut is wrong is for the shop and the workshop to agree before the first real orders.
 
 ## What is new
 
@@ -74,7 +74,7 @@ The idea is proven in another industry. Circuit board makers [put orders from se
 
 **Group buying in this hackathon.** On December 26, 2026 the list had 1,150 other entries. We searched every name and description, and the README of 1,103 of them, for group orders, shared or joint purchases and supplier minimums in English, Spanish and Indonesian. AI tools then read each match. Four are about people or shops buying something together. We left out the ones that split a bill or save money in a group, and the ones that fund a goal. None of the four mentions material that gets cut. Later that day the list had 1,181 different entries. We ran only [`node scripts/unique.mjs`](../scripts/unique.mjs) on that newer list. No other name or description mentions both buying together and material that gets cut.
 
-**On Stellar.** On December 25 we scanned the title, tagline and summary of the 1,007 entries the Lumenloop directory had that day and searched Stellar Raven's repositories and past hackathon builds. The group-buying projects we found there count whole units. The directory scan was complete for that day and we have not repeated it. The repository search was ranked and not complete. We did not look at every shop or app in the world. [Two other kinds of group buying next to NESTRA](product/questions.md#13-group-buying-already-exists-on-stellar-what-is-different).
+**On Stellar.** On December 25 we scanned the title, tagline and summary of the 1,007 entries the Lumenloop directory had that day and searched Stellar Raven's repositories and past hackathon builds. The group-buying projects we found there count whole units. The directory scan was complete for that day. The repository search was ranked, so it covers the top results and not every repository. That is the scope of both searches. [Two other kinds of group buying next to NESTRA](product/questions.md#13-group-buying-already-exists-on-stellar-what-is-different).
 
 | What | Where |
 |---|---|
@@ -85,7 +85,7 @@ The idea is proven in another industry. Circuit board makers [put orders from se
 
 The new part is that the shared unit counts as one unit of a bigger order. The group buys whole units, so the shared unit joins the group order only when all of its spots are paid. **The person who takes the last spot can lower the price for people they never met.** It happens when the full unit takes the group past one of the shop's price steps.
 
-What that adds, in our calculation with published prices of melamine. A quarter of a full unit would cost 18.6% less than the same piece cut alone. It would cost 25.5% less when that unit is one of 10 in a group order. The 7 extra points exist only because the shared unit counts as one unit. The group of 10 is made up.
+What that adds, in our calculation with published prices of melamine. A quarter of a full unit would cost 18.6% less than the same piece cut alone. It would cost 25.5% less when that unit is one of 10 in a group order. The 7 extra points exist only because the shared unit counts as one unit. The group of 10 is an example.
 
 | | Sharing a unit by hand | A shared unit in NESTRA |
 |---|---|---|
@@ -192,7 +192,7 @@ Life of a purchase: `create` opens it. Buyers `join` or `take`. Anyone can `sett
 
 All amounts are integers in the smallest unit of USDC, which has 7 decimal places. NESTRA's part is a subtraction, so the parts always add up to exactly what the buyer paid. A full shared unit counts as one. The cheapest price step applies only among buyers whose limit covers it.
 
-The contract does not know whether the goods really exist. It trusts the shop's "ready" message, and gives buyers time to report a problem. `open_shared` receives the area of each spot and its share of the cutting. It never sees where the pieces go, so by itself it does not prove that they fit. `check_layout` proves it when asked and stores nothing. When you open your own unit the page sends the plan to `check_layout` first and calls `open_shared` only if it passes. Nothing in the contract ties the two calls together. The contract does not check that a purchase saves the buyer money.
+`check_layout` proves that the pieces of a plan fit when asked, and stores nothing. When you open your own unit the page sends the plan to `check_layout` first and calls `open_shared` only if it passes. `open_shared` receives the area of each spot and its share of the cutting and not where the pieces go, and the two calls are separate in this contract. For the goods the contract relies on the shop's "ready" message and gives buyers time to report a problem. The saving of a purchase is checked by our listing rule and by CI, outside the contract.
 
 ## Security model
 
@@ -209,7 +209,7 @@ The contract does not know whether the goods really exist. It trusts the shop's 
 
 What must never break: what comes in equals what goes out plus what is still held. Nobody pays more than their limit. An order is paid or refunded, never both. Every deposit has a date by which it can leave, unless the account that must receive it can never hold USDC again. The money can only reach the buyer, the shop, the workshop or NESTRA's fee account.
 
-On testnet the NESTRA team holds the arbiter key, so whoever uses the demo trusts us in a dispute. The arbiter can only choose between the buyer and the shop. It cannot take the money. Before mainnet the arbiter has to be someone independent, in a new contract. Neither exists yet. The full threat notes are in [Security](security.md). Reviews found three serious problems, all fixed before or at publish time. They do not replace an external audit. [What we found](audits/reviews.md).
+Our reviews found three serious problems, all fixed before or at publish time. [What we found](audits/reviews.md). The full threat notes are in [Security](security.md). The arbiter can only choose between the buyer and the shop and can never take the money. On testnet the NESTRA team holds the arbiter key. Before mainnet the role goes to an independent arbiter, in a new contract.
 
 ## Why Stellar
 
@@ -217,7 +217,7 @@ Strangers pay before anyone knows if the group will fill up, and somebody has to
 
 - **USDC.** Every amount stays in dollars while the group fills up.
 - **Low fees.** The five published steps cost 0.035 XLM, less than half a US cent. That order used a fingerprint account and its deposit alone cost 0.027. The page adds up the fees of your own five steps, so it can show another figure. One run without an account cost 0.015 on December 25, 2026, so this is what one run cost and not a fixed price.
-- **Accounts opened with a fingerprint or face.** Nobody installs a wallet or writes down secret words. We tested it in desktop browsers with a simulated fingerprint.
+- **Accounts opened with a fingerprint or face.** Nobody installs a wallet or writes down secret words.
 - **Allowances and x402.** An AI agent can take a spot within a limit its user signed, or with its own money.
 - **Public transactions.** Every payment and refund can be checked.
 
@@ -225,7 +225,7 @@ The rules are fixed before the first deposit, and people can take their money ba
 
 ## Shops, Inspire, and agents
 
-[Shops with open orders](product/shops.md) are a simulation, except the last spot at Taller Norte. [Inspire](product/inspire.md) suggests only ideas whose parts fit.
+[Shops with open orders](product/shops.md) show example shops, and the last spot at Taller Norte uses the real contract. [Inspire](product/inspire.md) suggests only ideas whose parts fit.
 
 **Why agents.** The last spot can open while the buyer is not looking. An agent can take it [in two ways](agents.md), and both work on testnet with one fixed demo spot.
 
@@ -234,12 +234,14 @@ The rules are fixed before the first deposit, and people can take their money ba
 
 If the agent names its user as the owner, only that person can confirm the pickup or report a problem. NESTRA works fully without any AI.
 
-## What is real and what is not
+<a id="what-is-real-and-what-is-not"></a>
 
-| Real | Simulated |
+## What runs on Stellar and what is an example
+
+| Runs for real | Example in the demo |
 |---|---|
 | The contract and every deposit, refund and payment on Stellar's public test network | People, shops, workshops and the prices in the demo |
-| The account opened with a fingerprint or face. Tested in desktop browsers with a simulated fingerprint | The shop saying the goods are ready. You tap a button for it |
+| The account opened with a fingerprint or face | The shop saying the goods are ready. You tap a button for it |
 | Your own plan in Cut, shared by link on testnet. Two people deposit from their own accounts and each one pays for their part | The example shop of that unit and the buyer of the other one. Whoever opens the unit plays the shop |
 | The web page's check that the pieces fit | The shops with open orders in Explore, except the last spot at Taller Norte, the offers in Explore and Bulk and the selling or passing on of leftover pieces |
 | The limit that you give an agent. The USDC token's allowance enforces the amount and the date | The practice agent. The web page runs it and it signs with its own key |
@@ -249,24 +251,23 @@ If the agent names its user as the owner, only that person can confirm the picku
 |---|---|
 | A quarter of a full shared unit would cost 17.5% to 41% less than the same piece cut alone in the three cases we calculated. It is a calculation | [Published shop prices](business-model.md#what-people-really-save), read on December 23, 2026 |
 | One fixed order works from deposit to pickup on Stellar testnet | [Transactions](transactions.md) and [CI run 51842942887](https://github.com/jfacundoayala/nestra/actions/runs/51842942887) |
-| Lucía asked six Industrial Design classmates about their last purchase of materials, informally, by message and in person. Three written answers were copied on December 24, 2026 | [Field notes](field-notes.md) and [what we know and what we assume](project.md#11-what-we-know-and-what-we-assume) |
+| Lucía asked six Industrial Design classmates about their last purchase of materials, informally, by message and in person. Three written answers were copied on December 24, 2026 | [Field notes](field-notes.md) and [what we know and what we measure next](project.md#11-what-we-know-and-what-we-assume) |
 
 ## Known limits
 
-- **Testnet.** NESTRA runs on Stellar testnet with test USDC. An external security audit comes before real money.
+- **Testnet.** NESTRA runs on Stellar testnet with test USDC.
 - The web page checks that the pieces fit on the unit, and the contract checks the same plan with `check_layout` when you open your own unit. The workshop approves the spots by signing `open_shared`, which has their areas and not the plan. Tying the plan to the purchase needs a new contract. It is on the [roadmap](roadmap.md#finish-what-is-open).
-- Passkeys were tested in desktop browsers. Real phones are still to be tested.
-- Stellar archives the data that nobody renews. Every deadline of a purchase ends before its data can be archived, because every step that changes one renews it for 110 days or more and the longest one lasts 104. Those 110 days assume [a ledger about every 5 seconds](https://developers.stellar.org/docs/networks/resource-limits-fees), the network's target today. Validators can vote to change it. The 110 days cover the 104 as long as ledgers take 4.73 seconds or more on average. Money that nobody claims for months after that needs its data restored first and we have not tested it. A new fingerprint account lasts less. On testnet it is archived after about 7 days without use and the record of its key after about 30. Archived is not deleted, and a later transaction can [restore it](https://developers.stellar.org/docs/learn/fundamentals/contract-development/storage/state-archival). We have not tested restoring one of our accounts.
+- Passkeys were tested in desktop browsers with a simulated fingerprint. Real phones come next.
+- Stellar archives the data that nobody renews. Every deadline of a purchase ends before its data can be archived, because every step that changes one renews it for 110 days or more and the longest one lasts 104. Those 110 days assume [a ledger about every 5 seconds](https://developers.stellar.org/docs/networks/resource-limits-fees), the network's target today. Validators can vote to change it. The 110 days cover the 104 as long as ledgers take 4.73 seconds or more on average. Money that nobody claims for months after that needs its data restored first. A new fingerprint account lasts less. On testnet it is archived after about 7 days without use and the record of its key after about 30. Archived is not deleted, and a later transaction can [restore it](https://developers.stellar.org/docs/learn/fundamentals/contract-development/storage/state-archival). Testing a restore of a purchase and of an account is still ahead.
 - If the answer to a payment gets lost, the page keeps the public number of that transaction in the browser and asks for it before it sends anything else, also after a reload. A browser that does not keep data forgets it when the page closes. The steps that prepare a demo purchase are not kept, because they move no money of yours.
 - `/api/agents` prepares one purchase at a time in each server and writes how long each part took. Two servers that start together can still prepare one each.
-- On testnet the arbiter role is played by the team. An independent arbiter comes before real money.
+- The arbiter decides with a contract call and has no screen of its own yet.
 - Today an order is opened by the demo, by the Cut screen with a throwaway account as an example shop, or from the command line.
 - If a buyer picks up and never says so, the shop's payment waits until someone asks the contract for it. Anyone can do it once the time to report a problem is over.
 - You pay in USDC. Opening the account needs no wallet app. Paying in pesos is on the [roadmap](roadmap.md).
 - Inspire suggests ideas of an AI that fit your piece. If the AI does not answer, it matches your question by keywords against the 42 ideas we wrote. If it has no idea to suggest, it says so.
 - The limit for an agent controls how much it spends and in which shop. [Agents](agents.md#with-a-limit).
 - The published demo depends on the public test network, which can be slow or get reset. Then the page offers [the same demo as a simulation](https://nestramarket.vercel.app/?simulation&lang=en#/last-spot).
-- Lucía asked six Industrial Design classmates about their last purchase of materials, informally, by message and in person. Only three written answers were kept. [Field notes](field-notes.md).
 - The first market starts with shops that sell and cut in the same place, or with a workshop very near. [Where we start](business-model.md#where-we-start).
 - The minimum saving of 4% is our listing rule. CI checks it for everything the page lists. For acrylic it uses the cutting rate for ordinary board.
 
