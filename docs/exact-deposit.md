@@ -12,7 +12,7 @@ Orders 1673 and 1672 live on Stellar Testnet. After a Testnet reset they must be
 
 ## Try the browser checkout
 
-The example price is valid for opening an order for 15 minutes. Before funding the temporary accounts, the browser checks the expiration against local time and Stellar ledger time. If either clock says the price expired, the page says so and offers to refresh it. Refreshing an expired example requires a new click to deposit. The price itself is a fixed example and does not change when refreshed. Once opened, the contract fixes the price and sets a separate two-minute deadline for the group. Commercial suppliers would provide their own terms and expiration dates.
+The example price is valid for opening an order for 15 minutes. Before funding the temporary accounts, the browser checks the expiration against local time and Stellar ledger time. If either clock says the price expired, the page says so and offers to refresh it. Refreshing an expired example requires a new click to deposit. The price itself is a fixed example and does not change when refreshed. Once opened, the contract fixes the price and sets a separate 90-second deadline for the group. Commercial suppliers would provide their own terms and expiration dates.
 
 [Open the fixed-price order](https://nestramarket.vercel.app/?lang=en#/exact). The browser prepares temporary Testnet accounts for all participants. Deposit the displayed amount, wait for the closing deadline, then confirm the simulated pickup. Keep the tab open. Reloading discards the temporary keys. The app checks the five paid positions and verifies that each returned amount is zero.
 
@@ -32,7 +32,7 @@ That is two signatures, and three on an account's first run. Opening the wallet 
 
 The wallet needs no test USDC beforehand. The page sends the account exactly the 14.6848 the order needs, in the same transaction that funds the temporary accounts, and a new account gets its test XLM from Friendbot. The account sends its own transactions and pays their network fees in test XLM. Before the wallet is asked, the page compares the whole transaction with what was tapped. It compares what the wallet returns before sending it.
 
-An order with a wallet stays open for four minutes and not two, so that a person has time to read and approve. The page prepares the order first, which takes about one minute, and then shows the time left to deposit. The deposit transaction expires when the group closes. One that is approved after that is not taken by the network and nothing is deposited. Allow about six minutes for the whole run.
+An order with a wallet stays open for four minutes instead of 90 seconds, so that a person has time to read and approve. The page prepares the order first, which takes about one minute, and then shows the time left to deposit. The deposit transaction expires when the group closes. One that is approved after that is not taken by the network and nothing is deposited. Allow about six minutes for the whole run.
 
 ### If a run stops after your deposit
 
