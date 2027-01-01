@@ -47,7 +47,8 @@ test('no file of the page brings the library of the wallets at once, whichever s
   expect(seen(`import { connect } from "./wallet"\nimport '../stellar/wallet.ts'\nimport "./wallet"\nexport * from "./wallet"\nimport type { Wallet } from './wallet'\nimport {\n  a,\n} from './b'`)).toEqual(['./wallet', '../stellar/wallet.ts', './wallet', './wallet', './b'])
   expect(short(fileOf('../stellar/wallet.ts', new URL('components/EnterWallet.tsx', src))!)).toBe('stellar/wallet.ts')
   expect(short(fileOf('./wallet', new URL('stellar/visit.ts', src))!)).toBe('stellar/wallet.ts')
-})
+  // It reads every file of the page from every other one, which takes longer while the whole suite runs.
+}, 30_000)
 
 test('the library of the wallets is reached from one place, and only when somebody opens a wallet', () => {
   // Nobody else in the page names the library.

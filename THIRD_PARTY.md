@@ -25,7 +25,9 @@ Everything in this repository is ours except what is listed here. Exact versions
 | [@creit.tech/xbull-wallet-connect](https://github.com/Creit-Tech/xbull-wallet-connect) | 0.4.0 | Its package names none |
 | [@albedo-link/intent](https://github.com/stellar-expert/albedo) | 0.12.0 | MIT |
 
-The kit also declares packages for wallets this page does not offer: WalletConnect and Reown, Ledger, Trezor, and the HOT wallet with its NEAR and Solana libraries. `npm ci` installs them, and `wallet.ts` never imports them, so they are not in the page that is built. They are why `npm audit --omit=dev` in `web/` reports 33 findings (13 high, 7 moderate, 13 low) where it reported none before the kit. All 33 come from these advisories, each in a package that arrives only through the kit:
+The same file of the built page also carries what those three and the kit use: preact and @preact/signals (MIT), rxjs (Apache-2.0), tslib (0BSD), and tweetnacl and tweetnacl-util (Unlicense).
+
+The kit also declares packages for wallets this page does not offer: WalletConnect and Reown, Ledger, Trezor, Lobstr, MetaMask, and the HOT wallet with its NEAR and Solana libraries. `npm ci` installs them, and `wallet.ts` never imports them, so they are not in the page that is built. They are why `npm audit --omit=dev` in `web/` reports 33 findings (13 high, 7 moderate, 13 low) where it reported none before the kit. All 33 come from these advisories, each in a package that arrives only through the kit:
 
 | Package | Severity | Advisory | Arrives through |
 |---|---|---|---|
