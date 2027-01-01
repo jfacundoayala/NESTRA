@@ -199,6 +199,6 @@ Lucía Paz and Juan Facundo Ayala made NESTRA with the help of AI tools. We used
 
 <a id="team"></a>
 
-**Lucía Paz and Juan Facundo Ayala have built NESTRA together since day one.** We are two students from Resistencia, Chaco. Lucía studies Industrial Design and Business Administration and leads design, product and sales. Juan Facundo studies law, leads engineering and founded [chaco.dev](https://chaco.dev.ar). Our previous project, [UMBRAL](https://github.com/jfacundoayala/umbral), was selected for the BAF × Stellar Argentina Instawards in December 2026. [The project](docs/project.md#13-team).
+**Lucía Paz and Juan Facundo Ayala have built NESTRA together since day one.** We are two students from Resistencia, Chaco. Lucía studies Industrial Design and Business Administration and leads design, product and sales. Juan Facundo studies law, leads engineering and founded [chaco.dev](https://chaco.dev.ar). Our previous project, [UMBRAL](https://github.com/jfacundoayala/umbral), was selected for the BAF × Stellar Argentina Instawards in December 2026. [The project](docs/project.md).
 
 [MIT license](LICENSE) · [Third-party credits](THIRD_PARTY.md)
