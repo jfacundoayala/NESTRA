@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest'
-import { inProgress, runStore, type Run } from './exactRun'
+import type { Problem } from '../useRun'
+import { inProgress, runStore, unsigned, type Run } from './exactRun'
 
 /** What the browser does when the tab is about to close: true when it would ask first. */
 const asksBeforeLeaving = (tab: EventTarget) => !tab.dispatchEvent(new Event('beforeunload', { cancelable: true }))
@@ -71,4 +72,42 @@ test('the handler is added once and taken away when the run ends', () => {
   expect(calls).toEqual(['add'])
   run.update({ stage: 'complete' })
   expect(calls).toEqual(['add', 'remove'])
+})
+
+test('an order that waits for the deposit of a wallet is in progress, and the browser asks before the tab closes', () => {
+  expect(inProgress({ stage: 'pay' })).toBe(true)
+  const tab = new EventTarget()
+  const run = runStore(tab)
+  run.update({ stage: 'running' })
+  run.update({ stage: 'pay', payBy: 5 })
+  expect(asksBeforeLeaving(tab)).toBe(true)
+  // The group closed before the deposit: nothing is left to lose.
+  run.update({ stage: 'error', late: true })
+  expect(asksBeforeLeaving(tab)).toBe(false)
+})
+
+test('a run with a wallet starts again with the wallet that was opened and nothing else of the run', () => {
+  const run = runStore(new EventTarget())
+  const wallet = { address: 'GWALLET', id: 'varial' }
+  run.update({ wallet, asks: 3 })
+  run.update({ stage: 'running', id: 7, asks: 2 })
+  run.update({ stage: 'pay', payBy: 5, doing: { what: 'doingWallet', n: 1, all: 0 } })
+  run.update({ stage: 'error', late: true, problem: 'walletSilent', deposit: 'abc', seconds: 3 })
+  run.restart()
+  expect(run.get()).toEqual({ stage: 'ready', wallet, asks: 2 })
+  // Leaving the wallet behind is the person's choice, and then nothing of it is kept.
+  run.update({ wallet: undefined, asks: undefined, stage: 'error' })
+  run.restart()
+  expect(run.get()).toEqual({ stage: 'ready' })
+})
+
+test('the same step is asked again only when the wallet signed nothing', () => {
+  const all: Record<Problem, boolean> = {
+    walletCancelled: true, walletSilent: true, walletFailed: true, walletNetwork: true, walletMissing: true, walletOther: true,
+    // Too little XLM is not solved by asking again, and what was not the tapped step is never asked twice.
+    walletXlm: false, walletUsdc: false, refused: false,
+    // A network that failed may have sent it all the same.
+    failed: false, unknown: false, cancelled: false, elsewhere: false,
+  }
+  for (const [problem, again] of Object.entries(all)) expect(unsigned(problem as Problem), problem).toBe(again)
 })
