@@ -1,0 +1,65 @@
+{
+  "format": "SEP-58 draft 0.6.0, off-chain records",
+  "archive": "nestra-source.tar",
+  "toolchain": {
+    "rust": "1.99.1",
+    "target": "wasm32v1-none",
+    "stellar_cli": "30.0.1"
+  },
+  "contracts": {
+    "nestra": {
+      "wasm_sha256": "1bfc9d07a2fc23a1ab3201e25f2a5d2b49604b8f96d921e00a4a71eb6bc2bd01",
+      "source_sha256": "9ce0bdb50317ce45f0447743866098ee7cd53b3c8861410735d199fbe6a85890",
+      "bldopt": [
+        "--locked",
+        "--manifest-path=nestra/Cargo.toml",
+        "--out-dir=wasm"
+      ]
+    },
+    "person": {
+      "wasm_sha256": "c7c1d5e36e806f19e0e3cff1a1d8b2b55f84fdbfe12c441233fdb9caae69165a",
+      "source_sha256": "9ce0bdb50317ce45f0447743866098ee7cd53b3c8861410735d199fbe6a85890",
+      "bldopt": [
+        "--locked",
+        "--manifest-path=person/Cargo.toml",
+        "--out-dir=wasm"
+      ]
+    },
+    "demo": {
+      "wasm_sha256": "4fc4f7549657dfea4f8f6c6921ed02e940bf4cb6653860922bda78ca0d54d109",
+      "source_sha256": "9ce0bdb50317ce45f0447743866098ee7cd53b3c8861410735d199fbe6a85890",
+      "bldopt": [
+        "--locked",
+        "--manifest-path=demo/Cargo.toml",
+        "--out-dir=wasm"
+      ]
+    },
+    "mailbox": {
+      "wasm_sha256": "e3a1fe4883f067176af60f0a04ab98e28a432a196ef8adb3cec400fec44f25a9",
+      "source_sha256": "9ce0bdb50317ce45f0447743866098ee7cd53b3c8861410735d199fbe6a85890",
+      "bldopt": [
+        "--locked",
+        "--manifest-path=mailbox/Cargo.toml",
+        "--out-dir=wasm"
+      ]
+    },
+    "gate": {
+      "wasm_sha256": "3da6ae3a00948a77b20565c62f5f826ba7068516e49325b0d394d91a04a39a97",
+      "source_sha256": "9ce0bdb50317ce45f0447743866098ee7cd53b3c8861410735d199fbe6a85890",
+      "bldopt": [
+        "--locked",
+        "--manifest-path=gate/Cargo.toml",
+        "--out-dir=wasm"
+      ]
+    },
+    "permit": {
+      "wasm_sha256": "8da6cbf5f1b78e3309dca694b1f0e0fcfad97cbbdb95996143661e9b83b1b7a0",
+      "source_sha256": "9ce0bdb50317ce45f0447743866098ee7cd53b3c8861410735d199fbe6a85890",
+      "bldopt": [
+        "--locked",
+        "--manifest-path=permit/Cargo.toml",
+        "--out-dir=wasm"
+      ]
+    }
+  }
+}
