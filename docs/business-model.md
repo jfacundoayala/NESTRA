@@ -72,7 +72,7 @@ Sharing a unit by hand costs nothing, and NESTRA adds 4% to what the buyer pays.
 | **Finding the other buyers** | Somebody has to know enough people who need the same material that week | The page lists each open unit with the spots that are left and gives a link and a QR code to share it | It does not promise that a unit fills. No unit has been filled by real buyers yet |
 | **The price rule** | A group gets the price for more units only if one of them buys them all | A unit shared by several people counts as one unit of a larger order once every spot is paid, and everybody pays the best step that the order reached | It lowers the price only if the shop publishes a lower price for more units |
 
-Friends who already trust each other, near a shop that cuts at no charge, pay less without us. [Where it does not work](#where-it-does-not-work). The planned pilot can show whether people who do not know each other fill a unit together. It cannot show whether they pay 4% for the deposit, because in it people pay the shop in pesos and the contract holds only test USDC. That comes with [stage 4](roadmap.md#stages).
+Friends who already trust each other, near a shop that cuts at no charge, pay less without us. [Where it does not work](#where-it-does-not-work). The first real orders can show whether people who do not know each other fill a unit together. They cannot show whether they pay 4% for the deposit, because in them people pay the shop in pesos and the contract holds only test USDC. That comes with [stage 4](roadmap.md#stages).
 
 ## Who it is for, and what each group brings
 
@@ -515,7 +515,7 @@ So we found one path with published fees, and it ends in a peso token. One ramp 
 
 **The plan while NESTRA is on Testnet.**
 
-1. Keep every real payment outside Stellar. In the planned pilot people would pay the shop in pesos, as they do today. [Roadmap](roadmap.md#stages).
+1. Keep every real payment outside Stellar. In the first real orders people would pay the shop in pesos, as they do today. [Roadmap](roadmap.md#stages).
 2. Try login, deposit and withdrawal with the [Stellar test anchor](https://testanchor.stellar.org/.well-known/stellar.toml), which has no pesos. It needs nobody's permission.
 3. Ask at least two ramps for their real cost on an order of ARS 50,000, identity checks and waiting time included, before any stage that touches real money.
 

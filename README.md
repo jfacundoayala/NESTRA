@@ -41,7 +41,13 @@ Two businesses order two full boards each. Three people need smaller pieces of M
 | Sign shop, two boards | 87.36 | 81.12 | 6.24 |
 | Small business, two boards | 87.36 | 81.12 | 6.24 |
 
-Example prices in test USDC. Mary's cost includes cutting and the buyer fee. The 43.68 is the group's price per board before the last spot fills. The businesses ordered earlier and still pay less. [What each figure includes](docs/business-model.md#what-you-gain-is-more-than-the-discount).
+In this example the three buyers pay 19.80 test USDC less together. Mary's piece fills the fifth board, so each buying business pays 6.24 less. Mary pays 7.32 less than for the same piece cut on its own.
+
+Example prices. Mary's cost includes cutting and the buyer fee. The 43.68 is the group's price per board before the last spot fills. [What each figure includes](docs/business-model.md#what-you-gain-is-more-than-the-discount).
+
+## Business model
+
+**NESTRA earns when a purchase is completed and nothing when an order fails.** The buyer pays 4% on materials and cutting, and each provider pays 4% on its own share. USDC only. Pickup is arranged by each buyer. The numbers are modeled, not earned. [Follow the money](docs/business-model.md).
 
 <a id="what-is-new"></a>
 
@@ -145,24 +151,18 @@ There is no database. Orders, spots and balances are read from the contract. [Ar
 
 <a id="why-now-and-why-here"></a>
 
-**What we have is stated interest. There is no waiting list, no commitment and no real purchase yet.**
+**Buying only a part usually costs more per square meter.** In 17 of the 24 shops we found in Argentina that publish both prices, every smaller piece we read costs more per square meter. In 4 it never does and in 3 it depends on size. [The 24 shops](docs/business-model.md#buying-only-a-part-costs-more-per-square-meter).
 
-- **Shops.** On December 28 and 29, 2026 we contacted 37 material shops in Resistencia. 19 replied. 14 answered whether they could receive one combined order, and all 14 said yes. We did not ask any shop about the 4% fee, a payment that waits until pickup, or USDC. None is a partner. [Supplier inquiry](docs/supplier-inquiry.md).
-- **Students.** Lucía asked six Industrial Design classmates informally, by message and in person. We have written answers from three: one had to buy a whole board, one ran short and one bought extra to allow for mistakes. [Field notes](docs/field-notes.md#what-lucía-asked-other-students).
-- **Next.** A planned pilot with 12 students over 30 days: one material, one pickup point and one closing date. It has not started. [First market](docs/pilot.md) · [what each number means](docs/market-validation.md).
+- **Shops.** In Resistencia, 14 shops across seven material categories told us they could receive one combined order. We have not asked them about the 4% fee, being paid after pickup or USDC, and none is a partner. [Who we asked](docs/supplier-inquiry.md).
+- **Students.** Lucía asked six Industrial Design classmates informally. We have written answers from three: one had to buy a whole board, one ran short and one bought extra to allow for mistakes. [Field notes](docs/field-notes.md#what-lucía-asked-other-students).
+- **Next.** The first real group order in Resistencia, to measure completed purchases and savings, and later repeat orders. There is no real purchase through NESTRA yet. [First market](docs/pilot.md) · [what each number means](docs/market-validation.md).
 
 <details>
 <summary>Published prices in pesos, outside the demo</summary>
 
-**Why share a full board?** In 17 of the 24 shops with comparable published prices, a smaller piece always cost more per square meter. In 4 it never does and in 3 it depends on the product. This comparison is separate from the shop inquiry.
-
 For 5.5 mm MDF, a full board costs ARS 34,099. A shared quarter including cutting and fees costs ARS 13,221, or 61% less than the full board. The buyer pays ARS 11,432 per square meter instead of ARS 7,167 but avoids buying 3.60 m² of unneeded material. A calculation, not a sale. Run `python scripts/prices.py` to repeat it.
 
 </details>
-
-## Business model
-
-USDC only. On a completed purchase the buyer pays 4% on materials and cutting, and each provider pays 4% on its own share. NESTRA earns nothing when an order fails. Pickup is arranged by each buyer. The numbers are modeled, not earned. [Follow the money](docs/business-model.md).
 
 ## How to run
 
@@ -199,6 +199,6 @@ Lucía Paz and Juan Facundo Ayala made NESTRA with the help of AI tools. We used
 
 <a id="team"></a>
 
-**Lucía Paz and Juan Facundo Ayala have built NESTRA together since day one.** We are two students from Resistencia, Chaco. Lucía studies Industrial Design and Business Administration and leads design, product and sales. Juan Facundo studies law, leads engineering and founded [chaco.dev](https://chaco.dev.ar). Our previous project, [UMBRAL](https://github.com/jfacundoayala/umbral), was selected for the BAF × Stellar Argentina Instawards in December 2026. [The project](docs/project.md#13-team).
+**Lucía Paz and Juan Facundo Ayala have built NESTRA together since day one.** We are two students from Resistencia, Chaco. Lucía studies Industrial Design and Business Administration and leads design, product and sales. Juan Facundo studies law, leads engineering and founded [chaco.dev](https://chaco.dev.ar). Our previous project, [UMBRAL](https://github.com/jfacundoayala/umbral), was selected for the BAF × Stellar Argentina Instawards in December 2026. [The project](docs/project.md).
 
 [MIT license](LICENSE) · [Third-party credits](THIRD_PARTY.md)

@@ -78,7 +78,7 @@ Buyer C's all-in cost would be ARS 62,155.78. If an equivalent individual offer 
 
 ## What we would measure
 
-None of this has been measured. The [planned pilot](pilot.md#the-planned-pilot) with 12 students over 30 days would count it. The pilot has not started.
+None of this has been measured. The [first real orders](pilot.md#the-first-real-orders) in Resistencia would count it. None has been placed.
 
 | Measure | How to count it |
 |---|---|

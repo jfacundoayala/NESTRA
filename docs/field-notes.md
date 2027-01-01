@@ -103,4 +103,4 @@ A local supplier quoted **ARS 135,978.57** for a full MDF board. In NESTRA’s w
 
 **Beyond the faculty it is a hypothesis.** A small workshop and a self-taught maker may never meet, yet their orders could fit on the same board. We think makers, self-taught builders, small workshops and small businesses in north-east Argentina have the same need. No workshop and no business has been interviewed yet.
 
-**What comes next.** More conversations about the last purchase, outside this class and before we explain the idea. Then the [planned pilot](pilot.md#the-planned-pilot) with 12 students for 30 days.
+**What comes next.** More conversations about the last purchase, outside this class and before we explain the idea. Then the [first real orders](pilot.md#the-first-real-orders) in Resistencia.

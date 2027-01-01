@@ -1,8 +1,8 @@
 # First market: Resistencia and National University of the Northeast (Universidad Nacional del Nordeste, UNNE)
 
-NESTRA starts with people in Resistencia who need part of a unit, and with the shops that already sell that material. This page says who that first market is, what the planned pilot would be, why shops are the door, and why we start in this region.
+NESTRA starts with people in Resistencia who need part of a unit, and with the shops that already sell that material. This page says who that first market is, what the first real orders would be, why shops are the door, and why we start in this region.
 
-**The pilot is planned. It has not started and it has no results.**
+**No real order has been placed yet. There are no results.**
 
 ## With whom
 
@@ -15,20 +15,19 @@ The first users are **Industrial Design students** at the Faculty of Architectur
 
 **Who could come later.** Graphic Design and Architecture students of the same school. Then makers and self-taught builders, small workshops, and small and medium businesses in north-east Argentina. Each of these is a hypothesis. No workshop and no business has been interviewed yet. [What we have for each group](market-validation.md#who-comes-first)
 
-## The planned pilot
+## The first real orders
 
 | | The plan |
 |---|---|
-| Who | 12 Industrial Design students at FAU-UNNE, outside the team |
+| Who | Industrial Design students at FAU-UNNE, outside the team |
 | Where | Resistencia, with one shop that sells and cuts in the same place, or with a workshop very near. [Why](business-model.md#where-we-start) |
-| How long | 30 days |
 | What they do | Each student names the pieces they need. Pieces that fit share one unit. Each one takes and pays only for their part |
-| When | No date is set. It starts when the two conditions below are met |
+| When | No date is set. They start when the two conditions below are met |
 
 **What has to be true first**
 
 1. **A shop agrees to terms.** Material, stock, price, how long that price holds, cutting charge, our 4%, when the shop is paid and the pickup window, in writing. No shop has agreed to any of this. [What shops were asked and what they were not](supplier-inquiry.md#what-we-asked-and-what-we-did-not)
-2. **There is a way to pay.** The demo uses test USDC, which buys nothing. Paying in pesos is not built, and real money in the contract waits for an external audit and a legal review. In the early stages of the [roadmap](roadmap.md#stages) people still pay the shop in pesos while the order is followed on Testnet. How the 12 students would pay is not decided.
+2. **There is a way to pay.** The demo uses test USDC, which buys nothing. Paying in pesos is not built, and real money in the contract waits for an external audit and a legal review. In the early stages of the [roadmap](roadmap.md#stages) people still pay the shop in pesos while the order is followed on Testnet. How the students would pay is not decided.
 
 **What we would measure.** The same measures as in the [market research](market-validation.md#what-we-would-measure).
 
@@ -41,13 +40,13 @@ The first users are **Industrial Design students** at the Faculty of Architectur
 | Repeat use | Buyers completing another purchase within 60 days divided by first-time buyers who had 60 days of follow-up. |
 | Economics | Track settled purchases, refunds, collected fees and variable costs separately. Report contribution per completed order and include failed-order costs. |
 
-**What counts as success.** We set no new targets for the pilot. It would use three conditions already written in this repository.
+**What counts as success.** We set no new targets. The first orders would use three conditions already written in this repository.
 
 - **Buyer value.** Every buyer saves at least the proposed 4% against their own matched alternative, fee included. A group where one person falls below it is rejected or regrouped. [How to evaluate an order](market-validation.md#how-to-evaluate-an-order)
 - **Economics.** The contribution of an order is above zero after its variable costs. The same evaluation rejects an order at zero or below.
 - **Completion and supplier value.** We go on to the next stage if the first orders fill and the shop wants to continue. [Stages](roadmap.md#stages)
 
-Repeat use needs 60 days of follow-up, so 30 days cannot answer it. We would keep counting after the pilot ends.
+Repeat use needs 60 days of follow-up after a first purchase, so the first orders alone cannot answer it.
 
 ## Why start with shops
 
