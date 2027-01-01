@@ -13,7 +13,7 @@ Small buyers pay more per square meter and can end up with material they do not 
 
 ![NESTRA shows how Mary's 460 × 304 mm piece fits beside Anna's and John's and compares the same cut at 22.00 and 14.68 test USDC](docs/images/shared-order.png)
 
-Built for **Stellar Hacks: Full Orbit** · Stellar Testnet · [Problem, solution and proof at a glance](docs/at-a-glance.md)
+Built for **Stellar Hacks: Full Orbit** · Stellar Testnet · [Project at a glance](docs/at-a-glance.md)
 
 ## Verify NESTRA in 60 seconds
 
@@ -21,7 +21,7 @@ Built for **Stellar Hacks: Full Orbit** · Stellar Testnet · [Problem, solution
 |---|---|
 | [Completed order 1673](https://nestramarket.vercel.app/?lang=en#/receipt/1673) | Five test accounts paid 243.36 test USDC. Mary deposited exactly 14.6848 and had no change to claim. |
 | [Refund on order 1672](docs/exact-deposit.md#check-the-two-orders) | The group missed its target. Mary recovered the full 14.6848. |
-| [Agent payment on order 1670](docs/agents.md#verify-an-x402-purchase) | An x402 payment funds a spot. The person retains control of pickup confirmation. |
+| [Agent payment on order 1670](docs/agents.md#verify-an-x402-purchase) | An x402 payment of 20 USDC funds a spot and 5.3152 returns to the agent. |
 
 <a id="who-it-is-for"></a>
 
@@ -194,7 +194,7 @@ Six contracts, none upgradeable. Ids and hashes come from [`deployments/testnet.
 
 ## What runs today and what comes next
 
-Transactions, deposits, refunds and settlement run on Stellar Testnet. On January 1, 2027 a buyer completed the demo purchase with their own Varial wallet: [deposit](https://stellar.expert/explorer/testnet/tx/2f6b0209f36435444d86d45be8285d97061f6df3bc624bf7ac78ff1b3f24dc52), [refund](https://stellar.expert/explorer/testnet/tx/149a3e7f9f73e4636eda29ea2871b24a795e42d243bc3001478fcbeafb1f1c55) and [pickup](https://stellar.expert/explorer/testnet/tx/63110a965e6f8ccdc7ad06a00203b8dfb61cb1c7fa5ce9e8db119d0fe706c21c). The demo supplies the other buyers, supplier actions, example prices and physical pickup, and the team acts as the dispute arbiter. Next: the first real orders in Resistencia, commercial agreements, a live currency ramp and an independent audit.
+Transactions, deposits, refunds and settlement run on Stellar Testnet. On January 1, 2027 a buyer completed the demo purchase with their own Varial wallet: [deposit](https://stellar.expert/explorer/testnet/tx/2f6b0209f36435444d86d45be8285d97061f6df3bc624bf7ac78ff1b3f24dc52), [5.32 back](https://stellar.expert/explorer/testnet/tx/149a3e7f9f73e4636eda29ea2871b24a795e42d243bc3001478fcbeafb1f1c55) and [pickup](https://stellar.expert/explorer/testnet/tx/63110a965e6f8ccdc7ad06a00203b8dfb61cb1c7fa5ce9e8db119d0fe706c21c). The demo supplies the other buyers, supplier actions, example prices and physical pickup, and the team acts as the dispute arbiter. Next: the first real orders in Resistencia, commercial agreements, a live currency ramp and an independent audit.
 
 [Evidence by claim](docs/claims.md)
 
@@ -217,11 +217,11 @@ Open `http://localhost:5173/?lang=en#/exact`. `VITE_NETWORK=none` runs without T
 
 ## Engineering checks
 
-Run it yourself: 1,391 automated tests, 27 read-only Testnet checks and six reproducible contract builds.
+1,391 automated tests, 27 read-only Testnet checks and six reproducible contract builds.
 
 | From | Run | Check |
 |---|---|---|
-| Repository root | `node scripts/judge.mjs` | 27 read-only Testnet checks in the documented run, including deployed hashes, payments and rejected actions |
+| Repository root | `node scripts/judge.mjs` | 27 read-only Testnet checks after `npm ci` in `web`, including deployed hashes, payments and rejected actions |
 | Repository root | `python scripts/verify_build.py --rebuild` | Rebuild six contracts from a reproducible source archive and compare with the Testnet record. [SEP-58 fields and prerequisites](contracts/README.md#reproduce-the-six-builds) |
 | Repository root | `python scripts/prices.py` | Source prices, cutting layouts, savings and fees |
 | `web` | `npm test` | 1,391 automated tests |

@@ -2,7 +2,7 @@
 
 NESTRA starts with people in Resistencia who need part of a unit, and with the shops that already sell that material. This page says who that first market is, what the first real orders would be, why shops are the door, and why we start in this region.
 
-**No real order has been placed yet. There are no results.**
+**In Resistencia, 14 shops across seven material categories told us they could receive one combined order. The first real orders come next.**
 
 ## With whom
 

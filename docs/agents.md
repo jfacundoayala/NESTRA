@@ -54,11 +54,11 @@ Either way a contract holds the money until the pickup and **only the person can
 - **The shop is our Demo contract.** No real shop is behind it.
 - **You have to raise the client's cap.** The `@x402/fetch` client refuses any payment above 1 dollar by default and the deposit is 20 test USDC. [The buyer recipe](#a-buyer-in-twenty-lines) shows the setting.
 
-**[Try it with the practice agent](https://nestramarket.vercel.app/#/agent)** if you do not have one. The practice agent uses a limit and not x402.
+**[Try it with the practice agent](https://nestramarket.vercel.app/?lang=en#/agent)** if you do not have one. The practice agent uses a limit and not x402.
 
 ## With a limit
 
-The person opens [**Buy with your AI agent**](https://nestramarket.vercel.app/#/agent), signs in with a fingerprint or face and chooses the agent, the limit and how long it lasts. One touch signs it. The page has a practice agent, so you can see how it works without an agent of your own, and keeps a list of what each agent bought.
+The person opens [**Buy with your AI agent**](https://nestramarket.vercel.app/?lang=en#/agent), signs in with a fingerprint or face and chooses the agent, the limit and how long it lasts. One touch signs it. The page has a practice agent, so you can see how it works without an agent of your own, and keeps a list of what each agent bought.
 
 The agent then signs **one contract call**, and either it gets the spot or no money moves:
 

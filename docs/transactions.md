@@ -178,4 +178,4 @@ sha256sum /tmp/published.wasm
 
 Both lines should say `1bfc9d07a2fc23a1ab3201e25f2a5d2b49604b8f96d921e00a4a71eb6bc2bd01`. The gate says which mailbox it uses if you call its `get_setup`. The build uses the versions pinned in `Cargo.lock`, Rust 1.99.1 and the Stellar CLI 30.0.1. GitHub runs it on `ubuntu-latest`.
 
-This is a rebuild-and-compare check. It is not an attested build as [SEP-55](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0055.md) describes. The deployed files carry no `source_repo` entry and no GitHub attestation. That is on the [roadmap](roadmap.md#finish-what-is-open).
+The contracts live today are verified by rebuilding them and comparing hashes. The six release candidates for the next deployment carry [SEP-55](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0055.md) attestations from GitHub ([run](https://github.com/jfacundoayala/NESTRA/actions/runs/53138295397)). [Roadmap](roadmap.md#finish-what-is-open).

@@ -1,6 +1,6 @@
 # Shops with open orders
 
-[Explore](https://nestramarket.vercel.app/#/explore) shows how a neighborhood of shops could look. Each one has a unit, a slab, a length of fabric or a box that 2, 3 or 4 people are filling. You see who is waiting, how many people are missing and what you would pay for your part. Take a spot and watch it fill up.
+[Explore](https://nestramarket.vercel.app/?lang=en#/explore) shows how a neighborhood of shops could look. Each one has a unit, a slab, a length of fabric or a box that 2, 3 or 4 people are filling. You see who is waiting, how many people are missing and what you would pay for your part. Take a spot and watch it fill up.
 
 - **Wood and boards.** MDF, plywood, white melamine board, eucalyptus and OSB.
 - **Stone, ceramic and cement.** Marble, granite, ceramic tile and fiber cement board.

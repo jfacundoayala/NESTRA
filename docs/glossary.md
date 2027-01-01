@@ -1,6 +1,6 @@
 # Glossary
 
-What each NESTRA word means. The page speaks Spanish and English, so each entry gives the word in both, the name the code uses and what it is easily confused with. The page has [a shorter version](https://nestramarket.vercel.app/#/glossary) for buyers.
+What each NESTRA word means. The page speaks Spanish and English, so each entry gives the word in both, the name the code uses and what it is easily confused with. The page has [a shorter version](https://nestramarket.vercel.app/?lang=en#/glossary) for buyers.
 
 **In one line:** a **shop** opens a **group order**, several people take a **spot** on a **shared unit**, a **contract** holds their **deposits**, and each one gets a **piece** at a lower **final price**.
 
