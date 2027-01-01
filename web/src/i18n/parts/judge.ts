@@ -17,6 +17,8 @@ export const JUDGE = {
   quoteExample: ['Simular un precio exacto', 'Simulate a fixed price'],
   volumeContext: ['Ana, Juan y vos comparten una sola unidad de MDF. Se suma a dos pedidos de dos unidades cada uno. En total, 2 + 2 + 1 = 5.', 'The three pieces in the diagram come from one unit of MDF. Two other buyers ordered two units each. That makes 2 + 2 + 1 = 5.'],
   wholeOrders: ['Otros pedidos de unidades enteras', 'Separate orders for whole units'],
+  /** Under those orders, once the visitor is in. Her saving and the drop of the two orders, added up. */
+  lessTogether: ['Entre vos y los dos negocios pagan {saved} menos.', 'You and the two businesses pay {saved} less together.'],
   pathDeposit: ['Depositás', 'You deposit'],
   pathBack: ['Podés recuperar si se completa', 'You can get back if it fills up'],
   // What opens on request

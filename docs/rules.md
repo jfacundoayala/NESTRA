@@ -119,7 +119,7 @@ They are done from the page, not from a console.
 
 | Test | What has to happen | Where |
 |---|---|---|
-| A1 | Mary completes the unit, and the sign shop's price goes from 87.36 to 81.12 | `emily.spec.ts`, `chain.spec.ts` |
+| A1 | Mary completes the unit, and the independent maker's price goes from 87.36 to 81.12 | `emily.spec.ts`, `chain.spec.ts` |
 | A2 | What each one receives adds up to what the buyers pay | `prices.test.ts` |
 | A3 | After the pickups and the refunds, that purchase holds nothing | `test.rs` of `demo` |
 | A5 | The shop does not deliver in time and everyone can take all their money back | `test.rs` of `demo` |

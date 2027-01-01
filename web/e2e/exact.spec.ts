@@ -54,6 +54,40 @@ test('view a completed Testnet receipt and refresh an expired price without payi
   await expect(page.locator('.quote-due')).toContainText('243.36 USDC')
 })
 
+test('a run that fails can start again, and the browser asks before the tab closes only while it runs', async ({ page }) => {
+  test.skip(process.env.VITE_NETWORK !== 'testnet', 'reads the clock of public Testnet')
+  await page.setViewportSize({ width: 360, height: 740 })
+  await page.goto('/?lang=en#/exact')
+  const asks = () => page.evaluate(() => !window.dispatchEvent(new Event('beforeunload', { cancelable: true })))
+  const pay = page.getByText('Deposit 14.6848 USDC')
+  await expect(pay).toBeVisible()
+  expect(await asks()).toBe(false)
+  // Stellar tells the time and the network. Nothing else answers until the test lets it, so no account is funded.
+  let fail = () => {}
+  const held = new Promise<void>(resolve => { fail = resolve })
+  const stop = async (route: import('@playwright/test').Route) => { await held; await route.abort() }
+  await page.route('https://friendbot.stellar.org/**', stop)
+  await page.route('https://soroban-testnet.stellar.org/**', route => {
+    const { method } = route.request().postDataJSON() as { method: string }
+    return method === 'getLatestLedger' || method === 'getNetwork' ? route.continue() : stop(route)
+  })
+  await pay.click()
+  await expect(page.getByRole('status')).toHaveText('Preparing test accounts…')
+  await expect(page.getByRole('button', { name: 'Start again' })).toHaveCount(0)
+  expect(await asks()).toBe(true)
+  fail()
+  await expect(page.getByRole('status')).toHaveText('Verification stopped. Check any receipts below before starting again.')
+  expect(await asks()).toBe(false)
+  const again = page.getByRole('button', { name: 'Start again' })
+  expect((await again.boundingBox())!.height).toBeGreaterThanOrEqual(44)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
+  await again.click()
+  await expect(again).toHaveCount(0)
+  await expect(page.getByRole('status')).toHaveText('')
+  await expect(pay).toBeVisible()
+  expect(await asks()).toBe(false)
+})
+
 test('the fixed price stays visible without enabling payment in simulation', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 680 })
   for (const [lang, price, saving] of [['en', '14.6848', '7.3152'], ['es', '14,6848', '7,3152']]) {

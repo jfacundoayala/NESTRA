@@ -58,7 +58,7 @@ This is the example in the demo. People, shops and prices are made up. The trans
 
 Each unit costs 42 USDC if the group buys 3 or more, and 39 if it buys 5 or more.
 
-1. A sign shop and a small business order 2 units each. That makes 4.
+1. An independent maker and a small business order 2 units each. That makes 4.
 2. Anna and John share another unit. One spot is still open.
 3. Mary finds it. Her piece, 460 × 304 mm, fits exactly. She deposits her limit: 20.00.
 4. The unit is full, so it counts. **Now there are 5 units, and the price drops for the five people in the group order**, from 43.68 to 40.56 per unit with our fee.
@@ -102,7 +102,7 @@ Anyone who needs less than a shop sells at a time. We would reach them in three 
 
 1. **Try it** with Industrial Design students at the Faculty of Architecture and Urbanism of National University of the Northeast (Universidad Nacional del Nordeste, UNNE), in Resistencia, Argentina. They need a few pieces, and a class needs them by the same date.
 2. **Fill the units** with more classes of that school, technical schools, artists and makers.
-3. **Keep it going** with furniture workshops, sign shops and small businesses, which buy whole units.
+3. **Keep it going** with furniture workshops, independent makers and small businesses, which buy whole units.
 
 The first market is [Resistencia and UNNE](pilot.md).
 

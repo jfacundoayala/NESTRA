@@ -4,37 +4,24 @@ import type { Go } from '../App'
 import { TxLink } from '../components/TxLink'
 import { useLanguage } from '../i18n'
 import { EMILY_ALONE, EMILY_DEAL } from '../purchase/demo'
+import { runStore } from '../purchase/exactRun'
 import { showExact } from '../purchase/money'
 import { network } from '../stellar/network'
 import '../styles/fixed-price.css'
 
-type Run = {
-  stage: 'ready' | 'running' | 'collect' | 'checking' | 'complete' | 'error'
-  id?: number, seconds?: number, deposit?: string, settlement?: string, pickup?: string
-  // Stellar's clock said the price was out of date, whatever this device's clock says.
-  expired?: boolean
-}
 // Keep one run across in-app navigation. No keys leave this tab.
-let current: Run = { stage: 'ready' }
+const run = runStore(window)
+const { update } = run
 let collect: (() => Promise<void>) | undefined
-const listeners = new Set<() => void>()
-function subscribe(handler: () => void) {
-  listeners.add(handler)
-  return () => { listeners.delete(handler) }
-}
-function update(data: Partial<Run>) {
-  current = { ...current, ...data }
-  listeners.forEach(fn => fn())
-}
 async function proceed(offer: Offer) {
   if (network?.network !== 'testnet') return
   try {
-    if (current.stage === 'ready') {
+    if (run.get().stage === 'ready') {
       update({ stage: 'running' })
       const { depositExact } = await import('../stellar/exact')
       collect = await depositExact(update, offer)
       update({ stage: 'collect' })
-    } else if (current.stage === 'collect' && collect) {
+    } else if (run.get().stage === 'collect' && collect) {
       update({ stage: 'checking' })
       await collect()
       collect = undefined
@@ -42,14 +29,14 @@ async function proceed(offer: Offer) {
     }
   } catch (error) {
     console.error(error)
-    if (!current.id && error instanceof Error && error.message === 'Expired quote') update({ stage: 'ready', expired: true })
+    if (!run.get().id && error instanceof Error && error.message === 'Expired quote') update({ stage: 'ready', expired: true })
     else update({ stage: 'error' })
   }
 }
 
 export function Exact({ go }: { go: Go }) {
   const { english, t, clock } = useLanguage()
-  const { stage, id, seconds, deposit, settlement, pickup, expired } = useSyncExternalStore(subscribe, () => current)
+  const { stage, id, seconds, deposit, settlement, pickup, expired } = useSyncExternalStore(run.subscribe, run.get)
   const money = (value: bigint) => showExact(value, english ? '.' : ',') + ' USDC'
   const price = money(EMILY_DEAL.cost)
   const live = network?.network === 'testnet'
@@ -96,6 +83,9 @@ export function Exact({ go }: { go: Go }) {
             tick(at)
             if (stage === 'collect' || validOffer(offer, at)) void proceed(offer)
           }}>{stage === 'ready' ? t('exactPay') + price : t('exactConfirm')}</button>}
+      </div>}
+      {live && stage === 'error' && <div className="quote-actions">
+        <button className="cta" onClick={() => { collect = undefined; run.restart(); tick(Date.now()) }}>{t('exactRestart')}</button>
       </div>}
       <div className="quote-actions">
         {live && stage === 'complete' && id && <button className="cta" onClick={() => go(`receipt/${id}`)}>{t('receiptView')}</button>}

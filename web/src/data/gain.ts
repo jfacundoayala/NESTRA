@@ -36,6 +36,10 @@ export const LESS_THAN_BARE = less(WHOLE_BARE)
 export const WHOLE_FIFTH = withFee(TIERS[1]!.price)
 export const LESS_THAN_FIFTH = less(WHOLE_FIFTH)
 
+const [OPEN, FULL] = [snapshot(false), snapshot(true)]
+/** What the group pays less once the last spot is taken: her saving against the piece cut alone plus the drop of each whole-sheet order. */
+export const LESS_TOGETHER = LESS_THAN_LOOSE.amount + OPEN.orders.reduce((sum, order, i) => sum + order.deal.cost - FULL.orders[i]!.deal.cost, 0n)
+
 const piece = PIECES[EMILY]!
 /** The part of the sheet her piece takes, in whole percent, and the part she would keep unused if she bought it all. */
 export const USED = Math.round(((piece.w * piece.h) / (SHEET.w * SHEET.h)) * 100)

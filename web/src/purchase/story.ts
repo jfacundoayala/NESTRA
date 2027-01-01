@@ -56,7 +56,8 @@ const NAMES = snapshot(true)
 /**
  * Who is who in a purchase of the demo. Its contract always sets it up in the
  * same order (`prepare` in contracts/demo): the seats are Sarah, Mike and the
- * visitor, and the two whole-sheet orders are the sign shop and the maker.
+ * visitor, and the two whole-sheet orders are the independent maker (`signShop`)
+ * and the small business (`maker`).
  * A purchase from any other shop gets no names.
  */
 export function demoCast(events: Told[], demoShop: string | undefined, last: Role = 'emily'): Map<string, Role> {
