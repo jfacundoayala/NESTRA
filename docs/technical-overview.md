@@ -74,7 +74,7 @@ The idea is proven in another industry. Circuit board makers [put orders from se
 
 **Group buying in this hackathon.** On December 26, 2026 the list had 1,150 other entries. We searched every name and description, and the README of 1,103 of them, for group orders, shared or joint purchases and supplier minimums in English, Spanish and Indonesian. AI tools then read each match. Four are about people or shops buying something together. We left out the ones that split a bill or save money in a group, and the ones that fund a goal. None of the four mentions material that gets cut. Later that day the list had 1,181 different entries. We ran only [`node scripts/unique.mjs`](../scripts/unique.mjs) on that newer list. No other name or description mentions both buying together and material that gets cut.
 
-**On Stellar.** On December 25 we scanned the title, tagline and summary of the 1,007 entries the Lumenloop directory had that day and searched Stellar Raven's repositories and past hackathon builds. The group-buying projects we found there count whole units. The directory scan was complete for that day and we have not repeated it. The repository search was ranked and not complete. We did not look at every shop or app in the world. [Two other kinds of group buying next to NESTRA](questions.md#13-group-buying-already-exists-on-stellar-what-is-different).
+**On Stellar.** On December 25 we scanned the title, tagline and summary of the 1,007 entries the Lumenloop directory had that day and searched Stellar Raven's repositories and past hackathon builds. The group-buying projects we found there count whole units. The directory scan was complete for that day and we have not repeated it. The repository search was ranked and not complete. We did not look at every shop or app in the world. [Two other kinds of group buying next to NESTRA](product/questions.md#13-group-buying-already-exists-on-stellar-what-is-different).
 
 | What | Where |
 |---|---|
@@ -138,15 +138,15 @@ This is a count of subjects. It says nothing about the quality of anybody's work
 
 On Mary's piece the saving is 66% against buying the full unit, and 33% against the same piece cut alone. Those are demo prices. [What each figure includes](business-model.md#what-you-gain-is-more-than-the-discount).
 
-With real published prices a quarter of a shared unit **would cost 17.5% to 41% less** than the same piece cut alone in the three board cases we calculated, with the unit 97% full. With the cut at ARS 2,500, which one seller quoted, the range is 15% to 37%. This is a calculation from published prices. [`python scripts/prices.py`](../scripts/prices.py) repeats the math. Sources and acrylic are in [the business model](business-model.md#what-people-really-save).
+With real published prices a quarter of a shared unit **would cost 17.5% to 41% less** than the same piece cut alone in the three board cases we calculated, with the unit 97% full. With the cut at USDC 1.43, which one seller quoted, the range is 15% to 37%. This is a calculation from published prices. [`python scripts/prices.py`](../scripts/prices.py) repeats the math. Sources and acrylic are in [the business model](business-model.md#what-people-really-save).
 
 NESTRA takes 4% from the buyer and 4% from the seller, only when an order is paid. At published prices:
 
 | One purchase | NESTRA's fee |
 |---|---:|
-| One unit of 5.5 mm MDF shared by 4 people | ARS 4,068 |
-| One unit of melamine shared by 4 people | ARS 9,087 |
-| One order of 10 units of melamine | ARS 69,724 |
+| One unit of 5.5 mm MDF shared by 4 people | USDC 2.32 |
+| One unit of melamine shared by 4 people | USDC 5.19 |
+| One order of 10 units of melamine | USDC 39.84 |
 
 Those fee figures are also printed by `scripts/prices.py` and listed in [what NESTRA keeps](business-model.md#what-nestra-keeps). They are sums from published prices.
 
@@ -225,7 +225,7 @@ The rules are fixed before the first deposit, and people can take their money ba
 
 ## Shops, Inspire, and agents
 
-[Shops with open orders](shops.md) are a simulation, except the last spot at Taller Norte. [Inspire](inspire.md) suggests only ideas whose parts fit.
+[Shops with open orders](product/shops.md) are a simulation, except the last spot at Taller Norte. [Inspire](product/inspire.md) suggests only ideas whose parts fit.
 
 **Why agents.** The last spot can open while the buyer is not looking. An agent can take it [in two ways](agents.md), and both work on testnet with one fixed demo spot.
 

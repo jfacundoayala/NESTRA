@@ -91,7 +91,7 @@ In **Explore**, open a unit at any shop and tap **Take this spot**. The shops ar
 | Tap **Post in the Material library** | The form to post a leftover, with that material filled in. Whoever picks it up contributes 2.00 USDC, all of it for NESTRA |
 | Write *a plate for food* or *a shelf for books* | It says no, says why, and offers what that piece is good for |
 
-The pictures are illustrations. They show the idea, not a photo of the result. More in [Inspire](inspire.md) and [Shops](shops.md).
+The pictures are illustrations. They show the idea, not a photo of the result. More in [Inspire](product/inspire.md) and [Shops](product/shops.md).
 
 ## 6. An extra: let an agent buy for you
 
