@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
-import { WALLETS } from './wallets'
+import { choosesAgain, WALLETS } from './wallets'
 
 /**
  * The id a wallet has in the library, read from the file of the library that is installed. Varial's part
@@ -23,4 +23,15 @@ test('each wallet has a name of its own to tap', () => {
   for (const { name } of WALLETS) expect(name).toMatch(/\S/)
   // Varial is the name the wallet has now, and Freighter the one many still know it by.
   expect(WALLETS.map(({ name }) => name)).toEqual(['Varial (Freighter)', 'xBull', 'Albedo'])
+})
+
+test('a wallet found in the page is chosen again after a reload, unless a NESTRA account acts', () => {
+  const wallet = { id: 'sep60', address: 'GA' }
+  const account = { address: 'CA' } as never
+  expect(choosesAgain({ wallet }, () => undefined)).toBe(true)
+  expect(choosesAgain({ wallet }, (address) => address === 'GA')).toBe(false)
+  // With an account the wallet signs nothing, and asking for it would hide the buttons of the purchase.
+  expect(choosesAgain({ wallet, account }, () => undefined)).toBe(false)
+  expect(choosesAgain({ wallet: { id: 'varial', address: 'GA' } }, () => undefined)).toBe(false)
+  expect(choosesAgain(undefined, () => undefined)).toBe(false)
 })

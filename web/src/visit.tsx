@@ -8,6 +8,7 @@ import { approved, EMILY_DOES, type Doing, type Say } from './purchase/doing'
 import type { TextKey } from './i18n/texts'
 import { inThat, latest, NOTHING, useStore, type Step, type Visit } from './store'
 import { useRun, type Problem } from './useRun'
+import { choosesAgain } from './wallets'
 
 /** Emily's steps for the screens: on Stellar when there is a deployment, simulated when there is not. */
 interface VisitState {
@@ -135,7 +136,7 @@ export function VisitProvider({ children }: { children: ReactNode }) {
   }
 
   const state: VisitState = {
-    needsWallet: visit?.wallet?.id === 'sep60' && !discovery.selected(visit.wallet.address),
+    needsWallet: choosesAgain(visit, discovery.selected),
     reconnect: (id) => void run(async (mine) => {
       sameAsSeen(mine)
       if (mine?.wallet?.id !== 'sep60' || !discovery.provider(id)) return

@@ -19,6 +19,9 @@ const modules: ModuleInterface[] = [new VarialModule(), new xBullModule(), new A
 /** Seconds a wallet has to give its address. A person may have to unlock it first. */
 const TO_OPEN = 120
 
+/** Seconds a wallet has to say its network. One that stays silent is left unchecked here and what it signs is checked afterwards. */
+const TO_SAY_NETWORK = 10
+
 /** The wallet with that id. One that is not in this browser stops here, before anything is asked. */
 async function choose(id: string): Promise<ModuleInterface> {
   const wallet = modules.find((one) => one.productId === id)
@@ -54,7 +57,7 @@ async function asked<T>(work: () => Promise<T>, seconds: number): Promise<T> {
 }
 
 /** The network the wallet says it is on. Not every wallet says it, and one that does not is left unchecked. */
-const networkOf = (wallet: ModuleInterface) => Promise.resolve().then(() => wallet.getNetwork()).catch(() => undefined)
+const networkOf = (wallet: ModuleInterface) => asked(() => Promise.resolve(wallet.getNetwork()), TO_SAY_NETWORK).catch(() => undefined)
 
 // SEP-43 providers may report errors in the result rather than reject.
 async function answer<T extends { error?: { code: number; message: string } }>(work: () => Promise<T>, seconds: number) {
