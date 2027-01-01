@@ -71,6 +71,7 @@ Our first users are Industrial Design students at the **National University of t
 
 - **Price gap.** Smaller formats cost more per square meter in **35 of 43 comparisons (81.4%)**. The median difference across all 43 was **+27.3%**. We matched material and thickness within each shop. Some formats include cutting.
 - **Consistency.** In 17 of the 24 shops every smaller format we checked cost more per square meter. In 4 it never did and in 3 it depends on size or thickness.
+- **Buyer experience.** All four respondents had bought more material than needed. Only one had completed a shared purchase. Two described difficulty finding or coordinating with another buyer. [Exploratory buyer research](docs/buyer-validation.md)
 - **Supplier fit.** In Resistencia, 14 shops across seven material categories told us they could receive one combined order. Five set a minimum size, and three of them sell whole units only, which supports splitting one unit into spots. Four described a possible discount.
 - **Local quote.** One supplier quoted USDC 77.70 for a full MDF board. In our layout, eight pieces for three projects use about 91% of it. [Supplier inquiry](docs/supplier-inquiry.md#local-mdf-quote-and-modeled-savings)
 - **Buyer research.** Lucía asked six classmates. Three answered in writing. [Research and sources](docs/market-validation.md)
