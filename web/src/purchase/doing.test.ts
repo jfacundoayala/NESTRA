@@ -1,7 +1,8 @@
+import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import { TEXTS } from '../i18n/texts'
 import { EMILY_DEPOSIT } from './demo'
-import { approved, EMILY_DOES, follow, type Doing } from './doing'
+import { approved, EMILY_DOES, follow, inWallet, type Doing } from './doing'
 
 const play = (steps: Parameters<typeof follow>[0], ...said: Parameters<ReturnType<typeof follow>>[]) => {
   const shown: Doing[] = []
@@ -23,4 +24,18 @@ test('what is on its way says which operation it is, with its amount when it mov
   for (const { doing, values } of Object.values(EMILY_DOES)) {
     for (const text of TEXTS[doing]) expect((text.match(/\{\w+\}/g) ?? []).map((one) => one.slice(1, -1)), text).toEqual(Object.keys(values ?? {}))
   }
+})
+
+test('while a wallet is being opened or read, the wait is the person\'s and not the network\'s', () => {
+  const doing = (what: Doing['what']): Doing => ({ what, n: 1, all: 1 })
+  expect((['doingWalletOpen', 'doingWallet'] as const).map((what) => inWallet(doing(what)))).toEqual([true, true])
+  // Everything else waits for the network or for the page, also the steps next to the wallet.
+  const rest = (Object.keys(TEXTS) as Doing['what'][]).filter((what) => what.startsWith('doing') && inWallet(doing(what)))
+  expect(rest).toEqual(['doingWalletOpen', 'doingWallet'])
+  expect([inWallet(doing('doingCheck')), inWallet(doing('doingDeposit')), inWallet(doing('sellerReading')), inWallet(undefined)]).toEqual([false, false, false, false])
+})
+
+test('the screens where a wallet signs do not count its wait as a slow network', () => {
+  const screen = (name: string) => readFileSync(new URL(`../screens/${name}.tsx`, import.meta.url), 'utf8')
+  for (const name of ['LastSpot', 'MyPurchase']) expect(screen(name), name).toMatch(/<Trouble problem=\{problem\} busy=\{busy && !inWallet\(doing\)\}/)
 })

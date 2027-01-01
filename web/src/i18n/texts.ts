@@ -430,6 +430,8 @@ export const TEXTS = {
   /** For who already has a wallet of Stellar. The page draws its own buttons for it. */
   enterWallet: ['Entrar con tu wallet de Stellar', 'Enter with your Stellar wallet'],
   walletHelp: ['Si ya usás una wallet. Es dinero de prueba en Stellar Testnet, y NESTRA nunca te pide tu clave secreta.', 'If you already use a wallet. It is test money on Stellar Testnet, and NESTRA never asks for your secret key.'],
+  walletSetUp: ['Armar la compra con tu wallet', 'Set up the order with your wallet'],
+  walletOpened: ['Tu wallet ya está abierta. Ahora te va a pedir que firmes para armar la compra.', 'Your wallet is open. Now it will ask you to sign to set up the order.'],
   walletApproveHelp: [
     'Tu wallet te muestra cada paso antes de firmarlo: armar la compra, depositar y confirmar el retiro. Antes, la página revisa que sea lo que tocaste.',
     'Your wallet shows you each step before you sign it: setting up the order, the deposit and confirming the pickup. Before that, the page checks that it is what you tapped.',
@@ -452,7 +454,16 @@ export const TEXTS = {
     'The request did not match what you tapped. We stopped it and your money did not move.',
   ],
   notSent: ['No pudimos confirmarlo en Stellar. Probá otra vez.', 'We could not confirm it on Stellar. Try again.'],
-  walletCancelled: ['No aprobaste en tu wallet y no pasó nada. Podés probar otra vez.', 'You did not approve in your wallet and nothing happened. You can try again.'],
+  /** Also when its window was closed, or the wallet broke without saying why: nobody can tell those apart. */
+  walletCancelled: ['No se aprobó en tu wallet y no pasó nada. Podés probar otra vez.', 'It was not approved in your wallet and nothing happened. You can try again.'],
+  walletSilent: [
+    'Tu wallet no respondió. Si el navegador bloqueó su ventana, permitila y probá otra vez. No enviamos nada.',
+    'Your wallet did not answer. If the browser blocked its window, allow it and try again. We sent nothing.',
+  ],
+  walletFailed: [
+    'Tu wallet no pudo hacerlo y no enviamos nada. Abrila, revisá que esté en Testnet y probá otra vez, o elegí otra.',
+    'Your wallet could not do it and we sent nothing. Open it, check that it is on Testnet and try again, or choose another one.',
+  ],
   walletNetwork: ['Tu wallet está en otra red. Cambiala a Testnet y probá otra vez. Tu dinero no se movió.', 'Your wallet is on another network. Switch it to Testnet and try again. Your money did not move.'],
   walletMissing: ['No encontramos esa wallet en este navegador. Instalala o elegí otra. También podés probar sin crear una cuenta.', 'We could not find that wallet in this browser. Install it or choose another one. You can also try it without an account.'],
   walletOther: [

@@ -14,7 +14,7 @@ import { refused } from './refused'
 import { sendInTurn } from './turn'
 import { emilyOf, payerOf, walletOf } from './who'
 
-export { openWallet } from './asWallet'
+export { openWallet, warmWallet } from './asWallet'
 export { happened } from './client'
 export { newKey } from './who'
 

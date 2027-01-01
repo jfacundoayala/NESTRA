@@ -6,7 +6,7 @@ import { fund, net, server, type Outside } from './client'
 import { assertEnvelopeIsWhatWasTapped, assertSignedIsSame, type Tapped } from './guard'
 import { LowXlm } from './walletErrors'
 
-export { LowXlm, NoUsdc, NotThisWallet, NoWallet, WalletCancelled, WrongNetwork } from './walletErrors'
+export { LowXlm, NoUsdc, NotThisWallet, NoWallet, WalletCancelled, WalletFailed, WalletSilent, WrongNetwork } from './walletErrors'
 
 /**
  * A wallet the person already had acts in the demo's purchase. It is the account that sends
@@ -17,10 +17,21 @@ export { LowXlm, NoUsdc, NotThisWallet, NoWallet, WalletCancelled, WrongNetwork 
 /** The only way to the library of the wallets. */
 const kit = () => import('./wallet')
 
+/**
+ * Brings the library ahead of the tap that opens a wallet. A browser only lets a window open
+ * right at a tap, so the less there is to wait for by then, the better.
+ */
+export async function warmWallet(): Promise<void> {
+  await kit()
+}
+
 /** Opens that wallet and keeps its public address, and nothing else of it. */
 export async function openWallet(id: string): Promise<Wallet> {
   return { address: await (await kit()).connect(id), id }
 }
+
+/** A person reads in their wallet before approving, so the network takes what they sign for 5 minutes. The wallet is waited for as long. */
+const LIFE = 300
 
 /** What an account must keep, in stroops: the base of two half XLM and one more for each thing it holds. */
 const HALF = 5_000_000
@@ -42,13 +53,12 @@ export async function walletReady(wallet: Wallet, say: Say): Promise<void> {
 export function walletSigner(wallet: Wallet, tapped: Omit<Tapped, 'who'>, { say, doing, values }: { say: Say; doing?: TextKey; values?: Values }): Outside {
   return {
     publicKey: () => wallet.address,
-    // A person reads in their wallet before approving, so the network takes it for 5 minutes.
-    life: 300,
+    life: LIFE,
     async sign(transaction: Transaction) {
       say('doingCheck')
       assertEnvelopeIsWhatWasTapped(transaction, { who: wallet.address, ...tapped })
       say('doingWallet')
-      const signed = TransactionBuilder.fromXDR(await (await kit()).signXdr(wallet, transaction.toXDR(), net.passphrase), net.passphrase)
+      const signed = TransactionBuilder.fromXDR(await (await kit()).signXdr(wallet, transaction.toXDR(), net.passphrase, LIFE), net.passphrase)
       assertSignedIsSame(signed, transaction, wallet.address)
       if (doing) say(doing, values)
       return signed

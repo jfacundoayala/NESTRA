@@ -27,8 +27,10 @@ interface VisitState {
   fingerprint: boolean
   /** Gets things ready behind the scenes, before the person chooses how to enter. */
   arrive: () => void
-  /** `wallet`: which of the wallets in wallets.ts, when that is how they enter. */
+  /** `wallet`: which of the wallets in wallets.ts to open. Without one, the wallet that is already open sets up the purchase. */
   enter: (how: 'fingerprint' | 'trial' | 'wallet', wallet?: string) => void
+  /** Brings the library of the wallets before one is chosen. */
+  warmWallet: () => void
   /** Only the NESTRA account, without joining the demo's purchase. */
   openAccount: () => void
   /** The account they made on another device, and the purchase it is in (rule W7). `join`: if it is in none, one is prepared. */
@@ -111,8 +113,14 @@ export function VisitProvider({ children }: { children: ReactNode }) {
       const say = saying(mine.account || how === 'wallet' ? [] : how === 'fingerprint' ? [...NEW_ACCOUNT, 'doingOrder'] : ['doingXlm', 'doingOrder'])
       if (how === 'fingerprint' && !mine.account) mine = { ...mine, account: await makeAccount(mine, say) }
       if (how === 'wallet' && !mine.account) {
-        say('doingWalletOpen')
-        mine = { ...mine, wallet: await openWallet(id!) }
+        // Opening it used up the tap. A browser only lets a window open right at a tap, so the wallet signs at the next one.
+        if (id) {
+          say('doingWalletOpen')
+          const wallet = await openWallet(id)
+          update(({ visit: now }) => ({ step: 'none', visit: { ...now, ...mine, wallet } }))
+          return
+        }
+        if (!mine.wallet) return
       }
       update(({ visit: now }) => ({ step: 'none', visit: { ...now, ...mine } }))
       await join(mine, say)
@@ -140,6 +148,7 @@ export function VisitProvider({ children }: { children: ReactNode }) {
       }).catch(console.error) // entering asks again, and there the person sees it
     },
     enter,
+    warmWallet: () => { if (network) void stellar().then(({ warmWallet }) => warmWallet()).catch(console.error) }, // opening one asks again, and there the person sees it
     openAccount: () => {
       if (!network || visit?.account) return
       void run(async (saved) => {

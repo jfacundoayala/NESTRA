@@ -2,6 +2,10 @@
 
 /** The person said no in their wallet, or closed it. Nothing was signed. */
 export class WalletCancelled extends Error { override name = 'WalletCancelled' }
+/** The wallet never answered: its window was blocked by the browser, or left open. Nothing was signed. */
+export class WalletSilent extends Error { override name = 'WalletSilent' }
+/** The wallet said that it could not do it. Nothing was signed. */
+export class WalletFailed extends Error { override name = 'WalletFailed' }
 /** The wallet is on another network than this page. */
 export class WrongNetwork extends Error { override name = 'WrongNetwork' }
 /** That wallet is not in this browser. */

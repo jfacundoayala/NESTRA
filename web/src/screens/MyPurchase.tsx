@@ -13,7 +13,7 @@ import { useKeepFocus } from '../focus'
 import { useLanguage } from '../i18n'
 import type { TextKey } from '../i18n/texts'
 import { EMILY, EMILY_DEAL, EMILY_DEPOSIT, EMILY_REFUND, PIECES } from '../purchase/demo'
-import type { EMILY_DOES } from '../purchase/doing'
+import { inWallet, type EMILY_DOES } from '../purchase/doing'
 import { WHOLE } from '../data/gain'
 import { usePast } from '../past'
 import { network } from '../stellar/network'
@@ -105,7 +105,7 @@ export function MyPurchase({ go }: { go: Go }) {
             {(step === 'ready' || step === 'reported') && <small>{t('confirmWarning')}</small>}
             {step === 'ready' && <small>{t(late ? 'silentOver' : 'silentPays')}</small>}
             {step === 'closed' && <small>{t('whyTwo')}</small>}
-            <Trouble problem={problem} busy={busy} />
+            <Trouble problem={problem} busy={busy && !inWallet(doing)} />
             <Unanswered purchase={visit?.id} busy={busy} ask={ask} />
             {button && next && <button className="cta wide" disabled={busy} onClick={() => advance(next)}>{busy ? progress(doing) : t(button, values)}</button>}
             {step === 'ready' && !late && <button className="outline wide" disabled={busy} onClick={() => { if (confirm(t('agentComplainAsk'))) advance('reported') }}>{t('agentComplain')}</button>}

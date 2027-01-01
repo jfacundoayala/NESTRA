@@ -24,7 +24,7 @@ vi.mock('./client', () => ({
   server: { getAccountEntry: async (who: string) => { world.list.push(`account ${who}`); if (!world.entry) throw new Error(`Account not found: ${who}`); return world.entry } },
   fund: async (who: string, needed: () => void) => { world.funded.push(who); if (world.gives) needed() },
 }))
-const { LowXlm, NoUsdc, NotThisWallet, NoWallet, openWallet, WalletCancelled, walletReady, walletSigner, WrongNetwork } = await import('./asWallet')
+const { LowXlm, NoUsdc, NotThisWallet, NoWallet, openWallet, WalletCancelled, WalletFailed, walletReady, WalletSilent, walletSigner, warmWallet, WrongNetwork } = await import('./asWallet')
 
 const key = Keypair.random()
 const wallet = { address: key.publicKey(), id: 'varial' }
@@ -50,8 +50,8 @@ test('the page checks first, then the wallet is asked, and what it gives back is
   const transaction = built()
   const signed = await signer({ doing: 'doingPicked', values: { name: 'Emily' } }).sign(transaction)
   expect(world.list).toEqual(['say doingCheck', 'say doingWallet', 'wallet', 'say doingPicked {"name":"Emily"}'])
-  // The wallet gets the whole transaction, who has to sign it and for which network.
-  expect(world.asked).toEqual([[wallet, transaction.toXDR(), Networks.TESTNET]])
+  // The wallet gets the whole transaction, who has to sign it and for which network. It is waited for as long as the transaction lives.
+  expect(world.asked).toEqual([[wallet, transaction.toXDR(), Networks.TESTNET, 300]])
   // What goes to the network is what the wallet gave back, with its signature.
   expect(transaction.signatures).toHaveLength(0)
   expect(signed.signatures).toHaveLength(1)
@@ -107,6 +107,11 @@ test('opening a wallet keeps its public address and which wallet it is, and noth
   expect(world.list).toEqual(['open xbull'])
 })
 
+test('bringing the library ahead of the tap opens no wallet and asks it nothing', async () => {
+  await warmWallet()
+  expect([world.list, world.asked]).toEqual([[], []])
+})
+
 test('an account that does not exist yet gets its test XLM, and the wait names it only when there was something to ask for', async () => {
   await walletReady(wallet, say)
   expect([world.funded, world.list]).toEqual([[wallet.address], [`account ${wallet.address}`, 'say doingXlm']])
@@ -132,6 +137,6 @@ test('an account that exists needs its reserve, one more for its USDC and 2 XLM 
 })
 
 test('each thing that can go wrong with a wallet has its own name, which is how the screen tells them apart', () => {
-  const names = [WalletCancelled, WrongNetwork, NoWallet, NotThisWallet, LowXlm, NoUsdc].map((One) => new One('x').name)
-  expect(names).toEqual(['WalletCancelled', 'WrongNetwork', 'NoWallet', 'NotThisWallet', 'LowXlm', 'NoUsdc'])
+  const names = [WalletCancelled, WalletSilent, WalletFailed, WrongNetwork, NoWallet, NotThisWallet, LowXlm, NoUsdc].map((One) => new One('x').name)
+  expect(names).toEqual(['WalletCancelled', 'WalletSilent', 'WalletFailed', 'WrongNetwork', 'NoWallet', 'NotThisWallet', 'LowXlm', 'NoUsdc'])
 })
