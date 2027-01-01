@@ -6,7 +6,7 @@ import { DISPUTED, HELD, PAID, REFUNDED } from './states'
 
 /** The purchase of the demo from the side of who sells: the shop, the workshop and NESTRA. */
 
-/** The buyers in the order the screen shows them: sign shop, small business, Sarah, Mike and Emily. */
+/** The buyers in the order the screen shows them: independent maker, small business, Sarah, Mike and Emily. */
 export const EMILY_AT = 4
 
 /**

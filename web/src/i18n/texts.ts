@@ -342,7 +342,7 @@ export const TEXTS = {
   each: ['cada una', 'per unit'],
   whoPays: ['1 unidad compartida entre 3', '1 unit shared by 3 people'],
   cutIncluded: ['Las tres piezas ya incluyen el corte del taller. Las unidades enteras van sin cortar.', 'The price of the three pieces already includes cutting at the workshop. Whole units arrive uncut.'],
-  signShop: ['Cartelería · 2 unidades', 'Sign shop · 2 units'],
+  signShop: ['Cartelería · 2 unidades', 'Independent maker · 2 units'],
   maker: ['Emprendedora · 2 unidades', 'Small business · 2 units'],
   you: ['Vos', 'You'],
   aloneYou: ['Precio individual {price}', 'On its own {price}'],
@@ -1456,7 +1456,7 @@ export const TEXTS = {
   ],
   storyAutomatic: [
     'Ana, Juan, la cartelería y la emprendedora son personajes automáticos de la demo. No son personas reales. El comercio y el taller también son automáticos.',
-    'Anna, John, the sign shop and the small business are automatic characters of the demo. They are not real people. The shop and the workshop are automatic too.',
+    'Anna, John, the independent maker and the small business are automatic characters of the demo. They are not real people. The shop and the workshop are automatic too.',
   ],
   storyNotSaving: [
     'Los importes son un cálculo con USDC de prueba. Nadie ahorró dinero real.',
@@ -1482,7 +1482,7 @@ export const TEXTS = {
   storyWhoMike: ['Juan', 'John'],
   storyWhoEmily: ['María', 'Mary'],
   storyWhoLast: ['la última persona', 'the last buyer'],
-  storyWhoSignShop: ['la cartelería', 'the sign shop'],
+  storyWhoSignShop: ['la cartelería', 'the independent maker'],
   storyWhoMaker: ['la emprendedora', 'the small business'],
   storyWhoAddress: ['la cuenta {address}', 'account {address}'],
   storyCreated: ['El comercio publicó la compra.', 'The shop posted the group order.'],

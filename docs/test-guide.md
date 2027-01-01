@@ -27,7 +27,7 @@ The sections below are the same steps by hand.
 | Open [the last spot](https://nestramarket.vercel.app/?lang=en#/last-spot) | One open spot on a unit that Anna and John already share |
 | Tap **Try it without an account**. If you prefer a passkey, tap **Create your Stellar account with your fingerprint or face**. The passkey account is tested in desktop browsers with a simulated fingerprint and not yet on a real phone | After a few seconds, a test account exists on Stellar and **Deposit 20.00 USDC** is available |
 | Look at the unit | Anna's and John's pieces are there, and the last spot is Mary's size |
-| Tap **Deposit 20.00 USDC** | Open **See how you unlocked the discount**. The group goes from 4 units to 5. The price per unit drops from 43.68 to 40.56 for everyone. The sign shop's two units drop from 87.36 to 81.12. They did not have to do anything |
+| Tap **Deposit 20.00 USDC** | Open **See how you unlocked the discount**. The group goes from 4 units to 5. The price per unit drops from 43.68 to 40.56 for everyone. The independent maker's two units drop from 87.36 to 81.12. They did not have to do anything |
 
 ## 2. Finish the purchase
 

@@ -20,7 +20,7 @@ Lucía's team built a university project in Resistencia, Argentina. She recalls 
 | 4 | Small workshops | A hypothesis. No workshop has been interviewed |
 | 5 | Small and medium businesses in north-east Argentina | A hypothesis. No business has been interviewed |
 
-No workshop and no business has been interviewed yet. The sign shop and the small business in the demo are examples.
+No workshop and no business has been interviewed yet. The independent maker and the small business in the demo are examples.
 
 ## What students told us
 

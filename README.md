@@ -4,7 +4,7 @@
 
 NESTRA lets students, makers and small businesses buy materials together. Each buyer pays for their own piece. When the group qualifies for a volume discount, even buyers who joined earlier can save. NESTRA earns a fee on completed purchases.
 
-**Mary pays 14.68 instead of 22.00 USDC for the same piece. Two businesses save 6.24 USDC each.** Try this example on Stellar Testnet with test funds and simulated buyers. No wallet or installation required.
+**Mary pays 14.68 instead of 22.00 USDC for the same piece. Two businesses save 6.24 USDC each.** Try this example on Stellar Testnet with test funds and example buyers. No wallet or installation required.
 
 <p align="center">
   <a href="https://nestramarket.vercel.app/?lang=en#/exact"><img alt="Try the exact deposit" src="https://img.shields.io/badge/Try_the_demo-6A1528?style=for-the-badge"></a>&nbsp;
@@ -36,7 +36,7 @@ Two businesses each need two full units of medium-density fiberboard (MDF), an e
 | Same purchase, in test USDC | Bought separately | Together | Saved |
 |---|---:|---:|---:|
 | Mary's piece, cut to size | 22.00 | 14.68 | 7.32 |
-| Sign shop, two full units | 87.36 | 81.12 | 6.24 |
+| Independent maker, two full units | 87.36 | 81.12 | 6.24 |
 | Small business, two full units | 87.36 | 81.12 | 6.24 |
 | **Three comparable purchases** | **196.72** | **176.92** | **19.80** |
 
@@ -100,7 +100,7 @@ Published prices use a [fixed conversion](docs/business-model.md). Figures are c
 2. Press **See my order**, then **Close the group order**. Press **Get 5.32 USDC back** to claim the difference between Mary's deposit and her cost.
 3. Press **Play the shop and say it’s ready**. The money stays in the contract until you press **I picked it up**. Under the heading **Check it on Stellar**, open the link **Payment to shop and workshop**.
 
-![Screens from the simulation: Mary chooses a piece, completes the group, and checks her purchase](docs/images/last-spot.png)
+![Screens from the demo: Mary chooses a piece, completes the group, and checks her purchase](docs/images/last-spot.png)
 
 </details>
 
@@ -150,7 +150,7 @@ Also from Stellar:
 
 The React and TypeScript app prepares offers. The Rust contracts own order state and balances. The server handles agent requests and optional creative tools. The diagram separates two agent paths from the ordinary buyer flow.
 
-![Six Soroban contracts connect direct deposits, agent payments and simulated buyers to settlement or refunds](docs/images/order-flow.svg)
+![Six Soroban contracts connect direct deposits, agent payments and example buyers to settlement or refunds](docs/images/order-flow.svg)
 
 [System design](docs/architecture.md) · [Documentation index](docs/README.md)
 
@@ -161,7 +161,7 @@ The React and TypeScript app prepares offers. The Rust contracts own order state
 <details>
 <summary>All six contracts, addresses and Wasm hashes</summary>
 
-Six contracts, none upgradeable. Ids and hashes come from [`deployments/testnet.json`](deployments/testnet.json). Mailbox and Person get a new address per order or per buyer, so their links open one published instance.
+Six contracts, none upgradeable. Ids and hashes come from [`deployments/testnet.json`](deployments/testnet.json). Mailbox and Person get a new address per order or per buyer, so their links open one published instance. A [Testnet reset](docs/evidence.md) would erase them and the linked transactions.
 
 | Contract | Role | Id | Wasm hash |
 |---|---|---|---|
@@ -195,7 +195,7 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:5173/?lang=en#/exact`. Use `VITE_NETWORK=none` for a local simulation. Optional settings for development and AI providers are in [AGENTS.md](AGENTS.md). Keep provider keys on the server.
+Open `http://localhost:5173/?lang=en#/exact`. `VITE_NETWORK=none` runs without Testnet. Optional settings for development and AI providers are in [AGENTS.md](AGENTS.md). Keep provider keys on the server.
 
 <a id="verify-the-build"></a>
 
