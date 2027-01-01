@@ -13,11 +13,9 @@ Small buyers pay more per square meter and can end up with material they do not 
 
 ![NESTRA shows how Mary's 460 × 304 mm piece fits beside Anna's and John's and compares the same cut at 22.00 and 14.68 test USDC](docs/images/shared-order.png)
 
-Built for **Stellar Hacks: Full Orbit** · Stellar Testnet
+Built for **Stellar Hacks: Full Orbit** · Stellar Testnet · [Problem, solution and proof at a glance](docs/at-a-glance.md)
 
 ## Verify NESTRA in 60 seconds
-
-Start with the receipt. The other two show refunds and agent payments.
 
 | Open | What to check |
 |---|---|
@@ -27,7 +25,7 @@ Start with the receipt. The other two show refunds and agent payments.
 
 <a id="who-it-is-for"></a>
 
-## How one small piece lowers the price
+## Solution: one small piece lowers the price
 
 Most payment apps help people split a bill. **NESTRA helps them lower it before they pay.**
 
@@ -44,7 +42,7 @@ Mary saves **33%** against the same cut, including the buyer fee. The five payme
 
 <a id="what-is-new"></a>
 
-## What makes NESTRA different
+## Innovation: what makes NESTRA different
 
 | Question | Splitting a bill | Buying through NESTRA |
 |---|---|---|
@@ -61,7 +59,7 @@ The distinctive rule is how the cut plan affects the price. Soroban counts funde
 
 </details>
 
-## Market fit
+## Problem and market fit
 
 <a id="why-now-and-why-here"></a>
 
@@ -92,7 +90,7 @@ Published prices use a [fixed conversion](docs/business-model.md). Figures are c
 
 </details>
 
-## Try the product
+## Working demo: try the product
 
 **[Deposit exactly what Mary owes](https://nestramarket.vercel.app/?lang=en#/exact)**. Tap **Deposit 14.6848 USDC**, keep the tab open for about three minutes and select **Confirm simulated pickup**. Open **View group receipt** to check all five payments.
 

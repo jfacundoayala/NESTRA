@@ -9,6 +9,7 @@ Demo on Stellar testnet, with test USDC. People, shops and prices are made up. A
 ## To check the project
 
 - Source and tests: https://github.com/jfacundoayala/nestra
+- Problem, solution, innovation, use of Stellar, market, business model and team, one row each with its proof: https://github.com/jfacundoayala/nestra/blob/main/docs/at-a-glance.md
 - One command that reads testnet and tries to break the contract, with Node 22 or newer, no keys and nothing to install: `node scripts/judge.mjs`
 - Technical overview: https://github.com/jfacundoayala/nestra/blob/main/docs/technical-overview.md
 - Why a blockchain, why Stellar and who pays the fees: https://github.com/jfacundoayala/nestra/blob/main/docs/why-stellar.md

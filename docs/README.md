@@ -16,6 +16,7 @@ Each section points to the source for a different question. Monetary examples us
 
 | Document | What it covers |
 |---|---|
+| [NESTRA at a glance](at-a-glance.md) | Problem, solution, innovation, use of Stellar, market, business model and team, one row each with its proof |
 | [Judge's guide](test-guide.md) | What do I tap, and what should I see after each tap? Five minutes, with a finished purchase and a refund |
 | [Evidence](evidence.md) | What is proved, what is simulated and what is not proved yet, on one page? |
 | [Check our claims](claims.md) | Which test, transaction or source backs each claim of the README? |
