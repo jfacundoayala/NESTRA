@@ -53,6 +53,21 @@ Build first, because the tests of `demo`, `gate` and `permit` load the compiled 
    Both lines should print the `nestra` hash recorded in `deployments/testnet.json`. The other contracts and their hashes are in [Transactions](../docs/transactions.md#the-code-here-is-the-code-on-stellar).
 3. **On GitHub.** The [Verify contracts](https://github.com/jfacundoayala/nestra/actions/workflows/verify-contracts.yml) workflow ([source](../.github/workflows/verify-contracts.yml)) does step 2 for the six contracts on every push to `main` that touches this folder or the deployment record. It also fails if any contract contains a call that replaces its own code.
 
+## Reproduce the six builds
+
+Run from the repository root with Python 3.12 or newer. No wallet or secret keys are needed.
+
+```sh
+python scripts/verify_build.py
+python scripts/verify_build.py --rebuild
+```
+
+The first command checks the source archive and build metadata offline. The second uses Stellar CLI 30.0.1, Rust 1.99.1 and the `wasm32v1-none` target. It extracts the archive in a temporary directory, runs six locked builds and checks their outputs against [the recorded Testnet hashes](../deployments/testnet.json). Cargo needs network access unless dependencies are cached. Use `--wasm contracts/wasm` to check existing outputs. To check the live network separately, run `node scripts/judge.mjs`.
+
+[Build records](../deployments/build.json) use the off-chain vocabulary of [SEP-58 draft 0.6.0](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0058.md). Each record binds the same source archive to one Wasm hash and a set of `bldopt` arguments for the default `stellar contract build` command. The toolchain is supplied locally. No historical container digest or SEP-55 attestation is claimed.
+
+To save the exact archive, use `python scripts/verify_build.py --archive nestra-source.tar` with a new output path. The single root is `contracts/`. It contains the build script, toolchain file and each crate's manifest, lockfile and Rust sources. USTAR entries use sorted paths, fixed modes, zero timestamps and LF source files. The SHA-256 of those archive bytes is `source_sha256`. The archive excludes build outputs and credentials. Run `python scripts/test_verify_build.py` to test rejection of modified sources, records and binaries.
+
 ## Read more
 
 - [The contract](../docs/contract.md): the life of a purchase, every function, how the price is worked out, limits and deadlines.
