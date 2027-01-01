@@ -19,7 +19,7 @@ export const MATERIALS = [
   { id: 'fibercement', mm: 8, name: ['Placa de cemento · 8 mm', 'Fiber cement board · 8 mm'] },
   { id: 'granite', mm: 20, name: ['Granito · 20 mm', 'Granite · 20 mm'], stone: true },
   { id: 'glass', mm: 4, name: ['Vidrio float · 4 mm', 'Float glass · 4 mm'] },
-  { id: 'aluminium', mm: 1, name: ['Chapa de aluminio · 1 mm', 'Aluminium panel · 1 mm'], also: 'aluminum' },
+  { id: 'aluminium', mm: 1, name: ['Chapa de aluminio · 1 mm', 'Aluminum panel · 1 mm'], also: 'aluminium' },
   { id: 'pvc', mm: 3, name: ['PVC espumado · 3 mm', 'Foamed PVC board · 3 mm'], also: 'foamex sintra foamboard' },
   { id: 'denim', mm: 1, name: ['Denim · 1 mm', 'Denim · 1 mm'], also: 'tela fabric gabardina algodon jean canvas cotton cloth', soft: true },
   { id: 'fauxleather', mm: 1, name: ['Cuerina · 1 mm', 'Faux leather · 1 mm'], also: 'ecocuero leatherette', soft: true },

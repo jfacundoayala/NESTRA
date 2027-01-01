@@ -1,4 +1,4 @@
-/** Orders come from the newest to the oldest, and keep their colour in the list and in the drawing. */
+/** Orders come from the newest to the oldest, and keep their color in the list and in the drawing. */
 export const colorOf = (orders: unknown[], i: number) => (orders.length - 1 - i) % 3
 
 export interface Cut { start: bigint; size: bigint; color: number }

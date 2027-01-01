@@ -14,7 +14,7 @@ export interface Plan {
   /** One more piece, in case a cut goes wrong. */
   spare?: Size
   finish?: Finish
-  /** In millimetres, only when it is not the usual one for that sheet. */
+  /** In millimeters, only when it is not the usual one for that sheet. */
   mm?: number
 }
 

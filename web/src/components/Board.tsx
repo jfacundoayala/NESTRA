@@ -4,7 +4,7 @@ import { snapshot } from '../purchase/demo'
 import { withFee } from '../purchase/money'
 import { SheetPlan } from './SheetPlan'
 
-/** The shared sheet of the demo as a thing on the table: each piece in real MDF, and the one of the person in the colour of the brand. */
+/** The shared sheet of the demo as a thing on the table: each piece in real MDF, and the one of the person in the color of the brand. */
 export function Board({ flat, ...plan }: { /** Seen straight from above, for a drawing whose pieces are dragged. */ flat?: boolean } & Pick<ComponentProps<typeof SheetPlan>, 'placed' | 'label' | 'className' | 'onMove'>) {
   const { t } = useLanguage()
   return (

@@ -7,7 +7,7 @@ import { ready, writeTable, type Asked, type Limits, type OnTable, type Tool } f
 import { answer, asksFor, notSafe, type Note } from './wish'
 
 type Both = [string, string]
-/** One block of an assembly, in millimetres from the corner of its base. `z` goes up, and `lift` is how far it is moved to see it apart. */
+/** One block of an assembly, in millimeters from the corner of its base. `z` goes up, and `lift` is how far it is moved to see it apart. */
 export interface Block { part: number; x: number; y: number; z: number; w: number; d: number; h: number; lift: number }
 
 /** What a mix takes out of each material. `mm` is the thinnest and the thickest that work. */

@@ -95,7 +95,7 @@ export const PROJECTS = {
   mineNoPurchasesText: ['Probá la demo y tu compra va a aparecer en esta lista.', 'Try the demo and your purchase will show in this list.'],
   mineShowAll: ['Ver todas', 'See all'],
 
-  // Favourites and posts
+  // Favorites and posts
   mineYourFavourites: ['Tus favoritos', 'Your favorites'],
   mineToExplore: ['Ver en Explorar', 'See in Explore'],
   mineNoFavourites: ['Todavía no guardaste favoritos', 'No favorites yet'],

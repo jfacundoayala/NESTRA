@@ -2,7 +2,7 @@ export interface Size { w: number; h: number }
 export interface Piece extends Size { count: number }
 export interface Placed extends Size { x: number; y: number; piece: number }
 
-/** All sizes in millimetres. GAP is both the edge margin and the space between pieces. */
+/** All sizes in millimeters. GAP is both the edge margin and the space between pieces. */
 export const SHEET: Size = { w: 1200, h: 800 }
 export const GAP = 10
 const MAX_COPIES = 10
@@ -72,7 +72,7 @@ export function around(parts: Omit<Placed, 'piece'>[]) {
 }
 /**
  * How the pieces of one person are drawn: as one place with one outline, so nobody takes them for several places.
- * They stay apart, in one colour, when they do not fill that place or a piece of somebody else is in the middle.
+ * They stay apart, in one color, when they do not fill that place or a piece of somebody else is in the middle.
  */
 export function asOne(mine: Placed[], others: Placed[]): Placed[] {
   const place = { ...around(mine), piece: mine[0]!.piece }

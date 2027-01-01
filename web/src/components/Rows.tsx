@@ -37,7 +37,7 @@ export function RowPlan({ row, tall, mine }: { row: Row; /** A small one, inside
 /** Somebody on a sheet. With no name, and if it is not you, the place is open and `colour` tells it from the other open ones. */
 interface Person { who?: string; you: boolean; colour: number }
 
-/** The people on a sheet, one after another, and the places still open. Each one has the colour of their place in the drawing. */
+/** The people on a sheet, one after another, and the places still open. Each one has the color of their place in the drawing. */
 function People({ people, says }: { people: Person[]; /** Instead of how many are missing. */ says?: string }) {
   const { t } = useLanguage()
   const open = people.filter(({ who, you }) => !who && !you).length

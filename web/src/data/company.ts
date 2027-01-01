@@ -15,7 +15,7 @@ import { usualOf } from './sheets'
  * pays and which open orders have room for the pieces. All the sums are the ones of the contract (purchase/prices.ts).
  */
 
-/** The two example people take the free part of the sheet. Under this side, in millimetres, a place is too small to offer. */
+/** The two example people take the free part of the sheet. Under this side, in millimeters, a place is too small to offer. */
 export const LEAST = 100
 
 /** The largest straight strip that the pieces leave free, on the right of them or under them. */

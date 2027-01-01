@@ -21,7 +21,7 @@ test('a lone piece needs one trim on each free side', () => {
   expect(passes([{ x: 10, y: 10, w: 100, h: 100, piece: 0 }])).toBe(4)
   expect(passes([{ x: 0, y: 0, w: 100, h: 100, piece: 0 }])).toBe(2)
   expect(passes([{ x: 0, y: 0, w: 1200, h: 800, piece: 0 }])).toBe(0)
-  // one millimetre from the corner is already something to trim
+  // one millimeter from the corner is already something to trim
   expect(passes([{ x: 1, y: 1, w: 100, h: 100, piece: 0 }])).toBe(4)
 })
 

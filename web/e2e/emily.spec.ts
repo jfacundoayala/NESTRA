@@ -616,11 +616,11 @@ test('I9: Inspire refuses the laser for PVC, and shows how to make each thing wi
     await expect(page.getByTestId('note')).toContainText(says)
   }
   expect(asked).toBe(0)
-  // Aluminium says who cuts it and that its edges are sharp.
+  // Aluminum says who cuts it and that its edges are sharp.
   await page.goto('/?lang=en#/inspire/aluminium-four')
   const number = await show(page, 'House number')
   await number.getByText('How to make it').click()
-  await expect(number.locator('ol li')).toHaveText([/^Ask the workshop to cut the plaque with a guillotine\.$/, /^Wear gloves and file the edges and the corners\./, /aluminium primer and outdoor enamel/])
+  await expect(number.locator('ol li')).toHaveText([/^Ask the workshop to cut the plaque with a guillotine\.$/, /^Wear gloves and file the edges and the corners\./, /aluminum primer and outdoor enamel/])
   await expect(number).toContainText('The edges come out sharp. Wear gloves and file them.')
 })
 
@@ -1200,7 +1200,7 @@ test('the cut plan follows the sheet somebody chooses, and its link too', async 
   await chooseMaterial(page, 'MDF')
   await expect(size).toHaveValue('board-18')
   await expect(thickness).toHaveValue('18')
-  // Aluminium and PVC come in the sheets two other shops publish.
+  // Aluminum and PVC come in the sheets two other shops publish.
   await chooseMaterial(page, 'Chapa de aluminio')
   await size.selectOption({ label: '1000 × 2000 mm · Chapa de aluminio 1 mm' })
   await expect(page.getByText('Medida que publica Alumina Argentina en su web para Chapa de aluminio 1 mm.')).toBeVisible()
@@ -1948,7 +1948,7 @@ test('H6: a project opens its cut plan and its idea, and what was changed goes a
   await expect(page).toHaveURL(/#\/inspire\/eucalyptus$/)
 })
 
-test('H7: her own materials, the lists saved in Cut, her favourites and her posts are kept, and each one can be taken away', async ({ page }) => {
+test('H7: her own materials, the lists saved in Cut, her favorites and her posts are kept, and each one can be taken away', async ({ page }) => {
   await page.goto('/#/')
   await page.evaluate(() => localStorage.setItem('nestra-simulation', JSON.stringify({
     list: ['Cut · MDF · 3 mm · 690 × 760 mm × 1, 460 × 456 mm × 2'], favourites: ['acrylic', 'mdf-three', 'gone'],
@@ -1975,7 +1975,7 @@ test('H7: her own materials, the lists saved in Cut, her favourites and her post
   await page.getByRole('button', { name: /^Quitar: Cut/ }).click()
   await expect(kept).toHaveCount(1)
 
-  // The same favourites as Explore. One that is not there any more is not counted.
+  // The same favorites as Explore. One that is not there any more is not counted.
   await page.getByRole('tab', { name: 'Favoritos' }).click()
   const liked = page.getByTestId('favourites').getByRole('listitem')
   await expect(liked).toHaveCount(2)
@@ -2703,7 +2703,7 @@ test('Explore counts what is open of each material, and a tap shows only the ord
   await expect(open.filter({ hasText: 'Marble' })).toHaveText('Marble 20 mm 2 open orders 4 of 6 spots taken')
   await expect(open.filter({ hasText: 'Plywood' })).toHaveText('Plywood 18 mm 2 open orders 4 of 6 spots taken')
   await expect(open.filter({ hasText: 'Granite' })).toHaveText('Granite 20 mm 1 open order 2 of 3 spots taken')
-  await expect(open.filter({ hasText: 'Aluminium' })).toHaveText('Aluminium panel 1 mm 2 open orders 3 of 6 spots taken')
+  await expect(open.filter({ hasText: 'Aluminum' })).toHaveText('Aluminum panel 1 mm 2 open orders 3 of 6 spots taken')
   await expect(open.filter({ hasText: 'PVC' })).toHaveText('Foamed PVC board 3 mm 2 open orders 4 of 7 spots taken')
   await expect(open.filter({ hasText: 'Gray cardboard' })).toHaveText('Gray cardboard 2 mm 1 open order 3 of 4 spots taken')
   await expect(page.getByText('Tap a material to see its open orders and how many spots are left. Tap it again to see everything. These are example orders, with made-up shops and people.', { exact: true })).toBeVisible()
@@ -2713,12 +2713,12 @@ test('Explore counts what is open of each material, and a tap shows only the ord
   await expect(page.getByTestId('row')).toHaveCount(0)
 })
 
-test('Each person on a sheet has a colour of their own, the same in the drawing and in their circle', async ({ page }) => {
-  /** The colours of one sheet: of each place in its drawing and of each circle, in the same order. */
+test('Each person on a sheet has a color of their own, the same in the drawing and in their circle', async ({ page }) => {
+  /** The colors of one sheet: of each place in its drawing and of each circle, in the same order. */
   const coloursOf = (sheet: Element) => {
     const of = (one: Element) => {
       const { color, backgroundColor } = getComputedStyle(one)
-      // An open one is not painted: its outline and its words have the colour.
+      // An open one is not painted: its outline and its words have the color.
       return one.classList.contains('open') ? `open ${color}` : backgroundColor
     }
     return { places: [...sheet.querySelectorAll('.plan .piece')].map(of), circles: [...sheet.querySelectorAll('.people i')].map(of) }
@@ -2746,7 +2746,7 @@ test('Each person on a sheet has a colour of their own, the same in the drawing 
   await part(page, 'Compartir material')
   await page.getByRole('button', { name: 'Ver las 33 compras' }).click()
   await check(page.getByRole('tabpanel').getByRole('listitem'), 33)
-  // With two people missing, each one has a colour, inside the sheet too.
+  // With two people missing, each one has a color, inside the sheet too.
   await page.goto('/#/sheet/mdf-three')
   await check(page.locator('main'), 1)
 })
@@ -3152,7 +3152,7 @@ test('Judges: the example shows the problem and what the person pays, then the r
   await expect(gains.getByRole('heading')).toHaveText('What you gain is more than the discount')
   for (const text of ['Money', 'Money tied up', 'Space', 'Transport', 'Time', 'Waste']) await expect(gains.locator('li b').getByText(text, { exact: true })).toBeVisible()
   await expect(gains).toContainText('Later a delivery to your home could cost less depending on what is agreed with each shop.')
-  await expect(gains).toContainText('A leftover can end up thrown away or be ruined by time, humidity, rain or heat. That is money invested that ends in the bin.')
+  await expect(gains).toContainText('A leftover can end up thrown away or be ruined by time, humidity, rain or heat. That is money invested that ends in the trash.')
   await expect(gains).toContainText('Transport, time and waste are what we want to avoid.')
   await part(page, 'The real case')
   await expect(real.getByRole('heading')).toHaveText(['Why pay for material you won’t use?', 'The story behind NESTRA', 'What if the wood we had left over was exactly what someone else needed?', 'What other students told us'])
@@ -3609,7 +3609,7 @@ test('Audit: the plan of Cut becomes a shared sheet that somebody else can join,
   await expect(own.getByText('Marcá al menos una pieza tuya y dejá al menos una para la otra persona.')).toBeVisible()
   await pick('C · 460 × 304 mm').check()
   await expect(deposit).toHaveText('7,57 USDC')
-  // The other two do not make a rectangle, so they are drawn apart and in one colour.
+  // The other two do not make a rectangle, so they are drawn apart and in one color.
   await expect(own.locator('.plan .piece')).toHaveText(['Vos', 'A', 'B'])
   await expect(own.locator('.plan .piece.open.color-0')).toHaveCount(2)
   // Without a price per cut there is no cutting in the deposit, and the note does not say there is.
@@ -3828,7 +3828,7 @@ test('Cut: a tap on a material shows it on the drawing at once, and it stays onl
   await expect(page.getByText('Las compras abiertas son de Denim · 1\u00a0mm. Tu plano usa otro acabado u otro espesor.')).toBeVisible()
 })
 
-test('Cut: centimetres change what is read and typed and not the size of anything', async ({ page }) => {
+test('Cut: centimeters change what is read and typed and not the size of anything', async ({ page }) => {
   const width = page.getByRole('group', { name: 'Pieza A' }).getByLabel('Ancho')
   const plan = () => page.evaluate(() => JSON.parse(sessionStorage.getItem('nestra-cut') ?? '{}').plan)
   await page.goto('/#/cut')

@@ -130,7 +130,7 @@ Payments, wallets and finance are the most common and typical subjects of this h
 - **What we read.** The name, the tagline and the start of the README of each entry. We did not try each product.
 - **How.** Each entry got one main subject with written rules. AI tools did the reading twice, separately, and both gave the same subject to 86.6% of the entries. A third reading settled the rest.
 - **What to keep in mind.** The border between payments and wallets is soft, so we add them up. An agent that pays counts as payments and an agent with a spending limit counts as wallets. Escrow for work is apart. Payments, wallets and other finance add up to 810 entries (70%). With escrow they are 947 (82%).
-- **Physical goods.** 24 entries are mainly about trading them and 36 if every doubtful case counts. Under any main subject 42 entries, or 3.7%, have a physical good, a trade or a place at their centre.
+- **Physical goods.** 24 entries are mainly about trading them and 36 if every doubtful case counts. Under any main subject 42 entries, or 3.7%, have a physical good, a trade or a place at their center.
 
 This is a count of subjects. It says nothing about the quality of anybody's work.
 

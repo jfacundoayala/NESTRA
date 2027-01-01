@@ -18,7 +18,7 @@ export function usePlanText() {
   }
 }
 
-/** How many colours there are for the pieces, in styles.css. */
+/** How many colors there are for the pieces, in styles.css. */
 export const COLORS = 6
 
 /** The pictures of a surface are this wide for their height. */
@@ -30,7 +30,7 @@ const cutOf = (p: Placed, sheet: Size, picture?: string) => {
   return { backgroundImage: picture, backgroundSize: `${(w / p.w) * 100}% ${(h / p.h) * 100}%`, backgroundPosition: `${at(p.x, w, p.w)}% ${at(p.y, h, p.h)}%` }
 }
 
-/** The sheet seen from above. After six pieces the colours are repeated, so every piece also has its label. */
+/** The sheet seen from above. After six pieces the colors are repeated, so every piece also has its label. */
 export function SheetPlan({ placed, label, className, sheet = SHEET, material = '', tall, kind = 'sheet', says, quiet, onMove, textured, surface, onPick }: {
   placed: Placed[]
   sheet?: Size
@@ -45,7 +45,7 @@ export function SheetPlan({ placed, label, className, sheet = SHEET, material = 
   /** The words next to it, or the button it is in, already say what it shows. */
   quiet?: boolean
   className?: (piece: Placed) => string
-  /** With it, pieces can be dragged. In millimetres. */
+  /** With it, pieces can be dragged. In millimeters. */
   onMove?: (index: number, x: number, y: number) => void
   /** Each piece is seen in the material, and what is left of the sheet stays empty. */
   textured?: boolean

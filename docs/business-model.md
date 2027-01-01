@@ -302,7 +302,7 @@ The step from 43.68 to 40.56 per unit explains part of it. Without that step her
 | **Space** | Storage cost | About 85% of the unit stays at home. In the demo that is 0.82 m². In the [MDF 5.5 mm case](#if-the-shop-sells-only-whole-units) it is 3.60 m² | You take only your piece | The area is **calculated.** What storing it costs is **not measured** |
 | **Transport** | Transport cost | A whole unit can be 1.83 × 2.75 m. It is bigger than a door and does not fit in a car | A cut piece is carried by hand | **Not measured.** In Lucía's purchase transport was about USDC 22.86 on top of about USDC 34.29 for wood |
 | **Time** | Search and logistics cost | You look for a shop that cuts or for a workshop, and you make more than one trip | One pickup at one place | **Not measured.** The pickup in the demo is simulated |
-| **Waste** | Depreciation of the leftover, capital that is lost | The leftover can end up thrown away. Time, humidity, rain or heat can ruin it until it cannot be used. That is money invested that ends in the bin | You have no leftover | **Not measured.** Nobody has checked a leftover over time |
+| **Waste** | Depreciation of the leftover, capital that is lost | The leftover can end up thrown away. Time, humidity, rain or heat can ruin it until it cannot be used. That is money invested that ends in the trash | You have no leftover | **Not measured.** Nobody has checked a leftover over time |
 
 **What we do not say.**
 

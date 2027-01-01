@@ -19,7 +19,7 @@ const modules: ModuleInterface[] = [new VarialModule(), new xBullModule(), new A
 /** Seconds a wallet has to give its address. A person may have to unlock it first. */
 const TO_OPEN = 120
 
-/** Seconds a wallet has to say its network. One that stays silent is left unchecked here and what it signs is checked afterwards. */
+/** Seconds a wallet has to say its network. One that stays silent is left unchecked here and what it signs is checked afterward. */
 const TO_SAY_NETWORK = 10
 
 /** The wallet with that id. One that is not in this browser stops here, before anything is asked. */
@@ -105,7 +105,7 @@ export async function signXdr({ id, address }: Wallet, xdr: string, passphrase: 
     return result.signedTxXdr
   }
   const wallet = await choose(id)
-  // A wallet that does not say its network is asked anyway, and what it signs is checked afterwards.
+  // A wallet that does not say its network is asked anyway, and what it signs is checked afterward.
   const network = await networkOf(wallet)
   if (network && network.networkPassphrase !== passphrase) throw new WrongNetwork('the wallet is on another network')
   return (await asked(() => wallet.signTransaction(xdr, { networkPassphrase: passphrase, address }), seconds)).signedTxXdr

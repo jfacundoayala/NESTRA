@@ -8,7 +8,7 @@ type Both = [string, string]
  * - the edges and the weight of acrylic and glass: https://www.acrylite.co/resources/knowledge-base/article/acrylic-sheet-vs-glass?category=product-properties
  * - the greenish edge of glass: https://www.vitroglazings.com/media/rnff0xlj/tds_clear.pdf
  * - foamed PVC and foam board: https://www.sfsignsupply.com/blogs/news/pvc-foam-board-vs-foam-core-board-which-one-for-your-sign
- * - aluminium and a magnet: https://www.sasaaluminum.com/news/how-to-tell-the-difference-between-aluminum-and-steel
+ * - aluminum and a magnet: https://www.sasaaluminum.com/news/how-to-tell-the-difference-between-aluminum-and-steel
  *   and galvanized steel: https://www.gsa.gov/real-estate/historic-preservation/historic-preservation-policy-tools/preservation-tools-resources/technical-procedures/galvanized-iron-and-steel-characteristics-uses-and-problems
  * - gray cardboard: https://www.boxsense.co/blog/rigid-greyboard-guide
  * - the veins of marble go on along the edge: https://www.marmidicarrara.com/en/guides/real-or-fake-marble-how-to-tell
@@ -66,7 +66,7 @@ export const TELL: Record<string, { face: Both; edge: Both; other: Both }> = {
   aluminium: {
     face: ['De color gris metálico, con líneas muy finas.', 'Metallic gray, with very fine lines.'],
     edge: ['Es una línea fina del mismo metal.', 'It is a thin line of the same metal.'],
-    other: ['La chapa galvanizada atrae un imán. El aluminio no.', 'Galvanized steel attracts a magnet. Aluminium does not.'],
+    other: ['La chapa galvanizada atrae un imán. El aluminio no.', 'Galvanized steel attracts a magnet. Aluminum does not.'],
   },
   greyboard: {
     face: ['Gris y mate. Es papel reciclado y prensado.', 'Gray and matte. It is recycled and pressed paper.'],
