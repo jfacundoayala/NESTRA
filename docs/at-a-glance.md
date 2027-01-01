@@ -5,7 +5,7 @@ One row per question a reviewer asks. Each answer links to its proof. Amounts ar
 | Topic | Answer | Proof |
 |---|---|---|
 | **Project** | NESTRA lets students, makers and small businesses buy a material together. Each buyer pays only for their own piece. | [README](../README.md) |
-| **Problem** | Small orders miss the volume price. Smaller formats cost more per square meter in 35 of 43 comparisons (81.4%) across 24 shops, with a median difference of +27.3%. Buyers who must take a whole unit end up with material they do not use. | [Market validation](market-validation.md) |
+| **Problem** | Small orders miss the volume price. Smaller formats cost more per square meter in 35 of 43 comparisons (81.4%) across 24 shops, with a median difference of +27.3%. Buyers who must take a whole unit end up with material they do not use. | [Comparison method](business-model.md#buying-only-a-part-costs-more-per-square-meter) |
 | **Origin** | For a university project Lucía's team bought a whole board. Nearly half of it was left over. | [Field notes](field-notes.md#lucías-own-purchase) |
 | **Solution** | Buyers fund spots in one shared order. Only a fully funded unit counts toward the supplier's volume discount. When the last spot is funded, the lower price applies to every buyer, including those who joined earlier. | [Contract rule](../contracts/nestra/src/lib.rs#L324-L341) and [its test](../contracts/nestra/src/test.rs#L768) |
 | **Result in the demo** | Mary pays 14.68 instead of 22.00 for the same cut piece, 66% less than buying the whole board at 43.68. Two businesses save 6.24 each. Three comparable purchases save 19.80 together. | [Completed order 1673](https://nestramarket.vercel.app/?lang=en#/receipt/1673) |
