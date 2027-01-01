@@ -52,25 +52,25 @@ We leave out what each one spent. The line at the top of this page is from the f
 
 ## Lucía’s own purchase
 
-Lucía’s team built a portable workstation as a university project in Industrial Design. They used 15 mm eucalyptus for the body, top and drawer. By the time they had the wood and had paid for transport, they had spent **about ARS 100,000** before hardware, aluminum or paint.
+Lucía’s team built a portable workstation as a university project in Industrial Design. They used 15 mm eucalyptus for the body, top and drawer. By the time they had the wood and had paid for transport, they had spent **about USDC 57.14** before hardware, aluminum or paint.
 
 This is Lucía’s account. There are no receipts.
 
 | Lucía’s university project | Lucía’s estimates |
 |---|---:|
 | Full eucalyptus board | 0.90 × 2.40 m (2.16 m²) |
-| Wood | ARS 60,000 |
-| Transport across all trips | ARS 40,000 |
+| Wood | USDC 34.29 |
+| Transport across all trips | USDC 22.86 |
 | 12 cuts at the lumberyard | Included at no charge |
 | Material left at home | Nearly half the board |
 
-Transport accounted for **40% of the combined wood and travel cost**. The trip from the university to the lumberyard alone cost about ARS 20,000. Even with all 12 cuts included, choosing where to buy had a major impact on the project budget.
+Transport accounted for **40% of the combined wood and travel cost**. The trip from the university to the lumberyard alone cost about USDC 11.43. Even with all 12 cuts included, choosing where to buy had a major impact on the project budget.
 
 The team brought home enough unused wood to raise the question that started NESTRA. **Who else at the faculty was about to buy a full board for a few pieces?**
 
 ## Seller responses
 
-Lucía’s early inquiries about pine and MDF listings showed how much the terms vary. One seller offered whole boards without cutting. Another quoted ARS 55,000 for a 16 mm board plus ARS 2,500 per cut. A third gave the full unit dimensions when asked for the smallest quantity available. Nobody asked these sellers about NESTRA.
+Lucía’s early inquiries about pine and MDF listings showed how much the terms vary. One seller offered whole boards without cutting. Another quoted USDC 31.43 for a 16 mm board plus USDC 1.43 per cut. A third gave the full unit dimensions when asked for the smallest quantity available. Nobody asked these sellers about NESTRA.
 
 On December 28 and 29, 2026 we contacted 37 material shops in Resistencia. 19 replied and 18 did not. 14 answered the question about one combined order with a single payment, and all 14 said yes, across seven material categories. That is a count of answers to one question and not an acceptance rate. No shop was asked about the 4% provider fee, about being paid after pickup or about USDC, and none has agreed to anything. [Supplier inquiry](supplier-inquiry.md)
 
@@ -80,7 +80,7 @@ These terms point to two ways a buyer could save. They can share a minimum purch
 
 ## What buying together looks like
 
-A local supplier quoted **ARS 135,978.57** for a full MDF board. In NESTRA’s worked example, eight pieces for three projects fit on one board and use roughly **91%** of its surface. The supplier sells the full unit it requires. Three buyers divide the cost and collect pieces sized for their projects. The three buyers and their pieces are an example, and the shop has not confirmed the layout.
+A local supplier quoted **USDC 77.70** for a full MDF board. In NESTRA’s worked example, eight pieces for three projects fit on one board and use roughly **91%** of its surface. The supplier sells the full unit it requires. Three buyers divide the cost and collect pieces sized for their projects. The three buyers and their pieces are an example, and the shop has not confirmed the layout.
 
 [See the supplier responses and cutting plan](supplier-inquiry.md) · [Compare individual and shared costs on the site, in example USDC](https://nestramarket.vercel.app/?lang=en#/shared-quote)
 

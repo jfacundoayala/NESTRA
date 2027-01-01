@@ -73,7 +73,7 @@ Tested in [`contracts/gate/src/test.rs`](../contracts/gate/src/test.rs), [`contr
 
 | Rule | What it says |
 |---|---|
-| W1 | Every price on the page is in USDC. The comparison with published prices is in pesos, with its date and everything included, in [the business model](business-model.md#what-people-really-save) |
+| W1 | Every price on the page is in USDC. The comparison with published prices is in USDC equivalents, with its date and everything included, in [the business model](business-model.md#what-people-really-save) |
 | W2 | At every moment the page says who has the money and who can move it |
 | W3 | Before the fingerprint, what will be signed is compared with what was tapped |
 | W4 | A unit can be shared by link, messaging app and QR code |
@@ -111,7 +111,7 @@ Tested in [`contracts/gate/src/test.rs`](../contracts/gate/src/test.rs), [`contr
 | I6 | Each idea we wrote shows what it could look like once finished, and says it is an example |
 | I7 | If something cannot be made well or safely with that material, the page says so and why |
 | I8 | Every material in the market says, in small text, what it is for and how it behaves, and shows up to three finished things that fit in it. For a small piece, the text names only the things that fit. Every material has at least six ideas that fit in what the market publishes of it, and the button that leads to them says how many there are |
-| I9 | Foamed PVC, faux leather, vinyl tarpaulin and leather are never offered for a laser. Every order, leftover piece, cutting plan and idea of them says never to use a laser and how to cut them instead. An idea of the AI that names a laser for one of them is left out. Inspire also refuses to heat PVC, faux leather and tarpaulin. For denim we recommend scissors, and a laser only with its extractor on. [Why](shops.md#never-with-a-laser) |
+| I9 | Foamed PVC, faux leather, vinyl tarpaulin and leather are never offered for a laser. Every order, leftover piece, cutting plan and idea of them says never to use a laser and how to cut them instead. An idea of the AI that names a laser for one of them is left out. Inspire also refuses to heat PVC, faux leather and tarpaulin. For denim we recommend scissors, and a laser only with its extractor on. [Why](product/shops.md#never-with-a-laser) |
 
 ## Acceptance tests
 

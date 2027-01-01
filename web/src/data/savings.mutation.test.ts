@@ -2,12 +2,12 @@ import { expect, test } from 'vitest'
 import { SAVINGS } from './savings'
 
 // The same figures are checked against the shops' prices by scripts/prices.py.
-test('the home page shows the published prices of each case', () => {
+test('the comparison data matches the USDC equivalent of each published price', () => {
   expect(SAVINGS.map(({ id, people, alone, nestra, grouped }) => [id, people, alone, nestra, grouped])).toEqual([
-    ['melamine', 4, 36_278, 29_534, 27_016],
-    ['mdf-5', 4, 22_423, 13_221, undefined],
-    ['mdf-18', 4, 33_292, 27_462, undefined],
-    ['acrylic', 6, 49_500, 32_026, undefined],
+    ['melamine', 4, 20.73, 16.88, 15.44],
+    ['mdf-5', 4, 12.81, 7.56, undefined],
+    ['mdf-18', 4, 19.02, 15.69, undefined],
+    ['acrylic', 6, 28.29, 18.30, undefined],
   ])
 })
 

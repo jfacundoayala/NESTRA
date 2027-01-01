@@ -11,7 +11,7 @@ Above the shops Explore counts what is open of each material, with how many orde
 
 The shops, the people and the prices are made up and nothing is sent to Stellar. The sums are the same ones the contract does. Only the last spot at Taller Norte uses the real contract.
 
-**No real shop is listed here and none has joined NESTRA.** On December 28 and 29, 2026 we contacted 37 material shops in Resistencia. 19 replied and 18 did not. 14 answered a question about one combined order with a single payment, and all 14 said yes. They answered a question. They did not agree to list anything, to our fee or to an order. [Supplier inquiry](supplier-inquiry.md)
+**No real shop is listed here and none has joined NESTRA.** On December 28 and 29, 2026 we contacted 37 material shops in Resistencia. 19 replied and 18 did not. 14 answered a question about one combined order with a single payment, and all 14 said yes. They answered a question. They did not agree to list anything, to our fee or to an order. [Supplier inquiry](../supplier-inquiry.md)
 
 Glass and marble shops also cut to measure, and some sell their leftover pieces. Sharing there is for whoever wants the rate of a full unit or slab and less left over. Nobody is made to buy it whole.
 
@@ -24,7 +24,7 @@ Corte y Pliegue sells denim, faux leather, vinyl tarpaulin and leather. These ar
 - **Denim, faux leather and tarpaulin come on a roll.** What people share is a *length* cut from it. In these examples it is 3000 mm long and as wide as the roll, 1500 mm for denim and tarpaulin and 1400 mm for faux leather. A group order in Bulk is several lengths.
 - **A hide has an irregular outline and is not even all over.** What people share is only the straight useful rectangle marked inside half a hide, here of 1500 × 800 mm. The rest of the hide is not shared.
 
-What real shops publish about these materials is in the [business model](business-model.md#fabric-faux-leather-tarpaulin-and-leather).
+What real shops publish about these materials is in the [business model](../business-model.md#fabric-faux-leather-tarpaulin-and-leather).
 
 ## Never with a laser
 
@@ -32,8 +32,8 @@ PVC must never be cut with a laser because it gives off toxic gases such as [chl
 
 The site says so on each order and leftover piece of these four materials, in Cut, in the price comparison and in Inspire. Denim can be cut with a laser if the extractor is on, but we recommend scissors.
 
-![Explore by shop, with three made-up shops and the unit or box each one has open](images/shops.webp)
+![Explore by shop, with three made-up shops and the unit or box each one has open](../images/shops.webp)
 
-The eight made-up shops are Taller Norte, Dos Tablas, Cuatro Esquinas, La Veta, Luz Clara, Papel y Punto, Obra Seca and Corte y Pliegue. Tests that the plans fit, that the parts add up to the price, and that a shared part costs less than the full unit are in [`web/src/data/shops.test.ts`](../web/src/data/shops.test.ts) and test `A22` in [`web/e2e/emily.spec.ts`](../web/e2e/emily.spec.ts#L448).
+The eight made-up shops are Taller Norte, Dos Tablas, Cuatro Esquinas, La Veta, Luz Clara, Papel y Punto, Obra Seca and Corte y Pliegue. Tests that the plans fit, that the parts add up to the price, and that a shared part costs less than the full unit are in [`web/src/data/shops.test.ts`](../../web/src/data/shops.test.ts) and test `A22` in [`web/e2e/emily.spec.ts`](../../web/e2e/emily.spec.ts#L448).
 
-See also [the project](project.md#6-the-parts-of-the-site), [Inspire](inspire.md) and the [judge's guide](test-guide.md).
+See also [the project](../project.md#6-the-parts-of-the-site), [Inspire](inspire.md) and the [judge's guide](../test-guide.md).

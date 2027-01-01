@@ -82,7 +82,7 @@ Our own reviews found three serious problems, all fixed:
   - If an issuer had clawback on when the contract first received the token, it could also remove money the contract owes. Whoever deploys again has to read the issuer's flags first.
 - When a shop publishes or chooses a workshop, the contract checks that a `G...` account has a USDC trustline. It does not detect an account that is already frozen or has reached its own USDC limit. For a contract address (`C...`) the check always passes.
 - A purchase takes 20 orders of whole units, counted by order and not by quantity. In our test, 20 accounts order 1 unit each for 124.80 USDC in total and fill a purchase of 100 units. A real buyer of 10 units is refused, the purchase fails at its date and the 20 accounts get everything back. Shared spots can still be taken, but only enough for 7 units, short of the first price step of 10. Tests `twenty_orders_of_one_unit_keep_real_buyers_out` and `shared_sheets_cannot_save_a_purchase_full_of_tiny_orders`.
-- A buyer who changes their mind cannot cancel. A purchase can stay open for up to 30 days. If the order goes ahead it stands. If it does not the buyer can take everything back. [More](questions.md#1-if-the-order-does-not-fill-when-does-the-money-come-back).
+- A buyer who changes their mind cannot cancel. A purchase can stay open for up to 30 days. If the order goes ahead it stands. If it does not the buyer can take everything back. [More](product/questions.md#1-if-the-order-does-not-fill-when-does-the-money-come-back).
 - Sizes and account addresses are public on Stellar. Names, phone numbers and postal addresses are never stored there.
 - Testnet is reset 2 to 4 times a year. `scripts/deploy.sh testnet` deploys everything again.
 

@@ -5,17 +5,21 @@
 The page talks straight to Stellar. The server code has [three functions](#the-server). One lists the open spot for agents and takes their x402 payments. It verifies and settles each payment itself and pays its network fee, but the contract decides where the money goes. The other two run Inspire and its optional pictures.
 
 ```mermaid
-flowchart LR
-    P[Person, with a fingerprint] --> W[Web page]
-    W -->|signs and sends| N[(NESTRA contract)]
-    A[AI agent] -->|x402 payment| S[Server functions]
-    A -->|within its user's limit| L[Permit]
-    S --> G[Gate and one mailbox per order]
-    L --> G
-    G --> N
-    N -->|pickup confirmed, or no problem reported in time| T[Shop, workshop, fee]
-    N -->|if something fails| B[Back to the buyer]
+flowchart TB
+    Buyer["Buyer · web app"] -->|Deposit or confirm pickup| N
+    Agent["Agent"] -->|x402| API["Payment endpoint"]
+    API --> G["Gate · locate order mailbox"]
+    G --> M["Mailbox · fund one spot"]
+    M --> N["NESTRA · hold deposits and price funded units"]
+    Agent -->|Signed budget| P["Permit · check spending limit"]
+    P --> G
+    D["Demo · set up order"] --> T["Person · simulated buyer"]
+    T --> N
+    N -->|Settlement| S["Supplier, workshop and platform"]
+    N -->|Refund| R["Buyer"]
 ```
+
+The diagram shows the purchase paths. A buyer can confirm pickup, and the contract also covers missed deadlines and disputes. [Settlement and refund rules](contract.md).
 
 | Folder | What is inside |
 |---|---|

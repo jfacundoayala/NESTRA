@@ -4,7 +4,7 @@ A small purchase can face two different prices. A workshop may be able to buy ex
 
 ## Where the idea came from
 
-Lucía's team built a university project in Resistencia, Argentina. She recalls about ARS 60,000 for eucalyptus, ARS 40,000 for travel, 12 cuts at no charge and roughly half the wood left over. This is a first-hand account with no receipts. We treat it as a reason to test the product. [Field notes](field-notes.md)
+Lucía's team built a university project in Resistencia, Argentina. She recalls about USDC 34.29 for eucalyptus, USDC 22.86 for travel, 12 cuts at no charge and roughly half the wood left over. This is a first-hand account with no receipts. We treat it as a reason to test the product. [Field notes](field-notes.md)
 
 ## Who comes first
 
@@ -35,7 +35,7 @@ There is no waiting list, no commitment and no real purchase. [What each of the 
 | [Published prices](business-model.md) at 24 Argentine shops offering both formats | At 17, every smaller format we checked cost more per square meter | There is a price gap worth investigating. Area alone cannot tell us the final cost of a cut. |
 | [Shops asked about one combined order](supplier-inquiry.md) in Resistencia, December 28 and 29, 2026 | 37 contacted. 19 replied and 18 did not. 14 answered the question and all 14 said yes, across seven material categories. 5 replied without answering it. | Each shop counts once. This is a count of affirmative answers to a specific question. It does not estimate an acceptance rate for all suppliers. The question was about one order with a single payment. Nobody asked about the 4% provider fee, being paid after pickup or USDC. |
 | Buying terms among those 14 | Five minimum sizes and four possible discounts, with one supplier in both groups | Eight distinct suppliers gave us a concrete reason to compare prices. |
-| [Local MDF quote](supplier-inquiry.md#local-mdf-quote-and-modeled-savings) | One full unit at ARS 135,978.57. An illustrative layout fits eight pieces for three buyers using about 91% of its area. | Material price is quoted. Layout, cutting, pickup and buyer demand still need confirmation for a real order. |
+| [Local MDF quote](supplier-inquiry.md#local-mdf-quote-and-modeled-savings) | One full unit at USDC 77.70. An illustrative layout fits eight pieces for three buyers using about 91% of its area. | Material price is quoted. Layout, cutting, pickup and buyer demand still need confirmation for a real order. |
 
 The two supplier datasets answer different questions and may overlap. We do not add them together or extrapolate these rates to the region. None of these counts measures signed partnerships, orders placed or acceptance of a fee.
 
@@ -47,12 +47,12 @@ Shared units, price steps and cutting plans were already built when we asked the
 |---|---|---|---|
 | Five of the 14 shops set a minimum size, and three of them sell whole units only | One unit is split into spots of different sizes, and each buyer pays for their own area and cutting | A buyer stops paying for material they do not need. In the demo example the piece costs 14.68 test USDC against 43.68 for the whole board | [What we learned](supplier-inquiry.md#what-we-learned) · [the rule and its test](technical-overview.md#what-is-new) |
 | Four of the 14 described a possible discount for quantity | A full shared unit counts as one unit of the group order, so it can reach the next price step | Buyers who ordered earlier pay less too. In the demo example two units go from 87.36 to 81.12 | [What we learned](supplier-inquiry.md#what-we-learned) · [the price drop, step by step](test-guide.md#1-take-the-last-spot) |
-| One local shop quoted a whole MDF board at ARS 135,978.57 and does not sell less | A cutting plan in **Cut** places several people's pieces on one board. Our layout uses about 91% of it | Each of the three example buyers would pay 61% to 72% less for material than for a whole board. Cutting is not included | [Local quote](supplier-inquiry.md#local-mdf-quote-and-modeled-savings) |
+| One local shop quoted a whole MDF board at USDC 77.70 and does not sell less | A cutting plan in **Cut** places several people's pieces on one board. Our layout uses about 91% of it | Each of the three example buyers would pay 61% to 72% less for material than for a whole board. Cutting is not included | [Local quote](supplier-inquiry.md#local-mdf-quote-and-modeled-savings) |
 | Neither of the two glass suppliers reported a price advantage for a combined order | The pricing evaluator refuses a group when any buyer saves less than 4% against their own alternative | The goal is that nobody joins an order that does not pay off for them. Today this check runs in a local example and not in the contract | [`sharedPricing.ts`](../web/src/purchase/sharedPricing.ts) · [worked example](#worked-example) |
 | All 14 said yes to one combined order with a single payment | The demo's shop screen shows one group order with each buyer's piece size. Showing the shop its cutting plan and paying it once are not built. Today the contract pays buyer by buyer | Less work for each sale at the shop. We have not measured it | [What we asked and what we did not](supplier-inquiry.md#what-we-asked-and-what-we-did-not) |
 | Of three classmates with written answers, one bought a whole board, one ran short and one bought extra | Spots are sized to the pieces, and a buyer takes the deposit back if the group does not fill | No spending on a board that stays half unused | [Field notes](field-notes.md#what-lucía-asked-other-students) · [order 1672](exact-deposit.md#check-the-two-orders) |
 
-The prices in test USDC are examples of the demo. The figures in pesos come from one quote and our own layout. None is a sale.
+The prices in test USDC are examples of the demo. The USDC equivalents come from one quote and our own layout. None is a sale.
 
 - **Start with shared materials.** One supplier recommended grouping compatible cuts. A full-unit minimum creates a reason to cooperate even without a discount. Start with a local supplier that can sell and cut in the same place.
 - **Keep the supplier's job simple.** Agree on stock, permitted cuts, a price, expiry and pickup in advance. Present one confirmed order with its cutting plan. A single payout is a later commercial goal. The [first market](pilot.md) is Resistencia.
@@ -72,9 +72,9 @@ The [pricing evaluator](../web/src/purchase/sharedPricing.ts) checks quoted cost
 
 ### Worked example
 
-Using the [local quote and explicit assumptions](supplier-inquiry.md#including-costs), the material and cutting total ARS 147,978.57. Buyer fees add ARS 5,919.16. Deposits total ARS 153,897.73, with ARS 9,000 in personal pickup outside the payment. The providers would receive ARS 142,059.44 after ARS 5,919.13 in provider fees. Both sides together generate ARS 11,838.29 in modeled gross fees. After the two taxes we assume on those fees, ARS 9,234.84 is left toward fixed costs, or ARS 4,804.67 if NESTRA paid the conversion between pesos and USDC for everyone. [The arithmetic](business-model.md). This illustrates a completed purchase with a 4% fee on each side.
+Using the [local quote and explicit assumptions](supplier-inquiry.md#including-costs), the material and cutting total USDC 84.56. Buyer fees add USDC 3.38. Deposits total USDC 87.94, with USDC 5.14 in personal pickup outside the payment. The providers would receive USDC 81.18 after USDC 3.38 in provider fees. Both sides together generate USDC 6.76 in modeled gross fees. After the two taxes we assume on those fees, USDC 5.28 is left toward fixed costs, or USDC 2.75 if NESTRA paid the conversion between pesos and USDC for everyone. [The arithmetic](business-model.md). This illustrates a completed purchase with a 4% fee on each side.
 
-Buyer C's all-in cost would be ARS 62,155.78. If an equivalent individual offer cost ARS 64,000, this buyer would save only 2.88%. The group would fail the proposed threshold even if the other two buyers saved much more. The ARS 64,000 counterexample is hypothetical.
+Buyer C's all-in cost would be USDC 35.52. If an equivalent individual offer cost USDC 36.57, this buyer would save only 2.88%. The group would fail the proposed threshold even if the other two buyers saved much more. The USDC 36.57 counterexample is hypothetical.
 
 ## What we would measure
 
