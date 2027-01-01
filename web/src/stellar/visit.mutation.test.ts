@@ -3,7 +3,7 @@ import { beforeEach, expect, test, vi } from 'vitest'
 import { EMILY, EMILY_DEPOSIT } from '../purchase/demo'
 import type { Visit } from '../store'
 
-const s = vi.hoisted(() => ({ pot: 0n, bought: 0, id: undefined as number | undefined, fees: {} as Record<string, bigint>, asAccount: [] as unknown[][], sent: [] as unknown[], readFails: false, /** Who sent each thing, what set up a purchase, the test USDC of anyone but the demo, and what was done about a wallet. */ signers: [] as Asked[], turns: [] as [Asked, unknown][], usdc: 1n, wallet: [] as unknown[][] }))
+const s = vi.hoisted(() => ({ pot: 0n, bought: 0, id: undefined as number | undefined, fees: {} as Record<string, bigint>, asAccount: [] as unknown[][], sent: [] as unknown[], readFails: false, /** Who sent each thing, what set up a purchase, the test USDC of anyone but the demo, and what was done about a wallet. */ signers: [] as Asked[], turns: [] as [Asked, unknown][], usdc: 1n, wallet: [] as unknown[][], /** What was asked of the network and of a wallet, in the order it was asked. */ calls: [] as string[] }))
 /** Who is asked to sign: a key of this page, or a wallet with what the page will compare. */
 interface Asked { publicKey(): string; life?: number; tapped?: { call: unknown; money?: unknown }; told?: { doing?: string; values?: unknown } }
 vi.mock('./account', () => ({
@@ -12,10 +12,10 @@ vi.mock('./account', () => ({
   sendAs: async (...args: unknown[]) => { s.asAccount.push(args); return 'by-fingerprint' },
 }))
 vi.mock('./find', () => ({ findPurchase: async () => s.id }))
-vi.mock('./turn', () => ({ sendInTurn: async (signer: Asked, call: () => unknown) => { s.turns.push([signer, call()]); return { hash: 'prepared', value: 7 } } }))
+vi.mock('./turn', () => ({ sendInTurn: async (signer: Asked, call: () => unknown) => { s.calls.push('set up'); s.turns.push([signer, call()]); return { hash: 'prepared', value: 7 } } }))
 vi.mock('./asWallet', () => ({
   NoUsdc: class extends Error { override name = 'NoUsdc' },
-  walletReady: async (...args: unknown[]) => { s.wallet.push(['ready', ...args]) },
+  walletReady: async (...args: unknown[]) => { s.calls.push('wallet account'); s.wallet.push(['ready', ...args]) },
   walletSigner: (wallet: { address: string }, tapped: object, { doing, values }: { doing?: string; values?: unknown }) => ({ publicKey: () => wallet.address, life: 300, tapped, told: { doing, values } }),
 }))
 vi.mock('./contract', () => ({ pay: (from: string, to: string, amount: bigint) => ({ method: 'transfer', args: [from, to, amount] }) }))
@@ -23,21 +23,21 @@ vi.mock('./client', () => {
   const same = (value: unknown) => value
   return {
     address: same, u32: same, i128: same, variant: same, net: { nestra: 'nestra', demo: 'demo', usdc: 'usdc' },
-    fund: async () => {}, buyUsdc: async () => { s.bought++ },
+    fund: async () => { s.calls.push('test XLM') }, buyUsdc: async () => { s.bought++ },
     chargedFor: async (hash: string) => s.fees[hash]!,
     read: async (_: string, { method, args }: { method: string; args: unknown[] }) => {
-      if (method === 'balance') return args[0] === 'demo' ? s.pot : s.usdc
+      if (method === 'balance') { s.calls.push(args[0] === 'demo' ? 'pot' : 'usdc'); return args[0] === 'demo' ? s.pot : s.usdc }
       throw new Error('asked ' + method)
     },
     send: async (signer: Asked, call: unknown) => { s.signers.push(signer); s.sent.push(call); return { hash: 'sent' } },
   }
 })
-const { advance, networkCost, openKnown, prepare, setUp } = await import('./visit')
+const { advance, getReady, networkCost, openKnown, prepare, setUp } = await import('./visit')
 
 const LOW_POT = 1_500_0000000n
 let visit: Visit
 beforeEach(() => {
-  Object.assign(s, { pot: 0n, bought: 0, id: undefined, fees: {}, asAccount: [], sent: [], signers: [], turns: [], usdc: 1n, wallet: [] })
+  Object.assign(s, { pot: 0n, bought: 0, id: undefined, fees: {}, asAccount: [], sent: [], signers: [], turns: [], usdc: 1n, wallet: [], calls: [] })
   visit = { nestra: 'nestra', demo: 'demo', secret: Keypair.random().secret(), account: { address: 'emily', credential: '' }, id: 7, links: {} }
 })
 
@@ -175,6 +175,31 @@ test('with a wallet, the purchase is set up for the wallet, which signs it once 
   expect(signer.tapped).toEqual({ call, money: { contract: 'usdc', method: 'trust', args: [GWALLET] } })
   expect(signer.told!.doing).toBe('doingOrder')
   expect(said).toEqual(['doingOrder'])
+})
+
+test('opening a wallet asks for the test XLM and looks at its account, and nothing is sent or signed yet', async () => {
+  const mine = withWallet()
+  const say = () => {}
+  expect(await getReady(mine, say)).toBe(mine.wallet)
+  expect(s.calls).toEqual(['test XLM', 'wallet account'])
+  expect(s.wallet).toEqual([['ready', mine.wallet, say]])
+  expect([s.turns, s.sent, s.signers]).toEqual([[], [], []])
+})
+
+test('setting up after a wallet was opened looks at its account again, and only then at the pot and the order', async () => {
+  s.pot = LOW_POT
+  const mine = withWallet()
+  await getReady(mine)
+  await setUp(mine, 'LastSpot')
+  expect(s.calls).toEqual(['test XLM', 'wallet account', 'test XLM', 'wallet account', 'pot', 'set up'])
+  expect(s.turns).toHaveLength(1)
+})
+
+test('without a wallet, getting ready only asks for the test XLM of the key of the browser', async () => {
+  expect(await getReady({ ...visit, account: undefined })).toBeUndefined()
+  expect(await getReady({ ...visit, wallet: { address: GWALLET, id: 'varial' } })).toBeUndefined()
+  expect(s.calls).toEqual(['test XLM', 'test XLM'])
+  expect(s.wallet).toEqual([])
 })
 
 test('without a wallet, the key of the browser sets up its own purchase and no wallet is looked at', async () => {

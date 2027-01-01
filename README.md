@@ -142,7 +142,7 @@ Three pieces that went live in 2026. Testnet and Mainnet now run Protocol 30.
 Also from Stellar:
 
 - **Passkeys.** Stellar contracts can check a passkey signature (secp256r1, since Protocol 21). The account is OpenZeppelin's smart account contract, opened through [Smart Account Kit](https://github.com/stellar/smart-account-kit) with a fingerprint or face, with no wallet to install or secret words. [Accounts](docs/architecture.md#accounts).
-- **A wallet you already have.** A buyer can also enter the demo order with Freighter, xBull or Albedo through [Stellar Wallets Kit](https://github.com/Creit-Tech/Stellar-Wallets-Kit). The wallet signs the buyer's own steps, and the page compares the whole transaction with what was tapped before and after it signs. [`wallet.ts`](web/src/stellar/wallet.ts) · [`guard.ts`](web/src/stellar/guard.ts).
+- **A wallet you already have.** A buyer can also enter the demo order with Varial (Freighter), xBull or Albedo through [Stellar Wallets Kit](https://github.com/Creit-Tech/Stellar-Wallets-Kit). The wallet signs the buyer's own steps, and the page compares the whole transaction with what was tapped before and after it signs. [`wallet.ts`](web/src/stellar/wallet.ts) · [`guard.ts`](web/src/stellar/guard.ts).
 - **USDC [allowance](https://developers.stellar.org/docs/tokens/token-interface#allowances)** with an amount and a last ledger. The token enforces the limit a person gives an agent, not only our code. [With a limit](docs/agents.md#with-a-limit).
 
 </details>
@@ -206,7 +206,7 @@ Open `http://localhost:5173/?lang=en#/exact`. `VITE_NETWORK=none` runs without T
 |---|---|---|
 | Repository root | `node scripts/judge.mjs` | 27 read-only Testnet checks in the documented run, including deployed hashes, payments and rejected actions |
 | Repository root | `python scripts/prices.py` | Source prices, cutting layouts, savings and fees |
-| `web` | `npm test` | 1,374 automated tests |
+| `web` | `npm test` | 1,377 automated tests |
 | `web` | `npm run build` | Production web build |
 
 <details>

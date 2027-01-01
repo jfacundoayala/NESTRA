@@ -3,7 +3,7 @@ import { expect, test } from 'vitest'
 import { WALLETS } from './wallets'
 
 /**
- * The id a wallet has in the library, read from the file of the library that is installed. Freighter's part
+ * The id a wallet has in the library, read from the file of the library that is installed. Varial's part
  * is made for a browser and does not load in a test, so the three are read the same way and none is loaded.
  */
 function idIn(part: string): string {
@@ -21,4 +21,6 @@ test('each wallet the screen names is one the library knows by that same id', ()
 test('each wallet has a name of its own to tap', () => {
   expect(new Set(WALLETS.map(({ name }) => name)).size).toBe(WALLETS.length)
   for (const { name } of WALLETS) expect(name).toMatch(/\S/)
+  // Varial is the name the wallet has now, and Freighter the one many still know it by.
+  expect(WALLETS.map(({ name }) => name)).toEqual(['Varial (Freighter)', 'xBull', 'Albedo'])
 })

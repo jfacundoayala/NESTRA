@@ -105,7 +105,7 @@ export function VisitProvider({ children }: { children: ReactNode }) {
     if (!network || visit?.id !== undefined) return
     void run(async (saved) => {
       if (saved?.id !== undefined) return // another tab prepared it, and this one already shows it
-      const { makeAccount, newKey, openWallet } = await stellar()
+      const { getReady, makeAccount, newKey, openWallet } = await stellar()
       let mine = saved ?? fresh(newKey())
       // Whoever enters another way leaves the wallet behind.
       if (how !== 'wallet' && mine.wallet) mine = { ...mine, wallet: undefined }
@@ -118,6 +118,8 @@ export function VisitProvider({ children }: { children: ReactNode }) {
           say('doingWalletOpen')
           const wallet = await openWallet(id)
           update(({ visit: now }) => ({ step: 'none', visit: { ...now, ...mine, wallet } }))
+          // Its account is looked at now, so the next tap has less to wait for before the wallet shows its window.
+          await getReady({ ...mine, wallet }, say)
           return
         }
         if (!mine.wallet) return

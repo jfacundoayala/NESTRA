@@ -72,10 +72,19 @@ export type Scene = 'LastSpot' | 'NoDelivery' | 'NobodyCame'
 /** Test XLM first. Then one transaction gives Emily her USDC and sets up her purchase. */
 export const prepare = async (visit: Visit): Promise<number> => (await setUp(visit, 'LastSpot')).value as number
 
-export async function setUp(visit: Visit, scene: Scene, say = quiet) {
+/**
+ * Test XLM for the key of the browser and, with a wallet, for its account. It runs when a wallet is opened and again
+ * when the purchase is set up: an account that already exists is only looked at, so asking twice moves nothing.
+ */
+export async function getReady(visit: Visit, say = quiet) {
   await warmUp(visit, say)
   const wallet = walletOf(visit)
   if (wallet) await walletReady(wallet, say)
+  return wallet
+}
+
+export async function setUp(visit: Visit, scene: Scene, say = quiet) {
+  const wallet = await getReady(visit, say)
   await fillPot(visit, say)
   say('doingOrder')
   const call = { contract: net.demo, method: 'prepare', args: [address(emilyOf(visit)), variant(scene)] }

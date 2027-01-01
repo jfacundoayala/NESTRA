@@ -850,6 +850,7 @@ test('with a wallet she already had: each tap asks it once, it signs her three s
   await page.clock.install()
   await page.goto('/#/last-spot')
   await page.getByRole('button', { name: 'Entrar con tu wallet de Stellar' }).click()
+  await expect(page.getByRole('button', { name: 'Varial (Freighter)' })).toBeVisible()
   await page.getByRole('button', { name: 'xBull' }).click()
   // Opening the wallet asks it for no signature. Setting up the order is a tap of its own.
   const setUp = page.getByRole('button', { name: 'Armar la compra con tu wallet' })
@@ -857,6 +858,8 @@ test('with a wallet she already had: each tap asks it once, it signs her three s
   expect((await setUp.boundingBox())!.height).toBeGreaterThanOrEqual(44)
   expect([wallet.opened, wallet.asked]).toEqual([['xbull'], 0])
   expect((await savedVisit(page)).wallet).toEqual({ address: wallet.address, id: 'xbull' })
+  // Her account got its test XLM while the wallet was opened, so this tap has less to wait for before the wallet shows its window.
+  expect((await new rpc.Server(net().rpc, { allowHttp: true }).getAccount(wallet.address)).accountId()).toBe(wallet.address)
   await setUp.click()
   const deposit = page.getByRole('button', { name: 'Depositar 20,00' })
   await expect(deposit).toBeEnabled({ timeout: 80_000 })
