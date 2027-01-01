@@ -18,6 +18,7 @@ import { WHOLE } from '../data/gain'
 import { usePast } from '../past'
 import { network } from '../stellar/network'
 import { buyAgain, useStore, type Step } from '../store'
+import { EnterWallet } from '../components/EnterWallet'
 import { useVisit } from '../visit'
 
 const STEPS: TextKey[] = ['stepDeposited', 'stepGroup', 'stepReady', 'stepPicked']
@@ -78,7 +79,7 @@ function Proofs() {
 export function MyPurchase({ go }: { go: Go }) {
   const { t, amount } = useLanguage()
   const { step, visit } = useStore()
-  const { real, busy, doing, problem, advance, ask } = useVisit()
+  const { real, needsWallet, busy, doing, problem, advance, ask } = useVisit()
   const progress = useProgress()
   const names = useOnSheet()
   // From that moment on the contract does not take a problem any more.
@@ -107,8 +108,9 @@ export function MyPurchase({ go }: { go: Go }) {
             {step === 'closed' && <small>{t('whyTwo')}</small>}
             <Trouble problem={problem} busy={busy && !inWallet(doing)} />
             <Unanswered purchase={visit?.id} busy={busy} ask={ask} />
-            {button && next && <button className="cta wide" disabled={busy} onClick={() => advance(next)}>{busy ? progress(doing) : t(button, values)}</button>}
-            {step === 'ready' && !late && <button className="outline wide" disabled={busy} onClick={() => { if (confirm(t('agentComplainAsk'))) advance('reported') }}>{t('agentComplain')}</button>}
+            {step === 'ready' && needsWallet && <EnterWallet resume />}
+            {button && next && !(step === 'ready' && needsWallet) && <button className="cta wide" disabled={busy} onClick={() => advance(next)}>{busy ? progress(doing) : t(button, values)}</button>}
+            {step === 'ready' && !needsWallet && !late && <button className="outline wide" disabled={busy} onClick={() => { if (confirm(t('agentComplainAsk'))) advance('reported') }}>{t('agentComplain')}</button>}
             {step === 'picked' && (
               <div className="box split">
                 <p>{t('bothPaid')}</p>

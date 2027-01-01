@@ -843,7 +843,7 @@ async function walletOf(page: Page) {
 }
 const NO_FILE = 'the wallet of the test takes the place of a file of the page, which a site that is already built does not have'
 
-test('with a wallet she already had: each tap asks it once, it signs her three steps and the contract has her address', async ({ page }) => {
+test('with a wallet she already had: each tap asks it once, it signs the set up, the deposit and the pickup, and the contract has her address', async ({ page }) => {
   test.skip(!!process.env.SITE, NO_FILE)
   const { nestra, usdc } = net()
   const wallet = await walletOf(page)
@@ -852,6 +852,8 @@ test('with a wallet she already had: each tap asks it once, it signs her three s
   await page.getByRole('button', { name: 'Entrar con tu wallet de Stellar' }).click()
   await expect(page.getByRole('button', { name: 'Varial (Freighter)' })).toBeVisible()
   await page.getByRole('button', { name: 'xBull' }).click()
+  // Once the wallet gave her address the wait is for the network, and the page says what it is doing there.
+  await expect(page.getByTestId('doing')).toContainText(/Buscando tu cuenta|Pidiendo XLM de prueba/)
   // Opening the wallet asks it for no signature. Setting up the order is a tap of its own.
   const setUp = page.getByRole('button', { name: 'Armar la compra con tu wallet' })
   await expect(setUp).toBeVisible()

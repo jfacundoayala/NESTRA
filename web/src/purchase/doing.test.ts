@@ -39,3 +39,16 @@ test('the screens where a wallet signs do not count its wait as a slow network',
   const screen = (name: string) => readFileSync(new URL(`../screens/${name}.tsx`, import.meta.url), 'utf8')
   for (const name of ['LastSpot', 'MyPurchase']) expect(screen(name), name).toMatch(/<Trouble problem=\{problem\} busy=\{busy && !inWallet\(doing\)\}/)
 })
+
+test('once the wallet gave its address, looking at its account is a wait for the network and is said so', () => {
+  const code = readFileSync(new URL('../visit.tsx', import.meta.url), 'utf8')
+  const said = (part: string) => [...part.matchAll(/\bsay\('(\w+)'\)/g)].map(([, what]) => what as Doing['what'])
+  const [before, after] = code.split('await openWallet(id)')
+  const [between, rest] = after!.split('await getReady(')
+  expect(rest).toBeDefined()
+  expect(said(before!).at(-1)).toBe('doingWalletOpen')
+  // The last thing said before the account is looked at is not the wallet, so a slow network is told as one.
+  expect(said(between!)).toEqual(['doingFind'])
+  expect(inWallet({ what: said(between!).at(-1)!, n: 1, all: 0 })).toBe(false)
+  expect(TEXTS.doingFind).toEqual(['Buscando tu cuenta y tu compra en Stellar…', 'Looking for your account and your order on Stellar…'])
+})

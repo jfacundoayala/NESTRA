@@ -30,3 +30,13 @@ test('what a wallet did not do never blames the person, and says that nothing wa
     expect(spanish + english).not.toMatch(/cuenta de prueba|test account|en Stellar\.|on Stellar\./)
   }
 })
+
+test('a wallet short of test USDC is sent to a button the page really has, by its name', () => {
+  // The screen only has the deposit button then. The one that starts again is at the foot of every page.
+  const [spanish, english] = TEXTS.walletUsdc
+  const [restart, restartEnglish] = TEXTS.restart.map((name) => name.replace(' ↻', ''))
+  expect([restart, restartEnglish]).toEqual(['Reiniciar demo para otra persona', 'Restart demo for another person'])
+  expect(spanish).toContain(`"${restart}" al pie de la página`)
+  expect(english).toContain(`"${restartEnglish}" at the foot of the page`)
+  expect(spanish + english).not.toMatch(/compra nueva|new order/)
+})

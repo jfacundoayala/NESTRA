@@ -428,6 +428,9 @@ export const TEXTS = {
   ],
   enterTrial: ['Probar sin crear una cuenta', 'Try it without an account'],
   /** For who already has a wallet of Stellar. The page draws its own buttons for it. */
+  announcedWallets: ['Detectadas en este navegador. Los nombres no están verificados. Elegí solo una wallet que reconozcas.', 'Detected in this browser. Names are unverified. Choose only a wallet you recognize.'],
+  walletKitOptions: ['Otras opciones de conexión', 'Other connection options'],
+  resumeWallet: ['Volvé a elegir la misma wallet para continuar', 'Choose the same wallet again to continue'],
   enterWallet: ['Entrar con tu wallet de Stellar', 'Enter with your Stellar wallet'],
   walletHelp: ['Si ya usás una wallet. Es dinero de prueba en Stellar Testnet, y NESTRA nunca te pide tu clave secreta.', 'If you already use a wallet. It is test money on Stellar Testnet, and NESTRA never asks for your secret key.'],
   walletSetUp: ['Armar la compra con tu wallet', 'Set up the order with your wallet'],
@@ -471,7 +474,11 @@ export const TEXTS = {
     'Your wallet signed with another account or on another network, so we sent nothing. Choose the account you entered with, on Testnet, and try again.',
   ],
   walletXlm: ['A tu cuenta le falta XLM de prueba. Pedilo en Stellar Lab con tu dirección pública, o probá sin crear una cuenta.', 'Your account needs more test XLM. Ask for it in Stellar Lab with your public address, or try it without an account.'],
-  walletUsdc: ['A tu cuenta le falta USDC de prueba. Empezá una compra nueva y la demo te lo da.', 'Your account is short of test USDC. Start a new order and the demo gives it to you.'],
+  /** The screen only has the deposit button then, so this names the button at the foot of the page, as `restart` writes it. */
+  walletUsdc: [
+    'A tu cuenta le falta USDC de prueba. Tocá "Reiniciar demo para otra persona" al pie de la página y entrá otra vez con tu wallet. La demo te lo da.',
+    'Your account is short of test USDC. Tap "Restart demo for another person" at the foot of the page and enter with your wallet again. The demo gives it to you.',
+  ],
   cancelled: ['No se aprobó con tu huella y no pasó nada. Podés probar otra vez.', 'It was not approved with your fingerprint and nothing happened. You can try again.'],
   elsewhere: ['Algo cambió o está en camino en otra parte de NESTRA o en otra pestaña. Mirá cómo quedó y probá otra vez.', 'Something changed or is still in progress in another part of NESTRA or in another tab. Check how it ended and try again.'],
   slow: ['La red de prueba de Stellar está tardando más de lo normal. Podés esperar.', 'The Stellar test network is slower than usual. You can keep waiting.'],

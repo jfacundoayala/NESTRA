@@ -2,7 +2,7 @@
 <h1 align="center">NESTRA</h1>
 <p align="center"><strong>One small piece can lower the price of an entire order.</strong></p>
 
-NESTRA lets students, makers and small businesses buy materials together. Each buyer pays for their own piece. When the group qualifies for a volume discount, even buyers who joined earlier can save. NESTRA earns a fee on completed purchases.
+Small buyers pay more per square meter and can end up with material they do not use. NESTRA lets students, makers and small businesses buy materials together. Each buyer pays for their own piece. When the group qualifies for a volume discount, even buyers who joined earlier can save.
 
 **Mary pays 14.68 instead of 22.00 USDC for the same piece. Two businesses save 6.24 USDC each.** Try this example on Stellar Testnet with test funds and example buyers. No wallet or installation required.
 
@@ -65,11 +65,16 @@ The distinctive rule is how the cut plan affects the price. Soroban counts funde
 
 <a id="why-now-and-why-here"></a>
 
-Our first users are Industrial Design students at the **National University of the Northeast (Universidad Nacional del Nordeste, UNNE)** in Resistencia, Argentina. Lucía's university project prompted the research. We also see a use for independent makers, workshops and small businesses.
+**Small orders miss the volume price.** A student who needs one piece does not buy enough to reach it. We think the same holds for self-taught makers and independent workers. Some shops sell only whole units, so these buyers take more than they need. The rest can end up stored unused or thrown away.
+
+**It happened to Lucía.** For a university project her team bought a whole 0.90 × 2.40 m board of 15 mm eucalyptus. By her recollection, the wood cost about USDC 34.29 and transport about USDC 22.86. Nearly half the board was left over. [Field notes](docs/field-notes.md#lucías-own-purchase)
+
+Our first users are Industrial Design students at the **National University of the Northeast (Universidad Nacional del Nordeste, UNNE)** in Resistencia, Argentina.
 
 - **Price gap.** Smaller formats cost more per square meter in **35 of 43 comparisons (81.4%)**. The median difference across all 43 was **+27.3%**. We matched material and thickness within each shop. Some formats include cutting.
 - **Consistency.** In 17 of the 24 shops every smaller format we checked cost more per square meter. In 4 it never did and in 3 it depends on size or thickness.
-- **Supplier fit.** All 14 suppliers who answered the combined-order question across seven categories said they could take one consolidated order. These are ordering practices, not signed partnerships.
+- **Supplier fit.** In Resistencia, 14 shops across seven material categories told us they could receive one combined order. Five set a minimum size, and three of them sell whole units only, which supports splitting one unit into spots. Four described a possible discount.
+- **Local quote.** One supplier quoted USDC 77.70 for a full MDF board. In our layout, eight pieces for three projects use about 91% of it. An example, not confirmed by the shop. [Supplier inquiry](docs/supplier-inquiry.md#local-mdf-quote-and-modeled-savings)
 - **Buyer research.** Lucía asked six classmates and recorded three written responses. [Research and sources](docs/market-validation.md)
 
 ## Business model
@@ -104,6 +109,11 @@ Published prices use a [fixed conversion](docs/business-model.md). Figures are c
 
 </details>
 
+- **[Pricing example](https://nestramarket.vercel.app/?lang=en#/shared-quote).** Compare three individual purchases with one shared order, fees included. A simulation.
+- **[What if something goes wrong?](https://nestramarket.vercel.app/?lang=en#/what-if)** Make a Testnet order fail and claim the deposit back.
+- **[Material library](https://nestramarket.vercel.app/?lang=en#/explore).** Post a leftover piece for someone else to pick up. That person contributes 2.00 USDC, all of it to NESTRA. Simulated listings.
+- **[Inspire](https://nestramarket.vercel.app/?lang=en#/inspire).** See what a leftover piece can become. Ideas from our list and an AI.
+
 ## Why Stellar
 
 <a id="blockchain-for-the-real-economy"></a>
@@ -122,6 +132,7 @@ Our x402 `exact` payment settles to an order mailbox during the request. The dep
 | Implementation | What to verify |
 |---|---|
 | Shared purchases in Rust and Soroban | [Exact deposits and refunds](docs/exact-deposit.md) and [the funding rule](contracts/nestra/src/lib.rs#L286-L288) |
+| Stellar standards | [SEP-43 and SEP-60 wallets](web/README.md), [SEP-58 build records](contracts/README.md#reproduce-the-six-builds), SEP-55 provenance and [SEP-38 price check](docs/roadmap.md) |
 | x402 and delegated spending | An agent can fund a spot through an order mailbox. A separate permit flow enforces a signed budget. [Check both paths](docs/agents.md) |
 | Passkeys and smart accounts | [Account setup and signing](docs/test-guide.md) with Smart Account Kit and OpenZeppelin |
 | Material planning | [Cut and shared orders](docs/test-guide.md) and [Inspire](docs/product/inspire.md) |
@@ -179,7 +190,7 @@ Six contracts, none upgradeable. Ids and hashes come from [`deployments/testnet.
 
 ## What works, what is simulated, what is missing
 
-Transactions, deposits, refunds and settlement run on Stellar Testnet. The demo supplies the other buyers, supplier actions, example prices and physical pickup. The team acts as the dispute arbiter. The wallet entry is covered by automated journeys on Testnet with a stand-in signer. A purchase with a real wallet extension is still to be made. No live currency ramp is connected. Commercial agreements, real orders and an independent audit are next.
+Transactions, deposits, refunds and settlement run on Stellar Testnet. The demo supplies the other buyers, supplier actions, example prices and physical pickup. The team acts as the dispute arbiter. A buyer has completed the demo purchase with their own Varial wallet on Testnet: [deposit](https://stellar.expert/explorer/testnet/tx/2f6b0209f36435444d86d45be8285d97061f6df3bc624bf7ac78ff1b3f24dc52), [refund](https://stellar.expert/explorer/testnet/tx/149a3e7f9f73e4636eda29ea2871b24a795e42d243bc3001478fcbeafb1f1c55) and [pickup](https://stellar.expert/explorer/testnet/tx/63110a965e6f8ccdc7ad06a00203b8dfb61cb1c7fa5ce9e8db119d0fe706c21c). No live currency ramp is connected. Commercial agreements, real orders and an independent audit are next.
 
 [Evidence by claim](docs/claims.md)
 
@@ -207,13 +218,13 @@ Open `http://localhost:5173/?lang=en#/exact`. `VITE_NETWORK=none` runs without T
 | Repository root | `node scripts/judge.mjs` | 27 read-only Testnet checks in the documented run, including deployed hashes, payments and rejected actions |
 | Repository root | `python scripts/verify_build.py --rebuild` | Rebuild six contracts from a reproducible source archive and compare with the Testnet record. [SEP-58 fields and prerequisites](contracts/README.md#reproduce-the-six-builds) |
 | Repository root | `python scripts/prices.py` | Source prices, cutting layouts, savings and fees |
-| `web` | `npm test` | 1,377 automated tests |
+| `web` | `npm test` | 1,388 automated tests |
 | `web` | `npm run build` | Production web build |
 
 <details>
 <summary>Rebuild instructions, continuous integration and test evidence</summary>
 
-The live checks compare deployed hashes with recorded values. Rebuilding from source is a separate check. There is no SEP-55 attestation. `sh contracts/build.sh` builds the six contracts and GitHub [compares them with the deployed ones](docs/transactions.md#the-code-here-is-the-code-on-stellar). Those carry no `source_repo` entry or GitHub attestation ([roadmap](docs/roadmap.md#finish-what-is-open)).
+The live checks compare deployed hashes with recorded values. `sh contracts/build.sh` builds the six contracts and GitHub [compares them with the deployed ones](docs/transactions.md#the-code-here-is-the-code-on-stellar). For the next deployment, GitHub [attests six candidate builds](https://github.com/jfacundoayala/NESTRA/actions/runs/53138295397) under SEP-55 ([verify](contracts/README.md#candidate-provenance-for-the-next-deployment)).
 
 [CI results](https://github.com/jfacundoayala/nestra/actions) · [Test coverage](docs/testing.md) · [Security reviews](docs/audits/README.md) · [Phone checklist](docs/phone-test.md)
 
