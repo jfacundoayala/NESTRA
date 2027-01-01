@@ -1,4 +1,5 @@
 import { DemoSavings } from "../components/DemoSavings"
+import { EnterWallet } from '../components/EnterWallet'
 import { useEffect } from 'react'
 import type { Go } from '../App'
 import { sizeText, useOnSheet } from '../components/Basics'
@@ -40,7 +41,7 @@ export function LastSpot({ go }: { go: Go }) {
   const names = useOnSheet()
   const { step, visit } = useStore()
   const cutPlace = useCutPlace()
-  const { real, prepared, busy, doing, problem, account, fingerprint, arrive, enter, advance, ask } = useVisit()
+  const { real, prepared, busy, doing, problem, account, wallet, fingerprint, arrive, enter, advance, ask } = useVisit()
   // Also when another order starts on this same screen.
   useEffect(arrive, [step === 'none'])
   useEffect(() => { if (step === 'deposited') scrollTo(0, 0) }, [step])
@@ -141,6 +142,8 @@ export function LastSpot({ go }: { go: Go }) {
                   {fingerprint && <button className={account ? 'cta' : 'outline'} onClick={() => enter('fingerprint')}>{t(!account ? 'enterStellarAccount' : problem ? 'retry' : 'enterAsEmily')}</button>}
                 </div>
                 {fingerprint && !account && <small className="notice">{t('fingerprintHelp')}</small>}
+                {/* Under the two ways, on a line of its own, for who already has a wallet. */}
+                {!account && <EnterWallet />}
                 <OpenKnown join />
               </>
             )}
@@ -148,6 +151,7 @@ export function LastSpot({ go }: { go: Go }) {
         )}
         {!joined && <p className="terms" data-testid="safe">{t(network ? 'pathSafe' : 'pathSafeSim', { deposit: amount(EMILY_DEPOSIT) })}</p>}
         {account && <small className="notice">{t('approveHelp')}</small>}
+        {wallet && prepared && <small className="notice">{t('walletApproveHelp')}</small>}
         <WhoHolds />
         <Fold title={t('pathWhy')}>
           <p className="terms" data-testid="rule">{t('lastSpotRule')}</p>

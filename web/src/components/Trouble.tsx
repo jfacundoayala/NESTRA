@@ -4,7 +4,10 @@ import type { TextKey } from '../i18n/texts'
 import { network } from '../stellar/network'
 import type { Problem } from '../useRun'
 
-const TEXT: Record<Exclude<Problem, 'failed'>, TextKey> = { refused: 'refused', unknown: 'noAccount', cancelled: 'cancelled', elsewhere: 'elsewhere' }
+const TEXT: Record<Exclude<Problem, 'failed'>, TextKey> = {
+  refused: 'refused', unknown: 'noAccount', cancelled: 'cancelled', elsewhere: 'elsewhere',
+  walletCancelled: 'walletCancelled', walletNetwork: 'walletNetwork', walletMissing: 'walletMissing', walletOther: 'walletOther', walletXlm: 'walletXlm', walletUsdc: 'walletUsdc',
+}
 /** Most steps take less than half of this. */
 const SLOW = 20_000
 

@@ -19,13 +19,16 @@ interface VisitState {
   problem?: Problem
   /** The person already made their NESTRA account in this browser. */
   account?: string
+  /** The address of the wallet they entered the demo's purchase with. Never when there is an account. */
+  wallet?: string
   /** They are in the middle of a purchase without an account, which cannot change hands. */
   unfinished: boolean
   /** This device can ask for a fingerprint or a face. */
   fingerprint: boolean
   /** Gets things ready behind the scenes, before the person chooses how to enter. */
   arrive: () => void
-  enter: (how: 'fingerprint' | 'trial') => void
+  /** `wallet`: which of the wallets in wallets.ts, when that is how they enter. */
+  enter: (how: 'fingerprint' | 'trial' | 'wallet', wallet?: string) => void
   /** Only the NESTRA account, without joining the demo's purchase. */
   openAccount: () => void
   /** The account they made on another device, and the purchase it is in (rule W7). `join`: if it is in none, one is prepared. */
@@ -96,14 +99,21 @@ export function VisitProvider({ children }: { children: ReactNode }) {
     update(({ visit: now }) => ({ step: 'none', visit: { ...now, ...mine, ...NOTHING, id: value as number, opened: hash } }))
   }
 
-  function enter(how: 'fingerprint' | 'trial') {
+  function enter(how: 'fingerprint' | 'trial' | 'wallet', id?: string) {
     if (!network || visit?.id !== undefined) return
     void run(async (saved) => {
       if (saved?.id !== undefined) return // another tab prepared it, and this one already shows it
-      const { makeAccount, newKey } = await stellar()
+      const { makeAccount, newKey, openWallet } = await stellar()
       let mine = saved ?? fresh(newKey())
-      const say = saying(mine.account ? [] : how === 'fingerprint' ? [...NEW_ACCOUNT, 'doingOrder'] : ['doingXlm', 'doingOrder'])
+      // Whoever enters another way leaves the wallet behind.
+      if (how !== 'wallet' && mine.wallet) mine = { ...mine, wallet: undefined }
+      // With a wallet the purchase is named twice, before it is built and once it is signed, so its steps are not counted.
+      const say = saying(mine.account || how === 'wallet' ? [] : how === 'fingerprint' ? [...NEW_ACCOUNT, 'doingOrder'] : ['doingXlm', 'doingOrder'])
       if (how === 'fingerprint' && !mine.account) mine = { ...mine, account: await makeAccount(mine, say) }
+      if (how === 'wallet' && !mine.account) {
+        say('doingWalletOpen')
+        mine = { ...mine, wallet: await openWallet(id!) }
+      }
       update(({ visit: now }) => ({ step: 'none', visit: { ...now, ...mine } }))
       await join(mine, say)
     })
@@ -116,6 +126,7 @@ export function VisitProvider({ children }: { children: ReactNode }) {
     doing,
     problem,
     account: visit?.account?.address,
+    wallet: visit?.account ? undefined : visit?.wallet?.address,
     unfinished: !!network && !visit?.account && (!!visit?.paying || !['none', 'picked', 'returned'].includes(step)),
     fingerprint: 'PublicKeyCredential' in globalThis,
     arrive: () => {
@@ -168,7 +179,7 @@ export function VisitProvider({ children }: { children: ReactNode }) {
         update(inThat(mine, (now) => ({ visit: { ...now, paying: true } })))
         try {
           const { doing, signed } = EMILY_DOES[next]
-          const hash = await noting((note) => advance(mine, next, saying(mine.account && signed ? approved(doing) : []), note))
+          const hash = await noting((note) => advance(mine, next, saying(mine.account && signed ? approved(doing) : mine.wallet && signed ? ['doingCheck', 'doingWallet', doing] : []), note))
           done = next
           update(inThat(mine, (now) => ({ visit: { ...now, links: { ...now.links, [next]: hash } } })))
           if (next === 'picked') void finish(mine).catch(console.error) // she does not have to wait for it
