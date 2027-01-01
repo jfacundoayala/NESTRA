@@ -116,6 +116,8 @@ Published prices use a [fixed conversion](docs/business-model.md). Figures are c
 
 [![Explore](docs/images/explore.webp)](https://nestramarket.vercel.app/?lang=en#/explore)
 
+[![Inspire](docs/images/inspire.webp)](https://nestramarket.vercel.app/?lang=en#/inspire)
+
 ## Why Stellar
 
 <a id="blockchain-for-the-real-economy"></a>
