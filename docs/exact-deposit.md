@@ -20,7 +20,7 @@ Follow a completed browser run from [deposit](https://stellar.expert/explorer/te
 
 ## Use your own wallet
 
-On the same screen, **Enter with your Stellar wallet** puts your own account in Mary's spot. The deposit is exactly 14.6848 test USDC, so there is no change to claim afterwards. The screen says how many times the wallet will ask before you choose it.
+On the same screen, **Enter with your Stellar wallet** puts your own account in Mary's spot. The deposit is exactly 14.6848 test USDC, so there is no change to claim afterwards. The screen says how many times the wallet will ask before you choose it. On January 1, 2027 a buyer did it with their own Varial wallet: [deposit of exactly 14.6848 USDC](https://stellar.expert/explorer/testnet/tx/616a689b1641f3228704722941d2c19cb659d7e3dd3b86066deb6a154faa1878) and [pickup that paid the shop and the workshop](https://stellar.expert/explorer/testnet/tx/76a21b3434ad09d62dc017079e278f75062c6d90a53712dd5047d8e8d620cc43).
 
 | The wallet signs | When |
 |---|---|

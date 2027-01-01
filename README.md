@@ -8,7 +8,7 @@ Small buyers pay more per square meter and can end up with material they do not 
 
 <p align="center">
   <a href="https://nestramarket.vercel.app/?lang=en#/exact"><img alt="Try the exact deposit" src="https://img.shields.io/badge/Try_the_demo-6A1528?style=for-the-badge"></a>&nbsp;
-  <a href="https://nestramarket.vercel.app/video/nestra-demo-en.mp4"><img alt="Watch the video" src="https://img.shields.io/badge/Watch_the_video-1B1B1D?style=for-the-badge"></a>
+  <a href="https://youtu.be/WsXlrKguatc"><img alt="Watch the pitch" src="https://img.shields.io/badge/Watch_the_pitch-1B1B1D?style=for-the-badge"></a>
 </p>
 
 ![NESTRA shows how Mary's 460 × 304 mm piece fits beside Anna's and John's and compares the same cut at 22.00 and 14.68 test USDC](docs/images/shared-order.png)
@@ -197,7 +197,7 @@ Six contracts, none upgradeable. Ids and hashes come from [`deployments/testnet.
 
 ## What runs today and what comes next
 
-Transactions, deposits, refunds and settlement run on Stellar Testnet. On January 1, 2027 a buyer completed the demo purchase with their own Varial wallet: [deposit](https://stellar.expert/explorer/testnet/tx/2f6b0209f36435444d86d45be8285d97061f6df3bc624bf7ac78ff1b3f24dc52), [5.32 back](https://stellar.expert/explorer/testnet/tx/149a3e7f9f73e4636eda29ea2871b24a795e42d243bc3001478fcbeafb1f1c55) and [pickup](https://stellar.expert/explorer/testnet/tx/63110a965e6f8ccdc7ad06a00203b8dfb61cb1c7fa5ce9e8db119d0fe706c21c). The demo supplies the other buyers, supplier actions, example prices and physical pickup, and the team acts as the dispute arbiter.
+Transactions, deposits, refunds and settlement run on Stellar Testnet. On January 1, 2027 a buyer completed the demo purchase with their own Varial wallet: [deposit](https://stellar.expert/explorer/testnet/tx/2f6b0209f36435444d86d45be8285d97061f6df3bc624bf7ac78ff1b3f24dc52), [5.32 back](https://stellar.expert/explorer/testnet/tx/149a3e7f9f73e4636eda29ea2871b24a795e42d243bc3001478fcbeafb1f1c55) and [pickup](https://stellar.expert/explorer/testnet/tx/63110a965e6f8ccdc7ad06a00203b8dfb61cb1c7fa5ce9e8db119d0fe706c21c). The same day a Varial wallet deposited [exactly 14.6848 USDC](https://stellar.expert/explorer/testnet/tx/616a689b1641f3228704722941d2c19cb659d7e3dd3b86066deb6a154faa1878) in the fixed-price order and [confirmed the pickup](https://stellar.expert/explorer/testnet/tx/76a21b3434ad09d62dc017079e278f75062c6d90a53712dd5047d8e8d620cc43). The demo supplies the other buyers, supplier actions, example prices and physical pickup, and the team acts as the dispute arbiter.
 
 [Evidence by claim](docs/claims.md)
 
