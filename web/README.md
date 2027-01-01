@@ -2,6 +2,14 @@
 
 The NESTRA page and its three server functions. React 19 and TypeScript, built with Vite. Use Node 24 ([`.nvmrc`](../.nvmrc)). The contracts it talks to are in [`contracts`](../contracts/README.md), and the design is in [Architecture](../docs/architecture.md#the-page).
 
+## Try browser wallet discovery
+
+On Stellar Testnet, open the last spot in the demo and choose **Enter with your Stellar wallet**. The trial account works independently. Only opening the picker starts [SEP-60 discovery](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0060.md). The three existing Stellar Wallets Kit options remain available even if nothing announces itself.
+
+A name and domain are self-reported. NESTRA displays them as text and asks for an address only after selection. It uses the [SEP-43 interface](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0043.md) to check the network and request a signature with `submit: false`. NESTRA checks the returned signer and transaction before submission. After a reload, select the same account again to sign a pending purchase. Provider objects and discovery IDs stay in memory.
+
+Run `npm test -- src/stellar/discovery.test.ts` from this directory. These tests use simulated announcements and responses. They require no extension, credentials or network funds.
+
 ## Where things are
 
 | Path | What is inside |

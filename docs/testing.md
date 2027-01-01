@@ -13,7 +13,7 @@ The counts on this page are for the current code. [CI](https://github.com/jfacun
 | `contracts/gate` | 9 passed | Same deploy step |
 | `contracts/permit` | 16 passed | Same deploy step |
 | **Contract tests** | **115 passing, plus 1 ignored** | 82 + 8 + 9 + 16 |
-| Web unit tests (`npm test`) | 1,381 passed | CI job **Web (types, tests, build and simulated demo)** |
+| Web unit tests (`npm test`) | 1,387 passed | CI job **Web (types, tests, build and simulated demo)** |
 | Simulated browser demo, Chromium | 149 passed and 49 skipped | Same web job, `VITE_NETWORK=none` |
 | Simulated browser demo, WebKit | See the WebKit step of the [latest CI run](https://github.com/jfacundoayala/nestra/actions/workflows/ci.yml) | Same web job, Safari's engine |
 | Chain and agent browser tests | 30 passed | CI job **Whole demo on a Stellar network of its own** |

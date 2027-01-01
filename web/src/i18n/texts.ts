@@ -428,6 +428,9 @@ export const TEXTS = {
   ],
   enterTrial: ['Probar sin crear una cuenta', 'Try it without an account'],
   /** For who already has a wallet of Stellar. The page draws its own buttons for it. */
+  announcedWallets: ['Detectadas en este navegador. Los nombres no están verificados. Elegí solo una wallet que reconozcas.', 'Detected in this browser. Names are unverified. Choose only a wallet you recognize.'],
+  walletKitOptions: ['Otras opciones de conexión', 'Other connection options'],
+  resumeWallet: ['Volvé a elegir la misma wallet para continuar', 'Choose the same wallet again to continue'],
   enterWallet: ['Entrar con tu wallet de Stellar', 'Enter with your Stellar wallet'],
   walletHelp: ['Si ya usás una wallet. Es dinero de prueba en Stellar Testnet, y NESTRA nunca te pide tu clave secreta.', 'If you already use a wallet. It is test money on Stellar Testnet, and NESTRA never asks for your secret key.'],
   walletSetUp: ['Armar la compra con tu wallet', 'Set up the order with your wallet'],
