@@ -42,7 +42,7 @@ export function LastSpot({ go }: { go: Go }) {
   const names = useOnSheet()
   const { step, visit } = useStore()
   const cutPlace = useCutPlace()
-  const { real, prepared, busy, doing, problem, account, wallet, fingerprint, arrive, enter, advance, ask } = useVisit()
+  const { real, prepared, busy, doing, problem, account, wallet, needsWallet, fingerprint, arrive, enter, advance, ask } = useVisit()
   // Also when another order starts on this same screen.
   useEffect(arrive, [step === 'none'])
   useEffect(() => { if (step === 'deposited') scrollTo(0, 0) }, [step])
@@ -132,7 +132,7 @@ export function LastSpot({ go }: { go: Go }) {
             <Trouble problem={problem} busy={busy && !inWallet(doing)} failed={prepared ? 'notSent' : 'notPrepared'} />
             <Unanswered purchase={visit?.id} busy={busy} ask={ask} />
             {real && <Progress doing={doing} />}
-            {prepared || busy ? (
+            {prepared && needsWallet ? <EnterWallet resume /> : prepared || busy ? (
               <button className="cta wide" disabled={busy} onClick={() => advance('deposited')}>
                 {busy ? t('caseRunning') : t('deposit', { deposit: amount(EMILY_DEPOSIT) })}
               </button>
@@ -140,8 +140,8 @@ export function LastSpot({ go }: { go: Go }) {
               <>
                 {/* The way that asks for nothing goes first. Whoever already has an account goes on with it. Both share one row, so that both stay in view. */}
                 {/* The wallet is already open. Setting up the order is a tap of its own, so the wallet can show its window right then. */}
-                {wallet && <button className="cta wide" onClick={() => enter('wallet')}>{t('walletSetUp')}</button>}
-                {wallet && <small className="notice">{t('walletOpened')}</small>}
+                {wallet && !needsWallet && <button className="cta wide" onClick={() => enter('wallet')}>{t('walletSetUp')}</button>}
+                {wallet && !needsWallet && <small className="notice">{t('walletOpened')}</small>}
                 <div className="ways">
                   {!account && <button className={wallet ? 'outline' : 'cta'} onClick={() => enter('trial')}>{t('enterTrial')}</button>}
                   {fingerprint && <button className={account ? 'cta' : 'outline'} onClick={() => enter('fingerprint')}>{t(!account ? 'enterStellarAccount' : problem ? 'retry' : 'enterAsEmily')}</button>}

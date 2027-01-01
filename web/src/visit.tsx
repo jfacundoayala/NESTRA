@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, type ReactNode } from 'react'
+import { discovery } from './discovery'
 import { network } from './stellar/network'
 import { onMove } from './address'
 import { alone, Elsewhere } from './alone'
@@ -31,6 +32,8 @@ interface VisitState {
   enter: (how: 'fingerprint' | 'trial' | 'wallet', wallet?: string) => void
   /** Brings the library of the wallets before one is chosen. */
   warmWallet: () => void
+  reconnect: (id: string) => void
+  needsWallet: boolean
   /** Only the NESTRA account, without joining the demo's purchase. */
   openAccount: () => void
   /** The account they made on another device, and the purchase it is in (rule W7). `join`: if it is in none, one is prepared. */
@@ -116,7 +119,7 @@ export function VisitProvider({ children }: { children: ReactNode }) {
         // Opening it used up the tap. A browser only lets a window open right at a tap, so the wallet signs at the next one.
         if (id) {
           say('doingWalletOpen')
-          const wallet = await openWallet(id)
+          const wallet = discovery.bind(await openWallet(id))
           update(({ visit: now }) => ({ step: 'none', visit: { ...now, ...mine, wallet } }))
           // Its account is looked at now, so the next tap has less to wait for before the wallet shows its window.
           await getReady({ ...mine, wallet }, say)
@@ -130,6 +133,13 @@ export function VisitProvider({ children }: { children: ReactNode }) {
   }
 
   const state: VisitState = {
+    needsWallet: visit?.wallet?.id === 'sep60' && !discovery.selected(visit.wallet.address),
+    reconnect: (id) => void run(async (mine) => {
+      sameAsSeen(mine)
+      if (mine?.wallet?.id !== 'sep60' || !discovery.provider(id)) return
+      saying()('doingWalletOpen')
+      discovery.bind(await (await stellar()).openWallet(id), mine.wallet.address)
+    }),
     real: !!network,
     prepared: !network || visit?.id !== undefined,
     busy,

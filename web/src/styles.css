@@ -109,6 +109,7 @@ article h1 { margin: 20px 0; }
 .actions + .two { margin-top: 18px; }
 .cta + .notice, .notice + .outline, .notice + .small { margin-top: 10px; }
 .known { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 14px; }
+.known .announced { overflow-wrap: anywhere; white-space: normal; min-width: 0; }
 .known small { flex: 1 1 200px; margin: 0; }
 .account > :is(.outline, .notice, .known) { margin-top: 0; justify-self: start; }
 .piece-row { margin: 14px 0; flex-wrap: wrap; }
