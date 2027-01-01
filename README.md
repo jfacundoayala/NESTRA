@@ -114,6 +114,8 @@ Published prices use a [fixed conversion](docs/business-model.md). Figures are c
 - **[Material library](https://nestramarket.vercel.app/?lang=en#/explore).** Post a leftover piece for someone else to pick up. That person contributes 2.00 USDC, all of it to NESTRA. Example listings.
 - **[Inspire](https://nestramarket.vercel.app/?lang=en#/inspire).** See what a leftover piece can become. Ideas from our list and an AI.
 
+[![Explore](docs/images/explore.webp)](https://nestramarket.vercel.app/?lang=en#/explore)
+
 ## Why Stellar
 
 <a id="blockchain-for-the-real-economy"></a>
