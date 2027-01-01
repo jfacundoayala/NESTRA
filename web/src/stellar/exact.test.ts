@@ -169,11 +169,11 @@ beforeEach(() => Object.assign(world, {
   },
 }))
 
-test('without a wallet the page deposits for the five at once, with a two-minute deadline, and no wallet is asked anything', async () => {
+test('without a wallet the page deposits for the five at once, with a 90-second deadline, and no wallet is asked anything', async () => {
   const { told, update } = screen()
   const collect = await depositExact(update, offer())
   expect(methods()).toEqual(['create', 'set_workshop', 'open_shared', 'join', 'join', 'take', 'take', 'take', 'settle', 'deliver'])
-  expect(world.deadline - started).toBe(120)
+  expect(world.deadline - started).toBe(90)
   // Every step is signed by a key of the page.
   expect(world.sent.map((one) => one.life)).toEqual(Array(10).fill(undefined))
   expect(world.list.filter((one) => /^wallet|^account|^balance|^say/.test(one))).toEqual([])

@@ -169,7 +169,7 @@ Lucía asked six Industrial Design classmates how they bought materials, informa
 
 ## 13. Team
 
-**Lucía Paz and Juan Facundo Ayala have built NESTRA together since day one.** We are two students from Resistencia, Chaco, Argentina. Lucía studies Industrial Design and Business Administration. She brought the idea from her own purchase and her creativity from the start. She leads design, graphics, product and sales. Juan Facundo studies Law. He leads the engineering and all the technical side and works on product and sales. [Why us](../README.md#team-and-prior-work) and [why now](../README.md#market-fit).
+**Lucía Paz and Juan Facundo Ayala have built NESTRA together since day one.** We are two students from Resistencia, Chaco, Argentina. Lucía studies Industrial Design and Business Administration. She brought the idea from her own purchase and her creativity from the start. She leads design, graphics, product and sales. Juan Facundo studies Law. He leads the engineering and all the technical side and works on product and sales. [Why us](../README.md#team-and-prior-work) and [why now](../README.md#problem-and-market-fit).
 
 - **Lucía Paz** studies Industrial Design and Business Administration. She brought the idea after having this problem with her own materials for university. She is the creative side of the team and leads design, graphics, product and sales.
 - **Juan Facundo Ayala** studies Law. He leads the engineering and all the technical side and works on product and sales. He is a Stellar Ambassador and founded [chaco.dev](https://chaco.dev.ar), a developer community in Chaco.

@@ -22,7 +22,7 @@ type Update = (data: { id?: number, deposit?: string, unsure?: string, seconds?:
 /** Mary's place among the five who pay. */
 const spot = group.orders.length + EMILY
 /** Seconds an order stays open. A person who deposits with their own wallet reads and approves inside that time, so they get longer. */
-const OPEN = 120
+const OPEN = 90
 const OPEN_WALLET = 240
 /** Seconds a deposit takes to arrive once it is tapped. The screen stops offering it that long before the group closes. */
 const TO_ARRIVE = 15
