@@ -48,6 +48,7 @@ vi.mock('./client', async () => {
   type Call = { contract: string; method: string; args: import('@stellar/stellar-sdk').xdr.ScVal[] }
   type Signer = import('@stellar/stellar-sdk').Keypair | { publicKey(): string; life: number; sign(transaction: Transaction): Promise<Transaction> }
   class NoAnswer extends Error { override name = 'NoAnswer' }
+  class Unsure extends Error { override name = 'Unsure' }
   const usdcIssuer = Keypair.random().publicKey()
   const net = { network: 'testnet', passphrase: Networks.TESTNET, usdcIssuer, usdc: new Asset('USDC', usdcIssuer).contractId(Networks.TESTNET), nestra: StrKey.encodeContract(Buffer.alloc(32, 1)) }
   const invocation = ({ contract, method, args }: Call, subInvocations: import('@stellar/stellar-sdk').xdr.SorobanAuthorizedInvocation[] = []) => new xdr.SorobanAuthorizedInvocation({
@@ -62,6 +63,7 @@ vi.mock('./client', async () => {
   return {
     net,
     NoAnswer,
+    Unsure,
     u32: (value: number) => nativeToScVal(value, { type: 'u32' }),
     i128: (value: bigint) => nativeToScVal(value, { type: 'i128' }),
     address: (value: string) => nativeToScVal(value, { type: 'address' }),
@@ -136,7 +138,7 @@ vi.mock('./client', async () => {
     },
   }
 })
-const { net, NoAnswer: NoAnswerOfClient } = await import('./client') as unknown as typeof import('./client') & { NoAnswer: new (message: string) => Error }
+const { net, NoAnswer: NoAnswerOfClient, Unsure } = await import('./client') as unknown as typeof import('./client') & { NoAnswer: new (message: string) => Error; Unsure: new (message: string) => Error }
 const { depositExact, heldAt, recoverExact, walletAsks } = await import('./exact')
 const { held } = await import('../purchase/exactHeld')
 const { WalletCancelled } = await import('./asWallet')
@@ -549,13 +551,13 @@ test('an order whose number somebody else took is opened again with the whole ti
   await going
   expect(count('create')).toBe(1)
   expect(world.deadline - started).toBe(12 + 60)
-  // Five times in a row is not somebody else. And a create without an answer may be in, so it is not sent again.
-  for (const [name, times] of [['Failed', 5], ['Unsure', 1]] as const) {
+  // Ten times in a row is not somebody else. And a create without an answer may be in, so it is not sent again.
+  for (const [error, times] of [[Object.assign(new Error('create: lost'), { name: 'Failed' }), 10], [new Unsure('create: lost'), 1]] as const) {
     world.now = started
     let tries = 0
-    world.before = (method) => { if (method === 'create') { tries++; throw Object.assign(new Error('create: lost'), { name }) } }
+    world.before = (method) => { if (method === 'create') { tries++; throw error } }
     const failed = expect(depositExact(screen().update, offer())).rejects.toThrow('create: lost')
-    await vi.advanceTimersByTimeAsync(20_000)
+    await vi.advanceTimersByTimeAsync(40_000)
     await failed
     expect(tries).toBe(times)
   }
