@@ -72,7 +72,7 @@ On every pull request and every push to main [CI](https://github.com/jfacundoaya
 
 ## Prices
 
-`python scripts/prices.py` repeats the savings and fee figures published in the README and in [the business model](business-model.md). CI runs it too. Its last print is a labeled extra. It repeats the three board cases with a cut at ARS 2,500, which one seller quoted. No headline figure uses it.
+`python scripts/prices.py` repeats the savings and fee figures published in the README and in [the business model](business-model.md). CI runs it too. Its last print is a labeled extra. It repeats the three board cases with a cut at USDC 1.43, which one seller quoted. No headline figure uses it.
 
 ## Independent Testnet checks
 
