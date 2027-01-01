@@ -28,7 +28,7 @@ It builds the contracts, tests the Wasm files of the demo, the gate and the perm
 
 ## Checking a published site
 
-Publish the site before the documents that link to it. Then open `/#/judge` and check that the title is **Watch it run by itself**.
+Publish the site before the documents that link to it. Then open `/#/judge` and check that the title is **Watch the automatic demo**.
 
 ```sh
 cd web

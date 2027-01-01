@@ -262,7 +262,7 @@ If the agent names its user as the owner, only that person can confirm the picku
 - If the answer to a payment gets lost, the page keeps the public number of that transaction in the browser and asks for it before it sends anything else, also after a reload. A browser that does not keep data forgets it when the page closes. The steps that prepare a demo purchase are not kept, because they move no money of yours.
 - `/api/agents` prepares one purchase at a time in each server and writes how long each part took. Two servers that start together can still prepare one each.
 - The arbiter decides with a contract call and has no screen of its own yet.
-- Today an order is opened by the demo, by the Cut screen with a throwaway account as an example shop, or from the command line.
+- Today an order is opened by the demo, by the fixed-price screen, by the Cut screen with a throwaway account as an example shop, or from the command line.
 - If a buyer picks up and never says so, the shop's payment waits until someone asks the contract for it. Anyone can do it once the time to report a problem is over.
 - You pay in USDC. Opening the account needs no wallet app. Paying in pesos is on the [roadmap](roadmap.md).
 - Inspire suggests ideas of an AI that fit your piece. If the AI does not answer, it matches your question by keywords against the 42 ideas we wrote. If it has no idea to suggest, it says so.
@@ -273,7 +273,7 @@ If the agent names its user as the owner, only that person can confirm the picku
 
 ## Tests
 
-82 tests pass in `nestra`. That makes 115 contract tests. The web has 1,427 unit tests. [CI](https://github.com/jfacundoayala/nestra/actions/workflows/ci.yml) repeats them on every pull request and every push to main. Commands, Safari counts and the claim map are in [Testing](testing.md). Every public claim and its proof is in [claims](claims.md).
+82 tests pass in `nestra`. That makes 115 contract tests. The web has 1,432 unit tests. [CI](https://github.com/jfacundoayala/nestra/actions/workflows/ci.yml) repeats them on every pull request and every push to main. Commands, Safari counts and the claim map are in [Testing](testing.md). Every public claim and its proof is in [claims](claims.md).
 
 ## AI and prior work
 

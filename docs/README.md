@@ -44,6 +44,7 @@ Each section points to the source for a different question. Monetary examples us
 | [Business model](business-model.md) | Who pays what, what do people really save, what does NESTRA keep and where does it not work? |
 | [Supplier inquiry](supplier-inquiry.md) | Which suppliers can combine orders, and what does a local MDF quote look like once the costs are in? |
 | [Field notes](field-notes.md) | What did Lucía buy herself, what did she ask her classmates and what did sellers answer? |
+| [Buyer research](buyer-validation.md) | What did four buyers write about leftovers and shared orders, and what should we test next? |
 | [First market](pilot.md) | Who are the first users in Resistencia, why start with shops and why in this region? |
 | [Roadmap](roadmap.md) | What comes next, in which order, and what has to be true before mainnet? |
 

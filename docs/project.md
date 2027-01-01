@@ -84,7 +84,7 @@ You can cause several of these yourself in the demo, and report a problem from *
 |---|---|---|
 | **[The last spot](https://nestramarket.vercel.app/?lang=en#/last-spot)** | Take the open spot on a shared unit | Real transactions on testnet |
 | **My order**, after you take the spot | Follow each step, get money back, confirm the pickup, see who holds the money | Real transactions on testnet |
-| **[Watch it run by itself](https://nestramarket.vercel.app/?lang=en#/judge)** | One tap. A program plays an order that works and one that fails, line by line | Real transactions on testnet |
+| **[Watch the automatic demo](https://nestramarket.vercel.app/?lang=en#/judge)** | One tap. A program plays an order that works and one that fails, line by line | Real transactions on testnet |
 | **[What if something goes wrong?](https://nestramarket.vercel.app/?lang=en#/what-if)** | Make the order fail and watch the money come back | Real transactions on testnet |
 | **[Try to cheat](https://nestramarket.vercel.app/?lang=en#/cheat)** | Ask the contract for six things that nobody should get, and read why it refuses | The live contract on testnet answers. Nothing is signed or sent |
 | **[Cut](https://nestramarket.vercel.app/?lang=en#/cut)** | See how your pieces fit on a unit, and share the plan with a link | Calculated by the page. If you ask, it opens your plan as a real shared unit on testnet with an example shop |

@@ -27,7 +27,7 @@ The diagram shows the purchase paths. A buyer can confirm pickup, and the contra
 | [`contracts/gate`](../contracts/gate), [`mailbox`](../contracts/mailbox), [`permit`](../contracts/permit) | Orders paid by AI agents and a person's limit for theirs |
 | [`contracts/demo`](../contracts/demo) and [`person`](../contracts/person) | Prepare a group order for each visitor and play the other people |
 | [`contracts/build.sh`](../contracts/build.sh), [`mutants.txt`](../contracts/mutants.txt), [`rust-toolchain.toml`](../contracts/rust-toolchain.toml) | The build of the six contracts, the rules that are broken on purpose and the pinned Rust version. See the [contracts README](../contracts/README.md) |
-| [`deployments`](../deployments) | `testnet.json`: the addresses and the hashes of the deployed contracts. The page and the scripts read it |
+| [`deployments`](../deployments) | `testnet.json`: the addresses and the hashes of the deployed contracts. The page and the scripts read it. `build.json`: the records to rebuild the same six files |
 | [`web/src`](../web/src) | The page. Its folders are [below](#the-page) |
 | [`web/server`](../web/server) | The [three server functions](#the-server), for agents, Inspire and its pictures, with their parts and tests |
 | [`web/e2e`](../web/e2e) | The demo, tested in a real browser |
@@ -39,7 +39,7 @@ The diagram shows the purchase paths. A buyer can confirm pickup, and the contra
 | [`scripts`](../scripts), pictures and previews | `idea_pictures.py` and `material_samples.py` render the pictures of ideas and materials, `preview.html` is the page behind the link preview |
 | [`scripts`](../scripts), other entries | `unique.mjs` searches the public list of entries of the hackathon for the same subject. What each script needs and printed is in the [scripts README](../scripts/README.md) |
 | [`docs`](README.md) | Every document, with the question it answers. `docs/audits` has our reviews, `docs/images` and `docs/brand` the pictures and the logo |
-| [`.github/workflows`](../.github/workflows) | `ci.yml` on every pull request and every push to main, `verify-contracts.yml` compares the build with Testnet, `published-site.yml` buys on the published site and `deep-checks.yml` breaks the rules of the contracts one at a time |
+| [`.github/workflows`](../.github/workflows) | `ci.yml` on every pull request and every push to main, `verify-contracts.yml` compares the build with Testnet, `published-site.yml` buys on the published site, `deep-checks.yml` breaks the rules of the contracts one at a time and `attest-contracts.yml` attests separate contract builds |
 | Root | `README.md`, [`AGENTS.md`](../AGENTS.md) with the short instructions, [`CONTRIBUTING.md`](../CONTRIBUTING.md), [`SECURITY.md`](../SECURITY.md), [`THIRD_PARTY.md`](../THIRD_PARTY.md), `LICENSE`, `vercel.json` and `.nvmrc` with the Node version |
 
 There is no database. Open purchases, open spots and balances are read from the contract. The browser remembers which purchase belongs to this visit, and [a new phone can find it](#accounts).
@@ -99,7 +99,7 @@ Money is never a floating-point number in the code. It is a `bigint` counted in 
 |---|---|
 | **Fingerprint or face** | A smart account by OpenZeppelin, opened with [Smart Account Kit](https://github.com/stellar/smart-account-kit). In the demo, one touch makes the deposit and another confirms the pickup |
 | **Try it without an account** | A test key made in the browser, for trying the demo |
-| **A wallet you already have** | Varial (Freighter), xBull or Albedo, through [Stellar Wallets Kit](https://github.com/Creit-Tech/Stellar-Wallets-Kit), on the last spot screen of the demo. The wallet's own account sends the steps only the buyer can take: setting up the order, the deposit, and confirming the pickup or reporting a problem. The page keeps its public address and which wallet it is, and nothing else (`web/src/stellar/asWallet.ts`, `web/src/stellar/wallet.ts`) |
+| **A wallet you already have** | Varial (Freighter), xBull or Albedo, through [Stellar Wallets Kit](https://github.com/Creit-Tech/Stellar-Wallets-Kit), on the last spot and fixed-price screens. The wallet's own account sends the steps only the buyer can take: setting up the order, the deposit, and confirming the pickup or reporting a problem. The page keeps its public address and which wallet it is. For a fixed-price deposit it also keeps the order number and its deadline (`web/src/stellar/asWallet.ts`, `web/src/stellar/wallet.ts`) |
 
 **Finding the account from another phone** (`web/src/stellar/find.ts`). When the passkey is a synced one, Google or Apple copy it to the person's other devices. A passkey that stays on one device, such as a hardware key, is not copied, and losing that device loses the account. Either way, a passkey does not say which account it opens. The usual answer is to ask an indexer, one more service to trust. The address of the account comes from two things: the passkey and the key that created it. So we write the public half of that key in the passkey's own record. On a new phone, one touch brings both. The page works out the address, checks in Stellar's public history how the account was created, and asks the contract for the purchase it is in. Test `W7` does it between two phones.
 

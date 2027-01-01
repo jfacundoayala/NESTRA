@@ -10,6 +10,7 @@ import { address, fund, happened, i128, net, read, send, server, submit, u32, ty
 import { pay, struct } from './contract'
 import { paid } from './receipt'
 import { refused } from './refused'
+import { sendInTurn } from './turn'
 
 const group = snapshot(true)
 const amounts = [...group.orders, ...group.seats].map(row => row.deal.cost)
@@ -29,9 +30,6 @@ const TO_ARRIVE = 15
 
 /** How many questions in a row Stellar may leave unanswered while the group closes, before the run stops. */
 const MOST_MISSED = 20
-
-/** How many times an order is opened again when somebody else took its number. */
-const MOST_TAKEN = 4
 
 /** A position whose money is still inside the contract. */
 const HELD = 0
@@ -123,18 +121,11 @@ export async function depositExact(update: Update, offer: Offer, own?: Own): Pro
   const tiers = xdr.ScVal.scvVec([struct({ min_qty: u32(group.units), unit_price: i128(group.price) })])
   // Stock must cover the minimum plus one buyer's cap.
   let deadline = 0
-  const open = async () => {
+  // If somebody else opens an order at the same moment this one asks for the next number, each time with the whole time ahead.
+  const opened = await sendInTurn(shop, async () => {
     deadline = await clock() + (own ? OPEN_WALLET : OPEN)
-    return call(shop, 'create', who(shop), tiers, u32(group.units + 2), u32(2), u64(deadline), u64(TO_DELIVER))
-  }
-  // Orders are numbered one after the other. If somebody else opens one at the same moment that number is taken,
-  // the network turns this one down and nothing moved, so the next number is asked for, each time with the whole time ahead.
-  const again = (left: number) => async (error: Error): Promise<Awaited<ReturnType<typeof open>>> => {
-    if (error.name !== 'Failed' || !left) throw error
-    await new Promise(resolve => setTimeout(resolve, Math.random() * 3000))
-    return open().catch(again(left - 1))
-  }
-  const opened = await open().catch(again(MOST_TAKEN))
+    return to('create', who(shop), tiers, u32(group.units + 2), u32(2), u64(deadline), u64(TO_DELIVER))
+  })
   const number = Number(opened.value)
   const id = u32(number)
   update({ id: number })

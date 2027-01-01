@@ -2,11 +2,11 @@
 
 NESTRA runs live on Stellar Testnet, and this guide lets you check every step yourself. No wallet, no registration and no real money. Every visitor gets their own purchase, and the other buyers are automated in sections 1 to 3. In section 4 the other buyer is a second person, or you in a private window. Each action below has the result you should see next to it.
 
-If Stellar's test network is down, the page tells you after 20 seconds, or 45 in **What if something goes wrong?** and **Watch it run by itself**. You can also go straight to [the same demo without the network](https://nestramarket.vercel.app/?simulation&lang=en#/last-spot).
+If Stellar's test network is down, the page tells you after 20 seconds, or 45 in **What if something goes wrong?** and **Watch the automatic demo**. You can also go straight to [the same demo without the network](https://nestramarket.vercel.app/?simulation&lang=en#/last-spot).
 
 ## One tap, about a minute
 
-Open **[Watch it run by itself](https://nestramarket.vercel.app/?lang=en#/judge)** and tap **Start**. There is a link to it at the foot of every screen, **For judges**. A program does the tapping, not a person, and the shop, the workshop and the other buyers are ours and automated. It uses a throwaway account, so an order of yours is not touched.
+Open **[Watch the automatic demo](https://nestramarket.vercel.app/?lang=en#/judge)** and tap **Start**. There is a link to it at the foot of every screen, **For judges**. A program does the tapping, not a person, and the shop, the workshop and the other buyers are ours and automated. It uses a throwaway account, so an order of yours is not touched.
 
 | Step | You should see |
 |---|---|
@@ -117,7 +117,7 @@ These commands are for a machine with Node 24. Contract commands also need Rust 
 | `node scripts/judge.mjs` (nothing to install) | `26 ok, 0 FAIL, 0 could not be checked, 1 skipped`. After `npm ci` in `web` it also runs the solvency check and says `27 ok` and `0 skipped` |
 | `node scripts/solvency.mjs` after `npm ci` in `web` | What the contract on testnet holds and what it owes, with a difference of 0, or more if someone sent it USDC |
 | `python scripts/prices.py` (`python3` on Linux and Mac) | Printed savings for acrylic, MDF and melamine, from 17.5% to 41.0% for the three board cases. Shared MDF 5.5 mm fee line `NESTRA charges 4,068`. Shared melamine fee line `NESTRA charges 9,087`. Ten melamine units fee line `NESTRA charges 69,724`. The script exits 0 |
-| `(cd web && npm ci && npm test)` | `Test Files  119 passed (119)` and `Tests  1427 passed (1427)` |
+| `(cd web && npm ci && npm test)` | `Test Files  119 passed (119)` and `Tests  1432 passed (1432)` |
 | `(cd contracts/nestra && cargo test --locked)` from the repository root | `test result: ok. 82 passed; 0 failed; 1 ignored` |
 | `(cd web && npx playwright install chromium)` | Chromium downloads. Only the first time |
 | `(cd web && CI=1 VITE_NETWORK=none npm run e2e)` | `149 passed` and `51 skipped`. This mode runs without a wallet or a network. Network tests are skipped. Run the receipt check against Testnet with `CI=1 VITE_NETWORK=testnet npm run e2e -- exact.spec.ts` in `web` |
@@ -131,7 +131,7 @@ The [English walkthrough](https://nestramarket.vercel.app/video/nestra-demo-en.m
 ## If something does not work
 
 - **It could not set up the test account.** It depends on Stellar's test network and its faucet, Friendbot. Wait a moment and tap **Try again**.
-- **You want to start over.** Tap **Restart demo** at the bottom.
+- **You want to start over.** Tap **Restart demo for another person** at the bottom.
 - **You prefer to run it on your computer.** See [How to run](../README.md#how-to-run). You need Node 24 and no keys. Run `cd web && npm ci && npm run dev`. It prints a local address, usually `http://localhost:5173`. Open `http://localhost:5173/#/last-spot` and tap **Try it without an account**. The page talks to the contracts already on Stellar testnet, so it needs internet. To watch one order that works and one that fails, open `#/judge` and tap **Start**. Add `?simulation` before the `#` to use no network. There the first button is **Deposit 20.00 USDC**, because no account is needed.
 
 ## Verify a fixed price and an agent payment
