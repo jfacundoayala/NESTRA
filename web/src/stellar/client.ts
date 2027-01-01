@@ -1,4 +1,4 @@
-import { Account, Address, Asset, Config, Contract, Keypair, nativeToScVal, Operation, rpc, scValToNative, TransactionBuilder, xdr, type Transaction } from '@stellar/stellar-sdk'
+import { Account, Address, Asset, Config, Contract, Keypair, nativeToScVal, Operation, rpc, scValToNative, SorobanDataBuilder, TransactionBuilder, xdr, type Transaction } from '@stellar/stellar-sdk'
 import { ledgerOfCursor } from './events'
 import { network } from './network'
 import { patience } from './patience'
@@ -65,8 +65,26 @@ const last = new Map<string, Promise<unknown>>()
 
 /** A transaction that is about to leave, and until when the network can take it, in milliseconds. */
 export interface Sent { hash: string; until: number }
-/** `leaving`: hears of the transaction before it is sent, for whoever has to look for it after a reload. */
-interface Extra { approved?: xdr.SorobanAuthorizationEntry[]; leaving?: (sent: Sent) => void }
+/**
+ * `leaving`: hears of the transaction before it is sent, for whoever has to look for it after a reload.
+ * `crowded`: others write to the same order at the same moment, so the call asks for more room than it measured alone.
+ */
+interface Extra { approved?: xdr.SorobanAuthorizationEntry[]; leaving?: (sent: Sent) => void; crowded?: boolean }
+
+/** Bytes that an order can grow while a call is on its way. Five buyers together add less than half of this. */
+const ROOM = 4096
+/** A call is measured against the order as it stands. If others get in first, the order is larger and what was measured falls short. */
+export function roomy(measured: Transaction): Transaction {
+  const envelope = measured.toEnvelope()
+  const ext = envelope.type === 'envelopeTypeTx' ? envelope.value.tx.ext : undefined
+  if (ext?.type !== 'sorobanData') return measured
+  const { resources, resourceFee } = ext.value
+  const sorobanData = new SorobanDataBuilder(ext.value)
+    .setResources(Math.ceil(resources.instructions * 1.25), resources.diskReadBytes + ROOM, resources.writeBytes + ROOM)
+    .setResourceFee(resourceFee * 2n)
+    .build()
+  return TransactionBuilder.cloneFrom(measured, { sorobanData, networkPassphrase: net.passphrase }).build()
+}
 
 /** Signs, sends and waits until the network confirms it. Each account does one thing at a time: two at once from the same one collide. */
 export function send(signer: Signer, call: Call, extra: Extra = {}): Promise<{ hash: string; value: unknown }> {
@@ -76,13 +94,13 @@ export function send(signer: Signer, call: Call, extra: Extra = {}): Promise<{ h
   return mine
 }
 
-async function sendNow(signer: Signer, call: Call, { approved, leaving }: Extra) {
+async function sendNow(signer: Signer, call: Call, { approved, leaving, crowded }: Extra) {
   const account = await server.getAccount(signer.publicKey())
   const ready = await server.prepareTransaction(build(account, call, approved, 'life' in signer ? signer.life : 60)).catch((error: Error) => {
     // The contract said no at the last moment, and nothing was sent.
     throw /HostError|Error\(Contract/.test(error.message) ? new NoAnswer(`${call.method}: no answer`, { cause: error.message }) : error
   })
-  const { hash, result } = await submit(signer, ready, call.method, leaving)
+  const { hash, result } = await submit(signer, crowded ? roomy(ready) : ready, call.method, leaving)
   return { hash, value: result.returnValue && scValToNative(result.returnValue) }
 }
 

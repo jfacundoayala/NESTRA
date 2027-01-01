@@ -22,13 +22,16 @@ type Update = (data: { id?: number, deposit?: string, unsure?: string, seconds?:
 /** Mary's place among the five who pay. */
 const spot = group.orders.length + EMILY
 /** Seconds an order stays open. A person who deposits with their own wallet reads and approves inside that time, so they get longer. */
-const OPEN = 90
+const OPEN = 60
 const OPEN_WALLET = 240
 /** Seconds a deposit takes to arrive once it is tapped. The screen stops offering it that long before the group closes. */
 const TO_ARRIVE = 15
 
 /** How many questions in a row Stellar may leave unanswered while the group closes, before the run stops. */
 const MOST_MISSED = 20
+
+/** How many times an order is opened again when somebody else took its number. */
+const MOST_TAKEN = 4
 
 /** A position whose money is still inside the contract. */
 const HELD = 0
@@ -38,6 +41,20 @@ type Status = [state: string, price?: bigint]
 type Order = { status: Status, deadline: bigint, delivery_secs: bigint, review_until: bigint, orders: Row[], shared: { seats: Row[] }[] }
 const look = (id: number, reader: string) => read<Order>(reader, { contract: net.nestra, method: 'get', args: [u32(id)] })
 const positions = (order: Order): Row[] => [...order.orders, ...order.shared.flatMap(one => one.seats)]
+
+/**
+ * Sends one call from each of several accounts at once, so they share a ledger instead of waiting for one each.
+ * It ends when every one of them has an answer, so whoever tries again after an error finds nothing still on its way.
+ * One that the network tried and failed moved nothing, and is sent once more.
+ */
+async function together(calls: [Keypair, Call][]) {
+  const answers = await Promise.allSettled(calls.map(([key, call]) => send(key, call, { crowded: true }).catch((error: Error) => {
+    if (error.name !== 'Failed') throw error
+    return send(key, call, { crowded: true })
+  })))
+  const lost = answers.find(one => one.status === 'rejected')
+  if (lost) throw lost.reason
+}
 
 /** One step of the run, which starts at a tap. It gives the next one, when there is one. */
 export type Step = () => Promise<Step | void>
@@ -101,11 +118,23 @@ export async function depositExact(update: Update, offer: Offer, own?: Own): Pro
   const mary = people[spot]!
   await prepare(shop, cutter, own ? buyers.filter((_, i) => i !== spot) : buyers, people)
   let closeSent: string | undefined
-  const call = (key: Keypair, method: string, ...args: xdr.ScVal[]) => send(key, { contract: net.nestra, method, args })
-  const deadline = await clock() + (own ? OPEN_WALLET : OPEN)
+  const to = (method: string, ...args: xdr.ScVal[]): Call => ({ contract: net.nestra, method, args })
+  const call = (key: Keypair, method: string, ...args: xdr.ScVal[]) => send(key, to(method, ...args))
   const tiers = xdr.ScVal.scvVec([struct({ min_qty: u32(group.units), unit_price: i128(group.price) })])
   // Stock must cover the minimum plus one buyer's cap.
-  const opened = await call(shop, 'create', who(shop), tiers, u32(group.units + 2), u32(2), u64(deadline), u64(TO_DELIVER))
+  let deadline = 0
+  const open = async () => {
+    deadline = await clock() + (own ? OPEN_WALLET : OPEN)
+    return call(shop, 'create', who(shop), tiers, u32(group.units + 2), u32(2), u64(deadline), u64(TO_DELIVER))
+  }
+  // Orders are numbered one after the other. If somebody else opens one at the same moment that number is taken,
+  // the network turns this one down and nothing moved, so the next number is asked for, each time with the whole time ahead.
+  const again = (left: number) => async (error: Error): Promise<Awaited<ReturnType<typeof open>>> => {
+    if (error.name !== 'Failed' || !left) throw error
+    await new Promise(resolve => setTimeout(resolve, Math.random() * 3000))
+    return open().catch(again(left - 1))
+  }
+  const opened = await open().catch(again(MOST_TAKEN))
   const number = Number(opened.value)
   const id = u32(number)
   update({ id: number })
@@ -114,13 +143,13 @@ export async function depositExact(update: Update, offer: Offer, own?: Own): Pro
   const pieces = group.seats.map(({ weight, work }, i) =>
     struct({ reserved: address(people[group.orders.length + i]!), weight: u32(Number(weight)), work: i128(work) }))
   await call(cutter, 'open_shared', id, xdr.ScVal.scvVec(pieces))
-  for (const [i, order] of group.orders.entries()) {
-    const key = buyers[i]!
-    await call(key, 'join', id, who(key), u32(order.units), i128(withFee(group.price)))
-  }
   const take = (i: number): Call => ({ contract: net.nestra, method: 'take',
     args: [id, u32(0), u32(i), address(people[group.orders.length + i]!), i128(group.seats[i]!.deal.cost)] })
-  for (const [i, key] of seats.entries()) if (i !== EMILY) await send(key, take(i))
+  // Everybody but Mary comes in at once. Her deposit is the one that completes the group.
+  await together([
+    ...group.orders.map((order, i): [Keypair, Call] => [buyers[i]!, to('join', id, who(buyers[i]!), u32(order.units), i128(withFee(group.price)))]),
+    ...seats.flatMap((key, i): [Keypair, Call][] => i === EMILY ? [] : [[key, take(i)]]),
+  ])
 
   // Each step below can be tapped again after it stopped half way. The second time it asks the contract where
   // the order stands before it sends anything, so nothing is done twice and the wallet is never asked for what is done.
@@ -139,7 +168,7 @@ export async function depositExact(update: Update, offer: Offer, own?: Own): Pro
     update({ pickup: pickupSent, doing: undefined })
     // Her piece is paid for, so there is no deposit of hers left to ask for.
     if (own) held.forget(number)
-    for (const [i, key] of buyers.entries()) if (i !== spot && waits(people[i]!)) await call(key, 'confirm', id, who(key))
+    await together(buyers.flatMap((key, i): [Keypair, Call][] => i !== spot && waits(people[i]!) ? [[key, to('confirm', id, who(key))]] : []))
     const rows = positions(await look(number, shop.publicKey()))
     if (!people.every(one => rows.some(r => r.buyer === one && paid(r))))
       throw Error('Could not verify all five payments')

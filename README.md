@@ -93,7 +93,7 @@ Published prices use a [fixed conversion](docs/business-model.md). Figures are c
 
 ## Working demo: try the product
 
-**[Deposit exactly what Mary owes](https://nestramarket.vercel.app/?lang=en#/exact)**. Tap **Deposit 14.6848 USDC**, keep the tab open for about three minutes and select **Confirm simulated pickup**. Open **View group receipt** to check all five payments.
+**[Deposit exactly what Mary owes](https://nestramarket.vercel.app/?lang=en#/exact)**. Tap **Deposit 14.6848 USDC**, keep the tab open for about two minutes and select **Confirm simulated pickup**. Open **View group receipt** to check all five payments.
 
 <details>
 <summary>Explore the alternate flow with a maximum deposit and change</summary>

@@ -32,7 +32,7 @@ export const TEXTS = {
   exactTogether: ['En grupo, con corte y comisión', 'Together, cutting and fee included'],
   exactSaving: ['Ahorrás', 'You save'],
   exactTerms: ['Un precio fijo, sin vuelto que reclamar. Si el grupo no llega al mínimo, podés recuperar todo el depósito.', 'One fixed price. No change to claim. If the group misses its target, the full deposit is refundable.'],
-  exactGuide: ['Precios de ejemplo y participantes simulados. Solo se usan fondos de prueba. Dejá la pestaña abierta unos tres minutos y confirmá el retiro simulado cuando esté listo.', 'Example prices and simulated participants. Only test funds move. Keep this tab open for about three minutes and confirm the simulated pickup when ready.'],
+  exactGuide: ['Precios de ejemplo y participantes simulados. Solo se usan fondos de prueba. Dejá la pestaña abierta unos dos minutos y confirmá el retiro simulado cuando esté listo.', 'Example prices and simulated participants. Only test funds move. Keep this tab open for about two minutes and confirm the simulated pickup when ready.'],
   exactGuideWallet: ['Precios de ejemplo y participantes simulados. Solo se usan fondos de prueba. Dejá la pestaña abierta unos seis minutos y confirmá el retiro simulado cuando esté listo.', 'Example prices and simulated participants. Only test funds move. Keep this tab open for about six minutes and confirm the simulated pickup when ready.'],
   exactOffline: ['Los pagos requieren Stellar Testnet.', 'Payments require Stellar Testnet.'],
   exactPreparing: ['Preparando el retiro…', 'Preparing pickup…'],

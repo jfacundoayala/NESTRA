@@ -153,12 +153,12 @@ test('a run that loses Stellar after her deposit goes on at one tap, and a depos
   }
 
   await page.goto('/?lang=en#/exact')
-  await expect(page.getByText('Keep this tab open for about three minutes')).toBeVisible()
+  await expect(page.getByText('Keep this tab open for about two minutes')).toBeVisible()
   await page.getByRole('button', { name: 'Enter with your Stellar wallet' }).click()
   await page.getByRole('button', { name: 'Varial (Freighter)' }).click()
   // With a wallet the run is longer, and the screen says so in one place only.
   await expect(page.getByText('Keep this tab open for about six minutes')).toHaveCount(1)
-  await expect(page.getByText('about three minutes')).toHaveCount(0)
+  await expect(page.getByText('about two minutes')).toHaveCount(0)
   await page.getByRole('button', { name: 'Continue without a wallet' }).click()
   await pay()
   const first = await order()

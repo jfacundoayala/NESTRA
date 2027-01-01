@@ -31,7 +31,7 @@ Write down the phone model, the system version and the browser. Keep a screensho
 
 | Do this | You should see |
 |---|---|
-| Open [the fixed-price order](https://nestramarket.vercel.app/?lang=en#/exact) and tap **Deposit 14.6848 USDC** | The deposit is confirmed. Keep the tab open and the screen on for about three minutes |
+| Open [the fixed-price order](https://nestramarket.vercel.app/?lang=en#/exact) and tap **Deposit 14.6848 USDC** | The deposit is confirmed. Keep the tab open and the screen on for about two minutes |
 | Tap **Confirm simulated pickup** | **All five payments verified. No change due.** **Save** |
 
 The temporary accounts live only in the open tab. If the phone locks or the tab reloads, start the step again and note it.
