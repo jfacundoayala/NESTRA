@@ -46,6 +46,8 @@ export interface Visit {
   demo: string
   secret: string
   account?: Account
+  /** Only the demo's purchase of the last spot knows about it, and the account made with a fingerprint comes first. */
+  wallet?: Wallet
   /** Key of the practice agent, which never has any USDC. */
   practice?: string
   /** An order that the practice agent sent and nobody knows yet whether it got in. `until`: when the network stops taking it, in milliseconds. */

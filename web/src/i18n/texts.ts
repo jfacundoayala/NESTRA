@@ -631,6 +631,7 @@ export const TEXTS = {
   doingOrder: ['Armando una compra de prueba en Stellar…', 'Setting up a test order on Stellar…'],
   doingCheck: ['Revisando lo que vas a aprobar…', 'Checking what you are about to approve…'],
   doingApprove: ['Esperando tu huella o tu cara…', 'Waiting for your fingerprint or face…'],
+  doingWallet: ['Esperando que apruebes en tu wallet…', 'Waiting for you to approve in your wallet…'],
   doingDeposit: ['Depositando {deposit} de prueba en Stellar…', 'Depositing {deposit} of test money on Stellar…'],
   doingClose: ['Cerrando la compra en Stellar…', 'Closing the group order on Stellar…'],
   doingBack: ['Retirando {amount} del contrato en Stellar…', 'Taking {amount} out of the contract on Stellar…'],
