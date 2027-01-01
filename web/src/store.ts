@@ -31,7 +31,7 @@ export interface Making {
   /** When it was saved, in milliseconds. */
   at: number
 }
-/** A piece of material somebody has at hand and wrote down, in millimetres. */
+/** A piece of material somebody has at hand and wrote down, in millimeters. */
 export interface Material { id: string; material: string; w: number; h: number; mm: number }
 /** Whole units reserved with a group, only in the simulation. */
 export interface GroupOrder { group: string; units: number; /** In the smallest unit of USDC, as text. */ deposit: string; at: number }

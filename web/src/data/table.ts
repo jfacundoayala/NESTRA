@@ -3,7 +3,7 @@ import type { Making } from '../store'
 import type { Purpose } from './ideas'
 import { isMaterial, MATERIALS } from './offers'
 
-/** One piece of material on the table of Inspire, in whole millimetres. `offer` is the post it was taken from. */
+/** One piece of material on the table of Inspire, in whole millimeters. `offer` is the post it was taken from. */
 export interface OnTable extends Size { material: string; mm: number; offer?: string }
 
 /** The three pieces the table starts with, as an example. */

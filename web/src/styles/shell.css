@@ -5,7 +5,7 @@ header { display: flex; align-items: center; justify-content: space-between; gap
 nav { display: flex; align-items: stretch; gap: clamp(2px, 1vw, 14px); }
 nav button { position: relative; display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 8px 6px; font-size: 1rem; }
 nav img { width: 24px; height: 24px; }
-/* Where the person is: the colour of the brand and a line under the name, never only the colour. */
+/* Where the person is: the color of the brand and a line under the name, never only the color. */
 nav .active { color: var(--brand); font-weight: bold; }
 nav .active::after { content: ''; position: absolute; left: 6px; right: 6px; bottom: 0; height: 2px; background: var(--brand); }
 .access { display: flex; align-items: center; gap: 14px; }

@@ -1,7 +1,7 @@
 import { useLanguage } from '../i18n'
 import type { Size } from '../layout/pack'
 
-/** What the measures of Cut are read and typed in. The plan is always kept in whole millimetres, so changing this changes no size. */
+/** What the measures of Cut are read and typed in. The plan is always kept in whole millimeters, so changing this changes no size. */
 export type Length = 'mm' | 'cm'
 
 export function useLength(unit: Length) {

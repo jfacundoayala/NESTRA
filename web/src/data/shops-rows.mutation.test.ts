@@ -17,7 +17,7 @@ test('each simulated sheet keeps its prices, savings, used part and drawing', ()
   })
 })
 
-test('shops keep their distance and where they cut, and near means up to ' + NEAR + ' metres', () => {
+test('shops keep their distance and where they cut, and near means up to ' + NEAR + ' meters', () => {
   expect(NEAR).toBe(500)
   expect(SHOPS.map((s) => ({ id: s.id, near: cutsNear(s), cut: s.cut, km: s.km }))).toEqual(SHOPS_KNOWN)
   expect(cutsNear({ cut: { where: 'near', metres: NEAR } } as never)).toBe(true)

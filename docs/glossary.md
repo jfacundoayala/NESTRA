@@ -1,6 +1,6 @@
 # Glossary
 
-What each NESTRA word means. The page speaks Spanish and English, so each entry gives the word in both, the name the code uses and what it is easily confused with. The page has [a shorter version](https://nestramarket.vercel.app/#/glossary) for buyers.
+What each NESTRA word means. The page speaks Spanish and English, so each entry gives the word in both, the name the code uses and what it is easily confused with. The page has [a shorter version](https://nestramarket.vercel.app/?lang=en#/glossary) for buyers.
 
 **In one line:** a **shop** opens a **group order**, several people take a **spot** on a **shared unit**, a **contract** holds their **deposits**, and each one gets a **piece** at a lower **final price**.
 
@@ -83,8 +83,8 @@ Some materials carry *board* or *unit* in their own name, such as melamine board
 | **Buyer** | Quien compra | `buyer` | Whoever joins a group order. Each buyer's money moves separately. | |
 | **Shop** | Comercio | `supplier`, and `shop` in the permit | The business that sells the material. It opens the group order, chooses the workshop and says when the goods are ready. | The workshop. In the United States "shop" can also be a place where wood is cut: here it never is |
 | **Workshop** | Taller | `workshop` | The business that cuts the shared unit. It sets the price of its work when it opens the unit. | The shop |
-| **Arbiter** | Árbitro | `arbiter`, `resolve` | Who decides a reported problem, with two options only: pay the shop and the workshop, or refund the buyer. In this prototype it is the NESTRA team. | An administrator. An arbiter cannot take the money or change the rules |
-| **Mary, Anna and John** | María, Ana y Juan | `cast`, `person` | Made-up buyers. The visitor plays Mary, and small contracts play the others. | Real users |
+| **Arbiter** | Árbitro | `arbiter`, `resolve` | Who decides a reported problem, with two options only: pay the shop and the workshop, or refund the buyer. On testnet the NESTRA team holds this role. | An administrator. An arbiter cannot take the money or change the rules |
+| **Mary, Anna and John** | María, Ana y Juan | `cast`, `person` | Example buyers. The visitor plays Mary, and small contracts play the others. | Real users |
 
 ## The money
 

@@ -2,7 +2,7 @@ import { asOne, type Placed, type Size } from '../layout/pack'
 import { SheetPlan, usePlanText } from './SheetPlan'
 
 /**
- * A plan that two people share. Each one has one place and one colour, whatever number of pieces they take:
+ * A plan that two people share. Each one has one place and one color, whatever number of pieces they take:
  * `first` are the pieces of the one it calls `word`, and the other place says the letters of its pieces.
  */
 export function SharedPlan({ placed, first, word, labels, looks, ...rest }: {

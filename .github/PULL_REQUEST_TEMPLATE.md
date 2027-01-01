@@ -8,7 +8,7 @@
 
 ## Before asking for a review
 
-- [ ] Each commit title briefly describes its own change in English, without chat prompts
+- [ ] Each commit title briefly describes its own change in English
 - [ ] The tests of what I touched pass
 - [ ] New code that holds money has a test of its way out
 - [ ] Every new visible text is in Spanish and English in `web/src/i18n/texts.ts`

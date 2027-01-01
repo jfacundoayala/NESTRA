@@ -47,7 +47,7 @@ export function fitOf(pieces: Piece[], offer: Offer, arrived?: number[], step?: 
   const { spot, sheet, others } = free
   // Proven: a piece longer or wider than the place whichever way it is turned, or more surface than there is.
   if (pieces.some((piece) => short(piece) > short(spot) || long(piece) > long(spot)) || area(pieces) > spot.w * spot.h) return { state: 'no' }
-  // The place as a sheet of its own. Its edges are already apart from the neighbours, so the margin of the search is given back.
+  // The place as a sheet of its own. Its edges are already apart from the neighbors, so the margin of the search is given back.
   const room = { w: spot.w + 2 * GAP, h: spot.h + 2 * GAP }
   const tries: [Fit, () => Placed[] | null][] = [
     ['fits', () => pack(pieces, false, room)],

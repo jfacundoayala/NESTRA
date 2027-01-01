@@ -1,10 +1,10 @@
 # Contributing
 
-NESTRA is a hackathon project by Lucía Paz and Juan Facundo Ayala. It runs only on Stellar testnet with test money and it has not been audited.
+Lucía Paz and Juan Facundo Ayala have built NESTRA together since day one. It is our entry for Stellar Hacks: Full Orbit and it runs on Stellar Testnet with test funds.
 
 ## You found a problem
 
-[Open an issue](https://github.com/jfacundoayala/nestra/issues/new/choose). Tell us what you did, what you expected and what happened. If it is about a purchase, add the link to its transaction. No real money is at risk, so the report can be public. More in [SECURITY.md](SECURITY.md).
+[Open an issue](https://github.com/jfacundoayala/NESTRA/issues/new/choose). Tell us what you did, what you expected and what happened. If it is about a purchase, add the link to its transaction. The project uses test funds only, so the report can be public. What protects the money and how to report are in [SECURITY.md](SECURITY.md).
 
 ## You want to change something
 
@@ -14,7 +14,7 @@ Use Node 24. The file `.nvmrc` says so.
 
 ## Commit summaries
 
-Keep each commit focused on one change. Use a short English title that tells readers what changed when they browse the file list. For example, “Show the final deposit before payment” describes the result. Leave chat prompts, task numbers and progress updates out of the title. Keep related files together and preserve individual commits when merging.
+Keep each commit focused on one change. Use a short English title that tells readers what changed when they browse the file list. For example, “Show the final deposit before payment” describes the result. Leave task numbers and progress updates out of the title. Keep related files together and preserve individual commits when merging.
 
 ## Run the tests
 

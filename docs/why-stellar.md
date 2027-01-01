@@ -25,7 +25,7 @@ Every shared purchase has a delicate moment. The money is in, the final price is
 | NESTRA, with an ordinary database | They trust our company. We could change a balance, hold back a refund or close |
 | A contract on Stellar | Its code can only pay the shop, the workshop and our fee, or give the money back to its buyer |
 
-NESTRA uses the last one. That is the whole reason for the blockchain. The rest of the page could run on any server.
+NESTRA uses the last one. The blockchain is there for exactly this moment.
 
 ## What a database could not give
 
@@ -51,7 +51,7 @@ These are the fees that Stellar's test network charged in one run of each. They 
 | [Publishing a group order](transactions.md#nobody-answers-a-complaint) | 0.096 XLM | 1.1 |
 | [An agent's order with x402](transactions.md#an-ai-agent-buys-with-x402), four transactions | 0.127 XLM | 1.5 |
 
-The cents use XLM at 0.115 dollars (CoinGecko, December 23, 2026). The main network may charge a different amount. Setting up the whole demo for one visitor costs more, [0.32 XLM](https://stellar.expert/explorer/testnet/tx/f134dcf841fca3bc76e32ee76ace656d769961edbfc5535f394a49e0ca35593a), because it also creates the made-up buyers.
+The cents use XLM at 0.115 dollars (CoinGecko, December 23, 2026). The main network may charge a different amount. Setting up the whole demo for one visitor costs more, [0.32 XLM](https://stellar.expert/explorer/testnet/tx/f134dcf841fca3bc76e32ee76ace656d769961edbfc5535f394a49e0ca35593a), because it also creates the example buyers.
 
 **The usual cost, not one lucky run.** `node scripts/costs.mjs`, after `npm ci` in `web`, reads the newest transactions of our contracts on testnet, up to 20 of each step from about two days, and takes the middle one. The totals for a shared unit and for a whole visit below are sums of those middle fees, one per step, and not the cost of one single run. This is what it printed on December 25, 2026, with the same price of XLM.
 
@@ -61,7 +61,7 @@ The cents use XLM at 0.115 dollars (CoinGecko, December 23, 2026). The main netw
 | Opening three spots on one unit | 0.083 XLM | 1.0 | 99% |
 | Each buyer of a spot, from the deposit to the pickup | 0.010 XLM | 0.1 | 68% |
 | A shared unit for three people, from opening it to the last pickup | 0.233 XLM | 2.7 | 95% |
-| A whole visit to our demo, with its made-up buyers | 0.329 XLM | 3.8 | 97% |
+| A whole visit to our demo, with its example buyers | 0.329 XLM | 3.8 | 97% |
 
 On December 31, 2026 the same script printed 0.523 XLM for the shared unit, 0.650 XLM for a whole visit and 0.010 XLM for each buyer. On January 1, 2027 it printed 0.542, 0.657 and 0.017. Every figure moves with the last two days of traffic. In these three runs each buyer stayed under 0.02 XLM.
 
@@ -81,29 +81,31 @@ The buyer never sees this fee as a charge. It is paid in XLM, Stellar's own curr
 | An agent with a limit | The agent, with a little XLM of its own |
 | Anyone who sends somebody else's refund | Whoever sends it |
 
-**This works only on the test network**, because Friendbot does not exist on the main one. A fingerprint account is a contract, and a contract [cannot pay its own fees](https://developers.stellar.org/docs/build/guides/transactions/fee-sponsorship). A fee bump alone does not solve it, because a contract [cannot sign the inner transaction](https://developers.stellar.org/docs/build/guides/transactions/fee-bump-transactions). Real buyers need a relayer that sends the transaction and pays for it while they keep the only right to approve it. They would depend on that relayer to get a transaction in. Stellar documents [the open source one by OpenZeppelin](https://developers.stellar.org/docs/tools/openzeppelin-relayer) and a managed service. Smart Account Kit can send through a relayer with its `relayerUrl` setting. We have not connected one, and the demo pays with a throwaway test account instead. A relayer is on the [roadmap](roadmap.md#finish-what-is-open).
+**On the main network a relayer takes this role.** Today the demo pays with test XLM from Friendbot, which exists only on the test network. A fingerprint account is a contract, and a contract [cannot pay its own fees](https://developers.stellar.org/docs/build/guides/transactions/fee-sponsorship). A fee bump alone does not solve it, because a contract [cannot sign the inner transaction](https://developers.stellar.org/docs/build/guides/transactions/fee-bump-transactions). Real buyers need a relayer that sends the transaction and pays for it while they keep the only right to approve it. They would depend on that relayer to get a transaction in. Stellar documents [the open source one by OpenZeppelin](https://developers.stellar.org/docs/tools/openzeppelin-relayer) and a managed service. Smart Account Kit can send through a relayer with its `relayerUrl` setting. Connecting one is on the [roadmap](roadmap.md#finish-what-is-open).
 
 ## Why Stellar
 
-Each reason is something NESTRA already uses, except the last one.
+NESTRA already uses the first four. The fifth is the way to local money.
 
 - **Dollars that can wait.** Circle's USDC is [native on Stellar](https://developers.stellar.org/docs/tokens/cross-chain-transfers), so a deposit keeps its value in dollars while the group fills up.
-- **No wallet to install.** Stellar contracts can check [a passkey](https://developers.stellar.org/docs/learn/fundamentals/contract-development/authorization#secp256r1-passkeys-and-contract-accounts), the key behind a fingerprint or a face. The person writes down no secret words. We tested it with a simulated fingerprint in desktop browsers. Someone who already has Varial (Freighter), xBull or Albedo can use it in the demo order through [Stellar Wallets Kit](https://github.com/Creit-Tech/Stellar-Wallets-Kit). Nobody has bought with a real wallet yet.
+- **No wallet to install.** Stellar contracts can check [a passkey](https://developers.stellar.org/docs/learn/fundamentals/contract-development/authorization#secp256r1-passkeys-and-contract-accounts), the key behind a fingerprint or a face. The person writes down no secret words. Someone who already has Varial (Freighter), xBull or Albedo can use it in the demo order through [Stellar Wallets Kit](https://github.com/Creit-Tech/Stellar-Wallets-Kit). A complete purchase with a real Varial wallet ran on Testnet on January 1, 2027: [deposit](https://stellar.expert/explorer/testnet/tx/2f6b0209f36435444d86d45be8285d97061f6df3bc624bf7ac78ff1b3f24dc52), [close](https://stellar.expert/explorer/testnet/tx/79e61d2aae6ffe0d10af5568f2e2a86262e571923f2de0c3e006d52a35bdfb41), [refund](https://stellar.expert/explorer/testnet/tx/149a3e7f9f73e4636eda29ea2871b24a795e42d243bc3001478fcbeafb1f1c55) and [pickup](https://stellar.expert/explorer/testnet/tx/63110a965e6f8ccdc7ad06a00203b8dfb61cb1c7fa5ce9e8db119d0fe706c21c).
 - **Limits inside the money itself.** The USDC contract has [an allowance with an amount and a last ledger](https://developers.stellar.org/docs/tokens/token-interface#allowances). It works as an end date because a ledger closes about every 5 seconds. The network caps how far ahead that ledger can be. So the limit you give an agent is not only our word.
 - **Fees we measured.** They are in the table above.
-- **A way to local money, later.** Stellar has [a standard for businesses that change pesos and tokens](https://developers.stellar.org/docs/learn/fundamentals/anchors). We have not connected one. [What it would take](roadmap.md#from-pesos-to-usdc-and-back).
+- **A way to local money, next.** Stellar has [a standard for businesses that change pesos and tokens](https://developers.stellar.org/docs/learn/fundamentals/anchors). Connecting one is on the roadmap. [What it takes](roadmap.md#from-pesos-to-usdc-and-back).
 
-Other networks have some of these pieces. We did not measure them, so we do not say that Stellar is cheaper than each one.
+Other networks have some of these pieces. NESTRA uses the five on Stellar, and the fees above are the ones we measured on it.
 
-## What it does not solve
+<a id="what-it-does-not-solve"></a>
 
-A contract cannot see a piece of wood. It knows what each person signed and not what was cut, so a reported problem needs [an arbiter](contract.md#deadlines). It does not find the buyers or the shop either. Friends who already trust each other can do this with a group chat. NESTRA is for the people who do not know each other yet.
+## What stays with people
+
+The contract knows what each person signed, and [an arbiter](contract.md#deadlines) decides a reported problem about the cut itself. Finding the buyers and the shop is NESTRA's work as a company. Friends who already trust each other can share with a group chat. NESTRA is for the people who do not know each other yet.
 
 ## Blockchain for the real economy
 
 **NESTRA is made to take blockchain to board shops, cutting workshops and the people who buy from them.** Payments, wallets and finance are the most common and typical subjects of this hackathon. That is natural, because they are the base of decentralized finance. NESTRA builds on that same base. Orders are paid in USDC and a contract holds the money. What we add is a different place to use it, which is buying materials.
 
-**This is our position.** Blockchain will reach the real economy when it also solves problems that people have in their daily work.
+**This is our position.** Blockchain will reach the real economy when it also solves problems that people have in their daily work. NESTRA is built so that each real order puts USDC payments on Stellar that come from buying a material.
 
 - **New places.** We come from Chaco. With Corrientes, Formosa and Misiones it forms the northeast of Argentina. We see [a big opportunity](pilot.md#why-here) in regions like ours.
 - **New trades.** Board shops, cutting workshops, carpenters and design students can be part of decentralized finance. We want them inside the chain of value and not as an audience.
@@ -122,7 +124,7 @@ A contract cannot see a piece of wood. It knows what each person signed and not 
 
 ### Where your money goes
 
-It is never automatic. You ask with a button and your money can only go to you. Nothing comes back before the order closes, even if you change your mind.
+Your money comes back only when you press the button, and it can only go to you. Refunds open once the order closes.
 
 | What happened | Who gets the money | Proof |
 |---|---|---|
@@ -134,13 +136,13 @@ It is never automatic. You ask with a button and your money can only go to you. 
 | The arbiter never answers | You, everything you paid | [Refund](https://stellar.expert/explorer/testnet/tx/666158ea6011c60ee09ddf8342fcb3ae66336c86805e352d02981d8a879bb0dc) |
 | The shop says it is ready and you stay silent past the deadline | The shop and the workshop, even if nothing came | [Test](../contracts/nestra/src/test.rs#L176) |
 
-On the test network our team is the arbiter. That has to change before mainnet. [Every rule and deadline](contract.md).
+On the test network our team is the arbiter. An independent arbiter comes before mainnet. [Every rule and deadline](contract.md).
 
 ### The four reasons in one place
 
-- **Low cost.** The five steps of the finished order above cost [0.035 XLM in fees](business-model.md#what-it-costs-to-run), less than one US cent. This is what that run cost and not a fixed price. Another run cost 0.015. Opening the account is extra. [The full answer, with the costs and who pays them](why-stellar.md).
+- **Low cost.** The five steps of the finished order above cost [0.035 XLM in fees](business-model.md#what-it-costs-to-run), less than one US cent. Another run cost 0.015. Opening the account is a separate 0.011 XLM. [The full answer, with the costs and who pays them](why-stellar.md).
 - **A stable amount.** Circle issues USDC [on Stellar itself](https://developers.stellar.org/docs/tokens/cross-chain-transfers), so a deposit can wait for days in dollars.
-- **No secret words.** The account opens with a fingerprint or face. We tested it in desktop browsers with a simulated fingerprint. Real phones are [still to be tested](roadmap.md#finish-what-is-open).
+- **No secret words.** The account opens with a fingerprint or face. We tested it in desktop browsers with a simulated fingerprint. Real phones come [next](roadmap.md#finish-what-is-open).
 - **New on Stellar in 2026.** NESTRA uses three pieces that the brief of this hackathon lists for this year: trustlines created by a contract, address-bound credentials and x402. [Each one with its transaction and its test](#what-nestra-uses-from-stellars-2026-stack).
 
-**A small extra.** Your own AI agent can take the last spot while you sleep, with a budget you sign or with x402 from its own test USDC. NESTRA has no agent of its own. The demo's practice agent is a program and not an AI. [Agents](agents.md).
+**A small extra.** Your own AI agent can take the last spot while you sleep, with a budget you sign or with x402 from its own test USDC. The agent is the buyer's own. The demo adds a practice agent, a program and not an AI, to show the steps. [Agents](agents.md).

@@ -3,7 +3,7 @@ import { coverage, fits, GAP, pack, problemOf, type Placed } from './pack'
 
 const at = (x: number, y: number, w = 100, h = 100, piece = 0): Placed => ({ x, y, w, h, piece })
 
-test('two pieces exactly one gap apart fit, one millimetre closer they do not, in every direction', () => {
+test('two pieces exactly one gap apart fit, one millimeter closer they do not, in every direction', () => {
   // side by side, either order
   expect(fits([at(10, 10), at(110 + GAP, 10)])).toBe(true)
   expect(fits([at(110 + GAP, 10), at(10, 10)])).toBe(true)

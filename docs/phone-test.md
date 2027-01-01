@@ -1,6 +1,6 @@
 # Test NESTRA on a real phone
 
-A checklist for one person with one phone, in about ten minutes. Our automatic tests run in desktop browsers at phone sizes, 320 and 360 pixels wide, in Chromium and in Safari's engine. They are not a real phone. **Nobody has recorded a run of this checklist on a real phone yet.** When someone does, the results go in [the table at the end](#results).
+A checklist for one person with one phone, in about ten minutes. Our automatic tests run in desktop browsers at phone sizes, 320 and 360 pixels wide, in Chromium and in Safari's engine. On January 1, 2027 a buyer completed the purchase with a real Varial wallet on Testnet, and the [transaction links](security.md#known-risks) are public. This checklist takes the purchase to a phone in your hand. Each run goes in [the table at the end](#results).
 
 Use mobile data or Wi-Fi. Everything runs on Stellar Testnet with test USDC. No wallet, no install and no real money.
 
@@ -34,7 +34,7 @@ Write down the phone model, the system version and the browser. Keep a screensho
 | Open [the fixed-price order](https://nestramarket.vercel.app/?lang=en#/exact) and tap **Deposit 14.6848 USDC** | The deposit is confirmed. Keep the tab open and the screen on for about three minutes |
 | Tap **Confirm simulated pickup** | **All five payments verified. No change due.** **Save** |
 
-If the phone locks or the tab reloads, the temporary accounts are lost and the step has to start again. Note it if that happens.
+The temporary accounts live only in the open tab. If the phone locks or the tab reloads, start the step again and note it.
 
 ## 4. Open an account with your fingerprint or face
 
@@ -61,4 +61,4 @@ Turn the phone to landscape once, and try one screen on slow mobile data.
 
 | Date | Phone and system | Browser | Parts 1 to 5 | What failed |
 |---|---|---|---|---|
-| Not run yet | | | | |
+| First run goes here | | | | |

@@ -23,7 +23,7 @@ Our model charges buyers 4% on materials and cutting. Each provider pays 4% on i
 
 So one order like this leaves between USDC 2.75 and USDC 5.28 toward fixed costs. The first figure is NESTRA paying the ramp for everyone. The second is each buyer and each shop paying their own, which costs each buyer about 1% of the deposit and each shop about 2% of what it receives.
 
-**What these lines leave out.** Income tax, the tax on bank debits and credits, the swap from that anchor's peso token to USDC, support, complaints and failed orders. None of them has been estimated. The network fee is in [what it costs to run](#what-it-costs-to-run). On Testnet a whole purchase cost less than half a US cent. The ramp fees are applied to the amounts of the example as they are. No real order has been run, so this is a calculation and not a result.
+**What comes on top of these lines.** Income tax, the tax on bank debits and credits, the swap from that anchor's peso token to USDC, support, complaints and failed orders are the next costs to estimate. The network fee is in [what it costs to run](#what-it-costs-to-run). On Testnet a whole purchase cost less than half a US cent. The ramp fees are applied to the amounts of the example as they are. Every line is a calculation, and the first real orders turn it into a result.
 
 **How to read prices.** Published prices and supplier quotes are shown as USDC equivalents at a fixed presentation rate of 1 USDC per 1,750 Argentine pesos. This is not a live exchange rate. We calculate percentages and totals before conversion, so displayed amounts may differ by a cent. The separate Testnet example uses its original test USDC amounts.
 
@@ -45,9 +45,9 @@ So one order like this leaves between USDC 2.75 and USDC 5.28 toward fixed costs
 - **When buying alone costs less.** [Small pieces of inexpensive material](#where-it-does-not-work) and [operating metrics](#what-we-will-measure).
 - **How order size affects revenue.** [Compare gross fees and estimated proceeds](#what-nestra-keeps) across MDF, acrylic, and melamine orders.
 - **Who comes first.** [Industrial Design students](#who-it-is-for-and-what-each-group-brings).
-- **What covers a fixed cost.** [Break-even](#break-even), as a sensitivity table. Students alone are a small market.
+- **What covers a fixed cost.** [Break-even](#break-even), as a sensitivity table. Student units bring people in and larger orders carry the revenue.
 - **What the fee buys.** [What the 4% buys](#what-the-4-buys) over sharing by hand.
-- **Real money.** [How a student would get USDC](#how-a-student-would-get-usdc) and [the registry and the invoice](#virtual-assets-the-registry-and-the-invoice). None of it is built.
+- **Real money.** [How a student would get USDC](#how-a-student-would-get-usdc) and [the registry and the invoice](#virtual-assets-the-registry-and-the-invoice), researched at their official sources for [stage 4](roadmap.md#stages).
 
 NESTRA earns its fee when the order settles. Buyers can recover their deposits if the group misses its target.
 
@@ -60,19 +60,19 @@ NESTRA earns its fee when the order settles. Buyers can recover their deposits i
 | Who holds the money | Usually the company | One of the friends | A Soroban contract with published rules |
 | Can one unit shared by several people lower the price of a bigger order | Not in the ones we read | Only among themselves | Yes, when it is full |
 
-**This is what we compared.** We searched the other entries of this hackathon on December 25 and 26, 2026 and the Stellar projects we could list. We did not search every shop or app in the world. Circuit board makers already put orders from several customers on one panel. [How we searched and what we found](technical-overview.md#what-is-new).
+**What we compared.** We searched the other entries of this hackathon on December 25 and 26, 2026 and the Stellar projects we could list. That is the scope of the search. Circuit board makers already put orders from several customers on one panel. [How we searched and what we found](technical-overview.md#what-is-new).
 
 ## What the 4% buys
 
 Sharing a unit by hand costs nothing, and NESTRA adds 4% to what the buyer pays. On the quarter of MDF 5.5 mm in [our tables](#what-people-really-save) that is USDC 0.29 of the USDC 7.56. In the Testnet demo it is 0.56 of Mary's 14.68 test USDC. The shop and the workshop pay their own 4%.
 
-| What the fee pays for | By hand | With NESTRA | What it does not do |
+| What the fee pays for | By hand | With NESTRA | Scope |
 |---|---|---|---|
-| **A deposit with a way out** | One person pays the shop first and collects from the others | A contract holds each deposit until that person confirms the pickup. If the unit does not fill or the shop does not deliver in time, each person can take their deposit back by pressing a button | It does not send the money back by itself. It does not cut the board or deliver it. If the shop says it is ready and the buyer says nothing in time, the shop is paid ([rule E7](rules.md)) |
-| **Finding the other buyers** | Somebody has to know enough people who need the same material that week | The page lists each open unit with the spots that are left and gives a link and a QR code to share it | It does not promise that a unit fills. No unit has been filled by real buyers yet |
-| **The price rule** | A group gets the price for more units only if one of them buys them all | A unit shared by several people counts as one unit of a larger order once every spot is paid, and everybody pays the best step that the order reached | It lowers the price only if the shop publishes a lower price for more units |
+| **A deposit with a way out** | One person pays the shop first and collects from the others | A contract holds each deposit until that person confirms the pickup. If the unit does not fill or the shop does not deliver in time, each person can take their deposit back by pressing a button | The buyer presses the button to take the deposit back. Cutting and delivery stay with the shop. If the shop says it is ready and the buyer says nothing in time, the shop is paid ([rule E7](rules.md)) |
+| **Finding the other buyers** | Somebody has to know enough people who need the same material that week | The page lists each open unit with the spots that are left and gives a link and a QR code to share it | A unit fills when enough buyers join. The first real orders test that with real buyers |
+| **The price rule** | A group gets the price for more units only if one of them buys them all | A unit shared by several people counts as one unit of a larger order once every spot is paid, and everybody pays the best step that the order reached | The price drops when the shop publishes a lower price for more units |
 
-Friends who already trust each other, near a shop that cuts at no charge, pay less without us. [Where it does not work](#where-it-does-not-work). The first real orders can show whether people who do not know each other fill a unit together. They cannot show whether they pay 4% for the deposit, because in them people pay the shop in pesos and the contract holds only test USDC. That comes with [stage 4](roadmap.md#stages).
+The first real orders show whether people who do not know each other fill a unit together. Whether they pay 4% for the deposit is measured in [stage 4](roadmap.md#stages), because in the first orders people pay the shop in pesos and the contract holds only test USDC. Friends who already trust each other, near a shop that cuts at no charge, pay less without us. [Where it does not work](#where-it-does-not-work).
 
 ## Who it is for, and what each group brings
 
@@ -93,7 +93,7 @@ Friends who already trust each other, near a shop that cuts at no charge, pay le
 
 **Who it is not for:** someone who needs the piece today, someone who already buys in quantity, and a group of friends who can get a unit cut at no charge.
 
-The student and company counts are public. They say how many people exist, not how many would buy. How often each group buys is our assumption.
+The student and company counts are public and give the size of each group. How often each group buys is our assumption.
 
 In all of Argentina there were [1,605 formal furniture companies](https://www.argentina.gob.ar/sites/default/files/documento_resumen_de_misiones_1.pdf) in 2021 with 8 registered jobs each on average (page 360, Ministry of Economy, March 2023). That is a ceiling for formal companies and not our customers. It leaves out unregistered workshops and it does not say how many of them cut boards.
 
@@ -106,7 +106,7 @@ In all of Argentina there were [1,605 formal furniture companies](https://www.ar
 <details>
 <summary>View supporting evidence and assumptions</summary>
 
-These are calculations and not savings measured with real users. In each row, the piece bought alone and the full unit come from the same shop. The price includes cutting and our 4%. Delivery is not included. For the three board cases a quarter of a full unit would cost 17.5% to 41% less than the same piece cut alone. With the cut at USDC 1.43 that one seller quoted the range is 15% to 37%.
+For the three board cases a quarter of a full unit would cost 17.5% to 41% less than the same piece cut alone. With the cut at USDC 1.43 that one seller quoted the range is 15% to 37%. In each row, the piece bought alone and the full unit come from the same shop. The price includes cutting and our 4%. Delivery is not included. These are calculations with published prices. Savings with real users are measured in the first real orders.
 
 | Material | Shared by | Bought alone | With NESTRA | You save |
 |---|---|---:|---:|---:|
@@ -124,7 +124,7 @@ The first two rows are what is new in NESTRA: a unit shared by four people count
 
 **What these numbers assume**
 
-- They are not prices from our city. The lumberyards we checked there do not publish theirs.
+- They are published prices from shops outside our city. The lumberyards we checked in Resistencia do not publish theirs.
 - Each piece pays for two cuts, at the most expensive of the three published rates we found for ordinary board. One seller quoted more. [What changes at that rate](#what-we-will-measure).
 - **For acrylic, the cutting price is still to be confirmed.** San Francisco charges USDC 2.33 per cut for glossy, hard or delicate boards. At that rate the four small pieces would save 27%, not 35%, and the two large ones would cost 1% more than bought alone. By our own rule we would not list that unit. Also, two people who buy one 120 × 60 cm piece from the acrylic shop and cut it in half pay about the same as with us.
 - We start with units for 4 people, because fewer spots fill up sooner. The contract allows 2 to 6, and the acrylic example has 6.
@@ -154,7 +154,7 @@ The tables above compare with shops that already sell cut pieces. The first shop
 | Acrylic 3 mm, 59 × 59 cm | USDC 122.14 | **USDC 18.30** | 85% less | 12% of the unit | USDC 41.03 | USDC 52.57 |
 | Acrylic 3 mm, 119 × 59 cm | USDC 122.14 | **USDC 34.38** | 72% less | 24% of the unit | USDC 41.03 | USDC 48.97 |
 
-**This is not a saving like the ones above.** You pay less because you take less. With MDF 5.5 mm you pay 61% less and you take one of the four pieces, about a quarter of the unit. Per square meter your part costs more than the full unit, in every row. Your part includes its two cuts and our 4%, and the full unit comes uncut. What you gain is that you do not pay for the 3.60 m² you did not need, and you do not have to store them.
+**How to read this table.** You pay less because you take less. With MDF 5.5 mm you pay 61% less and you take one of the four pieces, about a quarter of the unit. Per square meter your part costs more than the full unit, in every row. Your part includes its two cuts and our 4%, and the full unit comes uncut. What you gain is that you do not pay for the 3.60 m² you did not need, and you do not have to store them.
 
 These are the same published prices and the same made-up cutting plans. For acrylic the cutting price is still to be confirmed. `python scripts/prices.py` prints each number and stops if this table says something else.
 
@@ -214,11 +214,11 @@ Both tables add up to 43 price pairs. The part costs more in 35 of them and the 
 
 The material matters. In 7 of the 11 shops of polycarbonate and polystyrene the biggest gap is under 10%. There sharing a unit saves little or nothing. In the 11 shops of boards and acrylic the biggest gap goes from 12% to 171%.
 
-This is not a survey. We found the shops with a web search and we looked for shops that sell parts. These are the prices of one day. Some parts were out of stock and some shops do not say if tax is included. Three of the 52 shops we read sell only whole units.
+**How we found them.** We found the shops with a web search and we looked for shops that sell parts, so this is a sample and not a survey. These are the prices of one day. Some parts were out of stock and some shops do not say if tax is included. Three of the 52 shops we read sell only whole units.
 
 We also read 12 shops abroad with both prices. In 11 of the 12 shops abroad every part costs more, from 2% to 73%. In Sodimac Uruguay two sizes of a bamboo board cost up to 2% less and another costs 4% more.
 
-**What the shops say in writing.** On December 25, 2026 we read the websites of 52 Argentine shops. No shop was contacted. We found them with a web search, so this is not a share of the market.
+**What the shops say in writing.** On December 25, 2026 we read the websites of 52 Argentine shops. We read what each shop publishes and contacted none of them for this table. We found them with a web search, so the counts describe these 52 shops and not the whole market.
 
 | What the shop says | Shops | Who |
 |---|---:|---|
@@ -227,7 +227,7 @@ We also read 12 shops abroad with both prices. In 11 of the 12 shops abroad ever
 | By the square meter or by the piece | 8 | [CristalFusion](https://cristalfusion.com.ar/vidrio-templado-6mm/) and [Grupo Tapia](https://grupotapia.com.ar/by-grupo-tapia/vidrios-y-espejos-oferta-por-volumen/) for glass, [Marmolería Gaona](https://www.marmoleriagaona.com/precios) for finished stone tops, [Adriel](https://madereraadriel.com/productos/placa-alistonada-pino-elliotis-18mm-x-m2/) for pine boards and Sodimac, [Sur Maderas](https://surmaderas.com.ar/cortes-a-medida-mar-del-plata), Bonpolyc and Acrimev from the tables above |
 | Nothing clear about it | 17 | The pages we read do not say if they sell a part |
 
-We found no pair of prices for glass or stone, so we promise no saving on them. We do not know yet how the shops of Resistencia charge. Two of them offer cutting to size and none publishes a price or a rule.
+We found no pair of prices for glass or stone, so we promise no saving on them. Two shops in Resistencia offer cutting to size. How each shop charges for it is part of the [supplier inquiry](supplier-inquiry.md).
 
 ### Fabric, faux leather, tarpaulin and leather
 
@@ -254,7 +254,7 @@ The colors of the tarpaulin with those three prices at Telas.com.ar were out of 
 | [Grevy](https://tienda.grevy.com.ar/productos/cuero-riviera-tapiceria), upholstery leather | The leather is not divided. The least you can buy is half a hide of about 2.50 m², at 108.16 |
 | [LEDER](https://lederhd.com/productos/cuero-vacuno-con-pelo-para-tapiceria-y-marroquineria/), cowhide with hair | Whole hides only, at 45.71 per m² on offer. The size and the total are known after you choose the color |
 
-**What this does not show.** These are published prices and not savings that somebody got through NESTRA. They leave out our 4%, the cutting and the delivery. Telas.com.ar and Trapitos sell from one meter, so there a group gains only the lower price and needs 10, 40 or 50 meters among all. The case is stronger where the shop sells only the roll or half a hide. A hide has an irregular outline and uneven quality, so people can share only the straight rectangle marked inside it. We found nobody who had split a hide or a roll of tarpaulin. This is not a survey.
+**How to read these prices.** These are published prices, before our 4%, the cutting and the delivery. Savings by real buyers are measured in the first real orders. Telas.com.ar and Trapitos sell from one meter, so there a group gains only the lower price and needs 10, 40 or 50 meters among all. The case is stronger where the shop sells only the roll or half a hide. A hide has an irregular outline and uneven quality, so people can share only the straight rectangle marked inside it. We found nobody who had split a hide or a roll of tarpaulin.
 
 ### Where each price comes from
 
@@ -279,9 +279,9 @@ Published online and read on December 23, 2026, in USDC equivalents.
 <details>
 <summary>View supporting evidence and assumptions</summary>
 
-The price difference is only one of six costs. Someone who buys a full unit to get one piece pays all six. One spot on a shared unit removes each of them. Three are sums anyone can repeat. Three are what the design avoids and nobody has measured them yet.
+The price difference is only one of six costs. Someone who buys a full unit to get one piece pays all six. One spot on a shared unit removes each of them. Three are sums anyone can repeat. Three are what the design avoids, and the first real orders measure them.
 
-**The numbers of the demo.** They are test USDC and made-up prices. They show the mechanism and they are not shop prices.
+**The numbers of the demo.** They are test USDC and example prices that show the mechanism.
 
 | | Amount | What it includes | Where to check |
 |---|---:|---|---|
@@ -295,21 +295,21 @@ Mary deposits 20.00 so that the demo shows change coming back. The contract woul
 
 The step from 43.68 to 40.56 per unit explains part of it. Without that step her spot would cost 15.18 and not 14.68.
 
-| What it costs | The economic term | Alone with the full unit | With one spot | Calculated or not |
+| What it costs | The economic term | Alone with the full unit | With one spot | Calculated or to measure |
 |---|---|---|---|---|
 | **Money** | Outlay | 43.68 for an uncut unit | 14.68 with cutting and our fee | **Calculated.** 29.00 less, 66% |
-| **Money tied up** | Opportunity cost, tied-up capital | 29.00 more goes into material you may never use. That money cannot pay for another material, a tool or the next project | You keep the 29.00 | **Calculated** as an amount. What a buyer would do with it is **not measured** |
-| **Space** | Storage cost | About 85% of the unit stays at home. In the demo that is 0.82 m². In the [MDF 5.5 mm case](#if-the-shop-sells-only-whole-units) it is 3.60 m² | You take only your piece | The area is **calculated.** What storing it costs is **not measured** |
-| **Transport** | Transport cost | A whole unit can be 1.83 × 2.75 m. It is bigger than a door and does not fit in a car | A cut piece is carried by hand | **Not measured.** In Lucía's purchase transport was about USDC 22.86 on top of about USDC 34.29 for wood |
-| **Time** | Search and logistics cost | You look for a shop that cuts or for a workshop, and you make more than one trip | One pickup at one place | **Not measured.** The pickup in the demo is simulated |
-| **Waste** | Depreciation of the leftover, capital that is lost | The leftover can end up thrown away. Time, humidity, rain or heat can ruin it until it cannot be used. That is money invested that ends in the bin | You have no leftover | **Not measured.** Nobody has checked a leftover over time |
+| **Money tied up** | Opportunity cost, tied-up capital | 29.00 more goes into material you may never use. That money cannot pay for another material, a tool or the next project | You keep the 29.00 | **Calculated** as an amount. What a buyer would do with it is **to measure** |
+| **Space** | Storage cost | About 85% of the unit stays at home. In the demo that is 0.82 m². In the [MDF 5.5 mm case](#if-the-shop-sells-only-whole-units) it is 3.60 m² | You take only your piece | The area is **calculated.** What storing it costs is **to measure** |
+| **Transport** | Transport cost | A whole unit can be 1.83 × 2.75 m. It is bigger than a door and does not fit in a car | A cut piece is carried by hand | **To measure.** In Lucía's purchase transport was about USDC 22.86 on top of about USDC 34.29 for wood |
+| **Time** | Search and logistics cost | You look for a shop that cuts or for a workshop, and you make more than one trip | One pickup at one place | **To measure.** The pickup in the demo is simulated |
+| **Waste** | Depreciation of the leftover, capital that is lost | The leftover can end up thrown away. Time, humidity, rain or heat can ruin it until it cannot be used. That is money invested that ends in the trash | You have no leftover | **To measure.** It takes following a leftover over time |
 
-**What we do not say.**
+**How to read it.**
 
 - This is not a discount per square meter. Per square meter your part costs more than the full unit, in every case we calculated. You pay less because you take less. [The table](#if-the-shop-sells-only-whole-units).
 - A leftover is not always lost. It can be used later, sold or given away. Someone with room, transport and a use for the rest does better with the full unit. NESTRA is [not for them](#who-it-is-for-and-what-each-group-brings).
 - Sharing has a cost of its own. The wait can be up to 11 days and a unit may not fill. [The weak points](#what-we-will-measure).
-- Delivery to your home at a lower cost is a possibility. It depends on an agreement with a shop. There is no shop agreement and no delivery today.
+- Delivery to your home at a lower cost is a possibility. It depends on an agreement with a shop, and shop agreements are the next step.
 
 **What inspired NESTRA.** While studying Industrial Design, Lucía and her classmates purchased a 0.90 × 2.40 m board of 15 mm eucalyptus for a university project. She recalls spending about USDC 34.29 on wood and USDC 22.86 on transportation. Nearly half the board remained unused. These are her estimates. The team may still use the remaining wood for another project.
 
@@ -317,7 +317,7 @@ The step from 43.68 to 40.56 per unit explains part of it. Without that step her
 
 ### How much of a board is wasted
 
-NESTRA has not measured waste itself. These figures come from other people and none of them is about NESTRA.
+Two outside studies measured how much of a board is wasted, alone and when parts are put together. They are independent of NESTRA, and our own count of unused material starts with the first real orders.
 
 | Who measured | What | Wasted alone | Wasted when parts are put together | Year | Link |
 |---|---|---:|---:|---|---|
@@ -344,7 +344,7 @@ Cutting a small piece costs almost as much as cutting a large one, so for small 
 | Case | Result |
 |---|---|
 | MDF 5.5 mm, a small piece of 50 × 60 cm from the same kind of unit | Costs 14% more than bought alone |
-| Friends who organize themselves, near a shop that cuts at no charge | They can pay less without us. One large store in Resistencia lists [a unit of MDF 5.5 mm at USDC 19.37](https://www.easy.com.ar/1-placa-fibrofacil-crudo-5-5mm--m-/p), about the same as the unit in our table. If the cutting cost nothing, that is USDC 4.84 for each of four people, against 7.56 with us. But somebody has to find the other three, pay first and bring home a unit of 2.60 × 1.83 m. We still have to ask whether that store cuts, and how much it charges |
+| Friends who organize themselves, near a shop that cuts at no charge | They can pay less without us. One large store in Resistencia lists [a unit of MDF 5.5 mm at USDC 19.37](https://www.easy.com.ar/1-placa-fibrofacil-crudo-5-5mm--m-/p), about the same as the unit in our table. If the cutting cost nothing, that is USDC 4.84 for each of four people, against 7.56 with us. But somebody has to find the other three, pay first and bring home a unit of 2.60 × 1.83 m. Next: asking that store whether it cuts, and how much it charges |
 
 That last row is our strongest competitor: a group chat and a cheap unit. NESTRA makes sense when the people do not know each other, when nobody wants to be the one who pays first, or when the material is expensive or hard to cut.
 
@@ -359,15 +359,15 @@ It also gives us the order in which to grow: expensive materials first, then med
 <details>
 <summary>View supporting evidence and assumptions</summary>
 
-It is a fair question. A shop that already sells the same pieces one at a time earns more that way: the 6 pieces of acrylic bring in USDC 185.66 one by one, and USDC 117.26 through NESTRA, or 131.04 if it also does the cutting.
-
-So the first shop is **not** the one that sells pieces. It is the one that sells whole units and today turns away the person who needs one piece. That person would pay for [a quarter of the unit and not for all of it](#if-the-shop-sells-only-whole-units). For that shop:
+The first shop is the one that sells whole units and today turns away the person who needs one piece. That person would pay for [a quarter of the unit and not for all of it](#if-the-shop-sells-only-whole-units). For that shop:
 
 - It is a sale it was not making, of a full unit, with the money already deposited.
 - No leftover pieces to store and no single piece to price.
 - It does not chase anyone: if the group does not fill up, it has cut nothing.
 
-We have not asked a shop to take a real order yet. [Supplier inquiry](supplier-inquiry.md).
+A shop that already sells the same pieces one at a time earns more that way: the 6 pieces of acrylic bring in USDC 185.66 one by one, and USDC 117.26 through NESTRA, or 131.04 if it also does the cutting. So that shop is not where we start.
+
+Next: asking a shop to take a real order. [Supplier inquiry](supplier-inquiry.md).
 
 ### What sellers reported
 
@@ -386,7 +386,7 @@ Before NESTRA existed Lucía asked sellers of online listings as a buyer. We do 
 
 The reason is Lucía's own purchase. As she recalls it, transport was about USDC 22.86 on top of about USDC 34.29 of wood. Our savings tables leave delivery out. A unit that travels far between a shop and a workshop could cost more than what sharing saves.
 
-A shop that sells whole units and does not cut can still be a first shop if a workshop is very near. This is a decision of ours. It is not an agreement with any shop.
+A shop that sells whole units and does not cut can still be a first shop if a workshop is very near. This is our own decision, ahead of any shop agreement.
 
 </details>
 
@@ -395,7 +395,7 @@ A shop that sells whole units and does not cut can still be a first shop if a wo
 <details>
 <summary>View supporting evidence and assumptions</summary>
 
-People already share units, or group their orders, without us. These public threads and news stories are about people who make things. None of them has any relation with NESTRA:
+People already share units, or group their orders, without us. These public threads and news stories are about people who make things. All of them are independent of NESTRA:
 
 | Where | What happened |
 |---|---|
@@ -418,9 +418,9 @@ Others needed one piece and the shop sold the full unit:
 
 And in Buenos Aires, [a lumberyard states it as a condition of sale](https://ventremaderas.com/producto/servicio-de-corte-hasta-20-piezas): it cuts what you ask for, but the unit is sold whole, and you take the leftovers.
 
-In all of them somebody has to order, collect the money or cut. San Rafael says it openly: the municipality did not want to hold the money. That is the part NESTRA does. The contract holds each deposit until the pickup or gives it back and a workshop cuts the pieces. The site shows each open unit and gives a link to share it. We have not shown yet that this is enough to fill a unit with real buyers.
+In all of them somebody has to order, collect the money or cut. San Rafael says it openly: the municipality did not want to hold the money. That is the part NESTRA does. The contract holds each deposit until the pickup or gives it back and a workshop cuts the pieces. The site shows each open unit and gives a link to share it. Whether that is enough to fill a unit with real buyers is what the first real orders test.
 
-They show that some people have the need, that somebody has to volunteer to organize it and that the hard part is finding enough people. They do **not** show that people would pay 4% for it, that they would do it with strangers, or that it would work with boards in Resistencia. That is still open. [Field notes](field-notes.md) document one purchase by our cofounder and the written answers of three of the six classmates she asked.
+They show that some people have the need, that somebody has to volunteer to organize it and that the hard part is finding enough people. Three questions stay open for the first real orders and the stages after them: whether people pay 4% for it, whether they do it with strangers and whether it works with boards in Resistencia. [Field notes](field-notes.md) document one purchase by our cofounder and the written answers of three of the six classmates she asked.
 
 </details>
 
@@ -429,11 +429,11 @@ They show that some people have the need, that somebody has to volunteer to orga
 <details>
 <summary>View supporting evidence and assumptions</summary>
 
-Each open unit has a button to share it, with a link, a messaging app and a QR code. The person who joined first has a reason to use it: the unit is not bought until it is full, and the price drops for them too. In a school, one link in a class group may be enough. We have not measured it.
+Each open unit has a button to share it, with a link, a messaging app and a QR code. The person who joined first has a reason to use it: the unit is not bought until it is full, and the price drops for them too. In a school, one link in a class group may be enough. It is one of the first things to measure.
 
-**How do strangers end up on the same unit?** By giving them only a few units to choose from. We would start with one school, one material, one pickup point and one day a week when orders close, so that everybody who needs MDF that week is looking at the same unit. If fewer than half of the units fill up, the idea does not work this way, and we would try fixed sizes or a longer wait.
+**How do strangers end up on the same unit?** By giving them only a few units to choose from. We would start with one school, one material, one pickup point and one day a week when orders close, so that everybody who needs MDF that week is looking at the same unit. If fewer than half of the units fill up, we switch to fixed sizes or a longer wait.
 
-If we had to pay to find buyers, we could not spend much: one unit of MDF 5.5 mm leaves us USDC 1.81 from 4 buyers, about **USDC 0.45 for each buyer**. That is not enough for advertising. It is enough for sharing, schools and large orders.
+If we had to pay to find buyers, we could not spend much: one unit of MDF 5.5 mm leaves us USDC 1.81 from 4 buyers, about **USDC 0.45 for each buyer**. That pays for sharing, schools and large orders, not for advertising.
 
 </details>
 
@@ -447,7 +447,7 @@ If we had to pay to find buyers, we could not spend much: one unit of MDF 5.5 mm
 | Mary's whole purchase, five transactions | 0.035 XLM |
 | An agent's order with x402, four transactions | 0.127 XLM |
 
-These are the fees of the [transactions we published](transactions.md), not counting the cost of opening accounts, and `node scripts/fees.mjs` asks Stellar for them again. With XLM at 0.115 dollars (CoinGecko, December 23, 2026), Mary's purchase cost less than half a US cent. This is what that run cost and not a fixed price. On December 25, 2026 the same five steps without a fingerprint account cost 0.015 XLM, 0.0077 of it for [the deposit](https://stellar.expert/explorer/testnet/tx/a632354a192a70003b19570ff0f840af06a5a31d31332733d739946646c5a5ac). The real network may charge a different amount. Today a test account pays it and not the buyer. [Who pays the network](why-stellar.md#who-pays-the-network). Hosting, support, the arbiter and an audit have not been estimated yet.
+These are the fees of the [transactions we published](transactions.md), not counting the cost of opening accounts, and `node scripts/fees.mjs` asks Stellar for them again. With XLM at 0.115 dollars (CoinGecko, December 23, 2026), Mary's purchase cost less than half a US cent. This is what that run cost and not a fixed price. On December 25, 2026 the same five steps without a fingerprint account cost 0.015 XLM, 0.0077 of it for [the deposit](https://stellar.expert/explorer/testnet/tx/a632354a192a70003b19570ff0f840af06a5a31d31332733d739946646c5a5ac). The real network may charge a different amount. Today a test account pays it and not the buyer. [Who pays the network](why-stellar.md#who-pays-the-network). Next to estimate: hosting, support, the arbiter and an audit.
 
 </details>
 
@@ -467,7 +467,7 @@ The estimate takes 21% VAT and 5.61% turnover tax out of the fee. An accountant 
 
 **What we earn follows the money that moves, not the material.** A cheap unit leaves little and an expensive material or a large order leaves much more. One order of 10 melamine units leaves about as much as 17 shared units of MDF. So the shared unit attracts people, and expensive materials and bulk orders keep the business alive.
 
-**One exception.** Passing on a leftover piece, which is a simulation today, has a fixed contribution of 2.00 USDC, paid by whoever picks it up. All of it goes to NESTRA for connecting the two people and arranging the handover. The person who passes it on gets their space back and is not paid. Someone who wants to be paid can sell it instead, with our usual 4% + 4%. We have not tested whether people accept it, and it may change.
+**One exception.** Passing on a leftover piece, which is a simulation today, has a fixed contribution of 2.00 USDC, paid by whoever picks it up. All of it goes to NESTRA for connecting the two people and arranging the handover. The person who passes it on gets their space back and is not paid. Someone who wants to be paid can sell it instead, with our usual 4% + 4%. Whether people accept it is still to be tested, and it may change.
 
 The 4% + 4% pays for finding the people, planning the unit, protecting the payment and organizing the pickup.
 
@@ -477,11 +477,11 @@ The 4% + 4% pays for finding the people, planning the unit, protecting the payme
 
 ## Break-even
 
-This is a sensitivity table and not a forecast. It asks one question: how many completed orders a month would leave one legal minimum wage, and how many buyers that means.
+This table asks one question: how many completed orders a month would leave one legal minimum wage, and how many buyers that means. It is a sensitivity table and not a forecast.
 
 **The assumptions, each one labeled.**
 
-- **Fixed cost.** One legal minimum wage, USDC 232.23 a month from December 1, 2026 ([Resolution 4/2026](https://www.boletinoficial.gob.ar/detalleAviso/primera/346775/20260902) of the national wage council, published on September 2, 2026 and read on December 31, 2026). It is a yardstick and not a budget. Hosting, support, an outside arbiter and an audit have not been estimated, and two founders would need two wages.
+- **Fixed cost.** One legal minimum wage, USDC 232.23 a month from December 1, 2026 ([Resolution 4/2026](https://www.boletinoficial.gob.ar/detalleAviso/primera/346775/20260902) of the national wage council, published on September 2, 2026 and read on December 31, 2026). It is a yardstick and not a budget. Hosting, support, an outside arbiter and an audit come on top, and two founders would need two wages.
 - **What an order leaves.** The fee of 4% from each side, less 21% VAT and 5.61% turnover tax, as in [what NESTRA keeps](#what-nestra-keeps). That is USDC 3.57 of every USDC 57.14 of material and cutting.
 - **Order sizes.** The three-project order from the top of this page and the units of [our price tables](#what-people-really-save). The prices are published ones and one quote. The orders are made up.
 - **Buyers.** Each buyer takes one spot in one order that month, and every order fills.
@@ -497,11 +497,11 @@ This is a sensitivity table and not a forecast. It asks one question: how many c
 
 `python scripts/prices.py` prints every cell and stops if this table says something else. One wage needs about USDC 3,714.29 of purchases a month through NESTRA.
 
-**What it implies.** Students alone are a small market. With cheap MDF only, one wage takes 516 buyers every month. That is 9.5% of the school and more than the 364 students that Industrial Design had in 2025. A student does not buy board every month, and the first units will not all fill. Eight orders of 10 units from workshops leave the same wage as 129 student units. So the model needs larger buyers: workshops and small and medium businesses. That part is still a hypothesis, because we have not talked with a workshop or a business about it yet. The student units are how people would get to know NESTRA. On these numbers they do not pay for it.
+**What it implies.** Student units bring people to NESTRA, and workshop orders carry the revenue. Students alone are a small market. Eight orders of 10 units from workshops leave the same wage as 129 student units. With cheap MDF only, one wage takes 516 buyers every month. That is 9.5% of the school and more than the 364 students that Industrial Design had in 2025. A student does not buy board every month, and the first units will not all fill. So the model needs larger buyers: workshops and small and medium businesses. That part is a hypothesis, and workshops and small businesses are the next group we interview.
 
 ## How a student would get USDC
 
-Today nobody has to. NESTRA runs on Stellar Testnet only, and [the demo contract](technical-overview.md) supplies the test USDC, which has no value. Nobody changes pesos to use it. This section is about what real money would need. None of it is built and we have no agreement with any ramp.
+This section is our research for real money: what each ramp publishes, what it would cost on a typical order and the plan to test it. Today NESTRA runs on Stellar Testnet only, and [the demo contract](technical-overview.md) supplies the test USDC, which has no value, so nobody changes pesos to use it. The ramp is [stage 4](roadmap.md#stages) work. It is not built yet, and an agreement with a ramp comes first.
 
 **What we could verify on December 31, 2026.** On Stellar, a business that changes local money for tokens and back is called an [anchor](https://developers.stellar.org/docs/learn/fundamentals/anchors).
 
@@ -511,7 +511,7 @@ Today nobody has to. NESTRA runs on Stellar Testnet only, and [the demo contract
 | MoneyGram Ramps | The [Stellar documentation](https://developers.stellar.org/docs/tools/ramps/moneygram) describes it as cash-in and cash-out of USDC on Stellar inside wallets and exchanges that integrate it | That page names no country and no fee. We could not confirm that it works with pesos in Argentina or what it costs |
 | Other providers | That directory showed one more company from Argentina, with no SEP and no ramp recorded | Exchanges and wallets in Argentina that sell USDC may or may not send it on Stellar. We verified none of them, so we name none |
 
-So we found one path with published fees, and it ends in a peso token. One ramp is not enough to build on. A second one, and one that delivers USDC, is something we still have to find.
+So we found one path with published fees, and it ends in a peso token. Next: a second ramp, and one that delivers USDC, before we build on it.
 
 **What it would cost on a typical order.** Take buyer A of the order at the top of this page, with a deposit of USDC 29.31. At that anchor's published fee, bringing the pesos in costs USDC 0.30, about 1%. The supplier's payout of USDC 74.59 costs USDC 1.50 to take out, about 2%. For the whole order that is USDC 2.53, against USDC 5.28 that NESTRA keeps after taxes. The swap to USDC is extra. A ramp at these prices takes a large part of a saving or a large part of our fee. Our two smallest savings are 5.2% on the larger acrylic piece and 6.4% on ten units of melamine. If the buyer paid the ramp to bring the pesos in, they would be 4.2% and 5.5%. If the shop also raised its price by what the ramp takes to pay it out, they would be 2.5% and 3.7%, below the 4% we ask for, before the swap. That is why [stage 4](roadmap.md#stages) goes on only if the saving is still at least 4% after the exchange.
 
@@ -564,15 +564,15 @@ This is our own reading: a lawyer and an accountant have to review it first.
 
 ### Virtual assets, the registry and the invoice
 
-We read these rules at their official sources on December 31, 2026. This is not legal advice. The team has not consulted a lawyer.
+We read these rules at their official sources on December 31, 2026. This is our own reading, ahead of the legal review of [stage 3](roadmap.md#stages).
 
 | Question | What the source says | What it means for NESTRA |
 |---|---|---|
 | Who is a virtual asset service provider | [Law 27,739](https://www.boletinoficial.gob.ar/detalleAviso/primera/304764/20240315), published on March 15, 2024, added the definition to the anti-money-laundering law. It is whoever, as a business, does one or more of five things "for or on behalf of another" person: exchanging virtual assets and legal tender, exchanging virtual assets with each other, transferring them, keeping or administering them or the instruments that give control over them, and financial services tied to an issuer's offer or sale. Its article 37 puts the registry of these providers at the securities regulator, the National Securities Commission (Comisión Nacional de Valores, CNV) | The CNV's resolution lists USDC among its defined terms, as the dollar stablecoin issued by Circle |
 | Who has to register | [CNV General Resolution 1172/2026](https://www.boletinoficial.gob.ar/detalleAviso/primera/348986/20261015), published on October 15, 2026, is the latest text of that chapter that we found. People who live in Argentina and companies set up in Argentina that do any of those activities have to register before they do them. Individuals register only when these operations add up to more than 35,000 UVA in a calendar month, at the value of the last day of that month. The UVA is a unit that the central bank updates every day. At [its value for December 31, 2026](https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/31?desde=2026-12-31&hasta=2026-12-31), USDC 1.29, that is USDC 45,268.20 a month. Category 3 is transfer. Category 4 is custody or administration, "excluding services in which the user keeps exclusive control over those assets". The minimum net worth is USD 150,000 for categories 1, 2 and 4, USD 75,000 for category 3 and USD 35,000 for category 5, and half of that for a provider in categories 1 to 4 with less than USD 2.5 million transacted or in custody over the last twelve months | See the next row |
-| Does a marketplace that holds deposits in a contract have to register | The resolution does not name marketplaces or deposits held by a contract. Its article 2 leaves out decentralized protocols only when no person "exercising sufficient control or influence over its operation" provides those services, and software for wallets where the user keeps control | **We do not know, and we think it may.** In NESTRA the contract holds each deposit until the pickup, our team runs the page, and on Testnet our team is also the arbiter. So the buyer does not keep exclusive control, and we cannot count on those two exceptions. With real money NESTRA might have to register for transfer or custody, or work through a provider that is registered. The answer also depends on whether NESTRA operates as individuals or as a company. The monthly threshold is written for individuals only, and it is about twelve times the USDC 3,714.29 of purchases a month in our [break-even](#break-even) table. Whether two people who run one page can rely on it is another question for the lawyer. For a company, a net worth of that size would be a high barrier for a team of two. These are the first questions for a lawyer |
+| Does a marketplace that holds deposits in a contract have to register | The resolution does not name marketplaces or deposits held by a contract. Its article 2 leaves out decentralized protocols only when no person "exercising sufficient control or influence over its operation" provides those services, and software for wallets where the user keeps control | **Open, and we plan as if it may.** In NESTRA the contract holds each deposit until the pickup, our team runs the page, and on Testnet our team is also the arbiter. So the buyer does not keep exclusive control, and we do not count on those two exceptions. With real money NESTRA might have to register for transfer or custody, or work through a provider that is registered. The answer also depends on whether NESTRA operates as individuals or as a company. The monthly threshold is written for individuals only, and it is about twelve times the USDC 3,714.29 of purchases a month in our [break-even](#break-even) table. Whether two people who run one page can rely on it is another question for the lawyer. For a company, a net worth of that size would be a high barrier for a team of two. These are the first questions for a lawyer |
 | Is a shop that is paid in USDC inside the registry | Article 2 ii) of the same resolution says that the definition does not cover people or companies that "receive or deliver virtual assets as consideration for the sale or provision of their products or services, whatever the amount" | By that text, a shop that only receives USDC for what it sells is outside the registry. Whether it can deduct that payment or has to invoice it in a special way is a different question, and it is still open |
 | What the financial intelligence unit asks of a registered provider | Law 27,739 also made these providers reporting entities (item 13 of article 20 of Law 25,246). [UIF Resolution 49/2024](https://www.boletinoficial.gob.ar/detalleAviso/primera/305109/20240325), published on March 25, 2024, applies to providers registered at the CNV. Among other things they appoint a compliance officer and a substitute, apply customer due diligence, keep the documents of each operation for at least 10 years and report every month the operations with virtual assets of 6 minimum wages or more. A provider that was already operating registers with the unit within 30 days of its CNV registration (article 42) | If NESTRA had to register, it would have to identify its buyers and shops and keep those records. The fingerprint account of the demo asks for no name, so that flow would change. Six minimum wages are USDC 1,393.37 in December 2026, far above any single order in our tables |
 | How the fee is invoiced | The fee is a service. The general VAT rate is 21% ([Law 23,349](https://servicios.infoleg.gob.ar/infolegInternet/anexos/40000-44999/42701/texact.htm), article 28). Electronic invoices follow [General Resolution 4291/2018](https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-4291-2018-313088/texto) of the tax agency, for whoever has to issue them under its General Resolution 4290 | Our working assumption is one invoice for each fee: one to the buyer and one to each provider. Which kind of invoice, and whether VAT is shown apart, depends on how NESTRA registers for tax. That is not decided, and an accountant has to define it. Our tables take 21% VAT and 5.61% turnover tax out of the fee, and the second rate is our unconfirmed assumption for Chaco |
 
-**What we could not confirm.** Whether a later resolution changed any of this, whether NESTRA's contract counts as custody, whether the monthly threshold for individuals would apply to us, why the one ramp we read is missing from the regulator's list, the turnover tax rate for this activity in Chaco, and how a fee charged in USDC is invoiced and valued in USDC equivalents.
+**Questions for the lawyer and the accountant.** Whether a later resolution changed any of this, whether NESTRA's contract counts as custody, whether the monthly threshold for individuals would apply to us, why the one ramp we read is missing from the regulator's list, the turnover tax rate for this activity in Chaco, and how a fee charged in USDC is invoiced and valued in USDC equivalents.

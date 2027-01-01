@@ -108,7 +108,7 @@ The whole project, December 23, 2026: the last corrections, the page on a phone 
 | 57 | No real price showed the new part: a shared sheet inside a larger order | Small | Melamine, with the shop's price for 10 or more sheets. 21% less and 28% in the group with the cutting plan of that day, a sheet for 3 people. 18.6% and 25.5% since December 24, 2026 with the plan for 4 people. The shop prices are the same | `scripts/prices.py` and `W1`, in `emily.spec.ts` |
 | 58 | If the answer to a deposit got lost, making an account hid that purchase without asking | Medium | The page remembers that a payment is on its way, and asks first | `W8`, in `chain.spec.ts` |
 | 59 | On a phone, the main button of the last spot was below the screen, before and after paying | Medium | It is always visible | `A1`, in `emily.spec.ts` |
-| 60 | The comparison left out four projects that group purchases on Stellar | Medium | They were described by what they do, without names. The comparison is no longer in the documents because a judge could not check it. They now point to the rule in the code and its tests | None: it is a document |
+| 60 | A comparison in the documents could not be checked by a reader | Medium | The documents now point to the rule in the code and its tests | None: it is a document |
 | 61 | The version of Rust was not pinned, so somebody else could get files different from the published ones | Medium | It is pinned, also on GitHub | [Verify contracts](https://github.com/jfacundoayala/nestra/actions/workflows/verify-contracts.yml), each time a change to the contracts reaches `main` |
 | 62 | With the keyboard, the focus got lost after the main actions, and the cards hardly showed it | Small | It goes to what changed, and the ring goes around the card | `A12`, in `emily.spec.ts` |
 | 63 | A screen reader was not told about new ideas or an empty search, and several buttons had the same name | Small | It is told, and each one has its own name | `A12`, in `emily.spec.ts`, for the ideas and the search |
@@ -125,7 +125,7 @@ December 24, 2026. The page was written in Spanish first, and some of the Englis
 | 67 | One word, *purchase*, meant both what everybody buys together and one person's part of it | Medium | **Group order** and **my order** | None: it was read |
 | 68 | "Take back 5.32" could mean returning a product, and "Something is wrong" looked like an error of the page | Medium | **Get 5.32 USDC back** and **Report a problem** | None: it was read |
 | 69 | *Offcut*, *greyboard* and "pay in" were words that most buyers do not know or would not use | Small | **Leftover piece**, **gray cardboard** and **deposit** | None: it was read |
-| 70 | Nobody could look up what a word means | Small | The page has a [glossary](https://nestramarket.vercel.app/#/glossary), linked at the bottom of every screen | `W11`, in `emily.spec.ts` |
+| 70 | Nobody could look up what a word means | Small | The page has a [glossary](https://nestramarket.vercel.app/?lang=en#/glossary), linked at the bottom of every screen | `W11`, in `emily.spec.ts` |
 
 ## The whole project once more
 

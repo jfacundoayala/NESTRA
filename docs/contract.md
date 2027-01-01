@@ -88,7 +88,7 @@ We measured the two fullest shapes the limits allow: 20 orders with 15 spots, an
 
 ### Known limits of this version
 
-These are limits of the code as it is deployed. None of them lets anyone take a deposit. The contracts are frozen for the hackathon, so each one has the change we would make afterwards.
+None of these lets anyone take a deposit. They describe the code as it is deployed. The contracts are frozen for the hackathon, so each one has the change we would make afterward.
 
 | Known limit | What the code does today | What would fix it |
 |---|---|---|
@@ -119,8 +119,10 @@ Each step publishes an event: `Created`, `WorkshopSet`, `Joined`, `SharedOpened`
 
 Errors are numbered from 101 so they are never mistaken for those of the USDC contract. The full list is in [`lib.rs`](../contracts/nestra/src/lib.rs).
 
-## What it does not do
+<a id="what-it-does-not-do"></a>
 
-- It does not know whether the goods really exist. It trusts the shop's "ready" message, and gives buyers time to report a problem.
-- It does not require a cutting plan. `check_layout` checks one when asked.
-- It does not check that a purchase saves the buyer money.
+## What stays outside the contract
+
+- **The goods.** The contract relies on the shop's "ready" message and gives buyers time to report a problem.
+- **The cutting plan.** `check_layout` checks one when asked. Opening a shared unit does not require it.
+- **The saving.** The page's listing rule checks that a purchase saves the buyer money ([rule B1](rules.md#page)). The contract does not compare prices.

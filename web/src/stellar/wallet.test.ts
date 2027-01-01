@@ -77,7 +77,7 @@ test('a wallet on another network is told when it is opened, and it is asked for
 })
 
 test('a wallet that does not say its network still opens', async () => {
-  // xBull and Albedo answer this way. What they sign is compared afterwards by whoever asked.
+  // xBull and Albedo answer this way. What they sign is compared afterward by whoever asked.
   for (const id of ['xbull', 'albedo'] as const) {
     kit.list.length = 0
     expect(await connect(id, TESTNET)).toBe('GMINE')
@@ -110,7 +110,7 @@ test('a wallet on another network is not asked to sign', async () => {
 })
 
 test('a wallet that does not say its network is asked anyway', async () => {
-  // xBull and Albedo answer this way. What they sign is compared afterwards by whoever asked.
+  // xBull and Albedo answer this way. What they sign is compared afterward by whoever asked.
   for (const id of ['xbull', 'albedo'] as const) {
     kit.list.length = 0
     expect(await signXdr({ address: 'GMINE', id }, 'xdr', TESTNET, LIFE)).toBe('signed')

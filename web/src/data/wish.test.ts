@@ -120,7 +120,7 @@ test.each([
   ['una tabla sin cortar', 'mdf', 'relief'], ['una caja con una tabla para cortar', 'mdf', 'food'],
   ['una mesa de vidrio', 'mdf', 'weight'], ['una tabla de picar', 'plywood', 'food'], ['something to protect my baby', 'mdf', 'baby'],
   ['un cajón para el bebé', 'plywood', 'baby'], ['a laptop table', 'plywood', 'weight'],
-  // Aluminium and PVC: what they are for, and the refusals still work when the material is named.
+  // Aluminum and PVC: what they are for, and the refusals still work when the material is named.
   ['número para mi casa', 'aluminium', 'house-number'], ['a house number', 'aluminium', 'house-number'], ['un cartel de chapa', 'aluminium', 'painted-sign'], ['an aluminum sign', 'aluminium', 'painted-sign'], ['llaveros', 'aluminium', 'tags'], ['una chapita para mi perro', 'aluminium', 'tags'], ['una caja de aluminio', 'aluminium', 'material'],
   ['una maqueta', 'pvc', 'model-base'], ['a foam board model', 'pvc', 'model-base'], ['carteles de PVC', 'pvc', 'signs'], ['a sintra sign', 'pvc', 'signs'], ['una caja de foamex', 'pvc', 'box'], ['portarretratos', 'pvc', 'frame'], ['posavasos', 'pvc', 'material'],
   ['una mesa de aluminio', 'aluminium', 'weight'], ['an aluminum shelf', 'aluminium', 'weight'], ['una bandeja de aluminio', 'aluminium', 'food'], ['an aluminum tray', 'aluminium', 'food'], ['un sonajero de chapa', 'aluminium', 'baby'], ['un cenicero de aluminio', 'aluminium', 'heat'],

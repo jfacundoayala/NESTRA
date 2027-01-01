@@ -14,6 +14,13 @@ import './styles/inspire.css'
 import './styles/projects.css'
 import './styles/judge.css'
 
+// A tab opened before a new release asks for files that no longer exist. Load the page again, once.
+window.addEventListener('vite:preloadError', () => {
+  if (sessionStorage.getItem('nestra-reloaded')) return
+  sessionStorage.setItem('nestra-reloaded', '1')
+  window.location.reload()
+})
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <Safe>

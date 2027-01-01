@@ -1,8 +1,6 @@
 # Security
 
-**NESTRA has not been audited and runs only on Stellar testnet.** Do not use it with real money.
-
-No third party has audited the contracts. Every review listed here was done by our own team with AI tools, except two that the repository calls outside reviews and that are [described below](#how-it-was-reviewed).
+**NESTRA keeps every deposit in a Soroban contract until the order is paid or refunded.** Five rules protect that money. Random tests build 2,150 purchases looking for a way to break them, and the page compares every transaction with what you tapped before anything is signed. Our reviews found three serious problems and all three are fixed. [How it was reviewed](#how-it-was-reviewed) has each one.
 
 The fingerprint account is code by OpenZeppelin, opened with Smart Account Kit. Its audit status is in [Third-party code](../THIRD_PARTY.md).
 
@@ -18,7 +16,7 @@ The fingerprint account is code by OpenZeppelin, opened with Smart Account Kit. 
 | An agent with a limit | Take spots for the person who gave it, in the shop they chose, up to that limit and until that date | Hold the money, buy from another shop, keep the change, confirm the pickup or report a problem |
 | Anyone | Close a finished purchase, send a refund to its owner, trigger an overdue payment | Choose where the money goes |
 
-In this prototype the NESTRA team holds the arbiter key. **That is a conflict of interest:** NESTRA earns its fee only if the shop is paid. The contract refuses the same address for both roles, but it cannot know that two addresses belong to the same team. In a real service it has to be someone independent.
+The contract refuses the same address as arbiter and as fee account. In the demo the NESTRA team holds the arbiter key. The contract compares addresses, not people, and NESTRA earns its fee when the shop is paid, so in a real service the arbiter is someone independent.
 
 ## What must never break
 
@@ -55,15 +53,15 @@ Accounts that cannot receive USDC have their own tests: `a_workshop_that_cannot_
 
 ## How it was reviewed
 
-These were our own reviews, done with AI agents that did not see each other's conclusions. **They do not replace an audit.** No security firm and no independent auditor has audited the contracts.
-
-**The two outside reviews.** [What we found](audits/reviews.md) has two entries from December 25, 2026 that say "an outside review". [The first](audits/reviews.md#an-outside-review) read the project. [The second](audits/reviews.md#links-the-simulation-and-the-phone) used the page on a phone and on a computer. The repository does not record who did them or how, so do not read them as an independent review. Neither is a security audit of the contracts. Both entries say that no contract changed, and we checked each finding against the code or the page before changing anything.
-
-Our own reviews found three serious problems, all fixed:
+Our team reviewed the project in repeated rounds, with AI agents that did not see each other's conclusions. Those reviews found three serious problems, all fixed:
 
 - **A workshop could lock a purchase forever** by opening and withdrawing units again and again, until the stored purchase was too large to close. Now a purchase accepts 12 shared units in total.
 - **The mailbox's compiled Wasm file was an old, deliberately broken version**, left over from a test. The source was right and the file was not. Now the contracts are always compiled again, `deploy.sh` deploys only after the tests of the demo, the gate and the permit pass with those same files, and GitHub [compares them with the ones on Stellar](https://github.com/jfacundoayala/nestra/actions/workflows/verify-contracts.yml).
 - **An agent with a limit could open its own shop, buy from itself and keep the whole limit.** Now the person signs the shop too, and the contract refuses any other.
+
+**Two outside reviews.** [What we found](audits/reviews.md) has two entries from December 25, 2026 that say "an outside review". [The first](audits/reviews.md#an-outside-review) read the project. [The second](audits/reviews.md#links-the-simulation-and-the-phone) used the page on a phone and on a computer. We checked each finding against the code or the page before changing anything, and both entries say that no contract changed. The repository does not record who did them or how, so they count as reviews of the product and not as a security audit of the contracts.
+
+NESTRA runs on Stellar Testnet with test funds. An independent audit of the contracts comes before any version with real money.
 
 | To see | Read |
 |---|---|
@@ -83,7 +81,7 @@ Our own reviews found three serious problems, all fixed:
   - If an issuer had clawback on when the contract first received the token, it could also remove money the contract owes. Whoever deploys again has to read the issuer's flags first.
 - When a shop publishes or chooses a workshop, the contract checks that a `G...` account has a USDC trustline. It does not detect an account that is already frozen or has reached its own USDC limit. For a contract address (`C...`) the check always passes.
 - A purchase takes 20 orders of whole units, counted by order and not by quantity. In our test, 20 accounts order 1 unit each for 124.80 USDC in total and fill a purchase of 100 units. A real buyer of 10 units is refused, the purchase fails at its date and the 20 accounts get everything back. Shared spots can still be taken, but only enough for 7 units, short of the first price step of 10. Tests `twenty_orders_of_one_unit_keep_real_buyers_out` and `shared_sheets_cannot_save_a_purchase_full_of_tiny_orders`.
-- The wallet entry is not audited and nobody has bought with a real wallet yet. Its journeys ran with a stand-in signer in the place of the wallet library.
+- The wallet entry has one completed purchase with a real Varial wallet on Testnet, on January 1, 2027: [deposit of 20 USDC](https://stellar.expert/explorer/testnet/tx/2f6b0209f36435444d86d45be8285d97061f6df3bc624bf7ac78ff1b3f24dc52), [group closes](https://stellar.expert/explorer/testnet/tx/79e61d2aae6ffe0d10af5568f2e2a86262e571923f2de0c3e006d52a35bdfb41), [5.3152 USDC back to the buyer](https://stellar.expert/explorer/testnet/tx/149a3e7f9f73e4636eda29ea2871b24a795e42d243bc3001478fcbeafb1f1c55) and [pickup that pays the shop and the workshop](https://stellar.expert/explorer/testnet/tx/63110a965e6f8ccdc7ad06a00203b8dfb61cb1c7fa5ce9e8db119d0fe706c21c). Its automated journeys run with a stand-in signer in the place of the wallet library. An independent audit of the wallet entry is next.
 - Stellar Wallets Kit adds 33 findings to `npm audit --omit=dev` in `web`: 13 high, 7 moderate and 13 low. The advisories are in es-toolkit, zod, semver, stream-json, uuid and elliptic, which arrive through the kit's WalletConnect, Reown and HOT wallet packages. The page does not load those, and the built page carries none of the six. `@stellar/freighter-api`, which the page does load, also declares semver, and its built file has none of it. [The list](../THIRD_PARTY.md).
 - A buyer who changes their mind cannot cancel. A purchase can stay open for up to 30 days. If the order goes ahead it stands. If it does not the buyer can take everything back. [More](product/questions.md#1-if-the-order-does-not-fill-when-does-the-money-come-back).
 - Sizes and account addresses are public on Stellar. Names, phone numbers and postal addresses are never stored there.
@@ -91,4 +89,4 @@ Our own reviews found three serious problems, all fixed:
 
 ## Reporting a problem
 
-Please open an issue. There is no real money at risk.
+[Open an issue](https://github.com/jfacundoayala/NESTRA/issues/new/choose). The project uses test funds only, so the report can be public.

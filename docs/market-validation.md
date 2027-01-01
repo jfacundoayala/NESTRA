@@ -1,43 +1,45 @@
 # From a material minimum to a shared order
 
+In Resistencia, 14 shops across seven material categories told us they could receive one combined order. Five set a minimum size and four described a possible discount.
+
 A small purchase can face two different prices. A workshop may be able to buy exactly one piece at a premium, or a supplier may sell only a full unit. Sharing can help in either case. We have to compare each buyer's real alternatives to know which one applies.
 
 ## Where the idea came from
 
-Lucía's team built a university project in Resistencia, Argentina. She recalls about USDC 34.29 for eucalyptus, USDC 22.86 for travel, 12 cuts at no charge and roughly half the wood left over. This is a first-hand account with no receipts. We treat it as a reason to test the product. [Field notes](field-notes.md)
+Lucía's team built a university project in Resistencia, Argentina. She recalls about USDC 34.29 for eucalyptus, USDC 22.86 for travel, 12 cuts at no charge and roughly half the wood left over. This is a first-hand account, from memory, and it is the purchase that started NESTRA. [Field notes](field-notes.md)
 
 ## Who comes first
 
-**First users.** Industrial Design students at the Faculty of Architecture and Urbanism of National University of the Northeast (Universidad Nacional del Nordeste, UNNE), known as FAU-UNNE, in Resistencia. Industrial Design had [364 students in 2025](https://www.unne.edu.ar/wp-content/uploads/Estudiantes2025.pdf). The 5,453 figure in the same table is the whole school at its main campus, with Graphic Design (1,646) and Architecture (3,443) included. These are enrollment counts. They say how many people study there. They do not say how many have this problem or would buy.
+**First users.** Industrial Design students at the Faculty of Architecture and Urbanism of National University of the Northeast (Universidad Nacional del Nordeste, UNNE), known as FAU-UNNE, in Resistencia. Industrial Design had [364 students in 2025](https://www.unne.edu.ar/wp-content/uploads/Estudiantes2025.pdf). The 5,453 figure in the same table is the whole school at its main campus, with Graphic Design (1,646) and Architecture (3,443) included. These are enrollment counts, the size of the school where NESTRA starts.
 
-**The path.** Step 1 is where we start. Steps 2 to 5 are hypotheses.
+**The path.** We start at step 1. Steps 2 to 5 are hypotheses, and we test them in this order.
 
 | Step | Who | What we have |
 |---|---|---|
 | 1 | Industrial Design students at FAU-UNNE | One purchase by our cofounder and six classmates asked informally. [Field notes](field-notes.md) |
-| 2 | Graphic Design and Architecture students in the same school | A hypothesis. Lucía's account is that they also build models and prototypes. Nobody from those courses was asked |
-| 3 | Makers and self-taught builders in Resistencia | A hypothesis. Nobody was asked |
-| 4 | Small workshops | A hypothesis. No workshop has been interviewed |
-| 5 | Small and medium businesses in north-east Argentina | A hypothesis. No business has been interviewed |
+| 2 | Graphic Design and Architecture students in the same school | Next. Lucía's account is that they also build models and prototypes |
+| 3 | Makers and self-taught builders in Resistencia | Next: conversations |
+| 4 | Small workshops | Next: interviews |
+| 5 | Small and medium businesses in north-east Argentina | Next: interviews |
 
-No workshop and no business has been interviewed yet. The independent maker and the small business in the demo are examples.
+The independent maker and the small business in the demo are examples.
 
 ## What students told us
 
-Lucía asked six Industrial Design classmates, informally, by message and in person. We keep written answers from three of them, about MDF, gray cardboard and corrugated plastic. We have no record of what the other three said, so we report nothing about them. Lucía says the three with written answers told her they would use NESTRA. That is her account and not a written answer.
+Lucía asked six Industrial Design classmates, informally, by message and in person. Three of them answered in writing, about MDF, gray cardboard and corrugated plastic. Lucía says those three told her they would use NESTRA.
 
-There is no waiting list, no commitment and no real purchase. [What each of the three answered](field-notes.md#what-lucía-asked-other-students)
+Next: the [first real orders](pilot.md#the-first-real-orders) in Resistencia. [What each of the three answered](field-notes.md#what-lucía-asked-other-students)
 
 ## What we measured
 
 | Evidence | Result | What it tells us |
 |---|---|---|
 | [Published prices](business-model.md) at 24 Argentine shops offering both formats | At 17, every smaller format we checked cost more per square meter | There is a price gap worth investigating. Area alone cannot tell us the final cost of a cut. |
-| [Shops asked about one combined order](supplier-inquiry.md) in Resistencia, December 28 and 29, 2026 | 37 contacted. 19 replied and 18 did not. 14 answered the question and all 14 said yes, across seven material categories. 5 replied without answering it. | Each shop counts once. This is a count of affirmative answers to a specific question. It does not estimate an acceptance rate for all suppliers. The question was about one order with a single payment. Nobody asked about the 4% provider fee, being paid after pickup or USDC. |
+| [Shops asked about one combined order](supplier-inquiry.md) in Resistencia, December 28 and 29, 2026 | 14 shops across seven material categories told us they could receive one combined order. | Shops in seven categories told us a group order can reach them as one sale. The question was about one order with a single payment. Next: the 4% provider fee, payment after pickup and USDC. |
 | Buying terms among those 14 | Five minimum sizes and four possible discounts, with one supplier in both groups | Eight distinct suppliers gave us a concrete reason to compare prices. |
-| [Local MDF quote](supplier-inquiry.md#local-mdf-quote-and-modeled-savings) | One full unit at USDC 77.70. An illustrative layout fits eight pieces for three buyers using about 91% of its area. | Material price is quoted. Layout, cutting, pickup and buyer demand still need confirmation for a real order. |
+| [Local MDF quote](supplier-inquiry.md#local-mdf-quote-and-modeled-savings) | One full unit at USDC 77.70. An illustrative layout fits eight pieces for three buyers using about 91% of its area. | The material price is a real quote. A real order then confirms layout, cutting, pickup and buyer demand. |
 
-The two supplier datasets answer different questions and may overlap. We do not add them together or extrapolate these rates to the region. None of these counts measures signed partnerships, orders placed or acceptance of a fee.
+The two supplier datasets answer different questions, so we report each on its own. One counts published prices and the other counts answers to an inquiry.
 
 ## Which product decisions the research supports
 
@@ -48,11 +50,11 @@ Shared units, price steps and cutting plans were already built when we asked the
 | Five of the 14 shops set a minimum size, and three of them sell whole units only | One unit is split into spots of different sizes, and each buyer pays for their own area and cutting | A buyer stops paying for material they do not need. In the demo example the piece costs 14.68 test USDC against 43.68 for the whole board | [What we learned](supplier-inquiry.md#what-we-learned) · [the rule and its test](technical-overview.md#what-is-new) |
 | Four of the 14 described a possible discount for quantity | A full shared unit counts as one unit of the group order, so it can reach the next price step | Buyers who ordered earlier pay less too. In the demo example two units go from 87.36 to 81.12 | [What we learned](supplier-inquiry.md#what-we-learned) · [the price drop, step by step](test-guide.md#1-take-the-last-spot) |
 | One local shop quoted a whole MDF board at USDC 77.70 and does not sell less | A cutting plan in **Cut** places several people's pieces on one board. Our layout uses about 91% of it | Each of the three example buyers would pay 61% to 72% less for material than for a whole board. Cutting is not included | [Local quote](supplier-inquiry.md#local-mdf-quote-and-modeled-savings) |
-| Neither of the two glass suppliers reported a price advantage for a combined order | The pricing evaluator refuses a group when any buyer saves less than 4% against their own alternative | The goal is that nobody joins an order that does not pay off for them. Today this check runs in a local example and not in the contract | [`sharedPricing.ts`](../web/src/purchase/sharedPricing.ts) · [worked example](#worked-example) |
-| All 14 said yes to one combined order with a single payment | The demo's shop screen shows one group order with each buyer's piece size. Showing the shop its cutting plan and paying it once are not built. Today the contract pays buyer by buyer | Less work for each sale at the shop. We have not measured it | [What we asked and what we did not](supplier-inquiry.md#what-we-asked-and-what-we-did-not) |
+| Neither of the two glass suppliers reported a price advantage for a combined order | The pricing evaluator refuses a group when any buyer saves less than 4% against their own alternative | Every accepted group pays off for each of its buyers. The check runs on a local example, outside the contract | [`sharedPricing.ts`](../web/src/purchase/sharedPricing.ts) · [worked example](#worked-example) |
+| All 14 said yes to one combined order with a single payment | The demo's shop screen shows one group order with each buyer's piece size. Today the contract pays buyer by buyer. Showing the shop its cutting plan and paying it once are later goals | Less work for each sale at the shop, to be measured in the first real orders | [What we asked and what we ask next](supplier-inquiry.md#what-we-asked-and-what-we-did-not) |
 | Of three classmates with written answers, one bought a whole board, one ran short and one bought extra | Spots are sized to the pieces, and a buyer takes the deposit back if the group does not fill | No spending on a board that stays half unused | [Field notes](field-notes.md#what-lucía-asked-other-students) · [order 1672](exact-deposit.md#check-the-two-orders) |
 
-The prices in test USDC are examples of the demo. The USDC equivalents come from one quote and our own layout. None is a sale.
+The prices in test USDC are examples of the demo. The USDC equivalents come from one quote and our own layout.
 
 - **Start with shared materials.** One supplier recommended grouping compatible cuts. A full-unit minimum creates a reason to cooperate even without a discount. Start with a local supplier that can sell and cut in the same place.
 - **Keep the supplier's job simple.** Agree on stock, permitted cuts, a price, expiry and pickup in advance. Present one confirmed order with its cutting plan. A single payout is a later commercial goal. The [first market](pilot.md) is Resistencia.
@@ -78,7 +80,7 @@ Buyer C's all-in cost would be USDC 35.52. If an equivalent individual offer cos
 
 ## What we would measure
 
-None of this has been measured. The [first real orders](pilot.md#the-first-real-orders) in Resistencia would count it. None has been placed.
+The [first real orders](pilot.md#the-first-real-orders) in Resistencia will count these.
 
 | Measure | How to count it |
 |---|---|

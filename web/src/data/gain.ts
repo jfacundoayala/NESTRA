@@ -44,7 +44,7 @@ const piece = PIECES[EMILY]!
 /** The part of the sheet her piece takes, in whole percent, and the part she would keep unused if she bought it all. */
 export const USED = Math.round(((piece.w * piece.h) / (SHEET.w * SHEET.h)) * 100)
 export const UNUSED = 100 - USED
-/** The sheet of the example in centimetres, as it is said to a person. */
+/** The sheet of the example in centimeters, as it is said to a person. */
 export const SHEET_CM = `${SHEET.w / 10} × ${SHEET.h / 10} cm`
 
 /** The price of each sheet before and after the last spot, service included. The reason the group pays less. */

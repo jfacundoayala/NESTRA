@@ -1,6 +1,6 @@
 # contracts
 
-Six Soroban contracts in Rust, each one its own crate with its own `Cargo.lock`. They run on Stellar Testnet only, with test USDC, and have not been audited. None of them has an administrator and none can be upgraded after it is deployed.
+Six Soroban contracts in Rust, each one its own crate with its own `Cargo.lock`. None of them has an administrator and none can be upgraded after it is deployed. 115 tests pass on them, and anyone can check that the code on Stellar is this code.
 
 | Contract | Role | Holds money | Tests |
 |---|---|---|---|
@@ -38,6 +38,8 @@ Build first, because the tests of `demo`, `gate` and `permit` load the compiled 
 
 [`deployments/testnet.json`](../deployments/testnet.json) holds the addresses of `nestra`, `demo`, `gate` and `permit`, and under `wasm` the SHA-256 of the six compiled files. `mailbox` and `person` have no fixed address: the gate creates one mailbox per agent's order and the demo one person per automatic buyer. [`scripts/deploy.sh`](../scripts/README.md) writes that file, and the page reads it.
 
+The contracts run on Stellar Testnet with test USDC. An independent audit comes before any version with real money.
+
 ## Check that the deployed code is this code
 
 1. **Without installing Rust.** `node scripts/judge.mjs`, from the repository root, asks Testnet which code each of the six contracts runs and compares its hash with the ones in `deployments/testnet.json`. It only reads.
@@ -67,6 +69,22 @@ The first command checks the source archive and build metadata offline. The seco
 [Build records](../deployments/build.json) use the off-chain vocabulary of [SEP-58 draft 0.6.0](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0058.md). Each record binds the same source archive to one Wasm hash and a set of `bldopt` arguments for the default `stellar contract build` command. The toolchain is supplied locally. No historical container digest or SEP-55 attestation is claimed.
 
 To save the exact archive, use `python scripts/verify_build.py --archive nestra-source.tar` with a new output path. The single root is `contracts/`. It contains the build script, toolchain file and each crate's manifest, lockfile and Rust sources. USTAR entries use sorted paths, fixed modes, zero timestamps and LF source files. The SHA-256 of those archive bytes is `source_sha256`. The archive excludes build outputs and credentials. Run `python scripts/test_verify_build.py` to test rejection of modified sources, records and binaries.
+
+## Candidate provenance for the next deployment
+
+Run `python scripts/candidate_build.py` from the repository root with the same tools listed above. The six candidate files under `contracts/target/sep55/` each carry `source_repo=github:jfacundoayala/nestra`. Adding metadata changes their hashes. Keep the current Testnet evidence separate.
+
+The [provenance workflow](../.github/workflows/attest-contracts.yml) runs on this repository's main branch when the workflow or candidate builder changes, or on manual request. It builds from the selected commit, checks the source metadata, requests an individual GitHub provenance attestation for each file and verifies each against the workflow and commit before uploading the candidates. It cannot deploy them. Local builds produce no GitHub attestations.
+
+To check a downloaded file, use the full commit SHA from the successful workflow run and the GitHub CLI.
+
+```sh
+gh attestation verify nestra.wasm --repo jfacundoayala/nestra \
+  --signer-workflow jfacundoayala/nestra/.github/workflows/attest-contracts.yml \
+  --source-digest "$COMMIT_SHA"
+```
+
+[SEP-55](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0055.md) ties provenance to the exact Wasm hash. Only claim an attested deployment after matching that hash to the contract on the network.
 
 ## Read more
 

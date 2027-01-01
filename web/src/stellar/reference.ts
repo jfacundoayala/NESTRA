@@ -6,7 +6,7 @@ import type { RawEvent } from './events'
  * public server answered `getEvents` on the day in `saved`. Nothing was
  * typed by hand: topics and values are still encoded, and events.ts decodes them
  * like any other. The public server forgets events after about 7 days, so the
- * page reads them live while it can and shows this copy afterwards, saying so.
+ * page reads them live while it can and shows this copy afterward, saying so.
  * It is the purchase of "A whole purchase" in docs/transactions.md, where the way
  * to ask for the same records is written.
  */

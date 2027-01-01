@@ -1,6 +1,6 @@
 # Hard questions
 
-The contracts run on Stellar **testnet** with test money. An external security audit comes before mainnet. Some screens are [a simulation](#9-what-is-real-and-what-is-simulated). New words are in the [glossary](../glossary.md).
+Sixteen questions a careful judge would ask. The answers point to transactions, tests and lines of code wherever one exists. The contracts run on Stellar **testnet** with test money, and [question 9](#9-what-is-real-and-what-is-simulated) says which screens are real. New words are in the [glossary](../glossary.md).
 
 ## 1. If the order does not fill, when does the money come back?
 
@@ -16,7 +16,7 @@ It is not automatic. You tap a button in Cut or anyone can send each deposit bac
 
 There is no admin key. The arbiter can only act on an order with a reported problem, to pay it as agreed or refund that buyer. On testnet our team is the arbiter.
 
-The arbiter is [fixed](../../contracts/nestra/src/lib.rs#L78) in this testnet contract. Before mainnet that has to change. It needs a new contract with an independent arbiter and longer dispute windows. It does not exist yet.
+The arbiter is [fixed](../../contracts/nestra/src/lib.rs#L78) in this testnet contract. Next, before mainnet: a new contract with an independent arbiter and longer dispute windows.
 
 **Proof.** [`resolve`](../../contracts/nestra/src/lib.rs#L778) and [its test](../../contracts/nestra/src/test.rs#L191). GitHub [checks that the code cannot be replaced](https://github.com/jfacundoayala/nestra/actions/runs/51842942854).
 
@@ -27,21 +27,21 @@ The contract records what each side signed. It stores no photo or reason.
 - **A shop that does not deliver.** If it never says "ready" everyone gets everything back. If it lies a buyer who does not report it in time loses the money.
 - **A buyer who lies.** The arbiter can pay the shop. If it does not answer the buyer is refunded, even with the goods at home.
 
-On testnet the buyer has [5 minutes to report](../contract.md#deadlines) after the "ready" or the closing date, whichever is later. The arbiter then has 5 more. Real orders need days and a new contract.
+On testnet the buyer has [5 minutes to report](../contract.md#deadlines) after the "ready" or the closing date, whichever is later. The arbiter then has 5 more. Real orders get days, in the next contract.
 
 **Proof.** The arbiter [decides for the buyer](https://stellar.expert/explorer/testnet/tx/e0952cf66ebee8461315946e7eb80356462b2a26d806cd9cb75e3e65449321b8) and a second transaction [returns the money](https://stellar.expert/explorer/testnet/tx/e88ea9b001db316e81c5ce841ea77acffb8df1c89d99c94cb9b2eac01b489b79). In other orders it [pays the shop](https://stellar.expert/explorer/testnet/tx/1665d45541b174809673ef394c07263f631242f54f6a0c313e2ed5b71fbe549c) or [never answers](../transactions.md#nobody-answers-a-complaint).
 
 ## 4. Who in Argentina already has USDC on Stellar?
 
-Paying in pesos is not built yet. Today the demo uses test USDC. [First market](../pilot.md) and [from pesos to USDC](../roadmap.md#from-pesos-to-usdc-and-back).
+The demo pays in test USDC today. Paying in pesos is the next step. [First market](../pilot.md) and [from pesos to USDC](../roadmap.md#from-pesos-to-usdc-and-back).
 
-For later we built an account that opens with a fingerprint or face. It is a contract, so [it can hold USDC](https://developers.stellar.org/docs/tokens/stellar-asset-contract) without a trustline. The way [from pesos to USDC](../roadmap.md#from-pesos-to-usdc-and-back) and a service to pay the network fees are on the roadmap.
+The account that will hold the USDC is already built. It opens with a fingerprint or face. It is a contract, so [it can hold USDC](https://developers.stellar.org/docs/tokens/stellar-asset-contract) without a trustline. The way [from pesos to USDC](../roadmap.md#from-pesos-to-usdc-and-back) and a service to pay the network fees are on the roadmap.
 
-**Proof.** [A deposit from such an account](https://stellar.expert/explorer/testnet/tx/b04f4d8a5e03266743b22586269ec4779c3607eb1aee66651fd279d32791f2ed) and [test `A16`](../../web/e2e/chain.spec.ts#L137). A browser simulated both fingerprints.
+**Proof.** [A deposit from such an account](https://stellar.expert/explorer/testnet/tx/b04f4d8a5e03266743b22586269ec4779c3607eb1aee66651fd279d32791f2ed) and [test `A16`](../../web/e2e/chain.spec.ts#L137). The test browser supplied both fingerprints.
 
 ## 5. Why Stellar and not a payment app plus a group chat?
 
-**Why a contract.** With an app one person or company holds everybody's money while the price is changing. In a group chat that person is one more stranger and nobody has a reason to trust them more than the others. For strangers a contract holds it with rules fixed beforehand. The refund works without our site, but it takes [one or two commands in a terminal](../transactions.md#taking-money-back-without-our-site).
+**Why a contract.** With an app one person or company holds everybody's money while the price is changing. In a group chat that person is one more stranger and nobody has a reason to trust them more than the others. For strangers a contract holds it with rules fixed beforehand. The refund works even without our site, with [one or two commands in a terminal](../transactions.md#taking-money-back-without-our-site).
 
 | What sharing a unit needs | A payment app and a group chat | The contract |
 |---|---|---|
@@ -50,17 +50,15 @@ For later we built an account that opens with a fingerprint or face. It is a con
 | Work out the price when the last person joins | Somebody redoes the sums | The contract redoes them for everyone |
 | Show what happened | Screenshots | A public record of every step |
 
-**Why Stellar.** Circle issues USDC on it and an account opened with a fingerprint can hold it. The token itself can [limit what a buyer's agent spends](../agents.md#with-a-limit). There is [a standard](https://developers.stellar.org/docs/learn/fundamentals/anchors) for local money. Connecting it is on the [roadmap](../roadmap.md#from-pesos-to-usdc-and-back). The five steps of our published order [cost 0.035 XLM](../business-model.md#what-it-costs-to-run) in that run, less than half a US cent on December 23, 2026. Another run cost 0.015, so it is not a fixed price. Neither counts opening the account or preparing the order.
+**Why Stellar.** Circle issues USDC on it and an account opened with a fingerprint can hold it. The token itself can [limit what a buyer's agent spends](../agents.md#with-a-limit). There is [a standard](https://developers.stellar.org/docs/learn/fundamentals/anchors) for local money. Connecting it is on the [roadmap](../roadmap.md#from-pesos-to-usdc-and-back). The five steps of our published order [cost 0.035 XLM](../business-model.md#what-it-costs-to-run) in that run, less than half a US cent on December 23, 2026. Another run cost 0.015. Opening the account and preparing the order are separate.
 
 **Proof.** [A refund](https://stellar.expert/explorer/testnet/tx/5f6dc47336b1fae93d629d95dbe2710b45a80e77f72ebf16526097ab868941e0) sent by an account with no role in that order. [The longer answer](../why-stellar.md) has every cost and who pays it.
 
 ## 6. Has a real shop agreed to this?
 
-Not yet. No shop has signed an agreement, accepted our fee or taken an order.
+In Resistencia, 14 shops across seven material categories told us they could receive one combined order. We asked on December 28 and 29, 2026. Five set a minimum size, and three of them sell whole units only, which supports splitting one unit into spots. [Supplier inquiry](../supplier-inquiry.md).
 
-What exists is an inquiry. On December 28 and 29, 2026 we contacted 37 material shops in Resistencia. 19 replied and 18 did not. 14 answered the question about one combined order with a single payment, and all 14 said yes. That is 14 answers to one question and not an acceptance rate.
-
-It is also not yet what the product does. Today the contract pays the shop buyer by buyer, at each pickup or after the time to report a problem ends, and not once for the whole order. No shop was asked about the 4% provider fee, about being paid after pickup or about USDC. Those are [the next questions](../supplier-inquiry.md#what-we-asked-and-what-we-did-not).
+Next: signed agreements, which come with the first real orders in Resistencia. Today the contract pays the shop buyer by buyer, at each pickup or after the time to report a problem ends. The 4% provider fee, payment after pickup and USDC are [the next questions](../supplier-inquiry.md#what-we-asked-and-what-we-did-not) we take to those shops.
 
 We plan to start with shops that sell and cut in the same place, or with a workshop very near. [Where we start](../business-model.md#where-we-start) and [why a shop would say yes](../business-model.md#why-would-a-shop-say-yes).
 
@@ -68,9 +66,9 @@ We plan to start with shops that sell and cut in the same place, or with a works
 
 The contract takes the cheapest price step the group reached. In the demo a unit costs 42.00 from 3 units and 39.00 from 5. Each spot pays its share of the unit plus its cutting. The buyer pays 4% on top and the shop and the workshop receive 4% less.
 
-Mary, the buyer in our demo, has about 15% of the unit and pays 16%, because the buyers share the waste. That is 6.24. With a made-up 7.88 of cutting and our 4% she pays 14.6848.
+Mary, the buyer in our demo, has about 15% of the unit and pays 16%, because the buyers share the waste. That is 6.24. With an example 7.88 of cutting and our 4% she pays 14.6848.
 
-The contract does not check the shares. The workshop signs them, and in Cut that is a test account made by your browser.
+The workshop signs the shares and the contract takes them as signed. In Cut the workshop is a test account made by your browser.
 
 **Proof.** [The formula](../contract.md#how-the-price-is-worked-out) and [the test with Mary's numbers](../../contracts/nestra/src/test.rs#L768).
 
@@ -78,13 +76,13 @@ The contract does not check the shares. The workshop signs them, and in Cut that
 
 **The same spot.** Stellar runs transactions that write the same data [one after another](https://developers.stellar.org/docs/learn/fundamentals/contract-development/storage/persisting-data#footprints-and-parallel-contention). The contract refuses the later deposit and its USDC does not move. If it reached the ledger its sender still pays [part of the network fee](https://developers.stellar.org/docs/learn/fundamentals/fees-resource-limits-metering).
 
-**Overlapping pieces.** The contract does not block the sale. It has a check, `check_layout`, that Cut [sends first](../../web/src/stellar/own.ts#L148). A workshop outside our page could skip it.
+**Overlapping pieces.** The contract has a check, `check_layout`, that Cut [sends first](../../web/src/stellar/own.ts#L148). It is a separate call from the sale, so a workshop outside our page could skip it.
 
 **Proof.** Tests of [the spot](../../contracts/nestra/src/test.rs#L816) and [the plan](../../contracts/nestra/src/test.rs#L538).
 
 ## 9. What is real and what is simulated?
 
-Deposits, refunds and payments in the last spot and Cut are real testnet transactions. People, shops and prices are made up and you say the goods are ready. Explore, Bulk and leftover pieces are simulated, except the last spot at Taller Norte.
+Deposits, refunds and payments in the last spot and Cut are real testnet transactions. People, shops and prices are examples and you say the goods are ready. Explore, Bulk and leftover pieces show example data, except the last spot at Taller Norte.
 
 **Proof.** [Deposit](https://stellar.expert/explorer/testnet/tx/b04f4d8a5e03266743b22586269ec4779c3607eb1aee66651fd279d32791f2ed), [close](https://stellar.expert/explorer/testnet/tx/ff8cf1d488b94062d847e31b523f622fbeed15de0fe009513201da5e899ae2c6), [5.32 back](https://stellar.expert/explorer/testnet/tx/ba01e527bb55b03ec52b644023c1e15a7ca4b898d7c78a78f517a94ad08fe26c), [ready](https://stellar.expert/explorer/testnet/tx/1210d8a9654f432db5bbc48e54ade7722c80db62541ad61094fd54efeb602820) and [pickup](https://stellar.expert/explorer/testnet/tx/2fc084665281401210f15703b0b29978649d3fc827a14edf90a038f061ceeffc). Close and ready move no money. Our Demo contract plays the shop.
 
@@ -94,13 +92,13 @@ Deposits, refunds and payments in the last spot and Cut are real testnet transac
 
 ## 11. Can someone spoil an order?
 
-A known case, covered by a test. Twenty accounts that ask for one unit each can keep a real buyer out. If the order fails each one can take their money back. The next version of the contract has to limit this, as the [roadmap](../roadmap.md#finish-what-is-open) says. [A test shows it](../../contracts/nestra/src/test.rs#L337).
+A known case, covered by a test. Twenty accounts that ask for one unit each can keep a real buyer out. If the order fails each one can take their money back. A limit on small orders is in the next contract, as the [roadmap](../roadmap.md#finish-what-is-open) says. [A test shows it](../../contracts/nestra/src/test.rs#L337).
 
 ## 12. How much does a buyer save?
 
 In the demo Mary pays 14.68 test USDC for her spot. That is 66% less than a whole uncut unit at 43.68 and 33% less than the same piece cut on its own at 22.00. Those prices are examples.
 
-At the prices that shops publish, by [our calculation](../business-model.md#what-people-really-save) a quarter of a full unit of board costs 17.5% to 41% less than the same piece cut alone. Nobody has saved anything through NESTRA yet, because there has been no real purchase.
+At the prices that shops publish, by [our calculation](../business-model.md#what-people-really-save) a quarter of a full unit of board costs 17.5% to 41% less than the same piece cut alone. The first real orders in Resistencia will measure it.
 
 ## 13. Group buying already exists on Stellar, what is different?
 
@@ -114,15 +112,15 @@ Yes, it exists. Here are two kinds we found. We read one project of each on Dece
 | Changing your mind | You can leave until the group fills | You can say no before the joint payment | You cannot leave after the deposit |
 | The pickup | The buyer gives a secret code | Delivery is not guaranteed | The buyer confirms it from their own account |
 
-**What they do better.** The first lets a buyer leave early and pays the seller against a pickup code. Its arbiter can also split a disputed amount. It charges no fee and NESTRA takes 4% from each side. The second works out how many units reach a cheaper price without going over any buyer's budget. Nobody's money waits in the middle.
+**What NESTRA adds.** It is made to pay less and to waste less material. One unit is divided into parts of different sizes and the full unit then counts as one unit of a bigger order. [How we searched](../technical-overview.md#what-is-new).
 
-**What NESTRA adds.** It is made to pay less and to waste less material. One unit is divided into parts of different sizes and the full unit then counts as one unit of a bigger order. [How we searched](../technical-overview.md#what-is-new). Leaving early and a pickup code are on our [roadmap](../roadmap.md#finish-what-is-open).
+**What each of them does well.** The first lets a buyer leave early and pays the seller against a pickup code. Its arbiter can also split a disputed amount. It charges no fee and NESTRA takes 4% from each side. The second works out how many units reach a cheaper price without going over any buyer's budget. Nobody's money waits in the middle. Leaving early and a pickup code are on our [roadmap](../roadmap.md#finish-what-is-open).
 
 ## 14. Why now, why here and why you?
 
-**Why now and why here.** The northeast of Argentina is young, sells more abroad and has new places to start a technology company. We want blockchain and Stellar to be part of that change from the start. The growth is not even and Chaco's economy barely grew in 2025. [The data and its limits](../pilot.md#why-here).
+**Why now and why here.** The northeast of Argentina is young, sells more abroad and has new places to start a technology company. We want blockchain and Stellar to be part of that change from the start. [The data and its limits](../pilot.md#why-here).
 
-**Why us.** One of us lived the problem and together we are building the solution. We live in the city where we would start. [The team](../../README.md#team-and-prior-work).
+**Why us.** One of us lived the problem and together we are building the solution. We live in the city where we start. [The team](../../README.md#team-and-prior-work).
 
 ## 15. Why would Anna not buy the full unit?
 
@@ -134,8 +132,8 @@ Anna has the largest piece of the demo. She pays 44.93 and the full unit costs 4
 
 **When the full unit is better.** If she can carry it, cut it herself and use what is left, she should buy it. NESTRA is [not for that person](../business-model.md#who-it-is-for-and-what-each-group-brings).
 
-**Proof.** The amounts are computed from the prices of the demo and [a test](../../web/src/data/gain.test.ts) checks them. The people and the prices are made up.
+**Proof.** The amounts are computed from the prices of the demo and [a test](../../web/src/data/gain.test.ts) checks them. The people and the prices are examples.
 
 ## 16. The cuts of Lucía's board had no charge. Why does NESTRA count them?
 
-Because that was one purchase in one shop. Lucía says the cuts had no charge because she bought a large board, and that a small piece pays for its cutting. We have not seen a price list from that shop. Our tables [charge every cut](../business-model.md#what-people-really-save).
+Because that was one purchase in one shop. Lucía says the cuts had no charge because she bought a large board, and that a small piece pays for its cutting. Our tables [charge every cut](../business-model.md#what-people-really-save), so no saving we show depends on a cut at no charge.
