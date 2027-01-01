@@ -4,7 +4,7 @@
 
 Small buyers pay more per square meter and can end up with material they do not use. NESTRA lets students, makers and small businesses buy materials together. Each buyer pays for their own piece. When the group qualifies for a volume discount, even buyers who joined earlier can save.
 
-**Mary pays 14.68 instead of 22.00 USDC for the same piece. Two businesses save 6.24 USDC each.** Try this example on Stellar Testnet with test funds and example buyers. No wallet or installation required.
+**Mary pays 14.68 instead of 22.00 USDC for the same piece. Two businesses save 6.24 USDC each.** Try it on Stellar Testnet without a wallet.
 
 <p align="center">
   <a href="https://nestramarket.vercel.app/?lang=en#/exact"><img alt="Try the exact deposit" src="https://img.shields.io/badge/Try_the_demo-6A1528?style=for-the-badge"></a>&nbsp;
@@ -123,7 +123,7 @@ Published prices use a [fixed conversion](docs/business-model.md). Figures are c
 
 Buyers can join without trusting a stranger to hold their money. A Soroban contract holds test USDC, checks which units qualify and handles payouts and refunds. NESTRA is built to bring real-economy purchases, paid in USDC, to Stellar, starting in the Argentine northeast.
 
-**Who can move the money.** The contract pays only the buyer, the shop, the workshop or the fee account. In a disputed order the arbiter can only approve that payment or refund that buyer. [Who can do what](docs/security.md#who-can-do-what-with-the-money)
+**Who can move the money.** The contract limits payouts to named recipients. In disputes, the arbiter can approve payment or refund the buyer. [Who can do what](docs/security.md#who-can-do-what-with-the-money)
 
 <a id="built-with-stellars-2026-stack"></a>
 
@@ -137,7 +137,7 @@ Our x402 `exact` payment settles to an order mailbox during the request. The dep
 | Implementation | What to verify |
 |---|---|
 | Shared purchases in Rust and Soroban | [Exact deposits and refunds](docs/exact-deposit.md) and [the funding rule](contracts/nestra/src/lib.rs#L286-L288) |
-| Stellar standards | [SEP-1](https://nestramarket.vercel.app/.well-known/stellar.toml), SEP-41 tokens, [SEP-43 and SEP-60 wallets](web/README.md), [SEP-58 build records](contracts/README.md#reproduce-the-six-builds), SEP-55 provenance, [SEP-38 prices](docs/roadmap.md) |
+| Stellar standards | [SEP-1](https://nestramarket.vercel.app/.well-known/stellar.toml), SEP-41 tokens, [SEP-43 and SEP-60 wallets](web/README.md), [SEP-58 build records](contracts/README.md#reproduce-the-six-builds), [SEP-55 candidate provenance](https://github.com/jfacundoayala/nestra/actions/runs/53138295397), [SEP-38 prices](docs/roadmap.md) |
 | x402 and delegated spending | An agent can fund a spot through an order mailbox. A separate permit flow enforces a signed budget. [Check both paths](docs/agents.md) |
 | Passkeys and smart accounts | [Account setup and signing](docs/test-guide.md) with Smart Account Kit and OpenZeppelin |
 | Material planning | [Cut and shared orders](docs/test-guide.md) and [Inspire](docs/product/inspire.md) |
@@ -254,7 +254,7 @@ The full purchase already runs on Testnet. Next: the first real orders in Resist
 <details>
 <summary>Full Orbit timeline, credit and development tools</summary>
 
-All the code in this repository was written during Stellar Hacks: Full Orbit. We started on December 21, 2026. Public history starts on December 23, 2026 with [commit `4e8ac20`](https://github.com/jfacundoayala/nestra/commit/4e8ac200951416666ab59fedb2218f57ae2f0a0b). NESTRA follows a web prototype Lucía made. [Brand files](docs/brand).
+We built NESTRA during Stellar Hacks: Full Orbit, starting December 21, 2026. Public history begins December 23 with [commit `4e8ac20`](https://github.com/jfacundoayala/nestra/commit/4e8ac200951416666ab59fedb2218f57ae2f0a0b). NESTRA follows a web prototype Lucía made. [Brand files](docs/brand).
 
 Lucía Paz and Juan Facundo Ayala made NESTRA with the help of AI tools. We used Claude Code, Codex, Grok Bot, Grok Build and [Stellar Raven](https://raven.stellar.org/playground). The cofounders made the product decisions and reviewed the work.
 
