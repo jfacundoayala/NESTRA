@@ -132,6 +132,7 @@ Our x402 `exact` payment settles to an order mailbox during the request. The dep
 | Implementation | What to verify |
 |---|---|
 | Shared purchases in Rust and Soroban | [Exact deposits and refunds](docs/exact-deposit.md) and [the funding rule](contracts/nestra/src/lib.rs#L286-L288) |
+| Stellar standards | [SEP-43 and SEP-60 wallets](web/README.md), [SEP-58 build records](contracts/README.md#reproduce-the-six-builds), SEP-55 provenance and [SEP-38 price check](docs/roadmap.md) |
 | x402 and delegated spending | An agent can fund a spot through an order mailbox. A separate permit flow enforces a signed budget. [Check both paths](docs/agents.md) |
 | Passkeys and smart accounts | [Account setup and signing](docs/test-guide.md) with Smart Account Kit and OpenZeppelin |
 | Material planning | [Cut and shared orders](docs/test-guide.md) and [Inspire](docs/product/inspire.md) |
@@ -223,7 +224,7 @@ Open `http://localhost:5173/?lang=en#/exact`. `VITE_NETWORK=none` runs without T
 <details>
 <summary>Rebuild instructions, continuous integration and test evidence</summary>
 
-The live checks compare deployed hashes with recorded values. Rebuilding from source is a separate check. There is no SEP-55 attestation. `sh contracts/build.sh` builds the six contracts and GitHub [compares them with the deployed ones](docs/transactions.md#the-code-here-is-the-code-on-stellar). Those carry no `source_repo` entry or GitHub attestation ([roadmap](docs/roadmap.md#finish-what-is-open)).
+The live checks compare deployed hashes with recorded values. `sh contracts/build.sh` builds the six contracts and GitHub [compares them with the deployed ones](docs/transactions.md#the-code-here-is-the-code-on-stellar). For the next deployment, GitHub [attests six candidate builds](https://github.com/jfacundoayala/NESTRA/actions/runs/53138295397) under SEP-55 ([verify](contracts/README.md#candidate-provenance-for-the-next-deployment)).
 
 [CI results](https://github.com/jfacundoayala/nestra/actions) · [Test coverage](docs/testing.md) · [Security reviews](docs/audits/README.md) · [Phone checklist](docs/phone-test.md)
 
