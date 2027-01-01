@@ -51,7 +51,7 @@ These are the fees that Stellar's test network charged in one run of each. They 
 | [Publishing a group order](transactions.md#nobody-answers-a-complaint) | 0.096 XLM | 1.1 |
 | [An agent's order with x402](transactions.md#an-ai-agent-buys-with-x402), four transactions | 0.127 XLM | 1.5 |
 
-The cents use XLM at 0.115 dollars (CoinGecko, December 23, 2026). The main network may charge a different amount. Setting up the whole demo for one visitor costs more, [0.32 XLM](https://stellar.expert/explorer/testnet/tx/f134dcf841fca3bc76e32ee76ace656d769961edbfc5535f394a49e0ca35593a), because it also creates the made-up buyers.
+The cents use XLM at 0.115 dollars (CoinGecko, December 23, 2026). The main network may charge a different amount. Setting up the whole demo for one visitor costs more, [0.32 XLM](https://stellar.expert/explorer/testnet/tx/f134dcf841fca3bc76e32ee76ace656d769961edbfc5535f394a49e0ca35593a), because it also creates the example buyers.
 
 **The usual cost, not one lucky run.** `node scripts/costs.mjs`, after `npm ci` in `web`, reads the newest transactions of our contracts on testnet, up to 20 of each step from about two days, and takes the middle one. The totals for a shared unit and for a whole visit below are sums of those middle fees, one per step, and not the cost of one single run. This is what it printed on December 25, 2026, with the same price of XLM.
 
@@ -61,7 +61,7 @@ The cents use XLM at 0.115 dollars (CoinGecko, December 23, 2026). The main netw
 | Opening three spots on one unit | 0.083 XLM | 1.0 | 99% |
 | Each buyer of a spot, from the deposit to the pickup | 0.010 XLM | 0.1 | 68% |
 | A shared unit for three people, from opening it to the last pickup | 0.233 XLM | 2.7 | 95% |
-| A whole visit to our demo, with its made-up buyers | 0.329 XLM | 3.8 | 97% |
+| A whole visit to our demo, with its example buyers | 0.329 XLM | 3.8 | 97% |
 
 On December 31, 2026 the same script printed 0.523 XLM for the shared unit, 0.650 XLM for a whole visit and 0.010 XLM for each buyer. On January 1, 2027 it printed 0.542, 0.657 and 0.017. Every figure moves with the last two days of traffic. In these three runs each buyer stayed under 0.02 XLM.
 
@@ -145,4 +145,4 @@ On the test network our team is the arbiter. An independent arbiter comes before
 - **No secret words.** The account opens with a fingerprint or face. We tested it in desktop browsers with a simulated fingerprint. Real phones come [next](roadmap.md#finish-what-is-open).
 - **New on Stellar in 2026.** NESTRA uses three pieces that the brief of this hackathon lists for this year: trustlines created by a contract, address-bound credentials and x402. [Each one with its transaction and its test](#what-nestra-uses-from-stellars-2026-stack).
 
-**A small extra.** Your own AI agent can take the last spot while you sleep, with a budget you sign or with x402 from its own test USDC. NESTRA has no agent of its own. The demo's practice agent is a program and not an AI. [Agents](agents.md).
+**A small extra.** Your own AI agent can take the last spot while you sleep, with a budget you sign or with x402 from its own test USDC. The agent is the buyer's own. The demo adds a practice agent, a program and not an AI, to show the steps. [Agents](agents.md).

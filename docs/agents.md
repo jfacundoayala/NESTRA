@@ -1,6 +1,6 @@
 # Agents
 
-Buyers can reserve a piece themselves or delegate the purchase. A buyer who uses an external agent can ask it to check for an opening and pay through x402. The practice agent in the web app uses a spending limit instead. NESTRA does not run a continuous shopping service.
+Buyers can reserve a piece themselves or delegate the purchase. A buyer who uses an external agent can ask it to check for an opening and pay through x402. The practice agent in the web app uses a spending limit instead. The buyer's own agent does the watching, and NESTRA runs no shopping service of its own.
 
 ## Verify an x402 purchase
 
@@ -47,18 +47,18 @@ Either way a contract holds the money until the pickup and **only the person can
 
 **What exists today**
 
-- **Testnet only.** Our server is its own x402 facilitator. It verifies and settles each payment with `ExactStellarScheme` from `@x402/stellar/exact/facilitator`. The account that pays the network fees is new each time the server starts and gets its test XLM from Friendbot. Friendbot does not exist on the main network, so this setup cannot run there. Stellar's docs also describe [running your own facilitator](https://developers.stellar.org/docs/build/agentic-payments/x402/built-on-stellar). On the main network we would need to fund that account or use a hosted facilitator, such as the Build on Stellar Relayer with OpenZeppelin's x402 plugin.
-- **Not listed in a catalog.** An agent finds the spot through `/api/agents`. We do not publish the x402 Bazaar discovery extension.
+- **Our own x402 facilitator, on Testnet.** Our server verifies and settles each payment with `ExactStellarScheme` from `@x402/stellar/exact/facilitator`. Stellar's docs describe [running your own facilitator](https://developers.stellar.org/docs/build/agentic-payments/x402/built-on-stellar). The account that pays the network fees is new each time the server starts and gets its test XLM from Friendbot, which exists only on the test network, so this setup runs on Testnet. On the main network we would fund that account or use a hosted facilitator, such as the Build on Stellar Relayer with OpenZeppelin's x402 plugin.
+- **Found through `/api/agents`.** An agent reads the open spot there. The x402 Bazaar discovery extension is not part of this version.
 - **x402 and not MPP.** NESTRA does not use MPP, [another agentic payment protocol on Stellar](https://developers.stellar.org/docs/build/agentic-payments/mpp), which settles without a facilitator.
-- **One fixed demo spot.** [`/api/agents`](https://nestramarket.vercel.app/api/agents) lists one spot, the 460 × 304 mm piece of the demo with a deposit of 20 test USDC. Our server sets up the group order behind it and prepares a new one when the spot is taken. An agent cannot yet choose a material or a size.
-- **The shop is our Demo contract.** No real shop is behind it.
-- **You have to raise the client's cap.** The `@x402/fetch` client refuses any payment above 1 dollar by default and the deposit is 20 test USDC. [The buyer recipe](#a-buyer-in-twenty-lines) shows the setting.
+- **One fixed demo spot.** [`/api/agents`](https://nestramarket.vercel.app/api/agents) lists one spot, the 460 × 304 mm piece of the demo with a deposit of 20 test USDC. Our server sets up the group order behind it and prepares a new one when the spot is taken. The material and the size are fixed in this version.
+- **The shop is our Demo contract.** It plays an example shop.
+- **The buyer sets the client's cap.** The `@x402/fetch` client refuses any payment above 1 dollar by default and the deposit is 20 test USDC. [The buyer recipe](#a-buyer-in-twenty-lines) shows the setting.
 
-**[Try it with the practice agent](https://nestramarket.vercel.app/#/agent)** if you do not have one. The practice agent uses a limit and not x402.
+**[Try it with the practice agent](https://nestramarket.vercel.app/?lang=en#/agent)** if you do not have one. The practice agent uses a limit and not x402.
 
 ## With a limit
 
-The person opens [**Buy with your AI agent**](https://nestramarket.vercel.app/#/agent), signs in with a fingerprint or face and chooses the agent, the limit and how long it lasts. One touch signs it. The page has a practice agent, so you can see how it works without an agent of your own, and keeps a list of what each agent bought.
+The person opens [**Buy with your AI agent**](https://nestramarket.vercel.app/?lang=en#/agent), signs in with a fingerprint or face and chooses the agent, the limit and how long it lasts. One touch signs it. The page has a practice agent, so you can see how it works without an agent of your own, and keeps a list of what each agent bought.
 
 The agent then signs **one contract call**, and either it gets the spot or no money moves:
 
@@ -102,10 +102,10 @@ stellar contract invoke --network testnet --send=no --source-account <any accoun
 
 A complete agent of this kind is the test `G11` in [`web/e2e/agent.spec.ts`](../web/e2e/agent.spec.ts). It uses only what `/api/agents` says.
 
-**What the limit does not do**
+**What the limit covers**
 
-- It controls how much and in which shop. It does not control what. The agent still chooses the spot.
-- Trusting a shop includes trusting the workshops it chooses, and a workshop sets the price of its own shared units. An agent secretly working with one of them could make bad purchases, up to the limit. The person can still report a problem with each order.
+- It controls how much and in which shop. The agent chooses the spot.
+- Trusting a shop includes trusting the workshops it chooses, and a workshop sets the price of its own shared units. An agent working with one of them could make bad purchases, up to the limit. The person can still report a problem with each order.
 - Each person has one permission at a time, and a new one replaces the one before. Removing it does not cancel what was already bought.
 - The contract remembers the last 20 orders of each person. Older ones still work, but this list no longer shows them. Their events stay in Stellar's history, while the public RPC serves only about the last 7 days of events.
 

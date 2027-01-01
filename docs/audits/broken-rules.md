@@ -1,12 +1,12 @@
 # Rules broken on purpose
 
-A test that passes proves little if it would also pass with the rule missing. So we take the contracts, break one rule, run the tests, put the rule back and go on to the next. If no test fails, a test is missing.
+**We made 151 changes to the contracts on purpose, one at a time, each one breaking a rule. The tests noticed 149. The other two repeat a check that is already somewhere else.** [The run on GitHub](https://github.com/jfacundoayala/nestra/actions/runs/51844153873).
 
-**Of 151 changes, the tests noticed 149. The other two repeat a check that is already somewhere else.** [The run on GitHub](https://github.com/jfacundoayala/nestra/actions/runs/51844153873).
+The method: we take the contracts, break one rule, run the tests, put the rule back and go on to the next. A good test fails when its rule is missing. If no test fails, a test is missing.
 
 The tables below are from that run, on December 25, 2026. Before it we fixed our program. It could leave a broken `mailbox` or `gate` compiled for the next contract, so some rows of an earlier table named a test that failed for that reason.
 
-They are in the four contracts a purchase uses: `nestra`, `gate`, `mailbox` and `permit`. `demo` and `person` only set up the demo, and we did not break them.
+The rules are in the four contracts a purchase uses: `nestra`, `gate`, `mailbox` and `permit`. `demo` and `person` set up the demo and are outside this run.
 
 `mailbox` and `person` have no test file of their own. The tests of `gate` and `permit` run the compiled `mailbox` and the tests of `demo` run the compiled `person`, the same Wasm files that get published.
 
@@ -14,7 +14,7 @@ The list of changes is in [`contracts/mutants.txt`](../../contracts/mutants.txt)
 
 ## What the first full run taught us
 
-The first time we ran all of them together, on December 23, 2026, the tests noticed [122 of 128](https://github.com/jfacundoayala/nestra/actions/runs/51342494581). That run is marked as failed because of the other six:
+The first time we ran all of them together, on December 23, 2026, the tests noticed [122 of 128](https://github.com/jfacundoayala/nestra/actions/runs/51342494581). GitHub marks that run as failed because of the other six, and each of them led to a fix or an explanation:
 
 | Change | What was happening | What we did |
 |---|---|---|

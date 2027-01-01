@@ -16,13 +16,14 @@ Each section points to the source for a different question. Monetary examples us
 
 | Document | What it covers |
 |---|---|
+| [NESTRA at a glance](at-a-glance.md) | Problem, solution, innovation, use of Stellar, market, business model and team, one row each with its proof |
 | [Judge's guide](test-guide.md) | What do I tap, and what should I see after each tap? Five minutes, with a finished purchase and a refund |
-| [Evidence](evidence.md) | What is proved, what is simulated and what is not proved yet, on one page? |
+| [Evidence](evidence.md) | What is proved, what is simulated and what comes next, on one page? |
 | [Check our claims](claims.md) | Which test, transaction or source backs each claim of the README? |
 | [Pay the quoted amount](exact-deposit.md) | Can a buyer deposit exactly the quoted price with no change to claim, and where are those two orders? |
 | [Transactions](transactions.md) | Where are the real Testnet transactions, failures and refunds included, and how do I compare the deployed code with this source? |
 | [Testing](testing.md) | How do I run each suite, how many tests are there and where did they run? |
-| [Test on a real phone](phone-test.md) | What do I tap on my own phone, what should I see and what do I save? Not run yet |
+| [Test on a real phone](phone-test.md) | What do I tap on my own phone, what should I see and what do I save? Its results table is ready for the first run |
 | [Rules and acceptance tests](rules.md) | What do names such as `W3`, `P8` or `A18` in tests and comments mean? |
 
 ## Product

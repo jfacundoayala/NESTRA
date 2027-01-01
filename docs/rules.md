@@ -132,7 +132,7 @@ They are done from the page, not from a console.
 | A19 | A person gives a limit with one touch, the agent takes the spot on its own without holding the money, and the next one is refused | `agent.spec.ts` |
 | A20 | Someone asks in their own words what to make, sees the finished thing, the cuts and the steps, and is told when the material is not right | `emily.spec.ts`, `wish.test.ts` |
 | A21 | Someone looking at any material in the market sees what it is for, opens one of the examples and gets to more ideas for that same material | `emily.spec.ts`, `ideas.test.ts` |
-| A22 | Someone finds a made-up shop, sees who is waiting on a unit and what their part costs, takes the spot and watches the unit fill up | `emily.spec.ts`, `shops.test.ts` |
+| A22 | Someone finds an example shop, sees who is waiting on a unit and what their part costs, takes the spot and watches the unit fill up | `emily.spec.ts`, `shops.test.ts` |
 | A23 | Someone chooses one of our 18 materials by its picture, reads its care, its safety and how not to waste it, and posts what is left with the material filled in | `emily.spec.ts`, `care.test.ts` |
 
 `emily.spec.ts` runs as a simulation. `chain.spec.ts` and `agent.spec.ts` send real transactions.

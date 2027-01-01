@@ -12,7 +12,7 @@ The story of NESTRA, from the problem to the team. The [technical overview](tech
 8. [Why Stellar](#8-why-stellar)
 9. [What is new](#9-what-is-new)
 10. [How it earns money](#10-how-it-earns-money)
-11. [What we know and what we assume](#11-what-we-know-and-what-we-assume)
+11. [What we know and what we measure next](#11-what-we-know-and-what-we-measure-next)
 12. [Where it stands today](#12-where-it-stands-today)
 13. [Team](#13-team)
 
@@ -80,19 +80,19 @@ You can cause several of these yourself in the demo, and report a problem from *
 
 ## 6. The parts of the site
 
-| Part | What it is for | Real or simulated |
+| Part | What it is for | What runs behind it |
 |---|---|---|
-| **[The last spot](https://nestramarket.vercel.app/#/last-spot)** | Take the open spot on a shared unit | Real transactions on testnet |
+| **[The last spot](https://nestramarket.vercel.app/?lang=en#/last-spot)** | Take the open spot on a shared unit | Real transactions on testnet |
 | **My order**, after you take the spot | Follow each step, get money back, confirm the pickup, see who holds the money | Real transactions on testnet |
-| **[Watch it run by itself](https://nestramarket.vercel.app/#/judge)** | One tap. A program plays an order that works and one that fails, line by line | Real transactions on testnet |
-| **[What if something goes wrong?](https://nestramarket.vercel.app/#/what-if)** | Make the order fail and watch the money come back | Real transactions on testnet |
-| **[Try to cheat](https://nestramarket.vercel.app/#/cheat)** | Ask the contract for six things that nobody should get, and read why it refuses | The live contract on testnet answers. Nothing is signed or sent |
-| **[Cut](https://nestramarket.vercel.app/#/cut)** | See how your pieces fit on a unit, and share the plan with a link | Calculated by the page. If you ask, it opens your plan as a real shared unit on testnet with an example shop |
-| **[Inspire](https://nestramarket.vercel.app/#/inspire)** | Choose one of our 18 materials by its picture. It tells you what it is like, how to work with it safely and how not to waste it. Then it shows what you could make, with the cuts and the steps | The page checks that every idea fits. The ideas come from our own list and from an AI and the pictures are examples. [More](product/inspire.md) |
-| **[Shops with open orders](https://nestramarket.vercel.app/#/explore)** | Eight made-up shops that sell boards, ceramic tile, stone, acrylic, glass, aluminum unit, foamed PVC, cardboard, fabric, faux leather, tarpaulin and leather. In each one 2, 3 or 4 people are filling a unit, a slab, a length of fabric or a box. You take a spot, see your price and watch it fill up | Example data, and the screen says so. The sums are the same as the contract's |
-| **[Bulk](https://nestramarket.vercel.app/#/bulk)** | Sixteen example group orders, one for each of sixteen materials. A theater set, a tile mural at a school, bags for a design class. When the group reaches 10 units each one costs less. The screen ends with three purchases that other people made together without us | The orders are examples, and the screen says so. The three purchases at the end are real and have no relation with NESTRA |
-| **[Explore](https://nestramarket.vercel.app/#/explore) and the Material library** | Open spots, shops and leftover pieces, searched by material, by size and by budget. You can post a leftover of your own | Example data, and the screen says so |
-| An extra: **[buy with your AI agent](https://nestramarket.vercel.app/#/agent)** | Give your agent a limit and let it watch for the last spot. You find what it bought, and you confirm the pickup | Real transactions on testnet. The page runs the practice agent |
+| **[Watch it run by itself](https://nestramarket.vercel.app/?lang=en#/judge)** | One tap. A program plays an order that works and one that fails, line by line | Real transactions on testnet |
+| **[What if something goes wrong?](https://nestramarket.vercel.app/?lang=en#/what-if)** | Make the order fail and watch the money come back | Real transactions on testnet |
+| **[Try to cheat](https://nestramarket.vercel.app/?lang=en#/cheat)** | Ask the contract for six things that nobody should get, and read why it refuses | The live contract on testnet answers. Nothing is signed or sent |
+| **[Cut](https://nestramarket.vercel.app/?lang=en#/cut)** | See how your pieces fit on a unit, and share the plan with a link | Calculated by the page. If you ask, it opens your plan as a real shared unit on testnet with an example shop |
+| **[Inspire](https://nestramarket.vercel.app/?lang=en#/inspire)** | Choose one of our 18 materials by its picture. It tells you what it is like, how to work with it safely and how not to waste it. Then it shows what you could make, with the cuts and the steps | The page checks that every idea fits. The ideas come from our own list and from an AI and the pictures are examples. [More](product/inspire.md) |
+| **[Shops with open orders](https://nestramarket.vercel.app/?lang=en#/explore)** | Eight example shops that sell boards, ceramic tile, stone, acrylic, glass, aluminum unit, foamed PVC, cardboard, fabric, faux leather, tarpaulin and leather. In each one 2, 3 or 4 people are filling a unit, a slab, a length of fabric or a box. You take a spot, see your price and watch it fill up | Example data, and the screen says so. The sums are the same as the contract's |
+| **[Bulk](https://nestramarket.vercel.app/?lang=en#/bulk)** | Sixteen example group orders, one for each of sixteen materials. A theater set, a tile mural at a school, bags for a design class. When the group reaches 10 units each one costs less. The screen ends with three purchases that other people made together without us | The orders are examples, and the screen says so. The three purchases at the end are real and have no relation with NESTRA |
+| **[Explore](https://nestramarket.vercel.app/?lang=en#/explore) and the Material library** | Open spots, shops and leftover pieces, searched by material, by size and by budget. You can post a leftover of your own | Example data, and the screen says so |
+| An extra: **[buy with your AI agent](https://nestramarket.vercel.app/?lang=en#/agent)** | Give your agent a limit and let it watch for the last spot. You find what it bought, and you confirm the pickup | Real transactions on testnet. The page runs the practice agent |
 
 It works in Spanish and English and is designed for a phone 360 pixels wide. If the test network is down, the page says so and offers [the same demo without the network](https://nestramarket.vercel.app/?simulation#/last-spot).
 
@@ -134,7 +134,9 @@ As an extra, your own AI agent can take that spot while you are not looking, wit
 
 4% from the buyer and 4% from the seller, only when an order is paid. The buyer always sees one final price. Why a shop would say yes, who brings the buyers, what it costs to run and when sharing pays off are in the [business model](business-model.md).
 
-## 11. What we know and what we assume
+<a id="11-what-we-know-and-what-we-assume"></a>
+
+## 11. What we know and what we measure next
 
 | We know | How |
 |---|---|

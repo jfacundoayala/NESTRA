@@ -125,7 +125,7 @@ December 24, 2026. The page was written in Spanish first, and some of the Englis
 | 67 | One word, *purchase*, meant both what everybody buys together and one person's part of it | Medium | **Group order** and **my order** | None: it was read |
 | 68 | "Take back 5.32" could mean returning a product, and "Something is wrong" looked like an error of the page | Medium | **Get 5.32 USDC back** and **Report a problem** | None: it was read |
 | 69 | *Offcut*, *greyboard* and "pay in" were words that most buyers do not know or would not use | Small | **Leftover piece**, **gray cardboard** and **deposit** | None: it was read |
-| 70 | Nobody could look up what a word means | Small | The page has a [glossary](https://nestramarket.vercel.app/#/glossary), linked at the bottom of every screen | `W11`, in `emily.spec.ts` |
+| 70 | Nobody could look up what a word means | Small | The page has a [glossary](https://nestramarket.vercel.app/?lang=en#/glossary), linked at the bottom of every screen | `W11`, in `emily.spec.ts` |
 
 ## The whole project once more
 

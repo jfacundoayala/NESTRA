@@ -48,7 +48,7 @@ The published site uses the 42 ideas we wrote for one material, four that combin
 
 Inspire needs no key for the written ideas. For ideas made by AI set `GEMINI_API_KEY` or `GROQ_API_KEY` in the environment or in `web/.env.local`, which git ignores. [Publishing](../publishing.md) has the other settings. Each server asks the AI at most 40 new questions an hour. Past that, or if the provider has no room, the page shows the ideas we wrote.
 
-The pictures of the finished objects are examples we prepared, not photos of something somebody made with your piece. The tests of Inspire's AI use made-up answers. On December 26, 2026 we also asked the published site for a pencil box and a door sign in MDF and it answered with ideas of the AI. The written ideas match your question by keywords. If it has no idea to suggest, it says so.
+On December 26, 2026 we asked the published site for a pencil box and a door sign in MDF and it answered with ideas of the AI. The tests of Inspire's AI use prepared answers. The pictures of the finished objects are examples we prepared, not photos of something made with your piece. The written ideas match your question by keywords. If it has no idea to suggest, it says so.
 
 The safety and storage tips come from safety agencies, makers and trade guides. Their links are next to each tip in [`web/src/data/care.ts`](../../web/src/data/care.ts), and [`web/src/data/care.test.ts`](../../web/src/data/care.test.ts) checks that no material is left without them.
 
