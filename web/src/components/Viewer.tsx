@@ -152,7 +152,7 @@ function Turn({ material, size, away }: { material: string; size: string; away: 
   )
 }
 
-/** Where the pointer is, counted from the centre of the picture. */
+/** Where the pointer is, counted from the center of the picture. */
 function placeIn(box: HTMLElement, { clientX, clientY }: Pick<MouseEvent, 'clientX' | 'clientY'>): Point {
   const { left, top, width, height } = box.getBoundingClientRect()
   return { x: (clientX - left) / width - 0.5, y: (clientY - top) / height - 0.5 }

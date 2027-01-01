@@ -5,11 +5,11 @@ import { MATERIALS } from './offers'
 /**
  * The sheets to plan on. The first is the made-up one of the demo. The others are
  * sizes a shop publishes (docs/business-model.md, "Where each price comes from" and,
- * for aluminium and PVC, "Buying only a part costs more per square metre").
+ * for aluminum and PVC, "Buying only a part costs more per square meter").
  * The two 18 mm boards are sold in the same size by the same shop, so they are one format.
  * Acrylic and PVC measure the same too, but each one is what another shop publishes.
  */
-export const FORMATS: { id: string; name: TextKey; size: Size; shop?: string; /** The materials it is sold in, each with its thickness in millimetres. The one of the demo has none: it is an example for all of them. */ sold?: Record<string, number> }[] = [
+export const FORMATS: { id: string; name: TextKey; size: Size; shop?: string; /** The materials it is sold in, each with its thickness in millimeters. The one of the demo has none: it is an example for all of them. */ sold?: Record<string, number> }[] = [
   { id: 'demo', name: 'sheetDemo', size: SHEET },
   { id: 'mdf-5', name: 'savingsMdf5', size: { w: 1830, h: 2600 }, shop: 'Sodimac', sold: { mdf: 5.5 } },
   { id: 'board-18', name: 'sheetBoard18', size: { w: 1830, h: 2750 }, shop: 'Sodimac', sold: { mdf: 18, melamine: 18 } },
@@ -20,7 +20,7 @@ export const FORMATS: { id: string; name: TextKey; size: Size; shop?: string; /*
 
 /** Any other supplier's sheet, typed by the person. */
 export const OTHER = 'other'
-/** The shortest and the longest side a sheet may have, in millimetres. */
+/** The shortest and the longest side a sheet may have, in millimeters. */
 export const SIDE = { min: 100, max: 5000 }
 
 /** The longest side is at most this many times the shortest. Past that the plan is a line nobody can read. */

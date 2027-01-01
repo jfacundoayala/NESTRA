@@ -139,7 +139,7 @@ test('nobody cuts glass at home: every idea starts at the glass shop, and withou
   expect(goodFor('glass', examples('glass', { w: 60, h: 40 }, 3))).toEqual(['No alcanza para nuestras ideas.', 'It is not big enough for our ideas.'])
 })
 
-test('aluminium is cut at the workshop with a guillotine, and nobody handles its edges before filing them', () => {
+test('aluminum is cut at the workshop with a guillotine, and nobody handles its edges before filing them', () => {
   expect(cutByShop('aluminium')).toBe(true)
   for (const { slug, versions, steps } of ideas('aluminium')) {
     const [spanish, english] = steps!
@@ -148,7 +148,7 @@ test('aluminium is cut at the workshop with a guillotine, and nobody handles its
     expect([spanish.join(' '), english.join(' ')], slug).toEqual([expect.stringMatching(/guantes.+lim/), expect.stringMatching(/gloves.+file/)])
     // Paint does not hold on bare metal, and nothing of wood is said of it. The plate for a door is left bare.
     if (slug === 'door-plate') expect(`${spanish} ${english}`).not.toMatch(/pint|paint|esmalte|enamel/i)
-    else expect([spanish.join(' '), english.join(' ')], slug).toEqual([expect.stringContaining('primer para aluminio'), expect.stringContaining('aluminium primer')])
+    else expect([spanish.join(' '), english.join(' ')], slug).toEqual([expect.stringContaining('primer para aluminio'), expect.stringContaining('aluminum primer')])
     expect(`${spanish} ${english}`, slug).not.toMatch(/laca|varnish|cola |white glue|Cortá|Cut the/)
   }
   // The same preparation everywhere, in its order: primer does not hold on filing dust or on grease.
@@ -156,12 +156,12 @@ test('aluminium is cut at the workshop with a guillotine, and nobody handles its
   expect(told).toHaveLength(6)
   for (const [spanish, english] of told) {
     expect(spanish).toMatch(/lij(á|alos) suave.+alcohol.+primer para aluminio/i)
-    expect(english).toMatch(/sand (it |them )?lightly.+alcohol.+aluminium primer/i)
+    expect(english).toMatch(/sand (it |them )?lightly.+alcohol.+aluminum primer/i)
   }
   expect(answer('aluminium', { w: 60, h: 40 }, true).proposals.map(({ idea }) => idea.slug)).toEqual(['painted-sign'])
 })
 
-test('nobody drills aluminium with gloves on or holding the piece by hand', () => {
+test('nobody drills aluminum with gloves on or holding the piece by hand', () => {
   const drills = ideas('aluminium').flatMap(({ steps }) => [steps![0].filter((step) => /mecha|agujere/.test(step)), steps![1].filter((step) => /drill/i.test(step))]).filter((steps) => steps.length)
   expect(drills).toEqual([[expect.stringMatching(/^Sacate los guantes para agujerear\. Sujetá la pieza con una prensa .+ anteojos de seguridad\.$/)], [expect.stringMatching(/^Take the gloves off to drill\. Clamp the piece .+ safety glasses\.$/)]])
 })

@@ -42,7 +42,7 @@ SCANS = None  # the folder of the scans, if there is one
 # ---------------------------------------------------------------- shading
 
 def rgb(code):
-    """Screen colour to the linear light that Blender works with."""
+    """Screen color to the linear light that Blender works with."""
     values = [int(code[i:i + 2], 16) / 255 for i in (1, 3, 5)]
     return [v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in values]
 
@@ -122,7 +122,7 @@ class Look:
         return self.node('ShaderNodeTexNoise', {'Vector': where or self.where, 'Scale': scale, 'Detail': detail, 'Roughness': rough, 'Distortion': bent}, out)
 
     def cells(self, scale, where=None, out='Color', **settings):
-        """A random value for each grain, or how far its centre or its border is."""
+        """A random value for each grain, or how far its center or its border is."""
         found = self.node('ShaderNodeTexVoronoi', {'Vector': where or self.where, 'Scale': scale}, out, **settings)
         return found.axes[0] if out == 'Color' else found
 
@@ -141,7 +141,7 @@ class Look:
         return self.node('ShaderNodeMix', {0: amount, 6: a, 7: b}, 2, data_type='RGBA', blend_type=how)
 
     def light(self, color):
-        """How light a colour is, from 0 to 1."""
+        """How light a color is, from 0 to 1."""
         return self.node('ShaderNodeRGBToBW', {0: color})
 
     def relief(self, height, deep, over=None):
@@ -165,7 +165,7 @@ class Look:
         return self.node('ShaderNodeVectorMath', {0: self.where, 1: out}, operation='ADD').moved((1, 1, 0))
 
     def scan(self, name, across, strength=1., where=None):
-        """The photograph of a real surface: its colour and its relief. None if it is not here."""
+        """The photograph of a real surface: its color and its relief. None if it is not here."""
         color, bumps = scan_file(name, '_Color', '_diff'), scan_file(name, 'NormalGL', 'nor_gl')
         if not color:
             return None
@@ -192,7 +192,7 @@ def as_image(name, values, raw=False):
 
 @functools.cache
 def felt(many, long, bend=.35, size=2048, seed=1):
-    """Fibres pressed one over another, as in paper or MDF: a height map that repeats without a seam. `long` in pixels."""
+    """Fibers pressed one over another, as in paper or MDF: a height map that repeats without a seam. `long` in pixels."""
     rng = np.random.default_rng(seed)
     steps = np.arange(int(long[1]))
     length = rng.uniform(*long, many)
@@ -238,7 +238,7 @@ def streaks(rng, w=2048, h=512):
 
 @functools.cache
 def chips(w, h, many, long, wide, tones, spread, seed=3, ragged=.12, dark=.04, bed=None):
-    """Pieces of wood pressed one over another, seen from the front: their colour and their height.
+    """Pieces of wood pressed one over another, seen from the front: their color and their height.
     `spread` is how far they turn from lying along x, in degrees. With `bed`, a scan of a real board and its width
     in units for `w`, they take their tones from it and leave some of it in sight between them."""
     rng = np.random.default_rng(seed)
@@ -328,7 +328,7 @@ def plywood():
         face.set(Base_Color=face.mix(pores.step(.42, .3) * .6, tone, '#7d5231')).relief(pores, .002)
 
     def side(name, first):
-        """The layers cross: where one shows the length of its fibres, the next one shows their ends."""
+        """The layers cross: where one shows the length of its fibers, the next one shows their ends."""
         look = Look(name, .85)
         along, up, _ = look.uv.axes
         ply = up / .02 + (look.noise(2.2, 3, where=look.uv.moved((1, .6, 1))) - .5) * .55
@@ -381,7 +381,7 @@ def eucalyptus():
     at = (.42, .08)
     old, knot = wood_rings(wood, (-.75, -1.25), (*at, .075), .055)
     x, y, z = wood.where.axes
-    # The fibres go around the knot.
+    # The fibers go around the knot.
     dx, dy = (x - at[0]) + z * .3, y - at[1]
     near = (dx * dx * -7. + dy * dy * -22.).sum('EXPONENT')
     stain = (dx * dx * -2.2 + dy * dy * -90.).sum('EXPONENT')
@@ -449,8 +449,8 @@ def greyboard():
 
 
 def clear(name, tint, edge_tint, dense, polish, glow=0.):
-    """Something one sees through. The deeper the light goes, the more colour it takes, so the edge has the most.
-    The light that crosses it goes straight and reaches the table with its colour, instead of leaving a black shadow."""
+    """Something one sees through. The deeper the light goes, the more color it takes, so the edge has the most.
+    The light that crosses it goes straight and reaches the table with its color, instead of leaving a black shadow."""
     looks = []
     for part, rough in (('face', .0), ('edge', polish)):
         look = Look(f'{name} {part}', rough, IOR=1.49, Transmission_Weight=1., Base_Color='#ffffff')
@@ -840,7 +840,7 @@ def bend(at, radius, degrees, turn=0.):
 
 
 class Break:
-    """One side of an outline, from the point `first` to the next, that broke instead of being sawn: up to `deep` units inwards.
+    """One side of an outline, from the point `first` to the next, that broke instead of being sawn: up to `deep` units inward.
     With `layer`, it broke sheet by sheet."""
 
     def __init__(self, points, first, high, deep, layer=None, seed=0.):
@@ -899,7 +899,7 @@ def rod(start, end, radius, sides=24):
 # ---------------------------------------------------------------- the table, the light and the camera
 
 def studio():
-    """A table by a window. The light comes low from the left, so every fibre and every scratch throws its shadow."""
+    """A table by a window. The light comes low from the left, so every fiber and every scratch throws its shadow."""
     table = Look('table', .75)
     dust, cloud = table.noise(120, 5, .75), table.noise(.8, 5, .6)
     table.set(Base_Color=table.mix(.35, table.ramp(cloud, (.3, '#a89f93'), (.7, '#b9b1a5')), table.ramp(dust, (.3, '#8f877c'), (.7, '#c9c1b5')))).relief(dust, .0025)
@@ -953,7 +953,7 @@ def camera(target, across, up, around=0., lens=80., stop=None):
     a, b = math.radians(up), math.radians(around)
     eye = target + far * Vector((math.sin(b) * math.cos(a), -math.cos(b) * math.cos(a), math.sin(a)))
     if stop:
-        # Ten times wider than the number says, because one unit here is 100 mm and Blender takes it for a metre.
+        # Ten times wider than the number says, because one unit here is 100 mm and Blender takes it for a meter.
         data.dof.use_dof, data.dof.focus_distance, data.dof.aperture_fstop = True, far, stop / 10
     thing = bpy.data.objects.new('camera', data)
     thing.matrix_world = Matrix.Translation(eye) @ (target - eye).to_track_quat('-Z', 'Y').to_matrix().to_4x4()
@@ -1216,7 +1216,7 @@ def round_(thing):
 
 
 def frayed(thing, name, high, sides, seed=1):
-    """Loose threads that stick out of a cut edge. For each side: its colour, how far one is from the next, how long and how thick."""
+    """Loose threads that stick out of a cut edge. For each side: its color, how far one is from the next, how long and how thick."""
     rng = np.random.default_rng(seed)
     w, d, move = SOFT[name]
     for (x, y), (tint, every, long, thick) in sides.items():
@@ -1300,7 +1300,7 @@ def show_fauxleather(looks, high):
 
 def shiny(thing):
     """Vinyl needs the glare of a second window, behind it, or one takes it for paper. It only shows in what shines.
-    It is low and narrow, so it draws a line on the roll and on the turned corner, and what lies flat keeps its colour."""
+    It is low and narrow, so it draws a line on the roll and on the turned corner, and what lies flat keeps its color."""
     lamp = bpy.data.lights.new('glare', 'AREA')
     lamp.shape, lamp.size, lamp.size_y, lamp.energy, lamp.diffuse_factor = 'RECTANGLE', 1.6, 1.2, 55, 0.
     glare = bpy.data.objects.new('glare', lamp)
@@ -1474,7 +1474,7 @@ def top(name, size=(960, 640), samples=400):
     if name in CLEAR:
         paper = Look('paper', .9, Base_Color='#f4f3ef')
         put(board(9, 9, .01, {'face': paper, 'edge': paper}), z=-.005)
-    for n in range(3 if name in CLEAR else 1):  # one clear sheet alone has hardly any colour
+    for n in range(3 if name in CLEAR else 1):  # one clear sheet alone has hardly any color
         put(board(8, 8, THICK[name], looks), z=.006 + n * (THICK[name] + .002))
     lens = bpy.data.cameras.new('camera')
     lens.type, lens.ortho_scale = 'ORTHO', 3.

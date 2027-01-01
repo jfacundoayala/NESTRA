@@ -13,7 +13,7 @@ export const frameOf = (degrees: number) => ((Math.round(degrees / STEP) % FRAME
 /** Where a frame is in the sheet. */
 export const placeOf = (frame: number) => ({ column: frame % COLUMNS, row: Math.floor(frame / COLUMNS) })
 
-/** A place in the picture, counted from its centre in parts of what is seen: from -0.5 to 0.5. */
+/** A place in the picture, counted from its center in parts of what is seen: from -0.5 to 0.5. */
 export interface Point { x: number; y: number }
 /** How close the picture is, and how far it was moved. */
 export interface View extends Point { scale: number }
@@ -40,7 +40,7 @@ export const apart = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y)
 /** One finger goes from `was` to `now` while the other one stays. */
 export const pinched = (view: View, was: Point, now: Point, other: Point) => zoomed(view, (view.scale * apart(now, other)) / Math.max(apart(was, other), 0.01), other)
 
-/** The thickness a material states, in millimetres. */
+/** The thickness a material states, in millimeters. */
 export const thickOf = (material: string) => MATERIALS.find(({ id }) => id === material)?.mm
 
 const ALL = { sheet: 'viewSheet', slab: 'viewSlab', length: 'viewLength', hide: 'viewHide' } as const satisfies Record<Unit, string>

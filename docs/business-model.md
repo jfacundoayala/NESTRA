@@ -227,7 +227,7 @@ We also read 12 shops abroad with both prices. In 11 of the 12 shops abroad ever
 | By the square meter or by the piece | 8 | [CristalFusion](https://cristalfusion.com.ar/vidrio-templado-6mm/) and [Grupo Tapia](https://grupotapia.com.ar/by-grupo-tapia/vidrios-y-espejos-oferta-por-volumen/) for glass, [Marmolería Gaona](https://www.marmoleriagaona.com/precios) for finished stone tops, [Adriel](https://madereraadriel.com/productos/placa-alistonada-pino-elliotis-18mm-x-m2/) for pine boards and Sodimac, [Sur Maderas](https://surmaderas.com.ar/cortes-a-medida-mar-del-plata), Bonpolyc and Acrimev from the tables above |
 | Nothing clear about it | 17 | The pages we read do not say if they sell a part |
 
-We found no pair of prices for glass or stone, so we promise no saving on them. We do not know yet how the shops of Resistencia charge. Two of them offer cutting to size and none publishes a price or a rule.
+We found no pair of prices for glass or stone, so we promise no saving on them. Two shops in Resistencia offer cutting to size. How each shop charges for it is part of the [supplier inquiry](supplier-inquiry.md).
 
 ### Fabric, faux leather, tarpaulin and leather
 
@@ -302,7 +302,7 @@ The step from 43.68 to 40.56 per unit explains part of it. Without that step her
 | **Space** | Storage cost | About 85% of the unit stays at home. In the demo that is 0.82 m². In the [MDF 5.5 mm case](#if-the-shop-sells-only-whole-units) it is 3.60 m² | You take only your piece | The area is **calculated.** What storing it costs is **not measured** |
 | **Transport** | Transport cost | A whole unit can be 1.83 × 2.75 m. It is bigger than a door and does not fit in a car | A cut piece is carried by hand | **Not measured.** In Lucía's purchase transport was about USDC 22.86 on top of about USDC 34.29 for wood |
 | **Time** | Search and logistics cost | You look for a shop that cuts or for a workshop, and you make more than one trip | One pickup at one place | **Not measured.** The pickup in the demo is simulated |
-| **Waste** | Depreciation of the leftover, capital that is lost | The leftover can end up thrown away. Time, humidity, rain or heat can ruin it until it cannot be used. That is money invested that ends in the bin | You have no leftover | **Not measured.** Nobody has checked a leftover over time |
+| **Waste** | Depreciation of the leftover, capital that is lost | The leftover can end up thrown away. Time, humidity, rain or heat can ruin it until it cannot be used. That is money invested that ends in the trash | You have no leftover | **Not measured.** Nobody has checked a leftover over time |
 
 **What we do not say.**
 
@@ -497,7 +497,7 @@ This is a sensitivity table and not a forecast. It asks one question: how many c
 
 `python scripts/prices.py` prints every cell and stops if this table says something else. One wage needs about USDC 3,714.29 of purchases a month through NESTRA.
 
-**What it implies.** Students alone are a small market. With cheap MDF only, one wage takes 516 buyers every month. That is 9.5% of the school and more than the 364 students that Industrial Design had in 2025. A student does not buy board every month, and the first units will not all fill. Eight orders of 10 units from workshops leave the same wage as 129 student units. So the model needs larger buyers: workshops and small and medium businesses. That part is still a hypothesis, because we have not talked with a workshop or a business about it yet. The student units are how people would get to know NESTRA. On these numbers they do not pay for it.
+**What it implies.** Students alone are a small market. With cheap MDF only, one wage takes 516 buyers every month. That is 9.5% of the school and more than the 364 students that Industrial Design had in 2025. A student does not buy board every month, and the first units will not all fill. Eight orders of 10 units from workshops leave the same wage as 129 student units. So the model needs larger buyers: workshops and small and medium businesses. That part is a hypothesis, and workshops and small businesses are the next group we interview. Student units bring people to NESTRA, and workshop orders carry the revenue.
 
 ## How a student would get USDC
 

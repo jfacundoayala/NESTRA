@@ -1,6 +1,6 @@
 # The project, from start to finish
 
-The story of NESTRA, from the problem to the team. The [technical overview](technical-overview.md) has the architecture, the rules of the contract, the security model and what is real or simulated.
+The story of NESTRA, from the problem to the team. The [technical overview](technical-overview.md) has the architecture, the rules of the contract, the security model and what runs on testnet today.
 
 1. [In one sentence](#1-in-one-sentence)
 2. [The problem](#2-the-problem)
@@ -54,7 +54,7 @@ The hard part is not the discount. It is finding people who need the same materi
 
 ## 4. One purchase, step by step
 
-This is the example in the demo. People, shops and prices are made up. The transactions are real, on the Stellar test network.
+This is the example in the demo. The transactions are real, on the Stellar test network. People, shops and prices are examples.
 
 Each unit costs 42 USDC if the group buys 3 or more, and 39 if it buys 5 or more.
 
@@ -89,24 +89,24 @@ You can cause several of these yourself in the demo, and report a problem from *
 | **[Try to cheat](https://nestramarket.vercel.app/#/cheat)** | Ask the contract for six things that nobody should get, and read why it refuses | The live contract on testnet answers. Nothing is signed or sent |
 | **[Cut](https://nestramarket.vercel.app/#/cut)** | See how your pieces fit on a unit, and share the plan with a link | Calculated by the page. If you ask, it opens your plan as a real shared unit on testnet with an example shop |
 | **[Inspire](https://nestramarket.vercel.app/#/inspire)** | Choose one of our 18 materials by its picture. It tells you what it is like, how to work with it safely and how not to waste it. Then it shows what you could make, with the cuts and the steps | The page checks that every idea fits. The ideas come from our own list and from an AI and the pictures are examples. [More](product/inspire.md) |
-| **[Shops with open orders](https://nestramarket.vercel.app/#/explore)** | Eight made-up shops that sell boards, ceramic tile, stone, acrylic, glass, aluminum unit, foamed PVC, cardboard, fabric, faux leather, tarpaulin and leather. In each one 2, 3 or 4 people are filling a unit, a slab, a length of fabric or a box. You take a spot, see your price and watch it fill up | Simulated, and it says so on the screen. The sums are the same as the contract's |
-| **[Bulk](https://nestramarket.vercel.app/#/bulk)** | Sixteen example group orders, one for each of sixteen materials. A theater set, a tile mural at a school, bags for a design class. When the group reaches 10 units each one costs less. The screen ends with three purchases that other people made together without us | The orders are simulated, and it says so on the screen. The three purchases at the end are real and have no relation with NESTRA |
-| **[Explore](https://nestramarket.vercel.app/#/explore) and the Material library** | Open spots, shops and leftover pieces, searched by material, by size and by budget. You can post a leftover of your own | Simulated, and it says so on the screen |
+| **[Shops with open orders](https://nestramarket.vercel.app/#/explore)** | Eight made-up shops that sell boards, ceramic tile, stone, acrylic, glass, aluminum unit, foamed PVC, cardboard, fabric, faux leather, tarpaulin and leather. In each one 2, 3 or 4 people are filling a unit, a slab, a length of fabric or a box. You take a spot, see your price and watch it fill up | Example data, and the screen says so. The sums are the same as the contract's |
+| **[Bulk](https://nestramarket.vercel.app/#/bulk)** | Sixteen example group orders, one for each of sixteen materials. A theater set, a tile mural at a school, bags for a design class. When the group reaches 10 units each one costs less. The screen ends with three purchases that other people made together without us | The orders are examples, and the screen says so. The three purchases at the end are real and have no relation with NESTRA |
+| **[Explore](https://nestramarket.vercel.app/#/explore) and the Material library** | Open spots, shops and leftover pieces, searched by material, by size and by budget. You can post a leftover of your own | Example data, and the screen says so |
 | An extra: **[buy with your AI agent](https://nestramarket.vercel.app/#/agent)** | Give your agent a limit and let it watch for the last spot. You find what it bought, and you confirm the pickup | Real transactions on testnet. The page runs the practice agent |
 
-It works in Spanish and English and is designed for a phone 360 pixels wide. If the test network is down, the page says so and offers [the same demo as a simulation](https://nestramarket.vercel.app/?simulation#/last-spot).
+It works in Spanish and English and is designed for a phone 360 pixels wide. If the test network is down, the page says so and offers [the same demo without the network](https://nestramarket.vercel.app/?simulation#/last-spot).
 
 ## 7. Who it is for
 
-Anyone who needs less than a shop sells at a time. We would reach them in three steps.
+Anyone who needs less than a shop sells at a time. We plan to reach them in three steps.
 
-1. **Try it** with Industrial Design students at the Faculty of Architecture and Urbanism of National University of the Northeast (Universidad Nacional del Nordeste, UNNE), in Resistencia, Argentina. They need a few pieces, and a class needs them by the same date.
+1. **Start** with Industrial Design students at the Faculty of Architecture and Urbanism of National University of the Northeast (Universidad Nacional del Nordeste, UNNE), in Resistencia, Argentina. They need a few pieces, and a class needs them by the same date.
 2. **Fill the units** with more classes of that school, technical schools, artists and makers.
 3. **Keep it going** with furniture workshops, independent makers and small businesses, which buy whole units.
 
 The first market is [Resistencia and UNNE](pilot.md).
 
-Students alone would not pay for the work, and workshops alone would not fill the shared units. [What each group brings](business-model.md#who-it-is-for-and-what-each-group-brings).
+Each group makes the other one work. Students and makers fill the shared units, and workshops and small businesses bring the income of whole-unit orders. [What each group brings](business-model.md#who-it-is-for-and-what-each-group-brings).
 
 **It is not for** someone who needs the material today, who already buys in bulk, who can share with friends a unit that is cut at no charge, or who wants home delivery.
 
@@ -126,24 +126,27 @@ So the person who takes the last spot can lower the price for people they never 
 
 [The rule in the code, its tests and what else we looked at](technical-overview.md#what-is-new).
 
-It is also made to take blockchain to a trade. Payments, wallets and finance are the most common and typical subjects of this hackathon and the base of decentralized finance. NESTRA builds on them. We think blockchain will also reach the real economy through shops, workshops and regions like ours. [Our position](../README.md#why-stellar).
+It is also made to take blockchain to a trade. Payments, wallets and finance are the most common and typical subjects of this hackathon and the base of decentralized finance. NESTRA builds on them. We think blockchain will also reach the real economy through shops, workshops and regions like ours. NESTRA is built so that each real order puts USDC payments on Stellar that come from buying a material. [Our position](../README.md#why-stellar).
 
 As an extra, your own AI agent can take that spot while you are not looking, within a limit you sign. [Agents](agents.md).
 
 ## 10. How it earns money
 
-4% from the buyer and 4% from the seller, only when an order is paid. The buyer always sees one final price. Why a shop would say yes, who brings the buyers, what it costs to run and where sharing does **not** save money are in the [business model](business-model.md).
+4% from the buyer and 4% from the seller, only when an order is paid. The buyer always sees one final price. Why a shop would say yes, who brings the buyers, what it costs to run and when sharing pays off are in the [business model](business-model.md).
 
 ## 11. What we know and what we assume
 
 | We know | How |
 |---|---|
-| A quarter of a full shared unit would cost 17.5% to 41% less than the same piece cut alone in the three board cases we calculated, with the unit 97% full. With the cut at USDC 1.43 that one seller quoted the range is 15% to 37%. It is a calculation and not a measured saving. For acrylic, the cutting price is still to be confirmed | Prices published by Argentine shops, read on December 23, 2026 |
+| A quarter of a full shared unit would cost 17.5% to 41% less than the same piece cut alone in the three board cases we calculated, with the unit 97% full. With the cut at USDC 1.43 that one seller quoted the range is 15% to 37%. These are calculations from published prices. For acrylic, the cutting price is the next one to confirm | Prices published by Argentine shops, read on December 23, 2026 |
 | It does not pay off for small pieces of cheap board, nor for large ones if the unit is a quarter empty | The same calculation |
 | Some people already do this by hand: in Austin and Vancouver, members of shared workshops agreed to split units of acrylic. Other attempts found nobody | [Public threads](business-model.md#who-does-this-by-hand-today) |
 | In our own school, Industrial Design students already [pooled their money to buy leftover fabric](https://medios.unne.edu.ar/2025/09/19/con-insumos-locales-estudiantes-de-diseno-industrial-confeccionaron-sus-delantales-de-trabajo-y-suenan-con-una-cooperativa) ([saved copy](https://web.archive.org/web/20260819145805/https://medios.unne.edu.ar/2025/09/19/con-insumos-locales-estudiantes-de-diseno-industrial-confeccionaron-sus-delantales-de-trabajo-y-suenan-con-una-cooperativa/)). It was denim, not board, and they knew each other | The university's news site, September 2025 |
 | Fabric is already bought this way too. In Olavarría seven textile workers bought it together with help from the municipality. In a rug hooking group one person orders a bolt of linen and cuts it for the others. None of these purchases has any relation with NESTRA | [The sources and their limits](business-model.md#who-does-this-by-hand-today) |
 | One fixed order works from deposit to pickup on Stellar testnet | [Transactions](transactions.md) and the tests |
+| A complete purchase with a real Varial wallet ran on Testnet on January 1, 2027 | Its [deposit](https://stellar.expert/explorer/testnet/tx/2f6b0209f36435444d86d45be8285d97061f6df3bc624bf7ac78ff1b3f24dc52), [close](https://stellar.expert/explorer/testnet/tx/79e61d2aae6ffe0d10af5568f2e2a86262e571923f2de0c3e006d52a35bdfb41), [refund](https://stellar.expert/explorer/testnet/tx/149a3e7f9f73e4636eda29ea2871b24a795e42d243bc3001478fcbeafb1f1c55) and [pickup](https://stellar.expert/explorer/testnet/tx/63110a965e6f8ccdc7ad06a00203b8dfb61cb1c7fa5ce9e8db119d0fe706c21c) |
+| Order 1673 is fully paid. Five test accounts paid 243.36 test USDC | [The public receipt](https://nestramarket.vercel.app/?lang=en#/receipt/1673) reads it from Stellar Testnet |
+| In Resistencia, 14 shops across seven material categories told us they could receive one combined order | [Supplier inquiry](supplier-inquiry.md) |
 
 | Next commercial milestone | How we will measure it |
 |---|---|
@@ -152,15 +155,15 @@ As an extra, your own AI agent can take that spot while you are not looking, wit
 | A workshop will cut pieces for several people from one unit | Showing a real cutting plan to three workshops |
 | Strangers will deposit money together | The first real purchase |
 
-NESTRA is a prototype (MVP) on Stellar testnet with test money. [Supplier inquiry](supplier-inquiry.md). The first market is Resistencia and UNNE students.
+NESTRA is a working MVP on Stellar testnet with test money. Next: the first real orders in Resistencia, with UNNE students.
 
-Lucía asked six Industrial Design classmates how they bought materials, informally, by message and in person. We kept three written answers. One had to buy a whole MDF board and has the rest at home with no use, one threw away the small pieces of gray cardboard and kept the large ones, and one ran short of corrugated plastic and managed with what was there. Lucía says those three told her they would use NESTRA, but we have no written answer about that. We have no written detail from the other three. [What was asked and answered](field-notes.md#what-lucía-asked-other-students).
+Lucía asked six Industrial Design classmates how they bought materials, informally, by message and in person. We kept three written answers. One had to buy a whole MDF board and has the rest at home with no use, one threw away the small pieces of gray cardboard and kept the large ones, and one ran short of corrugated plastic and managed with what was there. Lucía says those three told her they would use NESTRA. [What was asked and answered](field-notes.md#what-lucía-asked-other-students).
 
 ## 12. Where it stands today
 
-- The contracts are published on Stellar testnet. Nothing is on mainnet.
-- It has **not been audited**. No real money until an external audit.
-- What is unfinished is in [Known limits](technical-overview.md#known-limits), and what comes next in the [roadmap](roadmap.md).
+- The contracts are published on Stellar testnet and a whole order runs on them, from the deposit to the pickup. [Transactions](transactions.md).
+- A complete purchase with a real Varial wallet ran on Testnet on January 1, 2027, and [order 1673](https://nestramarket.vercel.app/?lang=en#/receipt/1673) is fully paid.
+- Next: an external audit, and then real money on mainnet. The open items are in [Known limits](technical-overview.md#known-limits), and the order of the work in the [roadmap](roadmap.md).
 
 ## 13. Team
 

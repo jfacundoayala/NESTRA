@@ -3,14 +3,14 @@ import { money, type Money } from '../purchase/money'
 import { seatDeal, type Seat } from '../purchase/prices'
 import type { Name } from './names'
 
-/** Who cuts what the shop sells: the shop itself, a workshop some metres away, or nobody (tiles). Example data. */
+/** Who cuts what the shop sells: the shop itself, a workshop some meters away, or nobody (tiles). Example data. */
 export type CutPlace = { where: 'same' } | { where: 'near'; metres: number } | { where: 'none' }
 export interface Shop {
   id: string
   name: string
   sells: [string, string]
   cut: CutPlace
-  /** Example distance from the city centre. */
+  /** Example distance from the city center. */
   km: number
 }
 /** Made-up shops, people and prices, always shown with that notice. Only the sheet of the last spot uses Stellar. */
@@ -21,10 +21,10 @@ export const SHOPS: Shop[] = [
   { id: 'la-veta', name: 'La Veta', sells: ['Mármol y granito', 'Marble and granite'], cut: { where: 'same' }, km: 6 },
   { id: 'luz-clara', name: 'Luz Clara', sells: ['Acrílicos y vidrios', 'Acrylic and glass'], cut: { where: 'near', metres: 350 }, km: 5 },
   { id: 'papel-y-punto', name: 'Papel y Punto', sells: ['Cartón y PVC para maquetas', 'Cardboard and PVC for models'], cut: { where: 'same' }, km: 1 },
-  { id: 'obra-seca', name: 'Obra Seca', sells: ['Placas para obra y chapa de aluminio', 'Boards for building and aluminium panel'], cut: { where: 'same' }, km: 3 },
+  { id: 'obra-seca', name: 'Obra Seca', sells: ['Placas para obra y chapa de aluminio', 'Boards for building and aluminum panel'], cut: { where: 'same' }, km: 3 },
   { id: 'corte-y-pliegue', name: 'Corte y Pliegue', sells: ['Telas, cuerina, lona y cuero', 'Fabric, faux leather, tarpaulin and leather'], cut: { where: 'same' }, km: 3 },
 ]
-/** The farthest a workshop may be from the shop, in metres, for its offers to be listed. */
+/** The farthest a workshop may be from the shop, in meters, for its offers to be listed. */
 export const NEAR = 500
 /** The sheet barely travels: the shop cuts it, or a workshop close by does, or nothing is cut. */
 export const cutsNear = ({ cut }: Pick<Shop, 'cut'>) => cut.where !== 'near' || cut.metres <= NEAR
@@ -59,7 +59,7 @@ const CARD: Size = { w: 1000, h: 700 }
 /** These two are whole sheets as a shop publishes them (docs/business-model.md), lying down like the others. */
 const ALUMINIUM: Size = { w: 2000, h: 1000 }
 const PVC: Size = { w: 2440, h: 1220 }
-/** Three metres cut from a roll, as wide as the roll. */
+/** Three meters cut from a roll, as wide as the roll. */
 const LENGTH: Size = { w: 3000, h: 1500 }
 const FAUX: Size = { w: 3000, h: 1400 }
 /** The straight part that is useful, marked inside half a hide. The rest of the hide is not shared. */
@@ -123,7 +123,7 @@ export const peopleOf = (row: Row, arrived: number[] = []) => row.spots.map((spo
   return { who: spot.who ?? (turn > 0 ? NEXT[turn - 1] : undefined), you: turn === 0 }
 })
 export const openSpots = (row: Row, arrived: number[] = []) => row.spots.flatMap((spot, i) => (spot.who || arrived.includes(i) ? [] : [i]))
-/** Which of the people still missing a spot is for. Each one has a colour of their own, and it stays the same while others arrive. */
+/** Which of the people still missing a spot is for. Each one has a color of their own, and it stays the same while others arrive. */
 export const missingOf = (row: Row, spot: number) => row.spots.slice(0, spot).filter(({ who }) => !who).length
 /** What the browser had saved, without anything that is not an open spot of these sheets. */
 export function savedSpots(saved: unknown): Record<string, number[]> {

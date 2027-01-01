@@ -31,7 +31,7 @@ test('the pieces of one person are drawn as one place when they fill it', () => 
   expect(fits([a!, ...place])).toBe(true)
   expect(asOne([a!], [b!, c!])).toEqual([a])
 })
-test('they stay apart, and in one colour, when they do not fill that place or somebody else is in the middle', () => {
+test('they stay apart, and in one color, when they do not fill that place or somebody else is in the middle', () => {
   const at = (x: number, y: number, piece: number, w = 300, h = 300) => ({ x, y, w, h, piece })
   // In a corner each: half of the rectangle around them is not theirs.
   expect(asOne([at(10, 10, 0), at(320, 320, 2)], [])).toEqual([at(10, 10, 0), at(320, 320, 0)])

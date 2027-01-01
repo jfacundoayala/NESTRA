@@ -1,8 +1,8 @@
 # Judge's Guide (5 minutes for sections 1 to 3)
 
-No wallet, no registration and no real money. Every visitor gets their own purchase, and the other buyers are automated in sections 1 to 3. In section 4 the other buyer is a second person, or you in a private window. Each action below has the result you should see next to it.
+NESTRA runs live on Stellar Testnet, and this guide lets you check every step yourself. No wallet, no registration and no real money. Every visitor gets their own purchase, and the other buyers are automated in sections 1 to 3. In section 4 the other buyer is a second person, or you in a private window. Each action below has the result you should see next to it.
 
-If Stellar's test network is down, the page tells you after 20 seconds, or 45 in **What if something goes wrong?** and **Watch it run by itself**. You can also go straight to [the same demo as a simulation](https://nestramarket.vercel.app/?simulation&lang=en#/last-spot).
+If Stellar's test network is down, the page tells you after 20 seconds, or 45 in **What if something goes wrong?** and **Watch it run by itself**. You can also go straight to [the same demo without the network](https://nestramarket.vercel.app/?simulation&lang=en#/last-spot).
 
 ## One tap, about a minute
 
@@ -16,7 +16,7 @@ Open **[Watch it run by itself](https://nestramarket.vercel.app/?lang=en#/judge)
 | 6 and 7 | The shop says it is ready, and is not paid yet. She confirms the pickup, and the shop and the workshop get 13.56 |
 | 8 to 10 | **Now one that fails.** She deposits 20.00 in another order whose deadline is seconds away. The shop misses it and the 20.00 come back |
 
-Nine of the ten lines have their transaction in **See proof**. The deadline that passes is not one. The amounts are read from the network after each transaction, not written in the page. Our runs on December 25, 2026 took from 60 to 70 seconds. If the network stops answering, the lines that happened stay, and **Try again** starts over with a new account. [The same as a simulation](https://nestramarket.vercel.app/?simulation&lang=en#/judge) has no transactions to link.
+Nine of the ten lines have their transaction in **See proof**. The deadline that passes is not one. The amounts are read from the network after each transaction, not written in the page. Our runs on December 25, 2026 took from 60 to 70 seconds. If the network stops answering, the lines that happened stay, and **Try again** starts over with a new account. [The same run without the network](https://nestramarket.vercel.app/?simulation&lang=en#/judge) has no transactions to link.
 
 The sections below are the same steps by hand.
 
@@ -25,7 +25,7 @@ The sections below are the same steps by hand.
 | Do this | You should see |
 |---|---|
 | Open [the last spot](https://nestramarket.vercel.app/?lang=en#/last-spot) | One open spot on a unit that Anna and John already share |
-| Tap **Try it without an account**. If you prefer a passkey, tap **Create your Stellar account with your fingerprint or face**. The passkey account is tested in desktop browsers with a simulated fingerprint and not yet on a real phone | After a few seconds, a test account exists on Stellar and **Deposit 20.00 USDC** is available |
+| Tap **Try it without an account**. If you prefer a passkey, tap **Create your Stellar account with your fingerprint or face**. The passkey account passes our desktop browser tests with a fingerprint that the browser provides. Next: a real phone, with [this checklist](phone-test.md) | After a few seconds, a test account exists on Stellar and **Deposit 20.00 USDC** is available |
 | Look at the unit | Anna's and John's pieces are there, and the last spot is Mary's size |
 | Tap **Deposit 20.00 USDC** | Open **See how you unlocked the discount**. The group goes from 4 units to 5. The price per unit drops from 43.68 to 40.56 for everyone. The independent maker's two units drop from 87.36 to 81.12. They did not have to do anything |
 
@@ -40,7 +40,7 @@ The sections below are the same steps by hand.
 
 At any step, open **Where is my money?**. The contract holds it until Mary confirms the pickup or the time to report a problem ends. If she says nothing by then, anyone can have the shop paid.
 
-**Want to report a problem?** Before tapping **I picked it up**, tap **Report a problem**. Your money stays on hold and the shop is not paid. The demo has no arbiter screen, so tap **Problem solved and I picked it up** to finish.
+**Want to report a problem?** Before tapping **I picked it up**, tap **Report a problem**. Your money stays on hold and the shop is not paid. The arbiter decides [from the command line](transactions.md#a-buyer-complains-and-the-arbiter-decides), so in the demo tap **Problem solved and I picked it up** to finish.
 
 **Do you have a second device with the same Google or Apple account?** If you signed in with your fingerprint, open **My Projects** there, then **Profile**, and tap **I already have an account**. Your purchase appears.
 
@@ -78,7 +78,7 @@ If the network does not answer in the middle, the page keeps the order and offer
 
 ## 5. Get ideas
 
-In **Explore**, open a unit at any shop and tap **Take this spot**. The shops are a simulation. **Let someone else join** fills the unit.
+In **Explore**, open a unit at any shop and tap **Take this spot**. The shops are examples. **Let someone else join** fills the unit.
 
 | Do this | You should see |
 |---|---|
@@ -117,10 +117,10 @@ These commands are for a machine with Node 24. Contract commands also need Rust 
 | `node scripts/judge.mjs` (nothing to install) | `26 ok, 0 FAIL, 0 could not be checked, 1 skipped`. After `npm ci` in `web` it also runs the solvency check and says `27 ok` and `0 skipped` |
 | `node scripts/solvency.mjs` after `npm ci` in `web` | What the contract on testnet holds and what it owes, with a difference of 0, or more if someone sent it USDC |
 | `python scripts/prices.py` (`python3` on Linux and Mac) | Printed savings for acrylic, MDF and melamine, from 17.5% to 41.0% for the three board cases. Shared MDF 5.5 mm fee line `NESTRA charges 4,068`. Shared melamine fee line `NESTRA charges 9,087`. Ten melamine units fee line `NESTRA charges 69,724`. The script exits 0 |
-| `(cd web && npm ci && npm test)` | `Test Files  115 passed (115)` and `Tests  1381 passed (1381)` |
+| `(cd web && npm ci && npm test)` | `Test Files  117 passed (117)` and `Tests  1391 passed (1391)` |
 | `(cd contracts/nestra && cargo test --locked)` from the repository root | `test result: ok. 82 passed; 0 failed; 1 ignored` |
 | `(cd web && npx playwright install chromium)` | Chromium downloads. Only the first time |
-| `(cd web && CI=1 VITE_NETWORK=none npm run e2e)` | `149 passed` and `49 skipped`. The simulation runs without a wallet. Network tests are skipped. Run the receipt check against Testnet with `CI=1 VITE_NETWORK=testnet npm run e2e -- exact.spec.ts` in `web` |
+| `(cd web && CI=1 VITE_NETWORK=none npm run e2e)` | `149 passed` and `49 skipped`. This mode runs without a wallet or a network. Network tests are skipped. Run the receipt check against Testnet with `CI=1 VITE_NETWORK=testnet npm run e2e -- exact.spec.ts` in `web` |
 
 The ten refusals of `judge.mjs` run on Stellar's simulator. Nothing is signed or sent. A `??` means that a server did not answer or that the spot was just taken. Run it again.
 
@@ -140,4 +140,4 @@ The [English walkthrough](https://nestramarket.vercel.app/video/nestra-demo-en.m
 
 ## Compare prices before payment
 
-Open the [shared quote](https://nestramarket.vercel.app/?lang=en#/shared-quote). Compare the three individual purchases with a shared order. Check the cutting charge, both fees and the cost of pickup. This simulation in example USDC does not send a payment or change the Testnet deposit flow.
+Open the [shared quote](https://nestramarket.vercel.app/?lang=en#/shared-quote). Compare the three individual purchases with a shared order. Check the cutting charge, both fees and the cost of pickup. This comparison in example USDC does not send a payment or change the Testnet deposit flow.

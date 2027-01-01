@@ -32,7 +32,7 @@ MINIMUM = 0.04 # our rule: a purchase is offered only if every buyer saves this 
 
 
 def used_area(width, height, pieces):
-    """Square metres of the pieces (x, y, width, height, in mm). Fails if they do not fit."""
+    """Square meters of the pieces (x, y, width, height, in mm). Fails if they do not fit."""
     for i, (x, y, w, h) in enumerate(pieces):
         assert x >= GAP and y >= GAP and x + w + GAP <= width and y + h + GAP <= height, f'{pieces[i]} is off the sheet'
         for X, Y, W, H in pieces[:i]:
@@ -86,7 +86,7 @@ def shared(name, sheet_price, width, height, pieces, loose):
         piece = w * h / 1e6
         ours = price(sheet_price, piece / used)
         assert ours < sheet_price, 'this part costs as much as the whole sheet'
-        assert ours / piece > sheet_price / sheet, 'per square metre this part no longer costs more than the whole sheet'
+        assert ours / piece > sheet_price / sheet, 'per square meter this part no longer costs more than the whole sheet'
         print(f'  alone, the whole sheet {usdc(sheet_price)}. Your part, {w / 10:g} x {h / 10:g} cm, {usdc(ours)}: {1 - ours / sheet_price:.1%} less for {piece / sheet:.1%} of the sheet. '
               f'Each m2: {usdc(sheet_price / sheet)} in the whole sheet, {usdc(ours / piece)} in your part. Bought alone, {sheet - piece:.2f} m2 are more than you need')
         written(f'{usdc(sheet_price)}', f'{usdc(ours)}', f'{1 - ours / sheet_price:.0%}', f'{piece / sheet:.0%}', f'{usdc(sheet_price / sheet)}', f'{usdc(ours / piece)}')
@@ -135,7 +135,7 @@ whole_unit = whole
 print(f'  the shop receives {usdc(shop)} for each sheet, {1 - shop / BOARD:.1%} less than its price for one: {1 - BOARD_FROM_10 / BOARD:.1%} is the discount it publishes and {(BOARD_FROM_10 - shop) / BOARD:.1%} is our fee')
 written(f'{usdc(shop)}', f'{usdc(BOARD)}', f'{1 - shop / BOARD:.1%}')
 
-# What a part costs per square metre in shops that publish both prices. Read from 23 to 25 December 2026.
+# What a part costs per square meter in shops that publish both prices. Read from 23 to 25 December 2026.
 # (whole sheet, its m2, a part, its m2)
 print('\nA part against the whole sheet, for each m2:')
 more = []
@@ -156,7 +156,7 @@ for name, whole, sheet, part, piece in (
 HERE = (
     ('Mayorista de Acrílicos', 'acrylic 3 mm, 122 x 122', 213_750, 1.22 * 2.44, 113_400, 1.22 * 1.22),
     ('Mayorista de Acrílicos', 'acrylic 3 mm, 30 x 30', 213_750, 1.22 * 2.44, 17_100, .09),
-    ('Alumina Argentina', 'aluminium 1 mm, 100 x 100', 80_021, 2, 51_984, 1),
+    ('Alumina Argentina', 'aluminum 1 mm, 100 x 100', 80_021, 2, 51_984, 1),
     ('San Francisco', 'raw MDF 18 mm, half', 94_453.27, 1.83 * 2.75, 52_421.57, .91 * 2.75),
     ('Maderas Baumann', 'white melamine 18 mm, half', 137_353.15, 1.83 * 2.60, 70_596.53, 1.83 * 1.30),
     ('Maderas Baumann', 'white Fibroplus 3 mm, an eighth', 56_278.16, 1.83 * 2.60, 9_446.26, .64 * .91),
@@ -200,8 +200,8 @@ ABROAD = (
     ('The Home Depot', 'raw MDF 3 mm, a quarter', 189, 1.22 * 2.44, 59, .61 * 1.22),
     ('Tudo em Acrílico', 'acrylic 4 mm, 100 x 100', 506.10, 2, 273.21, 1),
     ('Tudo em Acrílico', 'acrylic 4 mm, 50 x 50', 506.10, 2, 69.52, .25),
-    ('Alumiangel', 'aluminium 1.2 mm, 100 x 100', 730, 2, 371.53, 1),
-    ('Alumiangel', 'aluminium 1.2 mm, 100 x 50', 730, 2, 295.49, .5),
+    ('Alumiangel', 'aluminum 1.2 mm, 100 x 100', 730, 2, 371.53, 1),
+    ('Alumiangel', 'aluminum 1.2 mm, 100 x 50', 730, 2, 295.49, .5),
     ('Metacrilato Store', 'acrylic 4 mm, 100 x 100', 267.24, 6, 51.09, 1),
     ('Muchoplastico', 'acrylic 2 mm, 100 x 100', 125.11, 3, 46.14, 1),
     ('Muchoplastico', 'acrylic 2 mm, 50 x 50', 125.11, 3, 11.98, .25),

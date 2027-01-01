@@ -12,7 +12,7 @@ Everything in this repository is ours except what is listed here. Exact versions
 | [@creit.tech/stellar-wallets-kit](https://github.com/Creit-Tech/Stellar-Wallets-Kit) | 2.8.0 | MIT | Connecting a wallet the person already has |
 | [@x402/core, @x402/stellar](https://github.com/x402-foundation/x402) | 2.35.0 | Apache-2.0 | Payments from AI agents |
 | [@vercel/functions](https://github.com/vercel/vercel) | 4.0.7 | Apache-2.0 | Lets the server finish a purchase after it answers |
-| [uqr](https://github.com/unjs/uqr) | 0.1.3 | MIT | The QR code to share a sheet |
+| [uqr](https://github.com/unjs/uqr) | 0.1.3 | MIT | The QR code to share an open unit |
 | [React](https://react.dev) | 19.3.1 | MIT | The screens |
 
 **One version we set by hand.** `@stellar/stellar-sdk` 17.5.0 asks for axios 1.20.0. That version has two published security advisories, [one fixed in 1.21.0](https://github.com/advisories/GHSA-6746-99mh-37fc) and [one fixed in 1.22.0](https://github.com/advisories/GHSA-26pv-57r2-4g6r). The `overrides` entry in `web/package.json` sets axios 1.23.0, which has both fixes.
@@ -40,7 +40,7 @@ The kit also declares packages for wallets this page does not offer: WalletConne
 
 The other findings are the packages that depend on these. Only one of the six is declared by something the page does load: `@stellar/freighter-api` asks for semver 7.7.1. Its published build does not carry semver, and the file of the wallets in the built page has none of its code. We set no version by hand here, unlike axios: each of these packages is asked for at one exact version or at an older major than the one with the fix, so an override would put in a version its user never declared, for code the page does not run. The fix `npm audit` offers is the kit at 1.9.2, an older major. These findings go when the kit updates what it declares.
 
-**Two contracts we did not write.** The fingerprint account and the contract that checks its signatures are OpenZeppelin's smart account code, as already deployed on Stellar testnet. We use them untouched, by hash. `scripts/deploy.sh` downloads them for the local network and stops if the hash is not the expected one.
+**Two contracts we did not write.** The fingerprint account and the contract that checks its signatures are OpenZeppelin's smart account code, as already deployed on Stellar Testnet. We use them untouched, by hash. `scripts/deploy.sh` downloads them for the local network and stops if the hash is not the expected one.
 
 | Contract | Wasm hash |
 |---|---|
@@ -49,7 +49,7 @@ The other findings are the packages that depend on these. Only one of the six is
 
 That account hash is version 0.8.0, as [the list of builds of Smart Account Kit](https://github.com/stellar/smart-account-kit/blob/main/docs/deployments-stellar-accounts-0.8-2026-10-25.md) shows. It already has the fix for [a published security advisory](https://github.com/OpenZeppelin/stellar-contracts/security/advisories/GHSA-jpg9-m7w4-c7wc) about accounts that accept another account or contract as a signer. Our page opens each account with one fingerprint key and adds no other signer.
 
-**Audit status of this code.** Smart Account Kit says in its README that the SDK has not had an independent security audit. It also says that OpenZeppelin's contracts have [a separate audit](https://www.openzeppelin.com/news/stellar-contracts-rc-v0.7.0-audit) and that the deployed 0.8.0 build uses later source than the audit covered. Treat the fingerprint account as testnet software. Unlike our own contracts, the account contract can be upgraded with the approval of its own passkey.
+**Audit status of this code.** Smart Account Kit says in its README that the SDK has not had an independent security audit. It also says that OpenZeppelin's contracts have [a separate audit](https://www.openzeppelin.com/news/stellar-contracts-rc-v0.7.0-audit) and that the deployed 0.8.0 build uses later source than the audit covered. Treat the fingerprint account as Testnet software. Unlike our own contracts, the account contract can be upgraded with the approval of its own passkey.
 
 **Fonts.** Jost for the name and Space Grotesk for titles. Both are under the SIL Open Font License 1.1 and their license files are next to them in `web/public/fonts`. The rest of the text uses Arial, which comes with the device.
 
