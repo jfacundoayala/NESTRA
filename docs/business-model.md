@@ -227,7 +227,7 @@ We also read 12 shops abroad with both prices. In 11 of the 12 shops abroad ever
 | By the square meter or by the piece | 8 | [CristalFusion](https://cristalfusion.com.ar/vidrio-templado-6mm/) and [Grupo Tapia](https://grupotapia.com.ar/by-grupo-tapia/vidrios-y-espejos-oferta-por-volumen/) for glass, [Marmolería Gaona](https://www.marmoleriagaona.com/precios) for finished stone tops, [Adriel](https://madereraadriel.com/productos/placa-alistonada-pino-elliotis-18mm-x-m2/) for pine boards and Sodimac, [Sur Maderas](https://surmaderas.com.ar/cortes-a-medida-mar-del-plata), Bonpolyc and Acrimev from the tables above |
 | Nothing clear about it | 17 | The pages we read do not say if they sell a part |
 
-We found no pair of prices for glass or stone, so we promise no saving on them. We do not know yet how the shops of Resistencia charge. Two of them offer cutting to size and none publishes a price or a rule.
+We found no pair of prices for glass or stone, so we promise no saving on them. Two shops in Resistencia offer cutting to size. How each shop charges for it is part of the [supplier inquiry](supplier-inquiry.md).
 
 ### Fabric, faux leather, tarpaulin and leather
 
@@ -497,7 +497,7 @@ This is a sensitivity table and not a forecast. It asks one question: how many c
 
 `python scripts/prices.py` prints every cell and stops if this table says something else. One wage needs about USDC 3,714.29 of purchases a month through NESTRA.
 
-**What it implies.** Students alone are a small market. With cheap MDF only, one wage takes 516 buyers every month. That is 9.5% of the school and more than the 364 students that Industrial Design had in 2025. A student does not buy board every month, and the first units will not all fill. Eight orders of 10 units from workshops leave the same wage as 129 student units. So the model needs larger buyers: workshops and small and medium businesses. That part is still a hypothesis, because we have not talked with a workshop or a business about it yet. The student units are how people would get to know NESTRA. On these numbers they do not pay for it.
+**What it implies.** Students alone are a small market. With cheap MDF only, one wage takes 516 buyers every month. That is 9.5% of the school and more than the 364 students that Industrial Design had in 2025. A student does not buy board every month, and the first units will not all fill. Eight orders of 10 units from workshops leave the same wage as 129 student units. So the model needs larger buyers: workshops and small and medium businesses. That part is a hypothesis, and workshops and small businesses are the next group we interview. Student units bring people to NESTRA, and workshop orders carry the revenue.
 
 ## How a student would get USDC
 
