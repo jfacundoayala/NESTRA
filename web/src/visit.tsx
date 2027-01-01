@@ -119,6 +119,8 @@ export function VisitProvider({ children }: { children: ReactNode }) {
           const wallet = await openWallet(id)
           update(({ visit: now }) => ({ step: 'none', visit: { ...now, ...mine, wallet } }))
           // Its account is looked at now, so the next tap has less to wait for before the wallet shows its window.
+          // The wallet already answered: from here the wait is for the network, and the screen says so.
+          say('doingFind')
           await getReady({ ...mine, wallet }, say)
           return
         }

@@ -206,7 +206,7 @@ Open `http://localhost:5173/?lang=en#/exact`. `VITE_NETWORK=none` runs without T
 |---|---|---|
 | Repository root | `node scripts/judge.mjs` | 27 read-only Testnet checks in the documented run, including deployed hashes, payments and rejected actions |
 | Repository root | `python scripts/prices.py` | Source prices, cutting layouts, savings and fees |
-| `web` | `npm test` | 1,377 automated tests |
+| `web` | `npm test` | 1,381 automated tests |
 | `web` | `npm run build` | Production web build |
 
 <details>

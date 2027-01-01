@@ -56,22 +56,43 @@ afterEach(() => { vi.useRealTimers() })
 
 test('the three wallets are made once, and asking again makes no more', async () => {
   expect(made).toEqual([['new', 'varial'], ['new', 'xbull'], ['new', 'albedo']])
-  await connect('varial')
+  await connect('varial', TESTNET)
   await signXdr(mine, 'xdr', TESTNET, LIFE)
   expect(Object.values(kit.wallets).map((one) => one.made)).toEqual([1, 1, 1])
 })
 
-test('opening a wallet asks that one for its address, and nothing else', async () => {
+test('opening a wallet asks that one for its address and its network, and nothing else', async () => {
   kit.wallets.xbull.address = async () => ({ address: 'GXBULL' })
-  expect(await connect('xbull')).toBe('GXBULL')
-  expect(kit.list).toEqual([['available', 'xbull'], ['address', 'xbull']])
+  expect(await connect('xbull', TESTNET)).toBe('GXBULL')
+  expect(kit.list).toEqual([['available', 'xbull'], ['address', 'xbull'], ['network', 'xbull']])
+})
+
+test('a wallet on another network is told when it is opened, and it is asked for nothing more', async () => {
+  kit.wallets.varial.network = async () => ({ network: 'PUBLIC', networkPassphrase: PUBLIC })
+  expect(await why(connect('varial', TESTNET))).toEqual(['WrongNetwork', 'WrongNetwork', 'the wallet is on another network'])
+  expect(kit.list).toEqual([['available', 'varial'], ['address', 'varial'], ['network', 'varial']])
+  // One on this network opens.
+  kit.wallets.varial.network = async () => ({ network: 'TESTNET', networkPassphrase: TESTNET })
+  expect(await connect('varial', TESTNET)).toBe('GMINE')
+})
+
+test('a wallet that does not say its network still opens', async () => {
+  // xBull and Albedo answer this way. What they sign is compared afterwards by whoever asked.
+  for (const id of ['xbull', 'albedo'] as const) {
+    kit.list.length = 0
+    expect(await connect(id, TESTNET)).toBe('GMINE')
+    expect(kit.list.map(([what]) => what)).toEqual(['available', 'address', 'network'])
+  }
+  // Also one whose question fails before it is even asked.
+  kit.wallets.varial.network = () => { throw new Error('no extension') }
+  expect(await connect('varial', TESTNET)).toBe('GMINE')
 })
 
 test('a wallet that is not in this browser, or one we do not know, is said as missing and is never asked', async () => {
   kit.wallets.varial.available = false
-  expect(await why(connect('varial'))).toEqual(['NoWallet', 'NoWallet', 'that wallet is not here'])
+  expect(await why(connect('varial', TESTNET))).toEqual(['NoWallet', 'NoWallet', 'that wallet is not here'])
   expect(await why(signXdr(mine, 'xdr', TESTNET, LIFE))).toEqual(['NoWallet', 'NoWallet', 'that wallet is not here'])
-  expect(await why(connect('lobstr'))).toEqual(['NoWallet', 'NoWallet', 'that wallet is not here'])
+  expect(await why(connect('lobstr', TESTNET))).toEqual(['NoWallet', 'NoWallet', 'that wallet is not here'])
   expect(kit.list.filter(([what]) => what !== 'available')).toEqual([])
 })
 
@@ -105,7 +126,7 @@ test('a person who says no, or closes the window of the wallet, did not approve'
     kit.wallets.varial.sign = async () => { throw { code, message: 'The user rejected this request.' } }
     expect(await why(signXdr(mine, 'xdr', TESTNET, LIFE))).toEqual(['WalletCancelled', 'WalletCancelled', 'The user rejected this request.'])
     kit.wallets.varial.address = async () => { throw { code, message: 'closed' } }
-    expect(await why(connect('varial'))).toEqual(['WalletCancelled', 'WalletCancelled', 'closed'])
+    expect(await why(connect('varial', TESTNET))).toEqual(['WalletCancelled', 'WalletCancelled', 'closed'])
   }
   // A wallet that answers inside an `error`, as Freighter does.
   kit.wallets.varial.sign = async () => { throw { error: { code: -4, message: 'The user rejected this request.' } } }
@@ -121,7 +142,7 @@ test('the library gives a failure without a code the same code as a closed windo
   }
   for (const thrown of [undefined, null, {}, { code: -4 }]) {
     kit.wallets.varial.address = async () => { throw thrown }
-    expect(await why(connect('varial'))).toEqual(['WalletCancelled', 'WalletCancelled', 'Unhandled error from the wallet'])
+    expect(await why(connect('varial', TESTNET))).toEqual(['WalletCancelled', 'WalletCancelled', 'Unhandled error from the wallet'])
   }
 })
 
@@ -130,7 +151,7 @@ test('a wallet that says what failed is told as a failure of the wallet, not as 
     kit.wallets.varial.sign = async () => { throw { code, message: 'the wallet is locked' } }
     expect(await why(signXdr(mine, 'xdr', TESTNET, LIFE))).toEqual(['WalletFailed', 'WalletFailed', 'the wallet is locked'])
     kit.wallets.albedo.address = async () => { throw { error: { code, message: 'no account' } } }
-    expect(await why(connect('albedo'))).toEqual(['WalletFailed', 'WalletFailed', 'no account'])
+    expect(await why(connect('albedo', TESTNET))).toEqual(['WalletFailed', 'WalletFailed', 'no account'])
   }
 })
 
@@ -146,7 +167,7 @@ const soFar = (work: Promise<unknown>) => {
 test('a wallet that never gives its address is waited for 2 minutes and no more', async () => {
   vi.useFakeTimers()
   kit.wallets.xbull.address = never
-  const opening = soFar(connect('xbull'))
+  const opening = soFar(connect('xbull', TESTNET))
   await vi.advanceTimersByTimeAsync(119_999)
   expect(opening.ended).toBe('waiting')
   await vi.advanceTimersByTimeAsync(1)
@@ -165,7 +186,7 @@ test('a wallet that never signs is waited for as long as whoever asks says, and 
 
 test('a wallet that answers in time leaves nothing waiting behind it', async () => {
   vi.useFakeTimers()
-  expect(await connect('varial')).toBe('GMINE')
+  expect(await connect('varial', TESTNET)).toBe('GMINE')
   expect(await signXdr(mine, 'xdr', TESTNET, LIFE)).toBe('signed')
   kit.wallets.varial.sign = async () => { throw { code: -4, message: 'no' } }
   expect(await why(signXdr(mine, 'xdr', TESTNET, LIFE))).toEqual(['WalletCancelled', 'WalletCancelled', 'no'])

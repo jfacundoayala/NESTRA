@@ -16,7 +16,7 @@ const world = vi.hoisted(() => ({
   gives: true,
 }))
 vi.mock('./wallet', () => ({
-  connect: async (id: string) => { world.list.push(`open ${id}`); return 'GWALLET' },
+  connect: async (id: string, passphrase: string) => { world.list.push(`open ${id}`); world.asked.push([id, passphrase]); return 'GWALLET' },
   signXdr: async (...args: unknown[]) => { world.list.push('wallet'); world.asked.push(args); return world.sign(args[1] as string) },
 }))
 vi.mock('./client', () => ({
@@ -105,6 +105,8 @@ test('a person who says no in their wallet is told so, and the step is not said'
 test('opening a wallet keeps its public address and which wallet it is, and nothing else', async () => {
   expect(await openWallet('xbull')).toEqual({ address: 'GWALLET', id: 'xbull' })
   expect(world.list).toEqual(['open xbull'])
+  // It is told which network the page is on, so one on another network stops there.
+  expect(world.asked).toEqual([['xbull', Networks.TESTNET]])
 })
 
 test('bringing the library ahead of the tap opens no wallet and asks it nothing', async () => {

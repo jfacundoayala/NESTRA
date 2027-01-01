@@ -2,16 +2,24 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 
 const src = new URL('..', import.meta.url)
-const read = (file: string | URL) => readFileSync(new URL(file, src), 'utf8')
+/** Each file is read once, however many others lead to it. */
+const texts = new Map<string, string>()
+function read(file: string | URL): string {
+  const { href } = new URL(file, src)
+  if (!texts.has(href)) texts.set(href, readFileSync(new URL(href), 'utf8'))
+  return texts.get(href)!
+}
 /** Every file of the page that is not a test. */
 const FILES = (readdirSync(src, { recursive: true }) as string[]).map((one) => one.replace(/\\/g, '/')).filter((one) => /\.tsx?$/.test(one) && !/\.test\.tsx?$/.test(one))
 
 /** What a file brings at once, with either kind of quotes: `from '…'` of an import or an export that is not only types, and a bare `import '…'`. */
 const AT_ONCE = /^(?:(?:import|export)\s(?!type\b)[^'"]*?from\s*['"]([^'"]+)['"]|import\s*['"]([^'"]+)['"])/gm
 /** The file of the page that a name leads to, with or without its ending. */
+const files = new Map<string, string | undefined>()
 function fileOf(name: string, from: URL): URL | undefined {
   const path = new URL(name, from)
-  const real = ['', '.ts', '.tsx', '/index.tsx'].map((end) => path.href + end).find((one) => /\.tsx?$/.test(one) && existsSync(new URL(one)))
+  if (!files.has(path.href)) files.set(path.href, ['', '.ts', '.tsx', '/index.tsx'].map((end) => path.href + end).find((one) => /\.tsx?$/.test(one) && existsSync(new URL(one))))
+  const real = files.get(path.href)
   return real ? new URL(real) : undefined
 }
 const short = (file: URL) => file.href.replace(/.*\/src\//, '')
@@ -47,8 +55,7 @@ test('no file of the page brings the library of the wallets at once, whichever s
   expect(seen(`import { connect } from "./wallet"\nimport '../stellar/wallet.ts'\nimport "./wallet"\nexport * from "./wallet"\nimport type { Wallet } from './wallet'\nimport {\n  a,\n} from './b'`)).toEqual(['./wallet', '../stellar/wallet.ts', './wallet', './wallet', './b'])
   expect(short(fileOf('../stellar/wallet.ts', new URL('components/EnterWallet.tsx', src))!)).toBe('stellar/wallet.ts')
   expect(short(fileOf('./wallet', new URL('stellar/visit.ts', src))!)).toBe('stellar/wallet.ts')
-  // It reads every file of the page from every other one, which takes longer while the whole suite runs.
-}, 30_000)
+})
 
 test('the library of the wallets is reached from one place, and only when somebody opens a wallet', () => {
   // Nobody else in the page names the library.
@@ -66,7 +73,7 @@ test('the library of the wallets is reached from one place, and only when somebo
   const calls = code.split('\n').filter((line) => /\bkit\(\)/.test(line))
   expect(calls.map((line) => line.trim())).toEqual([
     'await kit()',
-    'return { address: await (await kit()).connect(id), id }',
+    'return { address: await (await kit()).connect(id, net.passphrase), id }',
     'const signed = TransactionBuilder.fromXDR(await (await kit()).signXdr(wallet, transaction.toXDR(), net.passphrase, LIFE), net.passphrase)',
   ])
   for (const line of calls) expect(line, line).toMatch(/^\s+\S/)

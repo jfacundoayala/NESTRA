@@ -27,7 +27,7 @@ export async function warmWallet(): Promise<void> {
 
 /** Opens that wallet and keeps its public address, and nothing else of it. */
 export async function openWallet(id: string): Promise<Wallet> {
-  return { address: await (await kit()).connect(id), id }
+  return { address: await (await kit()).connect(id, net.passphrase), id }
 }
 
 /** A person reads in their wallet before approving, so the network takes what they sign for 5 minutes. The wallet is waited for as long. */
@@ -35,7 +35,7 @@ const LIFE = 300
 
 /** What an account must keep, in stroops: the base of two half XLM and one more for each thing it holds. */
 const HALF = 5_000_000
-/** For the network fees of the three steps it signs, in stroops: 2 XLM. */
+/** For the network fees of the steps it signs, in stroops: 2 XLM. */
 const FOR_FEES = 20_000_000
 
 /** A new account gets test XLM from the test network. One that exists must have enough for the reserve and the fees. */

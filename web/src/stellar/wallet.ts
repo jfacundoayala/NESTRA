@@ -51,10 +51,16 @@ async function asked<T>(work: () => Promise<T>, seconds: number): Promise<T> {
   }
 }
 
-/** Opens the wallet and gives its public address. */
-export async function connect(id: string): Promise<string> {
+/** The network the wallet says it is on. Not every wallet says it, and one that does not is left unchecked. */
+const networkOf = (wallet: ModuleInterface) => Promise.resolve().then(() => wallet.getNetwork()).catch(() => undefined)
+
+/** Opens the wallet and gives its public address. One on another network is told now, before anything is asked for its account. */
+export async function connect(id: string, passphrase: string): Promise<string> {
   const wallet = await choose(id)
-  return (await asked(() => wallet.getAddress(), TO_OPEN)).address
+  const { address } = await asked(() => wallet.getAddress(), TO_OPEN)
+  const network = await networkOf(wallet)
+  if (network && network.networkPassphrase !== passphrase) throw new WrongNetwork('the wallet is on another network')
+  return address
 }
 
 /**
@@ -63,8 +69,8 @@ export async function connect(id: string): Promise<string> {
  */
 export async function signXdr({ id, address }: Wallet, xdr: string, passphrase: string, seconds: number): Promise<string> {
   const wallet = await choose(id)
-  // Not every wallet says which network it is on. One that does not is asked anyway, and what it signs is checked afterwards.
-  const network = await Promise.resolve().then(() => wallet.getNetwork()).catch(() => undefined)
+  // A wallet that does not say its network is asked anyway, and what it signs is checked afterwards.
+  const network = await networkOf(wallet)
   if (network && network.networkPassphrase !== passphrase) throw new WrongNetwork('the wallet is on another network')
   return (await asked(() => wallet.signTransaction(xdr, { networkPassphrase: passphrase, address }), seconds)).signedTxXdr
 }
