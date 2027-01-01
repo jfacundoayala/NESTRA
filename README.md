@@ -1,107 +1,135 @@
-<p align="center"><img src="docs/images/logo.png" width="104" alt="NESTRA"></p>
+<p align="center"><img src="docs/images/logo.png" width="78" alt="NESTRA"></p>
 <h1 align="center">NESTRA</h1>
-<p align="center"><b>Buy what you need. Better prices. Less waste.</b></p>
+<p align="center"><strong>One small piece can lower the price of an entire order.</strong></p>
+
+NESTRA lets students, makers and small businesses buy materials together. Each buyer pays for their own piece. When the group qualifies for a volume discount, even buyers who joined earlier can save. NESTRA earns a fee on completed purchases.
+
+**Mary pays 14.68 instead of 22.00 USDC for the same piece. Two businesses save 6.24 USDC each.** Try this example on Stellar Testnet with test funds and simulated buyers. No wallet or installation required.
+
 <p align="center">
-  <a href="https://nestramarket.vercel.app/?lang=en#/last-spot"><img alt="Try the demo" src="https://img.shields.io/badge/Try_the_demo-6A1528?style=for-the-badge"></a>&nbsp;
+  <a href="https://nestramarket.vercel.app/?lang=en#/exact"><img alt="Try the exact deposit" src="https://img.shields.io/badge/Try_the_demo-6A1528?style=for-the-badge"></a>&nbsp;
   <a href="https://nestramarket.vercel.app/video/nestra-demo-en.mp4"><img alt="Watch the video" src="https://img.shields.io/badge/Watch_the_video-1B1B1D?style=for-the-badge"></a>
 </p>
 
-**NESTRA lets people buy a material together. Each one takes and pays only for the part they need, and a Soroban contract holds the USDC until pickup.** In the demo the whole board costs 43.68 test USDC and Mary's piece costs 14.68, already cut. That is **66% less** than the whole board and 33% less than the same piece cut on its own at 22.00. The prices are examples. Built for **Stellar Hacks: Full Orbit**, on Stellar Testnet.
+![NESTRA shows how Mary's 460 × 304 mm piece fits beside Anna's and John's and compares the same cut at 22.00 and 14.68 test USDC](docs/images/shared-order.png)
+
+Built for **Stellar Hacks: Full Orbit** · Stellar Testnet
 
 ## Verify NESTRA in 60 seconds
 
-No install, wallet or keys.
+Start with the receipt. The other two checks show how refunds and agent payments work. A Testnet reset can clear historical records.
 
-| See | Open |
+| Open | What to check |
 |---|---|
-| A completed group order | [Receipt of order 1673](https://nestramarket.vercel.app/?lang=en#/receipt/1673). Five payments from our own test accounts, 243.36 test USDC, zero change |
-| A refund when the group fell short | [Order 1672](docs/exact-deposit.md#check-the-two-orders). Mary took back all 14.6848 test USDC |
-| The contract that holds the money | [`nestra` on Stellar Expert](https://stellar.expert/explorer/testnet/contract/CDPDANCHNY6O6YGKH32OCAA5G4WV2O6MXEUT63NLHA56TRMCAPTM5RMQ) |
-| An agent that pays with x402, and its cap | [Order 1670](docs/agents.md#verify-an-x402-purchase) · [the cap](docs/agents.md#check-the-spending-cap) |
-| What shops and students told us | [Market validation](docs/market-validation.md) |
+| [Completed order 1673](https://nestramarket.vercel.app/?lang=en#/receipt/1673) | Five test accounts paid 243.36 test USDC. Mary deposited exactly 14.6848 and had no change to claim. |
+| [Refund on order 1672](docs/exact-deposit.md#check-the-two-orders) | The group missed its target. Mary recovered the full 14.6848. |
+| [Agent payment on order 1670](docs/agents.md#verify-an-x402-purchase) | An x402 payment funds a spot. The person retains control of pickup confirmation. |
 
-Make your own purchase with the [5-minute guide](docs/test-guide.md). [evidence on one page](docs/evidence.md) · [every claim and its proof](docs/claims.md) · [transactions](docs/transactions.md) · one command, `node scripts/judge.mjs`
-
-## Who it is for
-
-**First: Industrial Design students at the Faculty of Architecture and Urbanism of UNNE (FAU-UNNE) in Resistencia, Argentina.** The degree had 364 students in 2025 and the school 5,453 with Graphic Design and Architecture ([UNNE statistics](https://www.unne.edu.ar/wp-content/uploads/Estudiantes2025.pdf), cited in [first market](docs/pilot.md#with-whom)). These counts are people, not buyers.
-
-**The problem as we live it.** Materials for course projects are hard to find, expensive and sold in sizes larger than one project needs. The rest is wasted. Lucía, our cofounder, studies Industrial Design there. Her team bought a full board for a university project and took nearly half of it home unused. [Field notes](docs/field-notes.md).
-
-**Next, as a hypothesis we have not tested:** makers and self-taught builders, small workshops and SMEs in north-east Argentina. We have not talked with a workshop or an SME as a buyer.
+<a id="who-it-is-for"></a>
 
 ## How one small piece lowers the price
 
-Two businesses order two full boards each. Three people need smaller pieces of MDF, which all fit on **one more board**. When Mary pays for the last piece, that board counts toward the supplier's volume price: **2 + 2 + 1 = 5 boards**.
+Most payment apps help people split a bill. **NESTRA helps them lower it before they pay.**
 
-| Buyer | Before | With the group | Savings |
+Two businesses each need two full units of medium-density fiberboard (MDF), an engineered wood product. Anna, John and Mary share a fifth. The picture above shows the three pieces in that last unit. Only a fully funded unit counts toward the supplier's volume discount. When Mary takes the last spot, the price per unit drops from 43.68 to 40.56 test USDC.
+
+| Same purchase, in test USDC | Bought separately | Together | Saved |
 |---|---:|---:|---:|
-| Mary, against one whole uncut board | 43.68 | 14.68 | **66%** |
-| Mary, against the same piece cut on its own | 22.00 | 14.68 | 33% |
-| Sign shop, two boards | 87.36 | 81.12 | 6.24 |
-| Small business, two boards | 87.36 | 81.12 | 6.24 |
+| Mary's piece, cut to size | 22.00 | 14.68 | 7.32 |
+| Sign shop, two full units | 87.36 | 81.12 | 6.24 |
+| Small business, two full units | 87.36 | 81.12 | 6.24 |
+| **Three comparable purchases** | **196.72** | **176.92** | **19.80** |
 
-In this example the three buyers pay 19.80 test USDC less together. Mary's piece fills the fifth board, so each buying business pays 6.24 less. Mary pays 7.32 less than for that piece cut alone.
-
-Mary's cost includes cutting and the buyer fee. The 43.68 is the group's price per board before the last spot fills. [What each figure includes](docs/business-model.md#what-you-gain-is-more-than-the-discount).
-
-## Business model
-
-**NESTRA earns when a purchase is completed and nothing when an order fails.** The buyer pays 4% on materials and cutting, and each provider pays 4% on its own share. USDC only. Each buyer arranges pickup. The numbers are modeled, not earned. [Follow the money](docs/business-model.md).
+Mary saves **33%** against the same cut, including the buyer fee. The five payments include Anna and John. Their individual alternatives are unknown, so the savings comparison covers three buyers. Displayed totals are rounded.
 
 <a id="what-is-new"></a>
 
 ## What makes NESTRA different
 
-**Splitting a bill divides a price that is already set. NESTRA lowers the price itself, before the shop is paid.**
+| Question | Splitting a bill | Buying through NESTRA |
+|---|---|---|
+| When is the price set? | Before people split the total | A funded final piece can unlock a lower price for the group |
+| Who fronts the money? | Often one person | Each buyer funds their own spot |
+| What happens if the group falls short? | Participants coordinate repayment | Buyers can reclaim deposits from the contract |
 
-| | Buying alone | Splitting a bill | NESTRA |
-|---|---|---|---|
-| Price | The shop's price for one buyer | The same total, divided | Drops when the group reaches a volume step |
-| Material | Often a whole unit, with leftovers | Not its job | Each buyer takes the piece they need |
-| Who holds the money | The shop, at the sale | Usually whoever paid first | A contract, until pickup or refund |
+The distinctive rule is how the cut plan affects the price. Soroban counts funded units, selects the qualifying price and applies it to earlier buyers too.
 
-General descriptions, not measurements. A product can do more than its row says. [The longer comparison](docs/technical-overview.md#next-to-other-ways-of-paying-together)
+<details>
+<summary>Contract rule, automated test and comparison with earlier projects</summary>
 
-- **A shared unit counts only when it is full.** A board split into different sizes joins the group order as one unit only when every spot is paid, so the last small buyer can move everyone to a cheaper price step. Rule: [`complete`](https://github.com/jfacundoayala/nestra/blob/main/contracts/nestra/src/lib.rs#L286-L288) and [`complete_count`, `demand_at`, `clearing_price`](https://github.com/jfacundoayala/nestra/blob/main/contracts/nestra/src/lib.rs#L324-L341). Test with demo numbers: [`the_last_place_completes_the_sheet_and_lowers_everyones_price`](https://github.com/jfacundoayala/nestra/blob/main/contracts/nestra/src/test.rs#L768).
-- **An x402 payment that takes a spot in a shared order and waits for the pickup.** The x402 `exact` scheme we use settles to the `payTo` address during the request. Here the agent's [20 USDC go to a contract made for that order](https://stellar.expert/explorer/testnet/tx/9dd33fb3ba63185d971be70151a245931f177156e9b06d97e736baae68ecdeb5), which [moves them into the purchase contract](https://stellar.expert/explorer/testnet/tx/86aabe95f0b8a6b3f93e1863f6f0d0196bbc02d9356f1e81f897fd15b791ca02). No AI decides who gets paid. When the order names a person as owner, the agent can only deposit. That person confirms the pickup, or the review time ends, and the shop is paid. [All five steps](docs/transactions.md#an-ai-agent-buys-with-x402).
+[Read the rule](contracts/nestra/src/lib.rs#L324-L341) · [See the test](contracts/nestra/src/test.rs#L768) · [Compare prior work](docs/technical-overview.md#what-is-new)
 
-**What is not new:** group buying with price steps, escrow with a refund, spending limits for agents, and escrow behind an agent's payment. All four exist already, on Stellar too. [What we compared and how](docs/technical-overview.md#what-is-new).
+</details>
+
+## Market fit
+
+<a id="why-now-and-why-here"></a>
+
+Our first users are Industrial Design students at the **National University of the Northeast (Universidad Nacional del Nordeste, UNNE)** in Resistencia, Argentina. Lucía's university project prompted the research. We also see a use for independent makers, workshops and small businesses.
+
+- **Price gap.** Smaller formats cost more per square meter in **35 of 43 comparisons (81.4%)**. The median difference across all 43 was **+27.3%**. We matched material and thickness within each shop. Some formats include cutting.
+- **Consistency.** In 17 of the 24 shops every smaller format we checked cost more per square meter. In 4 it never did and in 3 it depends on size or thickness.
+- **Supplier fit.** All 14 suppliers who answered the combined-order question across seven categories said they could take one consolidated order. These are ordering practices, not signed partnerships.
+- **Buyer research.** Lucía asked six classmates and recorded three written responses. [Research and sources](docs/market-validation.md)
+
+## Business model
+
+Buyers pay 4% on materials and cutting. Each provider pays 4% on its share. The model charges no commission on failed orders. Our listing rule targets at least 4% savings for each buyer after costs. The pricing checks compare each listed example with its alternative. The contract cannot observe an outside quote.
+
+**A separate pricing example.** Four buyers each need a 90 × 128.5 cm piece of 5.5 mm MDF. Four pieces use 97.2% of one unit. With two cuts per piece and the buyer fee, the modeled price falls from **12.81 to 7.56 USDC per buyer (41% less)**. Combined savings are **21.03 USDC** and gross platform fees are **2.32 USDC** before taxes and operating costs.
+
+<details>
+<summary>Check the assumptions and reproduce the comparison</summary>
+
+A whole unit costs 19.49 USDC. The shared quarter costs 7.56 USDC (61% less than buying the entire unit). The effective cost per m² is 6.53 versus 4.10 USDC for the full unit. Each buyer avoids taking home 3.60 m² of excess material.
+
+Published prices use a [fixed conversion](docs/business-model.md). Figures are calculated before rounding. Pickup travel and currency conversion fees are excluded. This is a model, separate from the Testnet transaction above. Run `python scripts/prices.py` from the repository root. [Follow the fees and provider payouts](docs/business-model.md#what-nestra-keeps)
+
+</details>
 
 ## Try the product
+
+**[Deposit exactly what Mary owes](https://nestramarket.vercel.app/?lang=en#/exact)**. Tap **Deposit 14.6848 USDC**, keep the tab open for about three minutes and select **Confirm simulated pickup** when ready. Open **View group receipt** to check all five payments.
+
+<details>
+<summary>Explore the alternate flow with a maximum deposit and change</summary>
 
 **[Take the last spot as Mary](https://nestramarket.vercel.app/?lang=en#/last-spot)** to see the price drop after others have committed.
 
 1. Press **Try it without an account**, then **Deposit 20.00 USDC**. Open **See how you unlocked the discount** to see what the other two orders gain.
 2. Press **See my order**, then **Close the group order**. Press **Get 5.32 USDC back** to claim the difference between Mary's deposit and her cost.
-3. Press **Play the shop and say it’s ready**. The money stays in the contract until you press **I picked it up**. Under **Check it on Stellar**, open **Payment to shop and workshop**.
+3. Press **Play the shop and say it’s ready**. The money stays in the contract until you press **I picked it up**. Under the heading **Check it on Stellar**, open the link **Payment to shop and workshop**.
 
 ![Screens from the simulation: Mary chooses a piece, completes the group, and checks her purchase](docs/images/last-spot.png)
 
-**Another way to pay: [the exact price](https://nestramarket.vercel.app/?lang=en#/exact).** One price that applies only if the group fills, so there is no change to take back. Compare the same piece at 22 USDC alone and 14.6848 USDC together. Press **Deposit 14.6848 USDC**, keep the tab open about three minutes, then press **Confirm simulated pickup**. All five payments are test USDC on Stellar Testnet.
-
-To watch, press **Start** in [the automatic demo](https://nestramarket.vercel.app/?lang=en#/judge). One order reaches pickup. In the other the shop is late and the buyer gets the full deposit back. If Testnet is down, use the [simulation](https://nestramarket.vercel.app/?simulation&lang=en#/last-spot).
-
-## What works, what is simulated, what is missing
-
-| Works on Testnet today | Simulated or example | Not built or not proved yet |
-|---|---|---|
-| Deposit, close, refund on request, pickup and payment to shop and workshop ([five transactions](docs/transactions.md#a-whole-purchase)) | People, shops, workshops and every price in the demo | A real purchase. No real money has moved and there are no users |
-| Full refund when the group does not fill or the shop is late ([proof](docs/evidence.md#what-is-proved)) | The shop saying the goods are ready. You press a button for it | A third-party audit. Nobody outside the team has audited the contracts |
-| Exact deposit with zero change in order 1673, and a full refund in order 1672 when the group fell short ([receipts](docs/exact-deposit.md)) | The physical cut and pickup | Paying in pesos. No anchor is connected |
-| Your own plan in **Cut**, shared by link between two accounts | Listings in **Bulk** and **Explore**, apart from the live last spot | A relayer that pays network fees for buyers |
-| An agent buys with x402 or within a limit its person signed ([agents](docs/agents.md)) | The practice agent, which is a program run by the page | An independent arbiter. On Testnet it is our team |
-| Passkey account, tested in desktop browsers with a simulated fingerprint | Pictures in **Inspire**, which are illustrations | Passkeys on real phones, still to be tested ([checklist](docs/phone-test.md)) |
-
-The full list is in [what is real and what is not](docs/technical-overview.md#what-is-real-and-what-is-not), [known limits](docs/technical-overview.md#known-limits) and [security](docs/security.md).
+</details>
 
 ## Why Stellar
 
 <a id="blockchain-for-the-real-economy"></a>
 
-Strangers pay before anyone knows if the group will fill, so somebody has to hold the money. Here a contract does, with no administrator and no upgrades. It can pay only the shop, the workshop and our fee, or send the money back to its buyer when the buyer asks, as in [order 1672](docs/exact-deposit.md#check-the-two-orders). [Why a blockchain, and why Stellar](docs/why-stellar.md).
+Buyers can join without trusting a stranger to hold their money. A Soroban contract holds test USDC, checks which units qualify and handles payouts and refunds.
 
-### Built with Stellar's 2026 stack
+<a id="built-with-stellars-2026-stack"></a>
+
+### Built for Full Orbit
+
+Our x402 `exact` payment settles to an order mailbox during the request. The deposit buys a spot in a shared order. When a person owns the order, only that person can confirm pickup. Payment can also follow the contract’s review deadline. No AI decides who receives the funds. Group discounts, agent escrow and spending caps have prior examples. Our contribution is linking funded pieces to the price for the entire group.
+
+<details>
+<summary>Implementation and tests for each feature</summary>
+
+| Implementation | What to verify |
+|---|---|
+| Shared purchases in Rust and Soroban | [Exact deposits and refunds](docs/exact-deposit.md) and [the funding rule](contracts/nestra/src/lib.rs#L286-L288) |
+| x402 and delegated spending | An agent can fund a spot through an order mailbox. A separate permit flow enforces a signed budget. [Check both paths](docs/agents.md) |
+| Passkeys and smart accounts | [Account setup and signing](docs/test-guide.md) with Smart Account Kit and OpenZeppelin |
+| Material planning | [Cut and shared orders](docs/test-guide.md) and [Inspire](docs/product/inspire.md) |
+
+</details>
+
+<details>
+<summary>Stellar protocols, signing and spending limits</summary>
 
 Three pieces that went live in 2026. Testnet and Mainnet now run Protocol 30.
 
@@ -116,9 +144,24 @@ Also from Stellar:
 - **Passkeys.** Stellar contracts can check a passkey signature (secp256r1, since Protocol 21). The account is OpenZeppelin's smart account contract, opened through [Smart Account Kit](https://github.com/stellar/smart-account-kit) with a fingerprint or face, with no wallet to install or secret words. [Accounts](docs/architecture.md#accounts).
 - **USDC [allowance](https://developers.stellar.org/docs/tokens/token-interface#allowances)** with an amount and a last ledger. The token enforces the limit a person gives an agent, not only our code. [With a limit](docs/agents.md#with-a-limit).
 
+</details>
+
+## Architecture
+
+The React and TypeScript app prepares offers. The Rust contracts own order state and balances. The server handles agent requests and optional creative tools. The diagram separates two agent paths from the ordinary buyer flow.
+
+![Six Soroban contracts connect direct deposits, agent payments and simulated buyers to settlement or refunds](docs/images/order-flow.svg)
+
+[System design](docs/architecture.md) · [Documentation index](docs/README.md)
+
 ### Contracts on Testnet
 
-Six contracts, none upgradeable. Ids and hashes come from [`deployments/testnet.json`](deployments/testnet.json). Mailbox and Person get a new address per order or buyer, so their links open one published instance.
+[Inspect the purchase contract](https://stellar.expert/explorer/testnet/contract/CDPDANCHNY6O6YGKH32OCAA5G4WV2O6MXEUT63NLHA56TRMCAPTM5RMQ)
+
+<details>
+<summary>All six contracts, addresses and Wasm hashes</summary>
+
+Six contracts, none upgradeable. Ids and hashes come from [`deployments/testnet.json`](deployments/testnet.json). Mailbox and Person get a new address per order or per buyer, so their links open one published instance.
 
 | Contract | Role | Id | Wasm hash |
 |---|---|---|---|
@@ -129,44 +172,21 @@ Six contracts, none upgradeable. Ids and hashes come from [`deployments/testnet.
 | `demo` | Prepares a group order for each visitor and plays the shop | [`CAHYEA6Q…DCKJ`](https://stellar.expert/explorer/testnet/contract/CAHYEA6Q7KF47NT3LCG3PXALW46FROLMZTAB6OOX4TWEIY6FHP3YDCKJ) | `4fc4f7549657dfea4f8f6c6921ed02e940bf4cb6653860922bda78ca0d54d109` |
 | `person` | One automatic buyer of the demo | [instance `CDVB6E6Q…APVH`](https://stellar.expert/explorer/testnet/contract/CDVB6E6QFT3KKEE4WLI5T3ZXYEWJN3BZNULQUSGRSV3AKOXCZLY4APVH) | `c7c1d5e36e806f19e0e3cff1a1d8b2b55f84fdbfe12c441233fdb9caae69165a` |
 
-## Architecture
-
-```text
-web/            React 19 + TypeScript page. Only web/src/stellar reads, signs and sends
-web/server/     Three functions: /api/agents (x402), /api/inspire, /api/picture. None decides where money goes
-contracts/      Six Soroban contracts in Rust. contracts/nestra holds the money
-scripts/        judge.mjs, solvency.mjs, prices.py, deploy.sh
-deployments/    testnet.json, the ids and hashes the page reads
-docs/           Evidence, claims, transactions, business and market notes
-Person or agent -> deposit into nestra -> group closes at the best price step reached
-  -> change back on request -> shop says ready -> buyer confirms pickup -> shop, workshop and fee
-  (group not full, or shop late: each buyer takes the deposit back)
-```
-
-No database. Orders, spots and balances are read from the contract. [Architecture](docs/architecture.md) · [contract rules](docs/contract.md) · [technical overview](docs/technical-overview.md)
-
-## Market fit
-
-<a id="why-now-and-why-here"></a>
-
-**Buying only a part usually costs more per square meter.** In 17 of the 24 shops we found in Argentina that publish both prices, every smaller piece we read costs more per square meter. In 4 it never does and in 3 it depends on size. [The 24 shops](docs/business-model.md#buying-only-a-part-costs-more-per-square-meter).
-
-- **Shops.** In Resistencia, 14 shops across seven material categories told us they could receive one combined order. We have not asked them about the 4% fee, being paid after pickup or USDC, and none is a partner. [Who we asked](docs/supplier-inquiry.md).
-- **Students.** Lucía asked six Industrial Design classmates informally. We have written answers from three: one had to buy a whole board, one ran short and one bought extra to allow for mistakes. [Field notes](docs/field-notes.md#what-lucía-asked-other-students).
-- **Next.** No real purchase has gone through NESTRA yet. The first real group order in Resistencia will measure completed purchases, savings and repeat orders. [First market](docs/pilot.md) · [what each number means](docs/market-validation.md).
-
-<details>
-<summary>Published prices in pesos, outside the demo</summary>
-
-For 5.5 mm MDF, a full board costs ARS 34,099. A shared quarter including cutting and fees costs ARS 13,221, or 61% less than the full board. The buyer pays ARS 11,432 per square meter instead of ARS 7,167 but avoids buying 3.60 m² of unneeded material. A calculation, not a sale. Run `python scripts/prices.py` to repeat it.
+`node scripts/judge.mjs` compares all six with these hashes. [Build them yourself and compare](docs/transactions.md#the-code-here-is-the-code-on-stellar).
 
 </details>
+
+## What works, what is simulated, what is missing
+
+Transactions, deposits, refunds and settlement run on Stellar Testnet. The demo supplies the other buyers, supplier actions, example prices and physical pickup. The team acts as the dispute arbiter. No live currency ramp is connected. Commercial agreements, real orders and an independent audit are next.
+
+[Evidence by claim](docs/claims.md)
 
 ## How to run
 
 <a id="how-to-run-it"></a>
 
-Install Git and Node.js 24. Testnet is the default and needs internet, but no secret keys.
+Install Git and Node.js 24. Testnet is the default and needs internet. The purchase flow needs no secret keys.
 
 ```sh
 git clone https://github.com/jfacundoayala/nestra
@@ -175,30 +195,47 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:5173/?lang=en#/last-spot`. Use `VITE_NETWORK=none` for a local simulation. Optional settings for development and AI providers are in [AGENTS.md](AGENTS.md). Keep provider keys on the server.
+Open `http://localhost:5173/?lang=en#/exact`. Use `VITE_NETWORK=none` for a local simulation. Optional settings for development and AI providers are in [AGENTS.md](AGENTS.md). Keep provider keys on the server.
 
-## Verify the build
+<a id="verify-the-build"></a>
 
-This is a rebuild-and-compare check and not a SEP-55 attested build. `sh contracts/build.sh` builds the six contracts and GitHub [compares them with the deployed ones](docs/transactions.md#the-code-here-is-the-code-on-stellar). Those carry no `source_repo` entry or GitHub attestation ([roadmap](docs/roadmap.md#finish-what-is-open)).
+## Engineering checks
 
-`node scripts/judge.mjs` compares the six deployed contracts with the recorded hashes, traces Mary's payment and asks the live contract for ten things it must refuse. On December 31, 2026 it printed `27 ok, 0 FAIL` after `npm ci` in `web`, and the contract held exactly what it owed. Run `npm test` (1,266 unit tests) and `npm run build` inside `web`.
+| From | Run | Check |
+|---|---|---|
+| Repository root | `node scripts/judge.mjs` | 27 read-only Testnet checks in the documented run, including deployed hashes, payments and rejected actions |
+| Repository root | `python scripts/prices.py` | Source prices, cutting layouts, savings and fees |
+| `web` | `npm test` | 1,266 automated tests |
+| `web` | `npm run build` | Production web build |
 
-[Inspect the NESTRA contract](https://stellar.expert/explorer/testnet/contract/CDPDANCHNY6O6YGKH32OCAA5G4WV2O6MXEUT63NLHA56TRMCAPTM5RMQ) or [Mary's pickup](https://stellar.expert/explorer/testnet/tx/2fc084665281401210f15703b0b29978649d3fc827a14edf90a038f061ceeffc) · [all the test commands](docs/testing.md) · [latest CI results](https://github.com/jfacundoayala/nestra/actions/workflows/ci.yml) · [what our own reviews found](docs/audits/reviews.md)
+<details>
+<summary>Rebuild instructions, continuous integration and test evidence</summary>
+
+The live checks compare deployed hashes with recorded values. Rebuilding from source is a separate check. There is no SEP-55 attestation. `sh contracts/build.sh` builds the six contracts and GitHub [compares them with the deployed ones](docs/transactions.md#the-code-here-is-the-code-on-stellar). Those carry no `source_repo` entry or GitHub attestation ([roadmap](docs/roadmap.md#finish-what-is-open)).
+
+[CI results](https://github.com/jfacundoayala/nestra/actions) · [Test coverage](docs/testing.md) · [Security reviews](docs/audits/README.md) · [Phone checklist](docs/phone-test.md)
+
+</details>
 
 ## Roadmap
 
-First real orders with FAU-UNNE students and a shop that sells and cuts in the same place. Then an outside audit, an independent arbiter, network fees paid for the buyer and a way to pay in pesos, before any real money. [Roadmap](docs/roadmap.md) · [Documentation](docs/README.md)
+Start with a supplier agreement and measure completed purchases, actual savings and repeat orders in Resistencia. Expand to workshops and small businesses, then test volume orders and mixed orders that reach supplier minimums. Future agents could find opportunities within buyer-defined limits. [Roadmap and milestones](docs/roadmap.md)
 
 <a id="ai-and-prior-work"></a>
 
 ## Team and prior work
 
-We wrote all the code here during Stellar Hacks: Full Orbit, from December 21, 2026. Public history starts on December 23, 2026 with [commit `4e8ac20`](https://github.com/jfacundoayala/nestra/commit/4e8ac200951416666ab59fedb2218f57ae2f0a0b). NESTRA follows a web prototype Lucía made. [Brand files](docs/brand).
-
-Lucía Paz and Juan Facundo Ayala made NESTRA with the help of AI tools. We used Claude Code, Codex, Grok Bot, Grok Build and [Stellar Raven](https://raven.stellar.org/playground). The cofounders made the product decisions and reviewed the work.
-
 <a id="team"></a>
 
 **Lucía Paz and Juan Facundo Ayala have built NESTRA together since day one.** We are two students from Resistencia, Chaco. Lucía studies Industrial Design and Business Administration and leads design, product and sales. Juan Facundo studies law, leads engineering and founded [chaco.dev](https://chaco.dev.ar). Our previous project, [UMBRAL](https://github.com/jfacundoayala/umbral), was selected for the BAF × Stellar Argentina Instawards in December 2026. [The project](docs/project.md).
+
+<details>
+<summary>Full Orbit timeline, credit and development tools</summary>
+
+All the code in this repository was written during Stellar Hacks: Full Orbit. We started on December 21, 2026. Public history starts on December 23, 2026 with [commit `4e8ac20`](https://github.com/jfacundoayala/nestra/commit/4e8ac200951416666ab59fedb2218f57ae2f0a0b). NESTRA follows a web prototype Lucía made. [Brand files](docs/brand).
+
+Lucía Paz and Juan Facundo Ayala made NESTRA with the help of AI tools. We used Claude Code, Codex, Grok Bot, Grok Build and [Stellar Raven](https://raven.stellar.org/playground). The cofounders made the product decisions and reviewed the work.
+
+</details>
 
 [MIT license](LICENSE) · [Third-party credits](THIRD_PARTY.md)

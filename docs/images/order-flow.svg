@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="626" viewBox="0 0 1000 626" role="img" aria-labelledby="title description">
+<title id="title">How NESTRA routes a purchase on Stellar Testnet</title>
+<desc id="description">A buyer or a simulated buyer deposits directly. Agent payments use a dedicated mailbox. The purchase contract counts fully funded units and handles settlement or refunds.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path fill="#821e39" d="M0 0 L10 5 L0 10Z"/></marker></defs>
+<rect width="1000" height="626" rx="16" fill="#fcfaf8"/>
+<g font-family="Arial, sans-serif" text-anchor="middle" fill="#271c21">
+<text x="32" y="38" text-anchor="start" font-weight="bold" fill="#71162b" letter-spacing="2" font-size="17">NESTRA  /  STELLAR TESTNET</text>
+<text x="968" y="38" text-anchor="end" font-size="16">Six Soroban contracts</text>
+<rect x="22" y="164" width="240" height="76" rx="9" fill="#fff" stroke="#d9cacb"/>
+<text x="142" y="195" font-size="21" fill="#291c21" font-weight="bold">Buyer</text><text x="142" y="221" fill="#291c21" font-size="17">Web app</text>
+<rect x="274" y="66" width="212" height="76" rx="9" fill="#fff" stroke="#d9cacb"/>
+<text x="380" y="97" font-size="21" fill="#291c21" font-weight="bold">x402</text><text x="380" y="123" fill="#291c21" font-size="17">Payment endpoint</text>
+<rect x="514" y="66" width="212" height="76" rx="9" fill="#fff" stroke="#d9cacb"/>
+<text x="620" y="97" font-size="21" fill="#291c21" font-weight="bold">Permit</text><text x="620" y="123" fill="#291c21" font-size="17">Signed spending limit</text>
+<rect x="330" y="176" width="340" height="76" rx="9" fill="#fff" stroke="#d9cacb"/>
+<text x="500" y="207" font-size="21" fill="#291c21" font-weight="bold">Gate</text><text x="500" y="233" fill="#291c21" font-size="17">Locate the order mailbox</text>
+<rect x="330" y="285" width="340" height="76" rx="9" fill="#fff" stroke="#d9cacb"/>
+<text x="500" y="316" font-size="21" fill="#291c21" font-weight="bold">Mailbox</text><text x="500" y="342" fill="#291c21" font-size="17">Fund a spot or return funds</text>
+<rect x="738" y="66" width="240" height="76" rx="9" fill="#fff" stroke="#d9cacb"/>
+<text x="858" y="97" font-size="21" fill="#291c21" font-weight="bold">Demo</text><text x="858" y="123" fill="#291c21" font-size="17">Prepare the test order</text>
+<rect x="738" y="176" width="240" height="76" rx="9" fill="#fff" stroke="#d9cacb"/>
+<text x="858" y="207" font-size="21" fill="#291c21" font-weight="bold">Person</text><text x="858" y="233" fill="#291c21" font-size="17">Simulate another buyer</text>
+<rect x="185" y="409" width="630" height="76" rx="9" fill="#71162b" stroke="#71162b"/>
+<text x="500" y="440" font-size="21" fill="#ffffff" font-weight="bold">NESTRA · Purchase contract</text><text x="500" y="466" fill="#ffffff" font-size="17">Hold deposits, count funded units and apply the volume price</text>
+<rect x="43" y="526" width="440" height="76" rx="9" fill="#fff" stroke="#d9cacb"/>
+<text x="263" y="557" font-size="21" fill="#291c21" font-weight="bold">Settlement</text><text x="263" y="583" fill="#291c21" font-size="17">Supplier, workshop and platform</text>
+<rect x="517" y="526" width="440" height="76" rx="9" fill="#fff" stroke="#d9cacb"/>
+<text x="737" y="557" font-size="21" fill="#291c21" font-weight="bold">Refund</text><text x="737" y="583" fill="#291c21" font-size="17">Buyer reclaims eligible funds</text>
+<path d="M142 240 V447 H182" fill="none" stroke="#821e39" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M380 142 V173" fill="none" stroke="#821e39" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M620 142 V173" fill="none" stroke="#821e39" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M500 252 V282" fill="none" stroke="#821e39" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M500 361 V406" fill="none" stroke="#821e39" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M858 142 V173" fill="none" stroke="#821e39" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M858 252 V447 H818" fill="none" stroke="#821e39" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M263 485 V523" fill="none" stroke="#821e39" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M737 485 V523" fill="none" stroke="#821e39" stroke-width="2" marker-end="url(#arrow)"/>
+</g></svg>
