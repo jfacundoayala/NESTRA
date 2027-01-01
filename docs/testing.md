@@ -1,6 +1,6 @@
 # Testing
 
-115 contract tests and 1,427 web unit tests pass, and CI runs the whole demo in a browser with real transactions on a Stellar network of its own. This page says how to run them and where each public claim is proved.
+115 contract tests and 1,432 web unit tests pass, and CI runs the whole demo in a browser with real transactions on a Stellar network of its own. This page says how to run them and where each public claim is proved.
 
 The counts on this page are for the current code. [CI](https://github.com/jfacundoayala/nestra/actions/workflows/ci.yml) repeats them on every pull request and every push to main.
 
@@ -13,10 +13,10 @@ The counts on this page are for the current code. [CI](https://github.com/jfacun
 | `contracts/gate` | 9 passed | Same deploy step |
 | `contracts/permit` | 16 passed | Same deploy step |
 | **Contract tests** | **115 passing, plus 1 ignored** | 82 + 8 + 9 + 16 |
-| Web unit tests (`npm test`) | 1,427 passed | CI job **Web (types, tests, build and simulated demo)** |
+| Web unit tests (`npm test`) | 1,432 passed | CI job **Web (types, tests, build and simulated demo)** |
 | Browser demo with no network, Chromium | 149 passed and 51 skipped | Same web job, `VITE_NETWORK=none` |
 | Browser demo with no network, WebKit | See the WebKit step of the [latest CI run](https://github.com/jfacundoayala/nestra/actions/workflows/ci.yml) | Same web job, Safari's engine |
-| Chain and agent browser tests | 30 passed | CI job **Whole demo on a Stellar network of its own** |
+| Chain and agent browser tests | 32 passed and 1 skipped | CI job **Whole demo on a Stellar network of its own** |
 | Wallet journeys with a stand-in signer | 2 passed | By hand on testnet: `CI=1 VITE_NETWORK=testnet npx playwright test chain -g "wallet"` in `web` |
 | Purchase with a real Varial wallet | Completed on January 1, 2027 | [Deposit](https://stellar.expert/explorer/testnet/tx/2f6b0209f36435444d86d45be8285d97061f6df3bc624bf7ac78ff1b3f24dc52), [close](https://stellar.expert/explorer/testnet/tx/79e61d2aae6ffe0d10af5568f2e2a86262e571923f2de0c3e006d52a35bdfb41), [5.32 back](https://stellar.expert/explorer/testnet/tx/149a3e7f9f73e4636eda29ea2871b24a795e42d243bc3001478fcbeafb1f1c55) and [pickup](https://stellar.expert/explorer/testnet/tx/63110a965e6f8ccdc7ad06a00203b8dfb61cb1c7fa5ce9e8db119d0fe706c21c) on Stellar Testnet |
 | Lost answers, slow network and long waits | 14 passed | By hand on testnet, because they cut the network on purpose. `trouble.spec.ts` and four tests of `waits.spec.ts` |
@@ -31,7 +31,7 @@ sh contracts/build.sh                             # Rust 1.99.1, wasm32v1-none a
 (cd contracts/demo && cargo test --locked)        # 8 pass
 (cd contracts/gate && cargo test --locked)        # 9 pass
 (cd contracts/permit && cargo test --locked)      # 16 pass
-(cd web && npm test)                              # 1427 pass
+(cd web && npm test)                              # 1432 pass
 (cd web && npx playwright install chromium)       # the first time
 (cd web && CI=1 VITE_NETWORK=none npm run e2e)    # 149 pass, the demo in a browser with no network
 ```

@@ -37,7 +37,7 @@ The demo pays in test USDC today. Paying in pesos is the next step. [First marke
 
 The account that will hold the USDC is already built. It opens with a fingerprint or face. It is a contract, so [it can hold USDC](https://developers.stellar.org/docs/tokens/stellar-asset-contract) without a trustline. The way [from pesos to USDC](../roadmap.md#from-pesos-to-usdc-and-back) and a service to pay the network fees are on the roadmap.
 
-**Proof.** [A deposit from such an account](https://stellar.expert/explorer/testnet/tx/b04f4d8a5e03266743b22586269ec4779c3607eb1aee66651fd279d32791f2ed) and [test `A16`](../../web/e2e/chain.spec.ts#L137). The test browser supplied both fingerprints.
+**Proof.** [A deposit from such an account](https://stellar.expert/explorer/testnet/tx/b04f4d8a5e03266743b22586269ec4779c3607eb1aee66651fd279d32791f2ed) and [test `A16`](../../web/e2e/chain.spec.ts#L181). The test browser supplied both fingerprints.
 
 ## 5. Why Stellar and not a payment app plus a group chat?
 
@@ -76,7 +76,7 @@ The workshop signs the shares and the contract takes them as signed. In Cut the 
 
 **The same spot.** Stellar runs transactions that write the same data [one after another](https://developers.stellar.org/docs/learn/fundamentals/contract-development/storage/persisting-data#footprints-and-parallel-contention). The contract refuses the later deposit and its USDC does not move. If it reached the ledger its sender still pays [part of the network fee](https://developers.stellar.org/docs/learn/fundamentals/fees-resource-limits-metering).
 
-**Overlapping pieces.** The contract has a check, `check_layout`, that Cut [sends first](../../web/src/stellar/own.ts#L148). It is a separate call from the sale, so a workshop outside our page could skip it.
+**Overlapping pieces.** The contract has a check, `check_layout`, that Cut [sends first](../../web/src/stellar/own.ts#L150). It is a separate call from the sale, so a workshop outside our page could skip it.
 
 **Proof.** Tests of [the spot](../../contracts/nestra/src/test.rs#L816) and [the plan](../../contracts/nestra/src/test.rs#L538).
 

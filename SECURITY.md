@@ -20,7 +20,7 @@ The version we maintain is the one in `main`, which is also the one on [nestrama
 
 ## Temporary checkout accounts
 
-The fixed-price checkout uses disposable Testnet accounts in browser memory. Keep the tab open until pickup is confirmed. Reloading or closing the tab loses access to those keys. Share only public transaction links in reports. Never post private keys, recovery phrases or browser storage.
+Without a wallet, the fixed-price checkout uses disposable Testnet accounts in browser memory. With one, the buyer's account is their own and the other accounts are disposable. Keep the tab open until pickup is confirmed. Reloading or closing the tab loses access to those keys. Share only public transaction links in reports. Never post private keys, recovery phrases or browser storage.
 
 ## Known limits on Testnet
 

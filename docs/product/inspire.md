@@ -15,7 +15,7 @@ Each idea has up to four views:
 - **Material:** what it is made of.
 - **Pieces:** the cutting plan on each of your pieces.
 - **Result:** the finished object, how long it takes and how hard it is. The time is our own estimate.
-- **Exploded view:** the parts taken apart, drawn with their real sizes. Only two of the ideas that combine materials have it, because we know exactly how they go together.
+- **Exploded:** the parts taken apart, drawn with their real sizes. Only two of the ideas that combine materials have it, because we know exactly how they go together.
 
 **Care** tells you about each material:
 

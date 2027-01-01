@@ -4,7 +4,7 @@ The NESTRA page and its three server functions. React 19 and TypeScript, built w
 
 ## Try browser wallet discovery
 
-On Stellar Testnet, open the last spot in the demo and choose **Enter with your Stellar wallet**. The trial account works independently. Only opening the picker starts [SEP-60 discovery](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0060.md). The three existing Stellar Wallets Kit options remain available even if nothing announces itself.
+On Stellar Testnet, open the last spot or the fixed-price order and choose **Enter with your Stellar wallet**. The trial account works independently. Only opening the picker starts [SEP-60 discovery](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0060.md). The three existing Stellar Wallets Kit options remain available even if nothing announces itself.
 
 A name and domain are self-reported. NESTRA displays them as text and asks for an address only after selection. It uses the [SEP-43 interface](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0043.md) to check the network and request a signature with `submit: false`. NESTRA checks the returned signer and transaction before submission. After a reload, select the same account again to sign a pending purchase. Provider objects and discovery IDs stay in memory.
 
@@ -24,7 +24,7 @@ Run `npm test -- src/stellar/discovery.test.ts` from this directory. These tests
 | `src/stellar` | Reads, signs and sends. No other folder of the page talks to Stellar |
 | `src/styles` | One style sheet per area. `src/styles.css` holds the shared colors and type |
 | `server` | `agents.ts`, `inspire.ts` and `picture.ts`, served as `/api/agents`, `/api/inspire` and `/api/picture`. The other files are their parts |
-| `e2e` | Browser tests with Playwright. `emily`, `screens` and `shared-quote` run as a simulation. `chain`, `agent` and `trouble` need a deployment and send real transactions. `exact` and `waits` have tests of both kinds, and the ones that need Stellar are skipped in a simulation |
+| `e2e` | Browser tests with Playwright. `emily`, `screens` and `shared-quote` run as a simulation. `chain`, `agent` and `trouble` need a deployment and send real transactions. `exact-wallet` does too, on Testnet only. `exact` and `waits` have tests of both kinds, and the ones that need Stellar are skipped in a simulation |
 | `public` | Fonts, icons, the link preview, the pictures of materials (`materials`) and of finished ideas (`ideas`, `photos`), and the demo video |
 | `vite.config.ts`, `vercel.mjs`, `playwright.config.ts` | The dev server with `/api`, the build for Vercel and the browser test settings |
 

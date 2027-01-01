@@ -159,7 +159,7 @@ Three pieces that went live in 2026. Testnet and Mainnet now run Protocol 30.
 Also from Stellar:
 
 - **Passkeys.** Stellar contracts can check a passkey signature (secp256r1, since Protocol 21). The account is OpenZeppelin's smart account contract, opened through [Smart Account Kit](https://github.com/stellar/smart-account-kit) with a fingerprint or face, with no wallet to install or secret words. [Accounts](docs/architecture.md#accounts).
-- **A wallet you already have.** A buyer can also enter the demo order with Varial (Freighter), xBull or Albedo through [Stellar Wallets Kit](https://github.com/Creit-Tech/Stellar-Wallets-Kit). The wallet signs the buyer's own steps, and the page compares the whole transaction with what was tapped before and after it signs. [`wallet.ts`](web/src/stellar/wallet.ts) · [`guard.ts`](web/src/stellar/guard.ts).
+- **A wallet you already have.** A buyer can also enter the last spot or the fixed-price order with Varial (Freighter), xBull or Albedo through [Stellar Wallets Kit](https://github.com/Creit-Tech/Stellar-Wallets-Kit). The wallet signs the buyer's own steps, and the page compares the whole transaction with what was tapped before and after it signs. [`wallet.ts`](web/src/stellar/wallet.ts) · [`guard.ts`](web/src/stellar/guard.ts).
 - **USDC [allowance](https://developers.stellar.org/docs/tokens/token-interface#allowances)** with an amount and a last ledger. The token enforces the limit a person gives an agent, not only our code. [With a limit](docs/agents.md#with-a-limit).
 
 </details>
@@ -221,14 +221,14 @@ Open `http://localhost:5173/?lang=en#/exact`. `VITE_NETWORK=none` runs without T
 
 ## Engineering checks
 
-1,427 automated tests, 27 read-only Testnet checks and six reproducible contract builds.
+1,432 automated tests, 27 read-only Testnet checks and six reproducible contract builds.
 
 | From | Run | Check |
 |---|---|---|
 | Repository root | `node scripts/judge.mjs` | 27 read-only Testnet checks after `npm ci` in `web`, including deployed hashes, payments and rejected actions |
 | Repository root | `python scripts/verify_build.py --rebuild` | Rebuild six contracts from a reproducible source archive and compare with the Testnet record. [SEP-58 fields and prerequisites](contracts/README.md#reproduce-the-six-builds) |
 | Repository root | `python scripts/prices.py` | Source prices, cutting layouts, savings and fees |
-| `web` | `npm test` | 1,427 automated tests |
+| `web` | `npm test` | 1,432 automated tests |
 | `web` | `npm run build` | Production web build |
 
 <details>
