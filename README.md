@@ -63,17 +63,16 @@ The distinctive rule is how the cut plan affects the price. Soroban counts funde
 
 <a id="why-now-and-why-here"></a>
 
-**Small orders miss the volume price.** A student who needs one piece does not buy enough to reach it. We think the same holds for self-taught makers and independent workers. Some shops sell only whole units, so these buyers take more than they need. The rest can end up stored unused or thrown away.
+**Small orders miss the volume price.** A student who needs one piece does not buy enough to reach it. Some shops sell only whole units, so these buyers take more than they need. The rest can end up stored unused or thrown away.
 
 **It happened to Lucía.** For a university project her team bought a whole 0.90 × 2.40 m board of 15 mm eucalyptus. By her recollection, the wood cost about USDC 34.29 and transport about USDC 22.86. Nearly half the board was left over. [Field notes](docs/field-notes.md#lucías-own-purchase)
 
 Our first users are Industrial Design students at the **National University of the Northeast (Universidad Nacional del Nordeste, UNNE)** in Resistencia, Argentina.
 
 - **Price gap.** Smaller formats cost more per square meter in **35 of 43 comparisons (81.4%)**. The median difference across all 43 was **+27.3%**. We matched material and thickness within each shop. Some formats include cutting.
-- **Consistency.** In 17 of the 24 shops every smaller format we checked cost more per square meter. In 4 it never did and in 3 it depends on size or thickness.
 - **Supplier fit.** In Resistencia, 14 shops across seven material categories told us they could receive one combined order. Five set a minimum size, and three of them sell whole units only, which supports splitting one unit into spots. Four described a possible discount.
 - **Local quote.** One supplier quoted USDC 77.70 for a full MDF board. In our layout, eight pieces for three projects use about 91% of it. [Supplier inquiry](docs/supplier-inquiry.md#local-mdf-quote-and-modeled-savings)
-- **Buyer research.** Lucía asked six classmates and recorded three written responses. [Research and sources](docs/market-validation.md)
+- **Buyer research.** Lucía asked six classmates. Three answered in writing and told her they would use NESTRA. [Research and sources](docs/market-validation.md)
 
 ## Business model
 
@@ -109,7 +108,8 @@ Published prices use a [fixed conversion](docs/business-model.md). Figures are c
 
 - **[Pricing example](https://nestramarket.vercel.app/?lang=en#/shared-quote).** Compare three individual purchases with one shared order, fees included.
 - **[What if something goes wrong?](https://nestramarket.vercel.app/?lang=en#/what-if)** Make a Testnet order fail and claim the deposit back.
-- **[Material library](https://nestramarket.vercel.app/?lang=en#/explore).** Post a leftover piece for someone else to pick up. That person contributes 2.00 USDC, all of it to NESTRA. Example listings.
+- **[Material library](https://nestramarket.vercel.app/?lang=en#/explore).** Post a leftover piece for someone else to pick up. That person contributes 2.00 USDC, all of it to NESTRA.
+- **[Cut](https://nestramarket.vercel.app/?lang=en#/cut)**, **[Bulk](https://nestramarket.vercel.app/?lang=en#/bulk)** and **[Buy with your AI agent](https://nestramarket.vercel.app/?lang=en#/agent).** Plan pieces on a board, join a volume order or give an agent a spending limit.
 - **[Inspire](https://nestramarket.vercel.app/?lang=en#/inspire).** See what a leftover piece can become. Ideas from our list and an AI.
 
 [![Explore](docs/images/explore.webp)](https://nestramarket.vercel.app/?lang=en#/explore)
@@ -120,7 +120,9 @@ Published prices use a [fixed conversion](docs/business-model.md). Figures are c
 
 <a id="blockchain-for-the-real-economy"></a>
 
-Buyers can join without trusting a stranger to hold their money. A Soroban contract holds test USDC, checks which units qualify and handles payouts and refunds. NESTRA is built to bring real-economy purchases, paid in USDC, to Stellar, starting in the Argentine northeast. The first real orders in Resistencia come next.
+Buyers can join without trusting a stranger to hold their money. A Soroban contract holds test USDC, checks which units qualify and handles payouts and refunds. NESTRA is built to bring real-economy purchases, paid in USDC, to Stellar, starting in the Argentine northeast.
+
+**Who can move the money.** The contract pays only the buyer, the shop, the workshop or the fee account. NESTRA cannot move deposits or change the rules. In a disputed order the arbiter can only approve that payment or refund that buyer. [Who can do what](docs/security.md#who-can-do-what-with-the-money)
 
 <a id="built-with-stellars-2026-stack"></a>
 
@@ -194,7 +196,7 @@ Six contracts, none upgradeable. Ids and hashes come from [`deployments/testnet.
 
 ## What runs today and what comes next
 
-Transactions, deposits, refunds and settlement run on Stellar Testnet. On January 1, 2027 a buyer completed the demo purchase with their own Varial wallet: [deposit](https://stellar.expert/explorer/testnet/tx/2f6b0209f36435444d86d45be8285d97061f6df3bc624bf7ac78ff1b3f24dc52), [5.32 back](https://stellar.expert/explorer/testnet/tx/149a3e7f9f73e4636eda29ea2871b24a795e42d243bc3001478fcbeafb1f1c55) and [pickup](https://stellar.expert/explorer/testnet/tx/63110a965e6f8ccdc7ad06a00203b8dfb61cb1c7fa5ce9e8db119d0fe706c21c). The demo supplies the other buyers, supplier actions, example prices and physical pickup, and the team acts as the dispute arbiter. Next: the first real orders in Resistencia, commercial agreements, a live currency ramp and an independent audit.
+Transactions, deposits, refunds and settlement run on Stellar Testnet. On January 1, 2027 a buyer completed the demo purchase with their own Varial wallet: [deposit](https://stellar.expert/explorer/testnet/tx/2f6b0209f36435444d86d45be8285d97061f6df3bc624bf7ac78ff1b3f24dc52), [5.32 back](https://stellar.expert/explorer/testnet/tx/149a3e7f9f73e4636eda29ea2871b24a795e42d243bc3001478fcbeafb1f1c55) and [pickup](https://stellar.expert/explorer/testnet/tx/63110a965e6f8ccdc7ad06a00203b8dfb61cb1c7fa5ce9e8db119d0fe706c21c). The demo supplies the other buyers, supplier actions, example prices and physical pickup, and the team acts as the dispute arbiter.
 
 [Evidence by claim](docs/claims.md)
 
@@ -202,7 +204,7 @@ Transactions, deposits, refunds and settlement run on Stellar Testnet. On Januar
 
 <a id="how-to-run-it"></a>
 
-Install Git and Node.js 24. Testnet is the default and needs internet. The purchase flow needs no secret keys.
+Install Git and Node.js 24. The purchase flow needs no secret keys.
 
 ```sh
 git clone https://github.com/jfacundoayala/nestra
@@ -211,7 +213,7 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:5173/?lang=en#/exact`. `VITE_NETWORK=none` runs without Testnet. Optional settings for development and AI providers are in [AGENTS.md](AGENTS.md). Keep provider keys on the server.
+Open `http://localhost:5173/?lang=en#/exact`. `VITE_NETWORK=none` runs without Testnet. Optional settings for development and AI providers are in [AGENTS.md](AGENTS.md).
 
 <a id="verify-the-build"></a>
 
@@ -238,7 +240,7 @@ Open `http://localhost:5173/?lang=en#/exact`. `VITE_NETWORK=none` runs without T
 
 ## Roadmap
 
-The full purchase already runs on Testnet. Next: the first real orders in Resistencia under a supplier agreement, measuring completed purchases, actual savings and repeat orders. Then workshops and small businesses, volume orders and mixed orders that reach supplier minimums. Future agents could find opportunities within buyer-defined limits. [Roadmap and milestones](docs/roadmap.md)
+The full purchase already runs on Testnet. Next: the first real orders in Resistencia under a supplier agreement, measuring completed purchases, actual savings and repeat orders. Then workshops and small businesses, volume orders, a live currency ramp and an independent audit. Future agents could find opportunities within buyer-defined limits. [Roadmap and milestones](docs/roadmap.md)
 
 <a id="ai-and-prior-work"></a>
 
@@ -246,7 +248,7 @@ The full purchase already runs on Testnet. Next: the first real orders in Resist
 
 <a id="team"></a>
 
-**Lucía Paz and Juan Facundo Ayala have built NESTRA together since day one.** We are two students from Resistencia, Chaco. Lucía studies Industrial Design and Business Administration and leads design, product and sales. Juan Facundo studies law, leads engineering and founded [chaco.dev](https://chaco.dev.ar). Our previous project, [UMBRAL](https://github.com/jfacundoayala/umbral), was selected for the BAF × Stellar Argentina Instawards in December 2026. [The project](docs/project.md).
+**Lucía Paz and Juan Facundo Ayala have built NESTRA together since day one.** We are two students from Resistencia, Chaco. Lucía studies Industrial Design and Business Administration and leads design, product and sales. Juan Facundo studies Law, leads engineering, is a Stellar Ambassador and founded [chaco.dev](https://chaco.dev.ar). Our previous project, [UMBRAL](https://github.com/jfacundoayala/umbral), was selected for the BAF × Stellar Argentina Instawards in December 2026. [The project](docs/project.md).
 
 <details>
 <summary>Full Orbit timeline, credit and development tools</summary>
