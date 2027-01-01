@@ -17,6 +17,10 @@ export type Run = {
   doing?: Doing, problem?: Problem
   /** The group closed before the wallet's deposit, so nothing left its account. */
   late?: boolean
+  /** The wallet's deposit left and Stellar did not say whether it got in. */
+  unsure?: string
+  /** After a run with a wallet stopped: the step that the same tab can take up again. */
+  resume?: 'pay' | 'collect'
 }
 
 /** The accounts of a run live only in this tab, so closing it between the deposit and the last check leaves the run unfinished. */

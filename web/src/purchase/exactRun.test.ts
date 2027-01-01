@@ -111,3 +111,20 @@ test('the same step is asked again only when the wallet signed nothing', () => {
   }
   for (const [problem, again] of Object.entries(all)) expect(unsigned(problem as Problem), problem).toBe(again)
 })
+
+test('a run that stopped with a step to take up again asks nothing of the browser, and starting again leaves no trace of that step', () => {
+  const tab = new EventTarget()
+  const run = runStore(tab)
+  const wallet = { address: 'GWALLET', id: 'varial' }
+  run.update({ wallet, asks: 2 })
+  run.update({ stage: 'running', id: 7, unsure: 'abc' })
+  run.update({ stage: 'error', resume: 'pay', problem: 'failed' })
+  expect(inProgress(run.get())).toBe(false)
+  expect(asksBeforeLeaving(tab)).toBe(false)
+  // Taken up again, it is a run in progress like any other.
+  run.update({ stage: 'running', resume: undefined, problem: undefined })
+  expect(asksBeforeLeaving(tab)).toBe(true)
+  run.update({ stage: 'error', resume: 'collect' })
+  run.restart()
+  expect(run.get()).toEqual({ stage: 'ready', wallet, asks: 2 })
+})

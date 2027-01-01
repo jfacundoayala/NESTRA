@@ -1,11 +1,12 @@
 import { Asset, Keypair, Networks, Operation, TransactionBuilder, nativeToScVal, xdr } from '@stellar/stellar-sdk'
 import { EMILY, snapshot } from '../purchase/demo'
 import type { Doing, Say } from '../purchase/doing'
+import { held, TO_DELIVER, type Held } from '../purchase/exactHeld'
 import { validOffer, type Offer } from '../purchase/fixedOffer'
 import { UNIT, withFee } from '../purchase/money'
 import type { Wallet } from '../store'
 import { walletReady, walletSigner } from './asWallet'
-import { address, fund, i128, net, read, send, server, submit, u32, type Call, type Signer } from './client'
+import { address, fund, happened, i128, net, read, send, server, submit, u32, type Call, type Sent, type Signer } from './client'
 import { pay, struct } from './contract'
 import { paid } from './receipt'
 import { refused } from './refused'
@@ -16,7 +17,7 @@ const units = (n: bigint) => String(n / UNIT) + '.' + String(n % UNIT).padStart(
 const u64 = (n: number) => nativeToScVal(BigInt(n), { type: 'u64' })
 const who = (k: Keypair) => address(k.publicKey())
 const clock = async () => Number((await server.getLatestLedger()).closeTime)
-type Update = (data: { id?: number, deposit?: string, seconds?: number, settlement?: string, pickup?: string, payBy?: number, asks?: 2 | 3, doing?: Doing }) => void
+type Update = (data: { id?: number, deposit?: string, unsure?: string, seconds?: number, settlement?: string, pickup?: string, payBy?: number, asks?: 2 | 3, doing?: Doing }) => void
 
 /** Mary's place among the five who pay. */
 const spot = group.orders.length + EMILY
@@ -25,6 +26,18 @@ const OPEN = 120
 const OPEN_WALLET = 240
 /** Seconds a deposit takes to arrive once it is tapped. The screen stops offering it that long before the group closes. */
 const TO_ARRIVE = 15
+
+/** How many questions in a row Stellar may leave unanswered while the group closes, before the run stops. */
+const MOST_MISSED = 20
+
+/** A position whose money is still inside the contract. */
+const HELD = 0
+type Row = { buyer?: string | null, state: number, returned: bigint }
+type Status = [state: string, price?: bigint]
+/** An order as the contract tells it. */
+type Order = { status: Status, deadline: bigint, delivery_secs: bigint, review_until: bigint, orders: Row[], shared: { seats: Row[] }[] }
+const look = (id: number, reader: string) => read<Order>(reader, { contract: net.nestra, method: 'get', args: [u32(id)] })
+const positions = (order: Order): Row[] => [...order.orders, ...order.shared.flatMap(one => one.seats)]
 
 /** One step of the run, which starts at a tap. It gives the next one, when there is one. */
 export type Step = () => Promise<Step | void>
@@ -87,13 +100,15 @@ export async function depositExact(update: Update, offer: Offer, own?: Own): Pro
   }
   const mary = people[spot]!
   await prepare(shop, cutter, own ? buyers.filter((_, i) => i !== spot) : buyers, people)
+  let closeSent: string | undefined
   const call = (key: Keypair, method: string, ...args: xdr.ScVal[]) => send(key, { contract: net.nestra, method, args })
   const deadline = await clock() + (own ? OPEN_WALLET : OPEN)
   const tiers = xdr.ScVal.scvVec([struct({ min_qty: u32(group.units), unit_price: i128(group.price) })])
   // Stock must cover the minimum plus one buyer's cap.
-  const opened = await call(shop, 'create', who(shop), tiers, u32(group.units + 2), u32(2), u64(deadline), u64(600))
-  const id = u32(Number(opened.value))
-  update({ id: Number(opened.value) })
+  const opened = await call(shop, 'create', who(shop), tiers, u32(group.units + 2), u32(2), u64(deadline), u64(TO_DELIVER))
+  const number = Number(opened.value)
+  const id = u32(number)
+  update({ id: number })
   await call(shop, 'set_workshop', id, who(cutter))
   const seats = buyers.slice(group.orders.length)
   const pieces = group.seats.map(({ weight, work }, i) =>
@@ -106,46 +121,137 @@ export async function depositExact(update: Update, offer: Offer, own?: Own): Pro
   const take = (i: number): Call => ({ contract: net.nestra, method: 'take',
     args: [id, u32(0), u32(i), address(people[group.orders.length + i]!), i128(group.seats[i]!.deal.cost)] })
   for (const [i, key] of seats.entries()) if (i !== EMILY) await send(key, take(i))
+
+  // Each step below can be tapped again after it stopped half way. The second time it asks the contract where
+  // the order stands before it sends anything, so nothing is done twice and the wallet is never asked for what is done.
+  let pickupSent: string | undefined
+  let collecting = false
   const collect: Step = async () => {
+    const before = collecting ? positions(await look(number, shop.publicKey())) : []
+    collecting = true
+    const waits = (one: string) => !before.some(row => row.buyer === one && row.state !== HELD)
     const confirm: Call = { contract: net.nestra, method: 'confirm', args: [id, address(mary)] }
-    const receipt = await send(own ? walletSigner(own.wallet, { call: confirm }, { say: own.say, doing: 'doingPicked' }) : buyers[spot]!, confirm)
-    update({ pickup: receipt.hash, doing: undefined })
-    for (const [i, key] of buyers.entries()) if (i !== spot) await call(key, 'confirm', id, who(key))
-    type Row = { state: number, returned: bigint, buyer: string }
-    const order = await read<{ orders: Row[], shared: { seats: Row[] }[] }>(shop.publicKey(),
-      { contract: net.nestra, method: 'get', args: [id] })
-    const rows = [...order.orders, ...order.shared[0]!.seats]
+    if (waits(mary)) {
+      const receipt = await send(own ? walletSigner(own.wallet, { call: confirm }, { say: own.say, doing: 'doingPicked' }) : buyers[spot]!, confirm,
+        { leaving: sent => { pickupSent = sent.hash } })
+      pickupSent = receipt.hash
+    }
+    update({ pickup: pickupSent, doing: undefined })
+    // Her piece is paid for, so there is no deposit of hers left to ask for.
+    if (own) held.forget(number)
+    for (const [i, key] of buyers.entries()) if (i !== spot && waits(people[i]!)) await call(key, 'confirm', id, who(key))
+    const rows = positions(await look(number, shop.publicKey()))
     if (!people.every(one => rows.some(r => r.buyer === one && paid(r))))
       throw Error('Could not verify all five payments')
   }
-  const deposit = async (): Promise<Step> => {
-    const mine = take(EMILY)
-    let signer: Signer = buyers[spot]!
-    if (own) {
-      // A deposit that cannot arrive before the group closes is never asked for, and the network does not take one that was signed after it.
-      const left = deadline - await clock()
-      if (left <= 0) throw Error('Closed order')
-      signer = { ...walletSigner(own.wallet, { call: mine, money: pay(mary, net.nestra, amounts[spot]!) }, { say: own.say, doing: 'doingDeposit' }), life: Math.min(300, left) }
-    }
-    const tx = await send(signer, mine).catch(async (error: Error) => {
-      // The network did not take it or the contract said no, so nothing left the wallet's account. Once the group is closed, that is why.
-      if (own && ['Refused', 'Failed', 'NoAnswer'].includes(error.name) && await clock() >= deadline) throw Error('Closed order', { cause: error })
-      throw error
-    })
-    update({ deposit: tx.hash, doing: undefined })
-    for (let now = await clock(); now < deadline; now = await clock()) {
-      update({ seconds: deadline - now })
+  /** Waits until the group closes. One question that Stellar does not answer is asked again: the deposit is already in. */
+  async function closed() {
+    for (let missed = 0; ;) {
+      try {
+        const now = await clock()
+        missed = 0
+        if (now >= deadline) return
+        update({ seconds: deadline - now })
+      } catch (error) {
+        if (++missed > MOST_MISSED) throw error
+      }
       await new Promise(resolve => setTimeout(resolve, 3000))
     }
-    const result = await call(shop, 'settle', id)
-    update({ seconds: 0, settlement: result.hash })
-    const [state, price] = result.value as [string, bigint]
+  }
+  let closing = false
+  const close = async (): Promise<Step> => {
+    await closed()
+    const before = closing ? await look(number, shop.publicKey()) : undefined
+    closing = true
+    let [state, price] = before?.status ?? ['Open']
+    if (state === 'Open') {
+      const result = await send(shop, { contract: net.nestra, method: 'settle', args: [id] }, { leaving: sent => { closeSent = sent.hash } })
+      const told = result.value as Status
+      closeSent = result.hash
+      state = told[0]
+      price = told[1]
+    }
+    update({ seconds: 0, settlement: closeSent })
     if (state !== 'Settled' || price !== group.price) throw Error('Unexpected settlement')
-    await call(shop, 'deliver', id)
+    if (!before?.review_until) await call(shop, 'deliver', id)
     return collect
+  }
+  /** The wallet's deposit once it left, until the network says whether it got in. */
+  let sent: Sent | undefined
+  let deposited = false
+  const deposit = async (): Promise<Step> => {
+    if (deposited) return close()
+    const mine = take(EMILY)
+    let signer: Signer = buyers[spot]!
+    // One that left before and was never answered for is asked about first, so the wallet is not asked twice for one deposit.
+    let hash = sent && await happened(sent) ? sent.hash : undefined
+    sent = undefined
+    if (own && !hash) {
+      // A deposit that cannot arrive before the group closes is never asked for, and the network does not take one that was signed after it.
+      const left = deadline - await clock()
+      if (left <= 0) {
+        held.forget(number)
+        throw Error('Closed order')
+      }
+      signer = { ...walletSigner(own.wallet, { call: mine, money: pay(mary, net.nestra, amounts[spot]!) }, { say: own.say, doing: 'doingDeposit' }), life: Math.min(300, left) }
+      // Kept before the wallet is asked, so a tab that closes right after the signature still knows which order has the deposit.
+      held.keep({ id: number, buyer: mary, deadline })
+    }
+    hash ??= (await send(signer, mine, { leaving: leaves => { if (own) sent = leaves } }).catch(async (error: Error) => {
+      if (!own) throw error
+      const unanswered = error.name === 'Unsure'
+      if (unanswered) {
+        // A network that did not answer says nothing about the deposit.
+        if (!sent) throw error
+        // It may be in. The screen shows it, and the network is asked before anything is said about the deposit.
+        update({ unsure: sent.hash, doing: undefined })
+        if (await happened(sent)) return { hash: sent.hash }
+      } else if (sent && !['Refused', 'Failed'].includes(error.name)) throw error
+      // The wallet did not sign, the network did not take it or the contract said no, so nothing left the wallet's account.
+      sent = undefined
+      held.forget(number)
+      update({ unsure: undefined })
+      // Once the group is closed, that is why.
+      if ((unanswered || ['Refused', 'Failed', 'NoAnswer'].includes(error.name)) && await clock() >= deadline) throw Error('Closed order', { cause: error })
+      throw error
+    })).hash
+    sent = undefined
+    deposited = true
+    update({ deposit: hash, unsure: undefined, doing: undefined })
+    return close()
   }
   if (!own) return deposit()
   // The wallet is asked at the person's next tap, because a browser only lets a wallet open its window right at one.
   update({ payBy: Date.now() + (deadline - TO_ARRIVE - await clock()) * 1000 })
   return deposit
+}
+
+/** Where a deposit that stayed inside an order stands. `wait`: the shop can still mark it ready until `from`, in seconds. `open`: it can be asked for now. */
+export type HeldAt = { at: 'gone' | 'ready' | 'open' } | { at: 'wait'; from: number }
+
+/** Asks the contract. `gone`: that account has no deposit waiting in that order. `ready`: the shop marked it ready, so the deposit pays for the piece. */
+export async function heldAt({ id, buyer }: Held): Promise<HeldAt> {
+  const [order, now] = await Promise.all([look(id, buyer).catch(refused(undefined)), clock()])
+  const row = order && positions(order).find(one => one.buyer === buyer)
+  if (!row || row.state !== HELD || row.returned > 0n) return { at: 'gone' }
+  if (order.status[0] === 'Failed') return { at: 'open' }
+  if (order.review_until) return { at: 'ready' }
+  const from = Number(order.deadline + order.delivery_secs)
+  return now >= from ? { at: 'open' } : { at: 'wait', from }
+}
+
+/**
+ * Asks the contract to send a deposit back to the account that made it. The contract lets anyone ask and only ever
+ * pays the buyer, so a disposable account of the page sends it and the wallet signs nothing.
+ */
+export async function recoverExact({ id, buyer }: Held): Promise<{ hash: string; amount: bigint }> {
+  if (net.network !== 'testnet' || net.passphrase !== Networks.TESTNET) throw Error('Stellar Testnet required')
+  const helper = Keypair.random()
+  await fund(helper.publicKey())
+  const order = await look(id, buyer)
+  // An order that nobody closed is closed first. If somebody else just did, the contract says no and the claim goes on.
+  if (order.status[0] === 'Open') await send(helper, { contract: net.nestra, method: 'settle', args: [u32(id)] }).catch(refused(undefined))
+  const back = await send(helper, { contract: net.nestra, method: 'claim', args: [u32(id), address(buyer)] })
+  held.forget(id)
+  return { hash: back.hash, amount: back.value as bigint }
 }
