@@ -23,4 +23,4 @@ One row per question a reviewer asks. Each answer links to its proof. Amounts ar
 | **Roadmap** | The first real orders in Resistencia under a supplier agreement, then workshops and small businesses. | [Roadmap](roadmap.md) |
 | **Team** | Lucía Paz leads design, product and sales. Juan Facundo Ayala leads engineering. Their previous project, UMBRAL, was selected for the BAF × Stellar Argentina Instawards. | [README](../README.md#team) |
 | **Built during the hackathon** | All the code was written during Stellar Hacks: Full Orbit. Public history starts on December 23, 2026. | [First commit](https://github.com/jfacundoayala/nestra/commit/4e8ac200951416666ab59fedb2218f57ae2f0a0b) |
-| **Links** | Live app, source and evidence by claim. | [App](https://nestramarket.vercel.app/?lang=en) · [Repository](https://github.com/jfacundoayala/nestra) · [Evidence by claim](claims.md) |
+| **Links** | Pitch video, live app, source and evidence by claim. | [Pitch video](https://youtu.be/WsXlrKguatc) · [App](https://nestramarket.vercel.app/?lang=en) · [Repository](https://github.com/jfacundoayala/nestra) · [Evidence by claim](claims.md) |

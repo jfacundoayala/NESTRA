@@ -8,7 +8,7 @@ Small buyers pay more per square meter and can end up with material they do not 
 
 <p align="center">
   <a href="https://nestramarket.vercel.app/?lang=en#/exact"><img alt="Try the exact deposit" src="https://img.shields.io/badge/Try_the_demo-6A1528?style=for-the-badge"></a>&nbsp;
-  <a href="https://nestramarket.vercel.app/video/nestra-demo-en.mp4"><img alt="Watch the video" src="https://img.shields.io/badge/Watch_the_video-1B1B1D?style=for-the-badge"></a>
+  <a href="https://youtu.be/WsXlrKguatc"><img alt="Watch the pitch" src="https://img.shields.io/badge/Watch_the_pitch-1B1B1D?style=for-the-badge"></a>
 </p>
 
 ![NESTRA shows how Mary's 460 × 304 mm piece fits beside Anna's and John's and compares the same cut at 22.00 and 14.68 test USDC](docs/images/shared-order.png)
