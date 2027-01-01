@@ -46,7 +46,7 @@ export default defineConfig({
   plugins: [react(), api, preview],
   build: { rolldownOptions: { output: { codeSplitting: { groups } } } },
   // It is imported late; ready beforehand, the first visit does not reload.
-  optimizeDeps: { include: ['@stellar/stellar-sdk'] },
+  optimizeDeps: { include: ['@stellar/stellar-sdk', ...['varial', 'xbull', 'albedo'].map((part) => `@creit.tech/stellar-wallets-kit/modules/${part}`)] },
   // deployments/ is one folder up.
   server: { fs: { allow: ['..'] } },
 })

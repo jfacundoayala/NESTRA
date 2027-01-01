@@ -37,6 +37,8 @@ export interface Material { id: string; material: string; w: number; h: number; 
 export interface GroupOrder { group: string; units: number; /** In the smallest unit of USDC, as text. */ deposit: string; at: number }
 /** The account a person made with their fingerprint. */
 export interface Account { address: string; credential: string }
+/** A wallet the person already had. Only its public address is kept. */
+export interface Wallet { address: string; id: string }
 /** Emily's own purchase on the test network. The key only ever holds test money. */
 export interface Visit {
   nestra: string
