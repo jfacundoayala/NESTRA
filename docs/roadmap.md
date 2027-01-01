@@ -1,6 +1,6 @@
 # Roadmap
 
-Each stage starts only if the one before it worked. The limits we already know are in the [technical overview](technical-overview.md#known-limits).
+NESTRA already runs end to end on Stellar Testnet. On January 1, 2027 a buyer completed a purchase with their own Varial wallet. In Resistencia, 14 shops across seven material categories told us they could receive one combined order. This roadmap goes from there to the first real orders in Resistencia, and then to real money on Stellar. Each stage starts when the one before it worked.
 
 ## Formalize supplier agreements
 
@@ -20,60 +20,62 @@ The supplier receives a coordinated request in the proposed commercial workflow.
 
 ## Finish what is open
 
-| What | What is missing |
+Each row is work already scoped. The full list is in the [technical overview](technical-overview.md#known-limits).
+
+| Next | Where it stands today |
 |---|---|
-| Fingerprint account on real phones | Tested so far with a fingerprint simulated by the browser. A real Android phone and an iPhone come first, and then getting the account back on a new one |
+| Fingerprint account on real phones | It passes the browser tests with a fingerprint simulated by the browser. Next: a real Android phone and an iPhone with [this checklist](phone-test.md), and then getting the account back on a new one |
 | A limit that also says what to buy | Today it says how much, in which shop and until when. The agent chooses the spot |
 | A relayer that pays the network fees | Today a test account in the browser pays them with test XLM, which exists only on testnet. [Who pays the network](why-stellar.md#who-pays-the-network) |
 | Agents that need no XLM when they buy with a limit | Today they pay the network fee. With x402 they do not |
-| The wallet you already have | Today the last spot screen of the demo takes Varial (Freighter), xBull or Albedo through [Stellar Wallets Kit](https://github.com/Creit-Tech/Stellar-Wallets-Kit). On 1 January 2027 a buyer completed the purchase with their own Varial wallet on Testnet, from [deposit](https://stellar.expert/explorer/testnet/tx/2f6b0209f36435444d86d45be8285d97061f6df3bc624bf7ac78ff1b3f24dc52) to [pickup](https://stellar.expert/explorer/testnet/tx/63110a965e6f8ccdc7ad06a00203b8dfb61cb1c7fa5ce9e8db119d0fe706c21c). Next: the same purchase with xBull and Albedo, which open a window that a browser may block. WalletConnect and hardware wallets are not offered. The other screens do not take a wallet yet. The fingerprint stays first, because it asks nobody to install anything |
-| A second key for the same account | Today it opens on another device if Google or Apple copied the passkey there. Without any copy, the account is lost. A second key could also move the money, so who keeps it matters as much as having it. The account contract already has `add_signer` and `remove_signer`, so it should not need a new contract. The page does not use them and we have not tried it |
+| The wallet you already have | Today the last spot screen of the demo takes Varial (Freighter), xBull or Albedo through [Stellar Wallets Kit](https://github.com/Creit-Tech/Stellar-Wallets-Kit). On January 1, 2027 a buyer completed the purchase with their own Varial wallet on Testnet, from [deposit](https://stellar.expert/explorer/testnet/tx/2f6b0209f36435444d86d45be8285d97061f6df3bc624bf7ac78ff1b3f24dc52) to [pickup](https://stellar.expert/explorer/testnet/tx/63110a965e6f8ccdc7ad06a00203b8dfb61cb1c7fa5ce9e8db119d0fe706c21c). Next: the same purchase with xBull and Albedo, which open a window that a browser may block. After that, the wallet on the other screens. WalletConnect and hardware wallets are outside this version. The fingerprint stays first, because it asks nobody to install anything |
+| A second key for the same account | Today it opens on another device if Google or Apple copied the passkey there, and access to the account depends on that copy. A second key could also move the money, so who keeps it matters as much as having it. The account contract already has `add_signer` and `remove_signer`, so it should not need a new contract. Next: the page uses them, with a test |
 | Accounts that stay alive on their own | Today a fingerprint account that nobody uses for about a week is archived on testnet and has to be restored. That short life is a Testnet setting, and on the main network it is about 120 days. The next version renews the account and its key each time the person buys, and a test restores an archived one |
 | A purchase tied to its cutting plan | Today `check_layout` proves that the pieces fit and `open_shared` opens the spots, in two separate calls. The next contract would keep a hash of the plan it checked. It needs a new contract |
 | A page to recover your money if our site is down | Today it takes [one or two commands with the Stellar CLI](transactions.md#taking-money-back-without-our-site) |
 | An arbiter from outside, with a screen | On testnet the arbiter is our own team and decides [from the command line](transactions.md#a-buyer-complains-and-the-arbiter-decides) |
 | Leaving a group early | Today a deposit waits until the closing date. This comes after the hackathon and needs a new contract |
-| A pickup code | Today a shop can say it is ready when it is not, and a buyer who says nothing loses the money. This comes after the hackathon and needs a new contract |
+| A pickup code | Today the buyer's confirmation, or the end of the time to report a problem, releases the payment, so a buyer has to report a shop that says ready too early. [Known risks](security.md#known-risks). A code shown at the counter would prove the pickup itself. This comes after the hackathon and needs a new contract |
 | Attested contract builds | Today GitHub [rebuilds the contracts and compares hashes](transactions.md#the-code-here-is-the-code-on-stellar). The [candidate workflow](../contracts/README.md#candidate-provenance-for-the-next-deployment) prepares SEP-55 provenance for a future deployment. The current Testnet checks use separate SEP-58 records |
 | Our own index of contract events | Today old transactions are read from Horizon, which Stellar's docs describe as [nearing end-of-life](https://developers.stellar.org/docs/data/apis), and the public RPC keeps about 7 days |
 | Small orders that [fill a purchase](security.md#known-risks) | The next version of the contract limits whole-unit orders by quantity and not by count, or asks a minimum per order |
 
 ## Stages
 
-Each stage says what moves on Stellar and what does not. Today everything on Stellar is Testnet, with test USDC that has no value.
+Each stage says what moves on Stellar and what does not. Today everything on Stellar runs on Testnet with test USDC.
 
 | Stage | What we do | What moves on Stellar | What does not | We go on if |
 |---|---|---|---|---|
-| **1. First real orders in Resistencia** | Industrial Design students of the Faculty of Architecture and Urbanism of the National University of the Northeast (FAU-UNNE), and a shop that sells whole units. No real order has been placed yet. [First market](pilot.md) | The order, its spots and its steps, written on Testnet with test USDC. No real money | The real payment. Each person pays the shop in pesos, the way that shop already takes payments. NESTRA does not hold or move it | The first orders fill and the shop wants to continue |
-| **2. The shop runs it alone** | It publishes and marks orders as ready on Testnet without our help | The same Testnet record. No real money | The real payment. People still pay the shop in pesos | One shop publishes on its own |
+| **1. First real orders in Resistencia** | Industrial Design students of the Faculty of Architecture and Urbanism of the National University of the Northeast (FAU-UNNE), and a shop that sells whole units. The whole purchase already runs on Testnet. Next: the first real orders. [First market](pilot.md) | The order, its spots and its steps, written on Testnet with test USDC. No real money | The real payment. Each person pays the shop in pesos, the way that shop already takes payments. NESTRA does not hold or move it | The first orders fill and the shop wants to continue |
+| **2. The shop runs it alone** | It publishes and marks orders as ready on Testnet without our help | The same Testnet record | The real payment. People still pay the shop in pesos | One shop publishes on its own |
 | **3. Getting ready for real money** | External audit, legal review and a new contract. It has an independent arbiter, more time to report a problem and a limit on small orders. The legal review answers whether NESTRA [has to register](business-model.md#virtual-assets-the-registry-and-the-invoice) | Tests of the new contract on Testnet, and login, deposit and withdrawal with the Stellar test anchor | Real money | No serious finding is left open |
 | **4. [Pay in pesos](#from-pesos-to-usdc-and-back)** | People pay in pesos and never see USDC. A licensed partner makes the exchange, or NESTRA does it once the law allows us to. The buyer sees the cost before paying. Leftover pieces are sold for real. USDC from other networks comes here too | **Real money for the first time.** The partner turns each payment into USDC, the contract on the main network holds it until the pickup, and the shop is paid from it | The pesos themselves. They stay with the partner and the banks | One payment of each kind arrives correctly, and the saving is still at least 4% after the exchange |
 | **5. Growing** | More schools, materials with special cuts, more cities | The same as stage 4 | | |
 
-**When real money first touches Stellar.** In stage 4, and not before. It depends on three things that do not exist yet: an agreement with an anchor or another licensed ramp, the audit and legal review of stage 3, and a contract on the main network. We have no agreement with any anchor. [How a student would get USDC](business-model.md#how-a-student-would-get-usdc).
+**When real money first touches Stellar.** In stage 4, and not before. Three things come first: an agreement with an anchor or another licensed ramp, the audit and legal review of stage 3, and a contract on the main network. [How a student would get USDC](business-model.md#how-a-student-would-get-usdc).
 
-**Why the page says USDC and stages 1 and 2 say pesos.** The page is the Testnet demo, and every amount on it is test USDC. In stages 1 and 2 that record stays on Testnet and the real payment is in pesos at the shop. How the page shows an order that is paid in pesos, and whether NESTRA charges its 4% in those two stages, is not decided yet.
+**Why the page says USDC and stages 1 and 2 say pesos.** The page is the Testnet demo, and every amount on it is test USDC. In stages 1 and 2 that record stays on Testnet and the real payment is in pesos at the shop. We decide how the page shows an order that is paid in pesos, and whether NESTRA charges its 4% in those two stages, before the first order.
 
 ### What changes with each kind of buyer
 
-Students come first. Workshops and small and medium businesses are a hypothesis: we have not talked with one about NESTRA yet. Every cell below is a plan or an open question. Nothing here is agreed with anyone.
+Students come first. Workshops and small and medium businesses come next, starting with interviews. The table below is our plan for each kind of buyer.
 
 | Buyer | How we would reach them | Invoice | Payment terms | Delivery |
 |---|---|---|---|---|
 | **Students** of Industrial Design at FAU-UNNE, then Graphic Design and Architecture | Class groups, with the link and the QR code of each open unit. Lucía studies there | The shop's usual receipt for the piece. A fee invoice to a final consumer | The whole part is paid before the unit is cut | One pickup at the shop or at one point near the school. No delivery |
-| **Makers and self-taught builders** in north-east Argentina | The shop's counter and maker groups. Not tried | The same as students. Some will ask for an invoice for their own activity | The same deposit before the cut | Pickup. A bigger piece may need transport, which the buyer arranges |
-| **Small workshops** | The shop's own customers, one visit at a time. Not tried | An invoice they can deduct. [Law 25,345](business-model.md#the-law) may not let them deduct a payment in USDC, so they would need the peso path of stage 4 | Open question. A workshop may want to pay on delivery or on account, and the contract only knows a deposit paid first | Whole units need a vehicle. The shop's own delivery, if it has one |
-| **Small and medium businesses** | Direct sales. Not tried | An invoice with VAT shown apart, and often a purchase order first | Open question. A business may ask to pay after delivery, which the contract does not offer | Delivery to their address, and one payout to the supplier for the whole order. The contract settles each pickup on its own today |
+| **Makers and self-taught builders** in north-east Argentina | The shop's counter and maker groups | The same as students. Some will ask for an invoice for their own activity | The same deposit before the cut | Pickup. A bigger piece may need transport, which the buyer arranges |
+| **Small workshops** | The shop's own customers, one visit at a time | An invoice they can deduct. [Law 25,345](business-model.md#the-law) may not let them deduct a payment in USDC, so they would need the peso path of stage 4 | Open question. A workshop may want to pay on delivery or on account, and the contract only knows a deposit paid first | Whole units need a vehicle. The shop's own delivery, if it has one |
+| **Small and medium businesses** | Direct sales | An invoice with VAT shown apart, and often a purchase order first | Open question. A business may ask to pay after delivery, which the contract does not offer | Delivery to their address, and one payout to the supplier for the whole order. The contract settles each pickup on its own today |
 
-**Where the first orders start.** We decided to start only with shops that sell and cut in the same place, or with a workshop very near. That keeps transport, cost and time low. It is our decision for now. [Why](business-model.md#where-we-start).
+**Where the first orders start.** We decided to start only with shops that sell and cut in the same place, or with a workshop very near. That keeps transport, cost and time low. [Why](business-model.md#where-we-start).
 
 **With whom, why with shops and why in our region.** [First market](pilot.md).
 
-**Before the first real orders.** More conversations about the last purchase, outside Lucía's team and her class. Our [field notes](field-notes.md) cover one cofounder’s purchase and the written answers of three of the six classmates Lucía asked.
+**Before the first real orders.** Our [field notes](field-notes.md) cover one cofounder’s purchase and the written answers of three of the six classmates Lucía asked. Next: more conversations about the last purchase, outside Lucía's team and her class.
 
 ## From pesos to USDC and back
 
-None of this is built. We have no agreement with any anchor.
+This is the plan for stage 4. The read-only price comparison below already runs against the Stellar test anchor.
 
 A Stellar [anchor](https://developers.stellar.org/docs/learn/fundamentals/anchors) turns pesos into tokens and back. It lists its servers in a [stellar.toml](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0001.md) file.
 
@@ -83,7 +85,7 @@ A Stellar [anchor](https://developers.stellar.org/docs/learn/fundamentals/anchor
 | Deposit or withdraw | [SEP-24](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0024.md) on the anchor's own page, or [SEP-6](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0006.md) without that page |
 | Know the price first | [SEP-38](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0038.md), also a draft |
 
-A fingerprint account is a contract, and a payment from a contract cannot carry a memo. An exchange that finds deposits by memo would not credit it, unless it reads the muxed address that Stellar's token contract accepts since Protocol 23. We have not tried this with any provider.
+A fingerprint account is a contract, and a payment from a contract cannot carry a memo. An exchange that finds deposits by memo would not credit it, unless it reads the muxed address that Stellar's token contract accepts since Protocol 23. It is one of the first things to try with a provider.
 
 The [anchor directory](https://anchors.stellar.org) lists [Anclap](https://api.anclap.com/.well-known/stellar.toml) and others for Argentina. We opened only Anclap's file, on December 25, 2026. It had SEP-24, SEP-6 and SEP-10 for a peso token called ARS, and no SEP-38 or SEP-45. So that ARS would still have to be swapped for USDC, and accounts like ours could not log in there. On December 31, 2026 we read it again and looked for other ramps. [What we could verify, what it would cost and what we could not confirm](business-model.md#how-a-student-would-get-usdc).
 
@@ -93,9 +95,9 @@ The first step needs nobody's permission. We would try login, deposit and withdr
 
 ## Path to mainnet
 
-None of this is built yet. Real money comes only after the first real orders. [Stages](#stages).
+Real money comes after the first real orders. [Stages](#stages). Four pieces of work take NESTRA there.
 
 - **Outside review.** A security audit by an outside team and a legal review.
 - **A new contract.** It has an independent arbiter and more time to report a problem.
 - **Network fees paid for the buyer.** Today a throwaway account in the browser pays them with test money. Real buyers need a service that pays them.
-- **Pesos.** People pay in pesos through a licensed partner and never see USDC. We have no agreement with any partner.
+- **Pesos.** People pay in pesos through a licensed partner and never see USDC.

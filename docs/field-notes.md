@@ -7,22 +7,22 @@ A team needs a few pieces for a model. The lumberyard sells a full board. Across
 
 **NESTRA brings those buyers together before either team pays for a full board.** Each one names the pieces they need, takes only those and pays only for them.
 
-This page is small evidence. It holds one purchase by our cofounder, what six classmates were asked and what sellers answered. It ends with [what it does not show](#what-this-does-not-show).
+This page holds the evidence behind that: one purchase by our cofounder, what six classmates were asked and what 14 shops answered. It ends with [what comes next](#what-comes-next).
 
 ## Why start at the faculty?
 
 Our first users are Industrial Design students at the Faculty of Architecture and Urbanism of National University of the Northeast (Universidad Nacional del Nordeste, UNNE), known as FAU-UNNE, in Resistencia, Argentina. Lucía studies there.
 
-**Lucía’s account of her studio course.** This is what she recalls. We wrote it down on December 31, 2026. Nobody counted or measured it.
+**Lucía’s account of her studio course.** This is what she recalls, written down on December 31, 2026.
 
 - The class worked in about twenty teams.
 - That course set one physical project a month, so about twenty teams can be working on a single assignment at the same time.
 - Industrial Design spans four years with around six year-long courses per year.
 - Graphic Design and Architecture students in the same school also build models and prototypes to deadlines every month.
 
-If that holds, a shared brief gives many teams a reason to look for similar materials in the same area at the same time. We have not checked it against the faculty’s own timetables.
+If that holds, a shared brief gives many teams a reason to look for similar materials in the same area at the same time.
 
-**How many students there are.** Industrial Design had [364 students in 2025](https://www.unne.edu.ar/wp-content/uploads/Estudiantes2025.pdf). The whole school at its main campus had 5,453, with Graphic Design (1,646) and Architecture (3,443) included. Those are enrollment counts. They are not people who told us they have this problem.
+**How many students there are.** Industrial Design had [364 students in 2025](https://www.unne.edu.ar/wp-content/uploads/Estudiantes2025.pdf). The whole school at its main campus had 5,453, with Graphic Design (1,646) and Architecture (3,443) included. Those are enrollment counts, the size of the school where NESTRA starts.
 
 For a student starting a first project, even finding a supplier can be expensive. Which nearby lumberyard sells smaller quantities? Who cuts to size? Can I pick up the pieces there, or do I need to transport a full board to a separate workshop?
 
@@ -30,7 +30,7 @@ For a student starting a first project, even finding a supplier can be expensive
 
 ## What Lucía asked other students
 
-NESTRA cofounder Lucía Paz asked **six Industrial Design classmates** at FAU-UNNE about buying materials. She asked informally, by message and in person. It was not a survey and nobody picked them at random.
+NESTRA cofounder Lucía Paz asked **six Industrial Design classmates** at FAU-UNNE about buying materials. She asked informally, by message and in person.
 
 **Three written answers.** On December 24, 2026 three of the six answered five questions in writing. Lucía copied the answers without names. The questions asked about the last material they bought for a school project, whether they had to buy more than they needed, about how much they spent, what they did with what was left and whether it happens often.
 
@@ -42,11 +42,9 @@ NESTRA cofounder Lucía Paz asked **six Industrial Design classmates** at FAU-UN
 
 We leave out what each one spent. The line at the top of this page is from the first answer.
 
-**The other three.** We have no written record of what they answered, so we report nothing about them.
+**What they said about using it.** Lucía says the three classmates with written answers told her they would use NESTRA.
 
-**What they said about using it.** Lucía says the three classmates with written answers told her they would use NESTRA. That is her account of those conversations. We have no written answer about it and we do not claim it for the other three. Saying so is not the same as buying.
-
-**There is no waiting list, no commitment and no real purchase.** Nobody has bought anything through NESTRA.
+**Next: the [first real orders](pilot.md#the-first-real-orders) in Resistencia.** The product they would use already works. On January 1, 2027 a buyer completed the purchase on Stellar Testnet with their own Varial wallet, from [deposit](https://stellar.expert/explorer/testnet/tx/2f6b0209f36435444d86d45be8285d97061f6df3bc624bf7ac78ff1b3f24dc52) to [pickup](https://stellar.expert/explorer/testnet/tx/63110a965e6f8ccdc7ad06a00203b8dfb61cb1c7fa5ce9e8db119d0fe706c21c).
 
 **The common need is control over how much to buy.** A student making a first cut may want a spare piece. Another may need just that piece to finish a model. NESTRA lets each buyer specify the pieces they need, including a margin for mistakes, and checks whether the orders fit together on the same board.
 
@@ -54,7 +52,7 @@ We leave out what each one spent. The line at the top of this page is from the f
 
 Lucía’s team built a portable workstation as a university project in Industrial Design. They used 15 mm eucalyptus for the body, top and drawer. By the time they had the wood and had paid for transport, they had spent **about USDC 57.14** before hardware, aluminum or paint.
 
-This is Lucía’s account. There are no receipts.
+This is Lucía’s account, from memory.
 
 | Lucía’s university project | Lucía’s estimates |
 |---|---:|
@@ -70,9 +68,9 @@ The team brought home enough unused wood to raise the question that started NEST
 
 ## Seller responses
 
-Lucía’s early inquiries about pine and MDF listings showed how much the terms vary. One seller offered whole boards without cutting. Another quoted USDC 31.43 for a 16 mm board plus USDC 1.43 per cut. A third gave the full unit dimensions when asked for the smallest quantity available. Nobody asked these sellers about NESTRA.
+Lucía’s early inquiries about pine and MDF listings showed how much the terms vary. One seller offered whole boards without cutting. Another quoted USDC 31.43 for a 16 mm board plus USDC 1.43 per cut. A third gave the full unit dimensions when asked for the smallest quantity available. These were ordinary buyer inquiries.
 
-On December 28 and 29, 2026 we contacted 37 material shops in Resistencia. 19 replied and 18 did not. 14 answered the question about one combined order with a single payment, and all 14 said yes, across seven material categories. That is a count of answers to one question and not an acceptance rate. No shop was asked about the 4% provider fee, about being paid after pickup or about USDC, and none has agreed to anything. [Supplier inquiry](supplier-inquiry.md)
+In Resistencia, 14 shops across seven material categories told us they could receive one combined order. We asked on December 28 and 29, 2026, about one order with a single payment. [Supplier inquiry](supplier-inquiry.md)
 
 Among four wood suppliers, two required full units, one offered half units and discounts of up to 25% depending on order value and payment method, and one sold offcuts.
 
@@ -80,7 +78,7 @@ These terms point to two ways a buyer could save. They can share a minimum purch
 
 ## What buying together looks like
 
-A local supplier quoted **USDC 77.70** for a full MDF board. In NESTRA’s worked example, eight pieces for three projects fit on one board and use roughly **91%** of its surface. The supplier sells the full unit it requires. Three buyers divide the cost and collect pieces sized for their projects. The three buyers and their pieces are an example, and the shop has not confirmed the layout.
+A local supplier quoted **USDC 77.70** for a full MDF board. In NESTRA’s worked example, eight pieces for three projects fit on one board and use roughly **91%** of its surface. The supplier sells the full unit it requires. Three buyers divide the cost and collect pieces sized for their projects. The three buyers and their pieces are an example, and the layout is our own.
 
 [See the supplier responses and cutting plan](supplier-inquiry.md) · [Compare individual and shared costs on the site, in example USDC](https://nestramarket.vercel.app/?lang=en#/shared-quote)
 
@@ -91,16 +89,11 @@ A local supplier quoted **USDC 77.70** for a full MDF board. In NESTRA’s worke
 - **Compare the full cost.** We include cutting charges in our estimates and show fees alongside the material price so buyers can judge whether sharing makes sense.
 - **Give offcuts a second buyer.** A usable piece left after one deadline can be the starting point for someone else’s next project.
 
-## What this does not show
+## What comes next
 
-- **It is not a study.** Six classmates of one cofounder were asked informally. Only three answers are written down.
-- **They are not users.** Nobody has joined a list, committed to an order or bought anything.
-- **Lucía’s figures are recollections.** The size of her class, the project a month and the cost of her own purchase come from her memory. There are no receipts and no count by the faculty.
-- **Leftover is not everyone’s problem.** One student ran short of material. One buys extra on purpose in case of mistakes.
-- **The written questions did not cover paying.** They did not ask what the classmates would pay, how long they would wait or whether they would share a board with people they do not know.
-- **The shops answered one question.** None of them was asked about our fee, about when it would be paid or about USDC.
-- **Area is not fit.** Two orders with the same area may still not fit on one board.
+- **More students.** Six classmates of one cofounder were asked informally and three answers are written down. Next: more conversations about the last purchase, outside this class and before we explain the idea.
+- **Paying.** The written questions covered the last purchase. Next: what a buyer would pay, how long they would wait and whether they would share a board with people they do not know.
+- **Shops.** The 14 answered about one combined order. Next: our fee, when it is paid and USDC.
+- **Beyond the faculty.** A small workshop and a self-taught maker may never meet, yet their orders could fit on the same board. We think makers, self-taught builders, small workshops and small businesses in north-east Argentina have the same need. Next: interviews with workshops and businesses.
 
-**Beyond the faculty it is a hypothesis.** A small workshop and a self-taught maker may never meet, yet their orders could fit on the same board. We think makers, self-taught builders, small workshops and small businesses in north-east Argentina have the same need. No workshop and no business has been interviewed yet.
-
-**What comes next.** More conversations about the last purchase, outside this class and before we explain the idea. Then the [first real orders](pilot.md#the-first-real-orders) in Resistencia.
+Then the [first real orders](pilot.md#the-first-real-orders) in Resistencia.

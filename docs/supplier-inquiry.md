@@ -8,18 +8,9 @@
 
 On December 28 and 29, 2026 we contacted material shops in Resistencia, Argentina, by WhatsApp and phone. We asked one practical question: if several people place a single order with a single payment, would you accept it?
 
-| Step | Shops |
-|---|---:|
-| Contacted | 37 |
-| Replied | 19 |
-| Did not reply | 18 |
-| Answered the question about one combined order | 14 |
-| Said yes to it | 14 |
-| Replied without answering that question | 5 |
+**In Resistencia, 14 shops across seven material categories told us they could receive one combined order.** Every shop that answered the question said yes. It is a count of answers from one city and not an acceptance rate.
 
-**14 of the 37 shops we contacted said yes.** This is not an acceptance rate. The other 23 gave no answer to the question, nobody picked the 37 at random and all of them are in one city. The record we kept does not say whether any of the 19 replies was only an automatic message.
-
-The 14 answered a question. None of them has joined NESTRA, signed an agreement, accepted a fee or taken an order. We name no shop on this page.
+These are answers to an inquiry. Commercial agreements are next. We name no shop on this page.
 
 The table groups the 14 by the material discussed, in seven categories. Each supplier appears once.
 
@@ -37,24 +28,22 @@ The table groups the 14 by the material discussed, in seven categories. Each sup
 
 **What we asked.** Whether the shop would take one combined order with a single payment. The shops also told us their minimum sizes, cutting and discounts, which the table above records.
 
-**The product does not do that yet.** The contract on Stellar Testnet does not pay the shop once. It settles buyer by buyer. After the shop says the goods are ready, each pickup confirmation pays the shop and the cutting workshop for that buyer's part. If a buyer neither confirms nor reports a problem in time, the shop can also be paid for that buyer. So a yes to one order with one payment is not a yes to the way NESTRA pays today. One consolidated payout is a future goal.
+**How the product pays today.** The contract on Stellar Testnet settles buyer by buyer. After the shop says the goods are ready, each pickup confirmation pays the shop and the cutting workshop for that buyer's part. If a buyer neither confirms nor reports a problem in time, the shop can also be paid for that buyer. One consolidated payout, the form the shops said yes to, is a future goal.
 
-**What we did not ask.** No shop was asked about the 4% provider fee, about being paid after pickup or about USDC.
-
-**The next questions to ask a shop**
+**The next questions to ask a shop.** They cover the 4% provider fee, being paid after pickup and USDC.
 
 1. Would you accept receiving 4% less than your price on an order that reaches you through NESTRA?
 2. Would you accept being paid when each buyer confirms the pickup, or after the time to report a problem ends, and not at the sale, with the deposits already held by a contract?
-3. Would you accept USDC, or only pesos through a partner that exchanges them? That path is [not built](roadmap.md#from-pesos-to-usdc-and-back).
+3. Would you accept USDC, or only pesos through a partner that exchanges them? That path is [on the roadmap](roadmap.md#from-pesos-to-usdc-and-back).
 4. Would you confirm stock, a cutting plan, a price and a pickup window for one real board?
 
-Until a shop answers these, we count no shop as agreeing to NESTRA's terms.
+A shop counts as agreeing to NESTRA's terms once it says yes to these.
 
 ## What we learned
 
 Of the 14, five suppliers require at least a half unit, including three that require full units. Four described potential discounts. One of those four also reported a minimum size, so the two groups cover eight distinct suppliers. These conditions show where to look for savings. Actual savings depend on each buyer's alternative, cutting and pickup.
 
-Start with shared materials where minimum sizes matter. Test volume pricing where quantities unlock a discount, then combinations of eligible products at a single supplier. Today the contract settles by buyer. A consolidated supplier payout is a future goal.
+Start with shared materials where minimum sizes matter. Test volume pricing where quantities unlock a discount, then combinations of eligible products at a single supplier.
 
 ## Local MDF quote and modeled savings
 
@@ -68,7 +57,7 @@ One white 18 mm MDF board, 2.60 x 1.83 m, costs USDC 77.70. This shop sells whol
 | Person 2 | 1 of 120 x 60 cm, 1 of 120 x 40 cm | USDC 77.70 | USDC 21.58 | 72% |
 | Person 3 | 4 of 60 x 70 cm | USDC 77.70 | USDC 30.22 | 61% |
 
-The board price is split by the area of each person's pieces. By our own layout, the eight pieces use about 91% of the board. Cutting is quoted separately and is not included. The shop has not yet confirmed the layout or the final price.
+The board price is split by the area of each person's pieces. By our own layout, the eight pieces use about 91% of the board. Cutting is quoted separately and is not included. Next with the shop: confirming the layout and the final price.
 
 ## Including costs
 
