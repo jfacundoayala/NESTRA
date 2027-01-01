@@ -14,7 +14,7 @@ One page for whoever judges or checks NESTRA. Everything runs on Stellar **testn
 | The rules are tested | `cargo test --locked` in `contracts/nestra` | 82 passed and 1 ignored. All the contracts have 115 |
 | The page is tested | `npm test` in `web` and [CI](https://github.com/jfacundoayala/nestra/actions/workflows/ci.yml) | 1,266 unit tests and browser checks in Chromium and WebKit |
 
-**All of this lives on Stellar Testnet,** which is [reset 2 to 4 times a year](https://developers.stellar.org/docs/networks#testnet-and-futurenet-data-reset) with at least two weeks' notice. A reset erases contracts, balances and transactions, so these links and the command would stop working until we deploy again with `scripts/deploy.sh testnet`. On January 1, 2027 Stellar's docs had no reset date for 2027, and every transaction in this table was still on the network.
+**All of this lives on Stellar Testnet,** which is [reset 2 to 4 times a year](https://developers.stellar.org/docs/networks#testnet-and-futurenet-data-reset) with at least two weeks' notice. A reset erases contracts, balances and transactions, so these links and the command would stop working. `scripts/deploy.sh testnet` deploys the contracts again, but the orders shown here would have to be made again and their numbers and hashes updated in these pages and in `scripts/judge.mjs`. On January 1, 2027 Stellar's docs had no reset date for 2027, and every transaction in this table was still on the network.
 
 ## What is simulated
 

@@ -64,7 +64,7 @@ Mary's cost includes cutting and the buyer fee. The 43.68 is the group's price p
 General descriptions, not measurements. A product can do more than its row says. [The longer comparison](docs/technical-overview.md#next-to-other-ways-of-paying-together)
 
 - **A shared unit counts only when it is full.** A board split into different sizes joins the group order as one unit only when every spot is paid, so the last small buyer can move everyone to a cheaper price step. Rule: [`complete`](https://github.com/jfacundoayala/nestra/blob/main/contracts/nestra/src/lib.rs#L286-L288) and [`complete_count`, `demand_at`, `clearing_price`](https://github.com/jfacundoayala/nestra/blob/main/contracts/nestra/src/lib.rs#L324-L341). Test with demo numbers: [`the_last_place_completes_the_sheet_and_lowers_everyones_price`](https://github.com/jfacundoayala/nestra/blob/main/contracts/nestra/src/test.rs#L768).
-- **An x402 payment that takes a spot in a shared order and waits for the pickup.** The x402 `exact` scheme we use settles to the `payTo` address during the request. Here the agent's [20 USDC go to a contract made for that order](https://stellar.expert/explorer/testnet/tx/9dd33fb3ba63185d971be70151a245931f177156e9b06d97e736baae68ecdeb5), which [moves them into the purchase contract](https://stellar.expert/explorer/testnet/tx/86aabe95f0b8a6b3f93e1863f6f0d0196bbc02d9356f1e81f897fd15b791ca02). No AI decides where the money goes. The agent can only deposit. The person who receives the piece confirms the pickup from their own account. Then the shop is paid. [All five steps](docs/transactions.md#an-ai-agent-buys-with-x402).
+- **An x402 payment that takes a spot in a shared order and waits for the pickup.** The x402 `exact` scheme we use settles to the `payTo` address during the request. Here the agent's [20 USDC go to a contract made for that order](https://stellar.expert/explorer/testnet/tx/9dd33fb3ba63185d971be70151a245931f177156e9b06d97e736baae68ecdeb5), which [moves them into the purchase contract](https://stellar.expert/explorer/testnet/tx/86aabe95f0b8a6b3f93e1863f6f0d0196bbc02d9356f1e81f897fd15b791ca02). No AI decides who gets paid. When the order names a person as owner, the agent can only deposit. That person confirms the pickup, or the review time ends, and the shop is paid. [All five steps](docs/transactions.md#an-ai-agent-buys-with-x402).
 
 **What is not new:** group buying with price steps, escrow with a refund, spending limits for agents, and escrow behind an agent's payment. All four exist already, on Stellar too. [What we compared and how](docs/technical-overview.md#what-is-new).
 
@@ -78,7 +78,7 @@ General descriptions, not measurements. A product can do more than its row says.
 
 ![Screens from the simulation: Mary chooses a piece, completes the group, and checks her purchase](docs/images/last-spot.png)
 
-**Another way to pay: [the exact price](https://nestramarket.vercel.app/?lang=en#/exact).** One price that applies only if the group fills, so there is no change to take back. Compare the same piece at 22 USDC alone and 14.6848 USDC together. Press **Deposit 14.6848 USDC**, keep the tab open for about three minutes, then press **Confirm simulated pickup**. The page reads all five payments from Stellar Testnet.
+**Another way to pay: [the exact price](https://nestramarket.vercel.app/?lang=en#/exact).** One price that applies only if the group fills, so there is no change to take back. Compare the same piece at 22 USDC alone and 14.6848 USDC together. Press **Deposit 14.6848 USDC**, keep the tab open about three minutes, then press **Confirm simulated pickup**. All five payments are test USDC on Stellar Testnet.
 
 To watch, press **Start** in [the automatic demo](https://nestramarket.vercel.app/?lang=en#/judge). One order reaches pickup. In the other the shop is late and the buyer gets the full deposit back. If Testnet is down, use the [simulation](https://nestramarket.vercel.app/?simulation&lang=en#/last-spot).
 
@@ -153,7 +153,7 @@ No database. Orders, spots and balances are read from the contract. [Architectur
 
 - **Shops.** In Resistencia, 14 shops across seven material categories told us they could receive one combined order. We have not asked them about the 4% fee, being paid after pickup or USDC, and none is a partner. [Who we asked](docs/supplier-inquiry.md).
 - **Students.** Lucía asked six Industrial Design classmates informally. We have written answers from three: one had to buy a whole board, one ran short and one bought extra to allow for mistakes. [Field notes](docs/field-notes.md#what-lucía-asked-other-students).
-- **Next.** The first real group order in Resistencia, to measure completed purchases, savings and later repeat orders. [First market](docs/pilot.md) · [what each number means](docs/market-validation.md).
+- **Next.** No real purchase has gone through NESTRA yet. The first real group order in Resistencia will measure completed purchases, savings and repeat orders. [First market](docs/pilot.md) · [what each number means](docs/market-validation.md).
 
 <details>
 <summary>Published prices in pesos, outside the demo</summary>
@@ -181,7 +181,7 @@ Open `http://localhost:5173/?lang=en#/last-spot`. Use `VITE_NETWORK=none` for a 
 
 This is a rebuild-and-compare check and not a SEP-55 attested build. `sh contracts/build.sh` builds the six contracts and GitHub [compares them with the deployed ones](docs/transactions.md#the-code-here-is-the-code-on-stellar). Those carry no `source_repo` entry or GitHub attestation ([roadmap](docs/roadmap.md#finish-what-is-open)).
 
-From the repository root, `node scripts/judge.mjs` compares the six deployed contracts with the recorded hashes, traces Mary's payment and asks the live contract for ten things it must refuse. On December 31, 2026 it printed `27 ok, 0 FAIL` after `npm ci` in `web`, with a difference of 0 between what the contract holds and what it owes. Run `npm test` (1,266 unit tests) and `npm run build` inside `web`.
+`node scripts/judge.mjs` compares the six deployed contracts with the recorded hashes, traces Mary's payment and asks the live contract for ten things it must refuse. On December 31, 2026 it printed `27 ok, 0 FAIL` after `npm ci` in `web`, and the contract held exactly what it owed. Run `npm test` (1,266 unit tests) and `npm run build` inside `web`.
 
 [Inspect the NESTRA contract](https://stellar.expert/explorer/testnet/contract/CDPDANCHNY6O6YGKH32OCAA5G4WV2O6MXEUT63NLHA56TRMCAPTM5RMQ) or [Mary's pickup](https://stellar.expert/explorer/testnet/tx/2fc084665281401210f15703b0b29978649d3fc827a14edf90a038f061ceeffc) · [all the test commands](docs/testing.md) · [latest CI results](https://github.com/jfacundoayala/nestra/actions/workflows/ci.yml) · [what our own reviews found](docs/audits/reviews.md)
 
