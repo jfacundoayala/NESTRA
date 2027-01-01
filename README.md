@@ -189,7 +189,7 @@ Six contracts, none upgradeable. Ids and hashes come from [`deployments/testnet.
 
 ## What works, what is simulated, what is missing
 
-Transactions, deposits, refunds and settlement run on Stellar Testnet. The demo supplies the other buyers, supplier actions, example prices and physical pickup. The team acts as the dispute arbiter. The wallet entry is covered by automated journeys on Testnet with a stand-in signer. A purchase with a real wallet extension is still to be made. No live currency ramp is connected. Commercial agreements, real orders and an independent audit are next.
+Transactions, deposits, refunds and settlement run on Stellar Testnet. The demo supplies the other buyers, supplier actions, example prices and physical pickup. The team acts as the dispute arbiter. A buyer has completed the demo purchase with their own Varial wallet on Testnet: [deposit](https://stellar.expert/explorer/testnet/tx/2f6b0209f36435444d86d45be8285d97061f6df3bc624bf7ac78ff1b3f24dc52), [refund](https://stellar.expert/explorer/testnet/tx/149a3e7f9f73e4636eda29ea2871b24a795e42d243bc3001478fcbeafb1f1c55) and [pickup](https://stellar.expert/explorer/testnet/tx/63110a965e6f8ccdc7ad06a00203b8dfb61cb1c7fa5ce9e8db119d0fe706c21c). No live currency ramp is connected. Commercial agreements, real orders and an independent audit are next.
 
 [Evidence by claim](docs/claims.md)
 
