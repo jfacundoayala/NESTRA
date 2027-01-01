@@ -31,6 +31,8 @@ const world = vi.hoisted(() => ({
   before: undefined as ((method: string, who: string) => void) | undefined,
   /** Loses the answer to a call the network did take, by throwing. */
   after: undefined as ((method: string, who: string) => void) | undefined,
+  /** Keeps a call on its way for a while. */
+  hold: undefined as ((method: string) => Promise<void>) | undefined,
   /** How many of the next questions about the time Stellar leaves unanswered. */
   silent: 0,
   /** What the network says when asked whether something that was sent got in. An error: it does not answer. */
@@ -101,6 +103,7 @@ vi.mock('./client', async () => {
       }
       // As the page's own `submit`: whoever asked hears of it once it is signed and before it leaves.
       extra?.leaving?.({ hash, until: Date.now() })
+      if (world.hold) { world.list.push(`${hash} leaves`); await world.hold(call.method) }
       world.before?.(call.method, who)
       world.sent.push({ who, method: call.method, args: call.args.map((one) => scValToNative(one)), life })
       world.list.push(call.method)
@@ -161,7 +164,7 @@ const started = Math.floor(Date.now() / 1000)
 beforeEach(() => { for (const one of held.get()) held.forget(one.id) })
 beforeEach(() => Object.assign(world, {
   now: started, list: [], sent: [], funding: undefined, deadline: 0, price: snapshot(true).price, holds: true, refuse: undefined, more: 0n,
-  before: undefined, after: undefined, silent: 0, got: true, missing: false,
+  before: undefined, after: undefined, hold: undefined, silent: 0, got: true, missing: false,
   sign: async (xdr: string) => {
     const transaction = TransactionBuilder.fromXDR(xdr, Networks.TESTNET) as Transaction
     transaction.sign(key)
@@ -169,11 +172,11 @@ beforeEach(() => Object.assign(world, {
   },
 }))
 
-test('without a wallet the page deposits for the five at once, with a 90-second deadline, and no wallet is asked anything', async () => {
+test('without a wallet the page deposits for the five at once, with a 60-second deadline, and no wallet is asked anything', async () => {
   const { told, update } = screen()
   const collect = await depositExact(update, offer())
   expect(methods()).toEqual(['create', 'set_workshop', 'open_shared', 'join', 'join', 'take', 'take', 'take', 'settle', 'deliver'])
-  expect(world.deadline - started).toBe(90)
+  expect(world.deadline - started).toBe(60)
   // Every step is signed by a key of the page.
   expect(world.sent.map((one) => one.life)).toEqual(Array(10).fill(undefined))
   expect(world.list.filter((one) => /^wallet|^account|^balance|^say/.test(one))).toEqual([])
@@ -503,6 +506,67 @@ test('a deposit the network refused after the wallet signed leaves nothing kept'
   await expect(deposit()).rejects.toThrow('take: lost')
   expect(held.get()).toEqual([])
   expect(world.list.filter((one) => one.startsWith('happened'))).toEqual([])
+})
+
+test('the other four come in at once, and so do their pickups, while Mary is always on her own', async () => {
+  // How many calls of each kind were on their way at the same moment. Each one is held until the page has nothing else to send.
+  const most: Record<string, number> = {}
+  const flying = new Map<string, number>()
+  world.hold = async (method) => {
+    const now = (flying.get(method) ?? 0) + 1
+    flying.set(method, now)
+    most[method] = Math.max(most[method] ?? 0, now)
+    await new Promise((done) => setTimeout(done, 5))
+    flying.set(method, now - 1)
+  }
+  const collect = await depositExact(screen().update, offer())
+  expect([most.join, most.take]).toEqual([2, 2])
+  const mary = world.sent[7]!.who
+  // Her deposit leaves once the other four are in.
+  expect(world.list.indexOf('take 3 leaves')).toBeGreaterThan(world.list.lastIndexOf('join'))
+  await collect()
+  expect(most.confirm).toBe(4)
+  expect(world.sent.find((one) => one.method === 'confirm')!.who).toBe(mary)
+})
+
+test('a call that the network tried and failed is sent once more, and a second failure stops the run', async () => {
+  world.before = once('join', 'Failed')
+  await depositExact(screen().update, offer())
+  expect(count('join')).toBe(2)
+  world.now = started
+  world.before = (method) => { if (method === 'join') throw Object.assign(new Error('join: lost'), { name: 'Failed' }) }
+  await expect(depositExact(screen().update, offer())).rejects.toThrow('join: lost')
+})
+
+test('an order whose number somebody else took is opened again with the whole time ahead, and not for ever', async () => {
+  vi.useFakeTimers({ toFake: ['setTimeout'] })
+  let taken = 2
+  world.before = (method) => {
+    if (method === 'create' && taken-- > 0) { world.now += 6; throw Object.assign(new Error('create: lost'), { name: 'Failed' }) }
+  }
+  const going = depositExact(screen().update, offer())
+  await vi.advanceTimersByTimeAsync(20_000)
+  await going
+  expect(count('create')).toBe(1)
+  expect(world.deadline - started).toBe(12 + 60)
+  // Five times in a row is not somebody else. And a create without an answer may be in, so it is not sent again.
+  for (const [name, times] of [['Failed', 5], ['Unsure', 1]] as const) {
+    world.now = started
+    let tries = 0
+    world.before = (method) => { if (method === 'create') { tries++; throw Object.assign(new Error('create: lost'), { name }) } }
+    const failed = expect(depositExact(screen().update, offer())).rejects.toThrow('create: lost')
+    await vi.advanceTimersByTimeAsync(20_000)
+    await failed
+    expect(tries).toBe(times)
+  }
+})
+
+test('a call without an answer is never sent twice, because it may be in', async () => {
+  world.after = once('join', 'Unsure')
+  await expect(depositExact(screen().update, offer())).rejects.toThrow('join: lost')
+  expect(count('join')).toBe(2)
+  // Mary deposits nothing into a group that is not complete.
+  expect(count('take')).toBe(2)
 })
 
 test('a deposit that stayed inside can be asked for from ten minutes after the group closes, unless the shop marked the order ready', async () => {

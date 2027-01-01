@@ -1,4 +1,4 @@
-import { Account, Keypair, Networks, rpc, StrKey, type Transaction } from '@stellar/stellar-sdk'
+import { Account, Contract, Keypair, Networks, rpc, SorobanDataBuilder, StrKey, TransactionBuilder, type Transaction } from '@stellar/stellar-sdk'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 
 vi.mock('./network', () => ({ network: { rpc: 'https://rpc.test', passphrase: Networks.TESTNET } }))
@@ -21,6 +21,33 @@ async function sent() {
   await vi.advanceTimersByTimeAsync(90_000)
   return answer
 }
+
+test('a call that goes out with others asks for more room and pays for it, and nothing else of it changes', async () => {
+  // As the network gives it back: what it measured, and a fee that covers it.
+  const measured = (from: Account) => new TransactionBuilder(from, { fee: '100000', networkPassphrase: Networks.TESTNET })
+    .addOperation(new Contract(call.contract).call('buy')).setTimeout(60)
+    .setSorobanData(new SorobanDataBuilder().setResources(1_000_000, 500, 1_836).setResourceFee(70_000).build()).build()
+  const ready = measured(new Account(me.publicKey(), '1'))
+  vi.spyOn(at, 'prepareTransaction').mockResolvedValue(ready as never)
+  vi.spyOn(at, 'getTransaction').mockResolvedValue(status('SUCCESS'))
+  const sending = vi.spyOn(at, 'sendTransaction').mockResolvedValue(status('PENDING'))
+  const data = (one: Transaction) => {
+    const envelope = one.toEnvelope()
+    const ext = envelope.type === 'envelopeTypeTx' ? envelope.value.tx.ext : undefined
+    if (ext?.type !== 'sorobanData') throw new Error('no resources')
+    const { resources, resourceFee } = ext.value
+    return [resources.instructions, resources.diskReadBytes, resources.writeBytes, Number(resourceFee)]
+  }
+  await send(me, call, { crowded: true })
+  const crowded = sending.mock.calls[0]![0] as Transaction
+  expect(data(crowded)).toEqual([1_250_000, 4_596, 5_932, 140_000])
+  // What is offered to get in stays the same: only the part that pays for the room grew.
+  expect(Number(crowded.fee) - 140_000).toBe(Number(ready.fee) - 70_000)
+  expect([crowded.sequence, crowded.timeBounds, crowded.operations]).toEqual([ready.sequence, ready.timeBounds, ready.operations])
+  // On its own it goes exactly as it was measured.
+  await send(me, call)
+  expect(data(sending.mock.calls[1]![0] as Transaction)).toEqual([1_000_000, 500, 1_836, 70_000])
+})
 
 test('a lost answer is not a lost purchase, and it is the same transaction that is asked for', async () => {
   const sending = vi.spyOn(at, 'sendTransaction').mockRejectedValueOnce(lost).mockResolvedValue(status('DUPLICATE'))
