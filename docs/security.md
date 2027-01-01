@@ -4,6 +4,8 @@
 
 No third party has audited the contracts. Every review listed here was done by our own team with AI tools, except two that the repository calls outside reviews and that are [described below](#how-it-was-reviewed).
 
+The fingerprint account is code by OpenZeppelin, opened with Smart Account Kit. Its audit status is in [Third-party code](../THIRD_PARTY.md).
+
 ## Who can do what with the money
 
 | Who | Can | Cannot |
@@ -23,7 +25,7 @@ In this prototype the NESTRA team holds the arbiter key. **That is a conflict of
 1. What comes in equals what goes out plus what is still held.
 2. Nobody pays more than their limit.
 3. An order is paid or refunded, never both.
-4. Every deposit has a date by which it can leave, unless the account that must receive it can never hold USDC again.
+4. Every deposit has a date by which it can leave, unless the account that must receive it can never hold USDC again, or the issuer of USDC freezes the contract's own balance.
 5. The money can only reach the buyer, the shop, the workshop or NESTRA's fee account.
 
 Two kinds of random tests look for a way to break this:
@@ -74,11 +76,15 @@ Our own reviews found three serious problems, all fixed:
 - If the shop says the goods are ready and they are not, a buyer who does not report it in time loses the money.
 - If a buyer complains without a reason and the arbiter does not answer in time, that buyer gets the money back and may already have the goods. The others keep the lower price that order helped to reach. A real service needs an arbiter who answers.
 - An agent with a limit chooses what to buy. A bad one can spend the whole limit on spots its user did not want, but only in the shop they chose. Trusting a shop includes trusting its workshops, which set the price of their shared units. Those orders follow the same rules as any other: the person finds them in their list and can report a problem.
-- If the issuer of USDC freezes an account, that account cannot be paid. For a frozen shop, 30 days after the time to report a problem ends, the buyer gets everything back. When a shop publishes or chooses a workshop, the contract only checks that the account can hold USDC. It does not detect one that is already frozen or has reached its own USDC limit.
+- The issuer of USDC controls the token. On testnet its account has the revocable flag on and the clawback and authorization-required flags off (read from Horizon on January 1, 2027). So it can freeze a balance, and with those flags it cannot take one back.
+  - If it freezes a shop, that shop cannot be paid. 30 days after the time to report a problem ends, the buyer can take everything back.
+  - If it freezes the NESTRA contract's own balance, no payment or refund can leave until it is unfrozen. The contract has no answer to that.
+  - If an issuer had clawback on when the contract first received the token, it could also remove money the contract owes. Whoever deploys again has to read the issuer's flags first.
+- When a shop publishes or chooses a workshop, the contract checks that a `G...` account has a USDC trustline. It does not detect an account that is already frozen or has reached its own USDC limit. For a contract address (`C...`) the check always passes.
 - A purchase takes 20 orders of whole units, counted by order and not by quantity. In our test, 20 accounts order 1 unit each for 124.80 USDC in total and fill a purchase of 100 units. A real buyer of 10 units is refused, the purchase fails at its date and the 20 accounts get everything back. Shared spots can still be taken, but only enough for 7 units, short of the first price step of 10. Tests `twenty_orders_of_one_unit_keep_real_buyers_out` and `shared_sheets_cannot_save_a_purchase_full_of_tiny_orders`.
 - A buyer who changes their mind cannot cancel. A purchase can stay open for up to 30 days. If the order goes ahead it stands. If it does not the buyer can take everything back. [More](questions.md#1-if-the-order-does-not-fill-when-does-the-money-come-back).
 - Sizes and account addresses are public on Stellar. Names, phone numbers and postal addresses are never stored there.
-- Testnet is reset from time to time. `scripts/deploy.sh testnet` deploys everything again.
+- Testnet is reset 2 to 4 times a year. `scripts/deploy.sh testnet` deploys everything again.
 
 ## Reporting a problem
 

@@ -2,7 +2,7 @@
 
 Real transactions on Stellar **testnet**, made on the published site from December 23 to 25, 2026 (UTC), except where we say that they came from the command line or from a page on our computer. The money is Circle's test USDC. The [English demo](https://nestramarket.vercel.app/video/nestra-demo-en.mp4) illustrates the flow in simulation. The links below document Testnet transactions.
 
-Testnet is reset from time to time. If a link stops working, that is why. Making a new purchase on [nestramarket.vercel.app](https://nestramarket.vercel.app) gives you your own five links, under **Check it on Stellar**.
+Testnet is reset 2 to 4 times a year, with at least two weeks' notice on the [Stellar Dashboard](https://dashboard.stellar.org). A reset erases contracts, balances and history. On January 1, 2027 Stellar's docs had no reset date for 2027. If a link stops working, that is why. Making a new purchase on [nestramarket.vercel.app](https://nestramarket.vercel.app) gives you your own five links, under **Check it on Stellar**.
 
 ## The contracts
 
@@ -36,7 +36,7 @@ Mary's account was opened with a fingerprint, simulated by the browser. We have 
 
 ## The example accounts were renewed
 
-Stellar archives what nobody renews. On December 25, 2026 we renewed the two fingerprint accounts of these examples, [Mary's](https://stellar.expert/explorer/testnet/tx/1b8ae37c19155e6ec2c24866cea121a73b78230b5637380a72dd446558416c77) and [the one of the agent's owner](https://stellar.expert/explorer/testnet/tx/63ce9f4c428cee26de90737628bbc888d18706201dd585a9ac1d56debebb6375). The contract of each account is renewed until late February 2027. The records of its key and its rules are renewed only until about January 22, 2027. Archived is not deleted, and a later transaction can [restore it](https://developers.stellar.org/docs/learn/fundamentals/contract-development/storage/state-archival). We have not tested that.
+Stellar archives what nobody renews. On December 25, 2026 we renewed the two fingerprint accounts of these examples, [Mary's](https://stellar.expert/explorer/testnet/tx/1b8ae37c19155e6ec2c24866cea121a73b78230b5637380a72dd446558416c77) and [the one of the agent's owner](https://stellar.expert/explorer/testnet/tx/63ce9f4c428cee26de90737628bbc888d18706201dd585a9ac1d56debebb6375). The contract of each account is renewed until late February 2027. The records of its key and its rules are renewed only until about January 22, 2027. Archived is not deleted, and a later transaction can [restore it](https://developers.stellar.org/docs/learn/fundamentals/contract-development/storage/state-archival). We have not tested that. The short life is a Testnet setting. A new or restored record lives at least about 7 days there and about 120 days on the main network. A restored record starts again at that minimum, so it has to be renewed after it is restored.
 
 ## Your own plan in Cut
 
@@ -176,4 +176,6 @@ stellar contract fetch --network testnet --id CDPDANCHNY6O6YGKH32OCAA5G4WV2O6MXE
 sha256sum /tmp/published.wasm
 ```
 
-Both lines should say `1bfc9d07a2fc23a1ab3201e25f2a5d2b49604b8f96d921e00a4a71eb6bc2bd01`. The gate says which mailbox it uses if you call its `get_setup`. The build uses the versions pinned in `Cargo.lock`, Rust 1.99.1 and the Stellar CLI 30.0.1.
+Both lines should say `1bfc9d07a2fc23a1ab3201e25f2a5d2b49604b8f96d921e00a4a71eb6bc2bd01`. The gate says which mailbox it uses if you call its `get_setup`. The build uses the versions pinned in `Cargo.lock`, Rust 1.99.1 and the Stellar CLI 30.0.1. GitHub runs it on `ubuntu-latest`.
+
+This is a rebuild-and-compare check. It is not an attested build as [SEP-55](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0055.md) describes. The deployed files carry no `source_repo` entry and no GitHub attestation. That is on the [roadmap](roadmap.md#finish-what-is-open).

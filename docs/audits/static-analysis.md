@@ -80,7 +80,7 @@ One is a list in memory that is not saved. The other is in the constructor of th
 
 - **A list that grows in storage.** It is what an agent bought for a person, and it keeps the last 20.
 - **A value read from a map that might not be there.** It is the shop of a purchase. The map comes from our own contract, which always has it, and without it the purchase would stop and nothing would move.
-- **A TTL (time to live) extended with two equal numbers.** It is on purpose: the permission has to last exactly until the date the person signed.
+- **A TTL (time to live) extended with two equal numbers.** It is on purpose. The stored permission is kept only about as long as it is valid. The TTL is not what ends it, since anyone can extend an entry on Stellar. `get_permit` compares the stored `until` with the current ledger, and the USDC allowance carries the same last ledger.
 
 ## Repeat it
 

@@ -24,14 +24,14 @@ SITE=https://nestramarket.vercel.app VITE_NETWORK=testnet npm run e2e -- agent.s
 
 ## Check the spending cap
 
-The [A14 test](../web/e2e/agent.spec.ts) checks the official x402 client against a 20 USDC deposit request from NESTRA. It replays the real HTTP 402 response locally for the lower cap, then makes a live Testnet purchase at the higher cap.
+The [A14 test](../web/e2e/agent.spec.ts) checks the x402 Foundation's stock client (`@x402/fetch` with `@x402/stellar`) against a 20 USDC deposit request from NESTRA. It replays the real HTTP 402 response locally for the lower cap, then makes a live Testnet purchase at the higher cap.
 
 | Per-payment cap | What happened | Evidence |
 |---|---|---|
 | 15 USDC | The client stopped before submitting a payment. The balance stayed at 50 USDC. | A14 checks the client error, request count and balance. A blocked request has no transaction hash. |
 | 20 USDC | Order 1671 received 20 USDC. The buyer recovered 5.3152 USDC and retained 35.3152 USDC. | [Payment](https://stellar.expert/explorer/testnet/tx/a6f0253d05df9416cbdef4fb9de9d2389f0b1a268be223c5466dc4d66c17c601) · [Reservation](https://stellar.expert/explorer/testnet/tx/326f48162c1a436b019013dba31e9719623bca0f4fde812f37e798108a9e2a95) · [Return](https://stellar.expert/explorer/testnet/tx/cd43ff2f70de425716afd3930c471a9942ad554187155d8b12370aca119b1421) |
 
-The cap applies to the amount requested up front, even if the final cost is lower. It limits one payment in this client. For a cumulative budget enforced on Stellar, see [delegated spending](#with-a-limit) and test A19.
+The cap applies to the amount requested up front, even if the final cost is lower. It limits one payment in this client. For a cumulative budget enforced on Stellar, see [delegated spending](#with-a-limit) and test A19. Stellar's docs say the same. x402 on Stellar has no policy layer today, and the real bound is the balance of the paying account or a token allowance ([Spending limits](https://developers.stellar.org/docs/tools/cli/agent-cli/guides/pay-for-apis-x402#spending-limits)). The allowance is what **With a limit** uses.
 
 ## Two ways to participate
 
@@ -39,15 +39,17 @@ The cap applies to the amount requested up front, even if the final cost is lowe
 |---|---|---|
 | Who pays | The agent, with [x402](https://x402.org) | The person. The agent never holds the money |
 | What the person signs | Nothing | One permission for this agent, in this shop, up to this much, until this date |
-| What the agent needs | Test USDC. It pays no network fee | A Stellar key and a little XLM for the network fee |
-| Who enforces the limit | The agent's own wallet | The USDC token's allowance for the amount and the date. Our permit contract for the shop |
+| What the agent needs | Test USDC in an account that can hold it. A `G…` account needs a USDC trustline and its own XLM reserve. It pays no network fee for the payment | A Stellar key and a little XLM for the network fee |
+| Who enforces the limit | The agent's x402 client (`spendControls`), outside Stellar | The USDC token's allowance for the amount and the date. Our permit contract for the shop |
 | Where the unspent money goes | To the refund address the agent gives | To the person, always |
 
-Either way a contract holds the money until the pickup and **only the person can confirm it**. x402 was made for paying a seller right away. Here the 402 payment goes to a contract made for that order and the shop is paid when the person has the piece. If the spot was already taken, the same `enter` call that tries to use the payment sends it back. Money that is already in a purchase never returns by itself. Someone has to ask the contract for it with `claim`, and for these orders `collect` in the mailbox makes that call and anyone can send it.
+Either way a contract holds the money until the pickup and **only the person can confirm it**. The x402 `exact` scheme we use settles the payment to the `payTo` address during the request, which fits paying a seller right away. Here `payTo` is a contract made for that order, and the shop is paid when the person has the piece. The buyer signs one `transfer` of that amount to `payTo` on the USDC contract. `payTo` may be a contract address (`C…`), which needs no trustline ([Stellar's guide](https://developers.stellar.org/docs/build/agentic-payments/x402/seller-and-agent-guide#what-the-payer-signs)). The waiting happens after that payment, inside our contracts. If the spot was already taken, the same `enter` call that tries to use the payment sends it back. Money that is already in a purchase never returns by itself. Someone has to ask the contract for it with `claim`, and for these orders `collect` in the mailbox makes that call and anyone can send it.
 
 **What exists today**
 
-- **Testnet only.** Our server is its own x402 facilitator. It verifies and settles each payment with `ExactStellarScheme` from `@x402/stellar/exact/facilitator`. The account that pays the network fees is new each time the server starts and gets its test XLM from Friendbot. Friendbot does not exist on the main network, so this setup cannot run there.
+- **Testnet only.** Our server is its own x402 facilitator. It verifies and settles each payment with `ExactStellarScheme` from `@x402/stellar/exact/facilitator`. The account that pays the network fees is new each time the server starts and gets its test XLM from Friendbot. Friendbot does not exist on the main network, so this setup cannot run there. Stellar's docs also describe [running your own facilitator](https://developers.stellar.org/docs/build/agentic-payments/x402/built-on-stellar). On the main network we would need to fund that account or use a hosted facilitator, such as the Build on Stellar Relayer with OpenZeppelin's x402 plugin.
+- **Not listed in a catalog.** An agent finds the spot through `/api/agents`. We do not publish the x402 Bazaar discovery extension.
+- **x402 and not MPP.** NESTRA does not use MPP, [another agentic payment protocol on Stellar](https://developers.stellar.org/docs/build/agentic-payments/mpp), which settles without a facilitator.
 - **One fixed demo spot.** [`/api/agents`](https://nestramarket.vercel.app/api/agents) lists one spot, the 460 × 304 mm piece of the demo with a deposit of 20 test USDC. Our server sets up the group order behind it and prepares a new one when the spot is taken. An agent cannot yet choose a material or a size.
 - **The shop is our Demo contract.** No real shop is behind it.
 - **You have to raise the client's cap.** The `@x402/fetch` client refuses any payment above 1 dollar by default and the deposit is 20 test USDC. [The buyer recipe](#a-buyer-in-twenty-lines) shows the setting.
@@ -96,7 +98,7 @@ stellar contract invoke --network testnet --send=no --source-account <any accoun
   --id CAEQDFUOKJSVMGRACB4XZ3F42KA2A5ERL5RAPAU6Y33V4QCKWESGBHPX -- left --owner <your user's account>
 ```
 
-`get_permit` returns the agent, the `shop`, the original limit and `until`, the last ledger in which it can buy. A new ledger closes about every 5 seconds. `get_orders` returns the last 20 orders bought for that person, so they can find them even if the agent says nothing.
+`get_permit` returns the agent, the `shop`, the original limit and `until`, the last ledger in which it can buy. A new ledger closes about every 5 seconds. A limit can last at most about 180 days, the longest the network keeps an entry (3,110,400 ledgers when we read it on January 1, 2027). A later `until` makes `allow` fail with an error of the network or of the USDC contract, not with `305`. `get_orders` returns the last 20 orders bought for that person, so they can find them even if the agent says nothing.
 
 A complete agent of this kind is the test `G11` in [`web/e2e/agent.spec.ts`](../web/e2e/agent.spec.ts). It uses only what `/api/agents` says.
 
@@ -105,7 +107,7 @@ A complete agent of this kind is the test `G11` in [`web/e2e/agent.spec.ts`](../
 - It controls how much and in which shop. It does not control what. The agent still chooses the spot.
 - Trusting a shop includes trusting the workshops it chooses, and a workshop sets the price of its own shared units. An agent secretly working with one of them could make bad purchases, up to the limit. The person can still report a problem with each order.
 - Each person has one permission at a time, and a new one replaces the one before. Removing it does not cancel what was already bought.
-- The contract remembers the last 20 orders of each person. Older ones still work and their events stay on the network, but this list no longer shows them.
+- The contract remembers the last 20 orders of each person. Older ones still work, but this list no longer shows them. Their events stay in Stellar's history, while the public RPC serves only about the last 7 days of events.
 
 ## Its own money
 
@@ -141,11 +143,11 @@ The `@x402/fetch` client has a default cap of 1 dollar per payment. The deposit 
 | `429` | Too many requests. This request did not charge you anything. If you had already paid, open the same link in a minute: you will not pay twice |
 | `503` | Stellar did not answer, so we cannot tell yet whether the payment arrived. Open the same link again |
 
-Any method other than `GET` gets `405`. An agent that runs inside a web page can pay too: the server answers the browser's CORS preflight request.
+`HEAD` and `OPTIONS` get an answer and prepare nothing. Any other method than `GET` gets `405`. The server answers the browser's CORS preflight request, so a client inside a web page is not blocked. Its wallet must support [auth-entry signing](https://developers.stellar.org/docs/build/guides/transactions/signing-soroban-invocations#method-2-auth-entry-signing), which x402 on Stellar requires.
 
 ### A buyer in twenty lines
 
-This is what test `A14` in [`web/e2e/agent.spec.ts`](../web/e2e/agent.spec.ts) does, with `@x402/fetch` and `@x402/stellar` 2.35.0. You need Node 24 and a Stellar testnet account that holds 20 test USDC. Its secret key goes in `AGENT_SECRET` and its public address in `AGENT_ADDRESS`.
+This is what test `A14` in [`web/e2e/agent.spec.ts`](../web/e2e/agent.spec.ts) does, with `@x402/fetch` and `@x402/stellar` 2.35.0. You need Node 24 and a Stellar testnet account with a USDC trustline that holds 20 test USDC. Its secret key goes in `AGENT_SECRET` and its public address in `AGENT_ADDRESS`.
 
 ```sh
 npm install @x402/fetch@2.35.0 @x402/stellar@2.35.0
@@ -210,7 +212,7 @@ In the purchases that `/api/agents` lists today, `supplier` is `CAHYEA6Q7KF47NT3
 
 ## How the money is protected
 
-x402 is made for paying a seller right away. Physical goods need something else, because the piece has not been cut yet.
+The `exact` scheme settles during the request. Physical goods need something else, because the piece has not been cut yet.
 
 ```mermaid
 sequenceDiagram

@@ -14,6 +14,8 @@ One page for whoever judges or checks NESTRA. Everything runs on Stellar **testn
 | The rules are tested | `cargo test --locked` in `contracts/nestra` | 82 passed and 1 ignored. All the contracts have 115 |
 | The page is tested | `npm test` in `web` and [CI](https://github.com/jfacundoayala/nestra/actions/workflows/ci.yml) | 1,266 unit tests and browser checks in Chromium and WebKit |
 
+**All of this lives on Stellar Testnet,** which is [reset 2 to 4 times a year](https://developers.stellar.org/docs/networks#testnet-and-futurenet-data-reset) with at least two weeks' notice. A reset erases contracts, balances and transactions, so these links and the command would stop working until we deploy again with `scripts/deploy.sh testnet`. On January 1, 2027 Stellar's docs had no reset date for 2027, and every transaction in this table was still on the network.
+
 ## What is simulated
 
 People, shops, workshops, demo prices and the notice that the goods are ready. **Bulk** and **Explore** too, except the last spot at Taller Norte.
@@ -44,3 +46,5 @@ $ node scripts/judge.mjs
 ```
 
 After `npm ci` in `web` it also compares what the contract holds with what it owes. The difference was 0 on December 31, 2026.
+
+**Where it reads.** The command asks Stellar RPC for the live state and the refusals. It asks Horizon for the old transactions of the finished order, because the public RPC keeps only about 7 days. Stellar's docs say Horizon is nearing end-of-life, so a real service would keep its own index of its events. That is on the [roadmap](roadmap.md#finish-what-is-open).

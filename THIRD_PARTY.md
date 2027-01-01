@@ -25,6 +25,8 @@ Everything in this repository is ours except what is listed here. Exact versions
 
 That account hash is version 0.8.0, as [the list of builds of Smart Account Kit](https://github.com/stellar/smart-account-kit/blob/main/docs/deployments-stellar-accounts-0.8-2026-10-25.md) shows. It already has the fix for [a published security advisory](https://github.com/OpenZeppelin/stellar-contracts/security/advisories/GHSA-jpg9-m7w4-c7wc) about accounts that accept another account or contract as a signer. Our page opens each account with one fingerprint key and adds no other signer.
 
+**Audit status of this code.** Smart Account Kit says in its README that the SDK has not had an independent security audit. It also says that OpenZeppelin's contracts have [a separate audit](https://www.openzeppelin.com/news/stellar-contracts-rc-v0.7.0-audit) and that the deployed 0.8.0 build uses later source than the audit covered. Treat the fingerprint account as testnet software. Unlike our own contracts, the account contract can be upgraded with the approval of its own passkey.
+
 **Fonts.** Jost for the name and Space Grotesk for titles. Both are under the SIL Open Font License 1.1 and their license files are next to them in `web/public/fonts`. The rest of the text uses Arial, which comes with the device.
 
 Tools used only to build and test: Vite, TypeScript, Vitest, Playwright, @x402/fetch, jsQR and the Stellar CLI.
