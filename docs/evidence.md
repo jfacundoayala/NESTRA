@@ -13,7 +13,7 @@ One page for whoever judges or checks NESTRA. Each row says what is proved and h
 | The contract holds what it owes | `node scripts/solvency.mjs` after `npm ci` in `web` | 1,698 purchases read on December 31, 2026 and a difference of 0. They are tests and demo visits |
 | The contracts on testnet are built from this code | [GitHub verification](https://github.com/jfacundoayala/nestra/actions/runs/51842942854) | The six match |
 | The rules are tested | `cargo test --locked` in `contracts/nestra` | 82 passed and 1 ignored. All the contracts have 115 |
-| The page is tested | `npm test` in `web` and [CI](https://github.com/jfacundoayala/nestra/actions/workflows/ci.yml) | 1,391 unit tests and browser checks in Chromium and WebKit |
+| The page is tested | `npm test` in `web` and [CI](https://github.com/jfacundoayala/nestra/actions/workflows/ci.yml) | 1,427 unit tests and browser checks in Chromium and WebKit |
 
 **Every transaction in this table was on the network on January 1, 2027.** Stellar Testnet is [reset 2 to 4 times a year](https://developers.stellar.org/docs/networks#testnet-and-futurenet-data-reset) with at least two weeks' notice, and on that day Stellar's docs had no reset date for 2027. After a reset these links stop working until `scripts/deploy.sh testnet` deploys the contracts again, the orders shown here are made again and their numbers and hashes are updated in these pages and in `scripts/judge.mjs`.
 

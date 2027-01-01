@@ -220,14 +220,14 @@ Open `http://localhost:5173/?lang=en#/exact`. `VITE_NETWORK=none` runs without T
 
 ## Engineering checks
 
-1,391 automated tests, 27 read-only Testnet checks and six reproducible contract builds.
+1,427 automated tests, 27 read-only Testnet checks and six reproducible contract builds.
 
 | From | Run | Check |
 |---|---|---|
 | Repository root | `node scripts/judge.mjs` | 27 read-only Testnet checks after `npm ci` in `web`, including deployed hashes, payments and rejected actions |
 | Repository root | `python scripts/verify_build.py --rebuild` | Rebuild six contracts from a reproducible source archive and compare with the Testnet record. [SEP-58 fields and prerequisites](contracts/README.md#reproduce-the-six-builds) |
 | Repository root | `python scripts/prices.py` | Source prices, cutting layouts, savings and fees |
-| `web` | `npm test` | 1,391 automated tests |
+| `web` | `npm test` | 1,427 automated tests |
 | `web` | `npm run build` | Production web build |
 
 <details>
