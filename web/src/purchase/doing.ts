@@ -26,6 +26,9 @@ export function follow(steps: TextKey[], show: (doing: Doing) => void): Say {
   }
 }
 
+/** The wait is for the person, who is opening their wallet or reading in it. It says nothing about how fast the network is. */
+export const inWallet = (doing?: Doing): boolean => doing?.what === 'doingWalletOpen' || doing?.what === 'doingWallet'
+
 /** What somebody approves with their fingerprint has three steps: the page checks it, they approve it and the network confirms it. */
 export const approved = (what: TextKey): TextKey[] => ['doingCheck', 'doingApprove', what]
 

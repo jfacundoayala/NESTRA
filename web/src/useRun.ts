@@ -4,8 +4,15 @@ import type { TextKey } from './i18n/texts'
 import { follow, type Doing } from './purchase/doing'
 
 /** 'refused': the approval was not what they tapped, so nothing was signed. 'unknown': no account behind that fingerprint. 'cancelled': they said no. 'elsewhere': another tab is acting. */
-export type Problem = 'failed' | 'refused' | 'unknown' | 'cancelled' | 'elsewhere'
-const WHY: Record<string, Problem> = { NotWhatWasTapped: 'refused', NoAccount: 'unknown', NotAllowedError: 'cancelled', Elsewhere: 'elsewhere' }
+type Plain = 'failed' | 'refused' | 'unknown' | 'cancelled' | 'elsewhere'
+/** What a wallet the person already had can answer. 'walletOther': it signed with another account or for another network. 'walletSilent': it never answered. 'walletFailed': it said that it could not. */
+type OfWallet = 'walletCancelled' | 'walletSilent' | 'walletFailed' | 'walletNetwork' | 'walletMissing' | 'walletOther' | 'walletXlm' | 'walletUsdc'
+export type Problem = Plain | OfWallet
+/** By the name of the error, so that nothing of Stellar has to be loaded to tell them apart. */
+const WHY: Record<string, Problem> = {
+  NotWhatWasTapped: 'refused', NoAccount: 'unknown', NotAllowedError: 'cancelled', Elsewhere: 'elsewhere',
+  WalletCancelled: 'walletCancelled', WalletSilent: 'walletSilent', WalletFailed: 'walletFailed', WrongNetwork: 'walletNetwork', NoWallet: 'walletMissing', NotThisWallet: 'walletOther', LowXlm: 'walletXlm', NoUsdc: 'walletUsdc',
+}
 /** Libraries wrap the error of the browser in their own. */
 export function whyOf(error: unknown): Problem {
   for (let one = error as Error | undefined; one; one = one.cause as Error | undefined) if (WHY[one.name]) return WHY[one.name]!

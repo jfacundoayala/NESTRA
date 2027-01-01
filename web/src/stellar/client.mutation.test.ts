@@ -1,4 +1,4 @@
-import { Account, Config, Keypair, nativeToScVal, Networks, rpc, StrKey, xdr } from '@stellar/stellar-sdk'
+import { Account, Config, Keypair, nativeToScVal, Networks, rpc, StrKey, TransactionBuilder, xdr, type Transaction } from '@stellar/stellar-sdk'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 
 vi.mock('./network', () => ({ network: { rpc: 'https://rpc.test', passphrase: Networks.TESTNET, friendbot: 'https://friendbot.test', usdcIssuer: Keypair.random().publicKey() } }))
@@ -202,4 +202,50 @@ test('without a deployment the client does not start, and only localhost may use
   await import('./client')
   expect(allow).not.toHaveBeenCalled()
   vi.doUnmock('./network')
+})
+
+test('what goes to the network is what came back signed from outside, not the copy that was handed over', async () => {
+  const key = Keypair.random()
+  let handed: Transaction | undefined
+  let back: Transaction | undefined
+  const signer = {
+    publicKey: () => key.publicKey(),
+    life: 300,
+    // A wallet answers with a copy of its own, the way it comes back over a message.
+    sign: async (transaction: Transaction) => {
+      handed = transaction
+      back = TransactionBuilder.fromXDR(transaction.toXDR(), Networks.TESTNET) as Transaction
+      back.sign(key)
+      return back
+    },
+  }
+  const sending = vi.spyOn(at, 'sendTransaction').mockResolvedValue(status('PENDING'))
+  vi.spyOn(at, 'getTransaction').mockResolvedValue(status('SUCCESS'))
+  const done = await settle(send(signer, call))
+  expect(sending).toHaveBeenCalledTimes(1)
+  expect(sending.mock.calls[0]![0]).toBe(back)
+  expect(handed!.signatures).toHaveLength(0)
+  expect(back!.signatures).toHaveLength(1)
+  expect(done.hash).toBe(Array.from(back!.hash(), (byte) => byte.toString(16).padStart(2, '0')).join(''))
+})
+
+test('the 5 minutes of somebody outside are theirs alone: the next thing a key of this page sends has one minute again', async () => {
+  vi.setSystemTime(new Date(Date.UTC(2027, 0, 1)))
+  const key = Keypair.random()
+  const lives: number[] = []
+  vi.spyOn(at, 'sendTransaction').mockImplementation(async (transaction) => { lives.push(Number((transaction as Transaction).timeBounds!.maxTime) - Math.floor(Date.now() / 1000)); return status('PENDING') })
+  vi.spyOn(at, 'getTransaction').mockResolvedValue(status('SUCCESS'))
+  await settle(send({ publicKey: () => key.publicKey(), life: 300, sign: async (transaction: Transaction) => { transaction.sign(key); return transaction } }, call), 5000)
+  await settle(send(me, call), 5000)
+  expect(lives).toEqual([300, 60])
+})
+
+test('without an answer, what somebody outside signed is tried for its 5 minutes and 10 seconds more', async () => {
+  vi.setSystemTime(new Date(Date.UTC(2027, 0, 1)))
+  const key = Keypair.random()
+  const sending = vi.spyOn(at, 'sendTransaction').mockRejectedValue(lost)
+  vi.spyOn(at, 'getTransaction').mockRejectedValue(lost)
+  const error = await settle(send({ publicKey: () => key.publicKey(), life: 300, sign: async (transaction: Transaction) => { transaction.sign(key); return transaction } }, call), 400_000)
+  expect(error).toBeInstanceOf(Unsure)
+  expect(sending).toHaveBeenCalledTimes(310)
 })

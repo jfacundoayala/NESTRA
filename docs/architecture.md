@@ -99,12 +99,13 @@ Money is never a floating-point number in the code. It is a `bigint` counted in 
 |---|---|
 | **Fingerprint or face** | A smart account by OpenZeppelin, opened with [Smart Account Kit](https://github.com/stellar/smart-account-kit). In the demo, one touch makes the deposit and another confirms the pickup |
 | **Try it without an account** | A test key made in the browser, for trying the demo |
+| **A wallet you already have** | Varial (Freighter), xBull or Albedo, through [Stellar Wallets Kit](https://github.com/Creit-Tech/Stellar-Wallets-Kit), on the last spot screen of the demo. The wallet's own account sends the steps only the buyer can take: setting up the order, the deposit, and confirming the pickup or reporting a problem. The page keeps its public address and which wallet it is, and nothing else (`web/src/stellar/asWallet.ts`, `web/src/stellar/wallet.ts`) |
 
 **Finding the account from another phone** (`web/src/stellar/find.ts`). When the passkey is a synced one, Google or Apple copy it to the person's other devices. A passkey that stays on one device, such as a hardware key, is not copied, and losing that device loses the account. Either way, a passkey does not say which account it opens. The usual answer is to ask an indexer, one more service to trust. The address of the account comes from two things: the passkey and the key that created it. So we write the public half of that key in the passkey's own record. On a new phone, one touch brings both. The page works out the address, checks in Stellar's public history how the account was created, and asks the contract for the purchase it is in. Test `W7` does it between two phones.
 
 Closing the purchase, taking money back and the rest of the steps need no approval, because their outcome is fixed: the money can only go to its owner.
 
-The network fee is paid by a test account that the browser creates, with test XLM. In a real service a relayer would pay it, and that is not built. [Who pays the network today](why-stellar.md#who-pays-the-network).
+The network fee is paid by a test account that the browser creates, with test XLM. A wallet pays the fees of the steps it signs from its own account. In a real service a relayer would pay it, and that is not built. [Who pays the network today](why-stellar.md#who-pays-the-network).
 
 ## The server
 

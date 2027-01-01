@@ -19,13 +19,18 @@ interface VisitState {
   problem?: Problem
   /** The person already made their NESTRA account in this browser. */
   account?: string
+  /** The address of the wallet they entered the demo's purchase with. Never when there is an account. */
+  wallet?: string
   /** They are in the middle of a purchase without an account, which cannot change hands. */
   unfinished: boolean
   /** This device can ask for a fingerprint or a face. */
   fingerprint: boolean
   /** Gets things ready behind the scenes, before the person chooses how to enter. */
   arrive: () => void
-  enter: (how: 'fingerprint' | 'trial') => void
+  /** `wallet`: which of the wallets in wallets.ts to open. Without one, the wallet that is already open sets up the purchase. */
+  enter: (how: 'fingerprint' | 'trial' | 'wallet', wallet?: string) => void
+  /** Brings the library of the wallets before one is chosen. */
+  warmWallet: () => void
   /** Only the NESTRA account, without joining the demo's purchase. */
   openAccount: () => void
   /** The account they made on another device, and the purchase it is in (rule W7). `join`: if it is in none, one is prepared. */
@@ -96,14 +101,29 @@ export function VisitProvider({ children }: { children: ReactNode }) {
     update(({ visit: now }) => ({ step: 'none', visit: { ...now, ...mine, ...NOTHING, id: value as number, opened: hash } }))
   }
 
-  function enter(how: 'fingerprint' | 'trial') {
+  function enter(how: 'fingerprint' | 'trial' | 'wallet', id?: string) {
     if (!network || visit?.id !== undefined) return
     void run(async (saved) => {
       if (saved?.id !== undefined) return // another tab prepared it, and this one already shows it
-      const { makeAccount, newKey } = await stellar()
+      const { getReady, makeAccount, newKey, openWallet } = await stellar()
       let mine = saved ?? fresh(newKey())
-      const say = saying(mine.account ? [] : how === 'fingerprint' ? [...NEW_ACCOUNT, 'doingOrder'] : ['doingXlm', 'doingOrder'])
+      // Whoever enters another way leaves the wallet behind.
+      if (how !== 'wallet' && mine.wallet) mine = { ...mine, wallet: undefined }
+      // With a wallet the purchase is named twice, before it is built and once it is signed, so its steps are not counted.
+      const say = saying(mine.account || how === 'wallet' ? [] : how === 'fingerprint' ? [...NEW_ACCOUNT, 'doingOrder'] : ['doingXlm', 'doingOrder'])
       if (how === 'fingerprint' && !mine.account) mine = { ...mine, account: await makeAccount(mine, say) }
+      if (how === 'wallet' && !mine.account) {
+        // Opening it used up the tap. A browser only lets a window open right at a tap, so the wallet signs at the next one.
+        if (id) {
+          say('doingWalletOpen')
+          const wallet = await openWallet(id)
+          update(({ visit: now }) => ({ step: 'none', visit: { ...now, ...mine, wallet } }))
+          // Its account is looked at now, so the next tap has less to wait for before the wallet shows its window.
+          await getReady({ ...mine, wallet }, say)
+          return
+        }
+        if (!mine.wallet) return
+      }
       update(({ visit: now }) => ({ step: 'none', visit: { ...now, ...mine } }))
       await join(mine, say)
     })
@@ -116,6 +136,7 @@ export function VisitProvider({ children }: { children: ReactNode }) {
     doing,
     problem,
     account: visit?.account?.address,
+    wallet: visit?.account ? undefined : visit?.wallet?.address,
     unfinished: !!network && !visit?.account && (!!visit?.paying || !['none', 'picked', 'returned'].includes(step)),
     fingerprint: 'PublicKeyCredential' in globalThis,
     arrive: () => {
@@ -129,6 +150,7 @@ export function VisitProvider({ children }: { children: ReactNode }) {
       }).catch(console.error) // entering asks again, and there the person sees it
     },
     enter,
+    warmWallet: () => { if (network) void stellar().then(({ warmWallet }) => warmWallet()).catch(console.error) }, // opening one asks again, and there the person sees it
     openAccount: () => {
       if (!network || visit?.account) return
       void run(async (saved) => {
@@ -168,7 +190,7 @@ export function VisitProvider({ children }: { children: ReactNode }) {
         update(inThat(mine, (now) => ({ visit: { ...now, paying: true } })))
         try {
           const { doing, signed } = EMILY_DOES[next]
-          const hash = await noting((note) => advance(mine, next, saying(mine.account && signed ? approved(doing) : []), note))
+          const hash = await noting((note) => advance(mine, next, saying(mine.account && signed ? approved(doing) : mine.wallet && signed ? ['doingCheck', 'doingWallet', doing] : []), note))
           done = next
           update(inThat(mine, (now) => ({ visit: { ...now, links: { ...now.links, [next]: hash } } })))
           if (next === 'picked') void finish(mine).catch(console.error) // she does not have to wait for it

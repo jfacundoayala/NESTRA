@@ -159,3 +159,38 @@ test('a top-up that fails stops only a visit that the demo cannot pay for', asyn
   expect(contract.sent).toBe(0)
   vi.restoreAllMocks()
 })
+
+/** Somebody who came with a wallet they already had. The account made with a fingerprint is not there. */
+const withWallet = { ...visit, account: undefined, wallet: { address: 'her wallet', id: 'varial' } }
+
+test('with a wallet, her spot is the one that belongs to the wallet, and not to the key of the browser', async () => {
+  /** The price of a purchase she is not in is the one without her. */
+  const seatOf = (buyer: string, hers: boolean) => { spot('Settled', HELD, EMILY_REFUND, 0n, 9n, buyer); contract.quote = withFee(snapshot(hers).price) }
+  seatOf('her wallet', true)
+  expect((await readStep(withWallet)).step).toBe('ready')
+  // The same purchase read without the wallet is not hers, and neither is one the account has.
+  seatOf('her wallet', false)
+  expect((await readStep({ ...withWallet, wallet: undefined })).step).toBe('none')
+  seatOf('emily', false)
+  expect((await readStep(withWallet)).step).toBe('none')
+  // An account made with a fingerprint comes first, also in what is read.
+  seatOf('emily', true)
+  expect((await readStep({ ...withWallet, account: visit.account })).step).toBe('ready')
+})
+
+test('with a wallet, a purchase that closed is over for her unless the wallet is in it', async () => {
+  const closed = (buyer: string) => { spot('Settled', HELD, 0n, 0n, 0n, buyer); Object.assign(contract.campaign, { deadline: 1n }); return shut(withWallet) }
+  expect(await closed('her wallet')).toBe(false)
+  expect(await closed('emily')).toBe(true)
+})
+
+test('with a wallet, her change is asked for the wallet and sent by the key of the browser, with no wallet to approve', async () => {
+  const noted: unknown[] = []
+  const said: unknown[] = []
+  spot('Settled', HELD, 0n, EMILY_REFUND, 0n, 'her wallet')
+  contract.sent = 0
+  expect(await advance(withWallet, 'refunded', (what, values) => said.push([what, values]), (call, step, purchase, buyer) => { noted.push([call, step, purchase, buyer]); return () => {} })).toBe('hash')
+  expect(noted).toEqual([[{ contract: 'nestra', method: 'claim', args: [7, 'her wallet'] }, 'refunded', 7, 'her wallet']])
+  expect(said).toEqual([['doingBack', { amount: EMILY_REFUND }]])
+  expect(contract.sent).toBe(1)
+})

@@ -1,4 +1,5 @@
 import { DemoSavings } from "../components/DemoSavings"
+import { EnterWallet } from '../components/EnterWallet'
 import { useEffect } from 'react'
 import type { Go } from '../App'
 import { sizeText, useOnSheet } from '../components/Basics'
@@ -24,6 +25,7 @@ import { useKeepFocus } from '../focus'
 import { useLanguage } from '../i18n'
 import type { TextKey } from '../i18n/texts'
 import { DELIVERY_DAYS, EMILY, EMILY_ALONE, EMILY_DEAL, EMILY_DEPOSIT, EMILY_REFUND, ON_SHEET, OPEN_DAYS, PIECES, snapshot } from '../purchase/demo'
+import { inWallet } from '../purchase/doing'
 import { withFee } from '../purchase/money'
 import { network } from '../stellar/network'
 import { buyAgain, useStore } from '../store'
@@ -40,7 +42,7 @@ export function LastSpot({ go }: { go: Go }) {
   const names = useOnSheet()
   const { step, visit } = useStore()
   const cutPlace = useCutPlace()
-  const { real, prepared, busy, doing, problem, account, fingerprint, arrive, enter, advance, ask } = useVisit()
+  const { real, prepared, busy, doing, problem, account, wallet, fingerprint, arrive, enter, advance, ask } = useVisit()
   // Also when another order starts on this same screen.
   useEffect(arrive, [step === 'none'])
   useEffect(() => { if (step === 'deposited') scrollTo(0, 0) }, [step])
@@ -126,7 +128,8 @@ export function LastSpot({ go }: { go: Go }) {
               <div><dt>{t('pathDeposit')}</dt><dd>{amount(EMILY_DEPOSIT)}</dd></div>
               <div><dt>{t('pathBack')}</dt><dd>{amount(EMILY_REFUND)}</dd></div>
             </dl>
-            <Trouble problem={problem} busy={busy} failed={prepared ? 'notSent' : 'notPrepared'} />
+            {/* While the wallet waits for the person, the network is not what is slow. */}
+            <Trouble problem={problem} busy={busy && !inWallet(doing)} failed={prepared ? 'notSent' : 'notPrepared'} />
             <Unanswered purchase={visit?.id} busy={busy} ask={ask} />
             {real && <Progress doing={doing} />}
             {prepared || busy ? (
@@ -136,11 +139,16 @@ export function LastSpot({ go }: { go: Go }) {
             ) : (
               <>
                 {/* The way that asks for nothing goes first. Whoever already has an account goes on with it. Both share one row, so that both stay in view. */}
+                {/* The wallet is already open. Setting up the order is a tap of its own, so the wallet can show its window right then. */}
+                {wallet && <button className="cta wide" onClick={() => enter('wallet')}>{t('walletSetUp')}</button>}
+                {wallet && <small className="notice">{t('walletOpened')}</small>}
                 <div className="ways">
-                  {!account && <button className="cta" onClick={() => enter('trial')}>{t('enterTrial')}</button>}
+                  {!account && <button className={wallet ? 'outline' : 'cta'} onClick={() => enter('trial')}>{t('enterTrial')}</button>}
                   {fingerprint && <button className={account ? 'cta' : 'outline'} onClick={() => enter('fingerprint')}>{t(!account ? 'enterStellarAccount' : problem ? 'retry' : 'enterAsEmily')}</button>}
                 </div>
                 {fingerprint && !account && <small className="notice">{t('fingerprintHelp')}</small>}
+                {/* Under the two ways, on a line of its own, for who already has a wallet. */}
+                {!account && <EnterWallet />}
                 <OpenKnown join />
               </>
             )}
@@ -148,6 +156,7 @@ export function LastSpot({ go }: { go: Go }) {
         )}
         {!joined && <p className="terms" data-testid="safe">{t(network ? 'pathSafe' : 'pathSafeSim', { deposit: amount(EMILY_DEPOSIT) })}</p>}
         {account && <small className="notice">{t('approveHelp')}</small>}
+        {wallet && prepared && <small className="notice">{t('walletApproveHelp')}</small>}
         <WhoHolds />
         <Fold title={t('pathWhy')}>
           <p className="terms" data-testid="rule">{t('lastSpotRule')}</p>

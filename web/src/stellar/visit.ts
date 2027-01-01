@@ -6,13 +6,15 @@ import { withFee } from '../purchase/money'
 import { DISPUTED, PAID } from '../purchase/states'
 import type { Step, Visit } from '../store'
 import { createAccount, findAccount, sendAs } from './account'
+import { NoUsdc, walletReady, walletSigner } from './asWallet'
 import { address, buyUsdc, chargedFor, fund, i128, net, read, send, u32, variant, type Call } from './client'
 import { pay, type Campaign } from './contract'
 import { findPurchase } from './find'
 import { refused } from './refused'
 import { sendInTurn } from './turn'
-import { buyerOf, payerOf } from './who'
+import { emilyOf, payerOf, walletOf } from './who'
 
+export { openWallet, warmWallet } from './asWallet'
 export { happened } from './client'
 export { newKey } from './who'
 
@@ -70,12 +72,25 @@ export type Scene = 'LastSpot' | 'NoDelivery' | 'NobodyCame'
 /** Test XLM first. Then one transaction gives Emily her USDC and sets up her purchase. */
 export const prepare = async (visit: Visit): Promise<number> => (await setUp(visit, 'LastSpot')).value as number
 
-export async function setUp(visit: Visit, scene: Scene, say = quiet) {
+/**
+ * Test XLM for the key of the browser and, with a wallet, for its account. It runs when a wallet is opened and again
+ * when the purchase is set up: an account that already exists is only looked at, so asking twice moves nothing.
+ */
+export async function getReady(visit: Visit, say = quiet) {
   await warmUp(visit, say)
+  const wallet = walletOf(visit)
+  if (wallet) await walletReady(wallet, say)
+  return wallet
+}
+
+export async function setUp(visit: Visit, scene: Scene, say = quiet) {
+  const wallet = await getReady(visit, say)
   await fillPot(visit, say)
   say('doingOrder')
-  const call = { contract: net.demo, method: 'prepare', args: [address(buyerOf(visit)), variant(scene)] }
-  return sendInTurn(Keypair.fromSecret(visit.secret), () => call)
+  const call = { contract: net.demo, method: 'prepare', args: [address(emilyOf(visit)), variant(scene)] }
+  // A wallet signs its own purchase, and the demo may open its USDC for it in the same call. It says the step again once it signed.
+  const signer = wallet ? walletSigner(wallet, { call, money: { contract: net.usdc, method: 'trust', args: [address(wallet.address)] } }, { say, doing: 'doingOrder' }) : Keypair.fromSecret(visit.secret)
+  return sendInTurn(signer, () => call)
 }
 
 function callFor(step: keyof typeof EMILY_DOES, id: number, emily: string): Call {
@@ -92,11 +107,17 @@ function callFor(step: keyof typeof EMILY_DOES, id: number, emily: string): Call
 
 /** Does the step on the network and returns its transaction. `note` writes it down before it leaves. */
 export async function advance(visit: Visit, step: keyof typeof EMILY_DOES, say = quiet, note = unnoted): Promise<string> {
-  const call = callFor(step, visit.id!, buyerOf(visit))
-  const leaving = note(call, step, visit.id!, buyerOf(visit))
+  const call = callFor(step, visit.id!, emilyOf(visit))
+  const leaving = note(call, step, visit.id!, emilyOf(visit))
   const { doing, values, signed } = EMILY_DOES[step]
   // Paying in, reporting and confirming need her approval. Anyone can send the rest.
   if (visit.account && signed) return sendAs(visit.account, visit.secret, call, { money: step === 'deposited' ? pay(visit.account.address, net.nestra, EMILY_DEPOSIT) : undefined, doing, values, say, leaving })
+  const wallet = walletOf(visit)
+  if (wallet && signed) {
+    // The contract would say no to a deposit she cannot pay. Telling her before her wallet opens is kinder.
+    if (step === 'deposited' && await read<bigint>(payerOf(visit), { contract: net.usdc, method: 'balance', args: [address(wallet.address)] }) < EMILY_DEPOSIT) throw new NoUsdc('no test USDC')
+    return (await send(walletSigner(wallet, { call, money: step === 'deposited' ? pay(wallet.address, net.nestra, EMILY_DEPOSIT) : undefined }, { say, doing, values }), call, { leaving })).hash
+  }
   // She may have taken her change before the purchase came undone, or it came undone with the page open. The contract says how much is left.
   say(doing, call.method === 'claim' ? { amount: await read<bigint>(payerOf(visit), call) } : values)
   return (await send(Keypair.fromSecret(visit.secret), call, { leaving })).hash
@@ -112,12 +133,12 @@ export async function finish(visit: Visit) {
 /** The purchase closed before she paid in, so she can never join it. Her spot and the closing come from the same answer. */
 export async function shut(visit: Visit): Promise<boolean> {
   const { shared, status, deadline } = await read<Campaign>(payerOf(visit), { contract: net.nestra, method: 'get', args: [u32(visit.id!)] })
-  return shared[0]!.seats[EMILY]!.buyer !== buyerOf(visit) && (status[0] !== 'Open' || Date.now() >= Number(deadline) * 1000)
+  return shared[0]!.seats[EMILY]!.buyer !== emilyOf(visit) && (status[0] !== 'Open' || Date.now() >= Number(deadline) * 1000)
 }
 
 /** Where Emily stands and until when she can report a problem, as the contract tells it. */
 export async function readStep(visit: Visit): Promise<{ step: Step; reviewUntil?: number }> {
-  const emily = buyerOf(visit)
+  const emily = emilyOf(visit)
   const ask = <T>(method: string, ...args: Call['args']) => read<T>(payerOf(visit), { contract: net.nestra, method, args: [u32(visit.id!), ...args] })
   const [campaign, quote, waiting] = await Promise.all([
     ask<Campaign>('get'),

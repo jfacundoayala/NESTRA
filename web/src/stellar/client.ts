@@ -49,11 +49,15 @@ export interface Call { contract: string; method: string; args: xdr.ScVal[] }
 /** Most we offer the network per operation, in stroops: 0.01 XLM of test money. */
 const MAX_FEE = '100000'
 
-/** `approved`: what somebody already signed for this call with their fingerprint. */
-const build = (from: Account, { contract, method, args }: Call, approved?: xdr.SorobanAuthorizationEntry[]) =>
+/** Somebody who signs outside this page. `life`: seconds the network keeps taking it, because a person reads before approving. */
+export interface Outside { publicKey(): string; life: number; sign(transaction: Transaction): Promise<Transaction> }
+export type Signer = Keypair | Outside
+
+/** `approved`: what somebody already signed for this call with their fingerprint. `life`: seconds the network keeps taking it. */
+const build = (from: Account, { contract, method, args }: Call, approved?: xdr.SorobanAuthorizationEntry[], life = 60) =>
   new TransactionBuilder(from, { fee: MAX_FEE, networkPassphrase: net.passphrase })
     .addOperation(approved ? Operation.invokeContractFunction({ contract, function: method, args, auth: approved }) : new Contract(contract).call(method, ...args))
-    .setTimeout(60)
+    .setTimeout(life)
     .build()
 
 /** The last thing each account sent. */
@@ -65,16 +69,16 @@ export interface Sent { hash: string; until: number }
 interface Extra { approved?: xdr.SorobanAuthorizationEntry[]; leaving?: (sent: Sent) => void }
 
 /** Signs, sends and waits until the network confirms it. Each account does one thing at a time: two at once from the same one collide. */
-export function send(signer: Keypair, call: Call, extra: Extra = {}): Promise<{ hash: string; value: unknown }> {
+export function send(signer: Signer, call: Call, extra: Extra = {}): Promise<{ hash: string; value: unknown }> {
   const who = signer.publicKey()
   const mine = (last.get(who) ?? Promise.resolve()).then(() => sendNow(signer, call, extra))
   last.set(who, mine.catch(() => {}))
   return mine
 }
 
-async function sendNow(signer: Keypair, call: Call, { approved, leaving }: Extra) {
+async function sendNow(signer: Signer, call: Call, { approved, leaving }: Extra) {
   const account = await server.getAccount(signer.publicKey())
-  const ready = await server.prepareTransaction(build(account, call, approved)).catch((error: Error) => {
+  const ready = await server.prepareTransaction(build(account, call, approved, 'life' in signer ? signer.life : 60)).catch((error: Error) => {
     // The contract said no at the last moment, and nothing was sent.
     throw /HostError|Error\(Contract/.test(error.message) ? new NoAnswer(`${call.method}: no answer`, { cause: error.message }) : error
   })
@@ -127,8 +131,10 @@ export async function chargedFor(hash: string): Promise<bigint> {
  * An answer that gets lost is not a lost transaction: it is sent and asked for again, until the network
  * cannot take it any more. A page that was asleep wakes up after that, so what counts is an answer from after it.
  */
-export async function submit(signer: Keypair, transaction: Transaction, what: string, leaving?: (sent: Sent) => void) {
-  transaction.sign(signer)
+export async function submit(signer: Signer, transaction: Transaction, what: string, leaving?: (sent: Sent) => void) {
+  // A key of this page signs at once. Somebody outside is asked, and what they give back is what goes.
+  if ('life' in signer) transaction = await signer.sign(transaction)
+  else transaction.sign(signer)
   const hash = Array.from(transaction.hash(), (byte) => byte.toString(16).padStart(2, '0')).join('')
   const end = Number(transaction.timeBounds!.maxTime) * 1000 + 10_000
   leaving?.({ hash, until: end })

@@ -76,6 +76,7 @@ The buyer never sees this fee as a charge. It is paid in XLM, Stellar's own curr
 | Who sends the transaction | Who pays its fee |
 |---|---|
 | A visitor, with a fingerprint or without an account | A throwaway account that the browser creates, with test XLM from Friendbot. It pays the network and cannot move the money of a fingerprint account ([`account.ts`](../web/src/stellar/account.ts)) |
+| A visitor with a wallet they already had | That wallet's account, for the steps only the buyer can take: setting up the order, the deposit, and confirming the pickup or reporting a problem. A new one gets test XLM from Friendbot ([`asWallet.ts`](../web/src/stellar/asWallet.ts)) |
 | An agent that pays with x402 | Our server, also with test XLM ([`agent-facilitator.ts`](../web/server/agent-facilitator.ts)) |
 | An agent with a limit | The agent, with a little XLM of its own |
 | Anyone who sends somebody else's refund | Whoever sends it |
@@ -87,7 +88,7 @@ The buyer never sees this fee as a charge. It is paid in XLM, Stellar's own curr
 Each reason is something NESTRA already uses, except the last one.
 
 - **Dollars that can wait.** Circle's USDC is [native on Stellar](https://developers.stellar.org/docs/tokens/cross-chain-transfers), so a deposit keeps its value in dollars while the group fills up.
-- **No wallet to install.** Stellar contracts can check [a passkey](https://developers.stellar.org/docs/learn/fundamentals/contract-development/authorization#secp256r1-passkeys-and-contract-accounts), the key behind a fingerprint or a face. The person writes down no secret words. We tested it with a simulated fingerprint in desktop browsers.
+- **No wallet to install.** Stellar contracts can check [a passkey](https://developers.stellar.org/docs/learn/fundamentals/contract-development/authorization#secp256r1-passkeys-and-contract-accounts), the key behind a fingerprint or a face. The person writes down no secret words. We tested it with a simulated fingerprint in desktop browsers. Someone who already has Varial (Freighter), xBull or Albedo can use it in the demo order through [Stellar Wallets Kit](https://github.com/Creit-Tech/Stellar-Wallets-Kit). Nobody has bought with a real wallet yet.
 - **Limits inside the money itself.** The USDC contract has [an allowance with an amount and a last ledger](https://developers.stellar.org/docs/tokens/token-interface#allowances). It works as an end date because a ledger closes about every 5 seconds. The network caps how far ahead that ledger can be. So the limit you give an agent is not only our word.
 - **Fees we measured.** They are in the table above.
 - **A way to local money, later.** Stellar has [a standard for businesses that change pesos and tokens](https://developers.stellar.org/docs/learn/fundamentals/anchors). We have not connected one. [What it would take](roadmap.md#from-pesos-to-usdc-and-back).

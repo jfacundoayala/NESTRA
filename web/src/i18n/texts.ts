@@ -427,6 +427,15 @@ export const TEXTS = {
     'This creates your Stellar account with no password. Your fingerprint never leaves your device.',
   ],
   enterTrial: ['Probar sin crear una cuenta', 'Try it without an account'],
+  /** For who already has a wallet of Stellar. The page draws its own buttons for it. */
+  enterWallet: ['Entrar con tu wallet de Stellar', 'Enter with your Stellar wallet'],
+  walletHelp: ['Si ya usás una wallet. Es dinero de prueba en Stellar Testnet, y NESTRA nunca te pide tu clave secreta.', 'If you already use a wallet. It is test money on Stellar Testnet, and NESTRA never asks for your secret key.'],
+  walletSetUp: ['Armar la compra con tu wallet', 'Set up the order with your wallet'],
+  walletOpened: ['Tu wallet ya está abierta. Ahora te va a pedir que firmes para armar la compra.', 'Your wallet is open. Now it will ask you to sign to set up the order.'],
+  walletApproveHelp: [
+    'Tu wallet te muestra cada paso antes de firmarlo: armar la compra, depositar y confirmar el retiro. Antes, la página revisa que sea lo que tocaste.',
+    'Your wallet shows you each step before you sign it: setting up the order, the deposit and confirming the pickup. Before that, the page checks that it is what you tapped.',
+  ],
   approveHelp: [
     'Solo tu huella o tu cara aprueba un pago. Antes de pedírtela comprobamos que sea justo lo que tocaste.',
     'Only your fingerprint or face can approve a payment. Before we ask for it we check that the payment is exactly what you tapped.',
@@ -445,6 +454,24 @@ export const TEXTS = {
     'The request did not match what you tapped. We stopped it and your money did not move.',
   ],
   notSent: ['No pudimos confirmarlo en Stellar. Probá otra vez.', 'We could not confirm it on Stellar. Try again.'],
+  /** Also when its window was closed, or the wallet broke without saying why: nobody can tell those apart. */
+  walletCancelled: ['No se aprobó en tu wallet y no pasó nada. Podés probar otra vez.', 'It was not approved in your wallet and nothing happened. You can try again.'],
+  walletSilent: [
+    'Tu wallet no respondió. Si el navegador bloqueó su ventana, permitila y probá otra vez. No enviamos nada.',
+    'Your wallet did not answer. If the browser blocked its window, allow it and try again. We sent nothing.',
+  ],
+  walletFailed: [
+    'Tu wallet no pudo hacerlo y no enviamos nada. Abrila, revisá que esté en Testnet y probá otra vez, o elegí otra.',
+    'Your wallet could not do it and we sent nothing. Open it, check that it is on Testnet and try again, or choose another one.',
+  ],
+  walletNetwork: ['Tu wallet está en otra red. Cambiala a Testnet y probá otra vez. Tu dinero no se movió.', 'Your wallet is on another network. Switch it to Testnet and try again. Your money did not move.'],
+  walletMissing: ['No encontramos esa wallet en este navegador. Instalala o elegí otra. También podés probar sin crear una cuenta.', 'We could not find that wallet in this browser. Install it or choose another one. You can also try it without an account.'],
+  walletOther: [
+    'Tu wallet firmó con otra cuenta o en otra red, así que no enviamos nada. Elegí la cuenta con la que entraste, en Testnet, y probá otra vez.',
+    'Your wallet signed with another account or on another network, so we sent nothing. Choose the account you entered with, on Testnet, and try again.',
+  ],
+  walletXlm: ['A tu cuenta le falta XLM de prueba. Pedilo en Stellar Lab con tu dirección pública, o probá sin crear una cuenta.', 'Your account needs more test XLM. Ask for it in Stellar Lab with your public address, or try it without an account.'],
+  walletUsdc: ['A tu cuenta le falta USDC de prueba. Empezá una compra nueva y la demo te lo da.', 'Your account is short of test USDC. Start a new order and the demo gives it to you.'],
   cancelled: ['No se aprobó con tu huella y no pasó nada. Podés probar otra vez.', 'It was not approved with your fingerprint and nothing happened. You can try again.'],
   elsewhere: ['Algo cambió o está en camino en otra parte de NESTRA o en otra pestaña. Mirá cómo quedó y probá otra vez.', 'Something changed or is still in progress in another part of NESTRA or in another tab. Check how it ended and try again.'],
   slow: ['La red de prueba de Stellar está tardando más de lo normal. Podés esperar.', 'The Stellar test network is slower than usual. You can keep waiting.'],
@@ -631,6 +658,8 @@ export const TEXTS = {
   doingOrder: ['Armando una compra de prueba en Stellar…', 'Setting up a test order on Stellar…'],
   doingCheck: ['Revisando lo que vas a aprobar…', 'Checking what you are about to approve…'],
   doingApprove: ['Esperando tu huella o tu cara…', 'Waiting for your fingerprint or face…'],
+  doingWalletOpen: ['Abriendo tu wallet…', 'Opening your wallet…'],
+  doingWallet: ['Esperando que apruebes en tu wallet…', 'Waiting for you to approve in your wallet…'],
   doingDeposit: ['Depositando {deposit} de prueba en Stellar…', 'Depositing {deposit} of test money on Stellar…'],
   doingClose: ['Cerrando la compra en Stellar…', 'Closing the group order on Stellar…'],
   doingBack: ['Retirando {amount} del contrato en Stellar…', 'Taking {amount} out of the contract on Stellar…'],

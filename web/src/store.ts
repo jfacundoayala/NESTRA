@@ -37,6 +37,8 @@ export interface Material { id: string; material: string; w: number; h: number; 
 export interface GroupOrder { group: string; units: number; /** In the smallest unit of USDC, as text. */ deposit: string; at: number }
 /** The account a person made with their fingerprint. */
 export interface Account { address: string; credential: string }
+/** A wallet the person already had. Only its public address is kept. */
+export interface Wallet { address: string; id: string }
 /** Emily's own purchase on the test network. The key only ever holds test money. */
 export interface Visit {
   nestra: string
@@ -44,6 +46,8 @@ export interface Visit {
   demo: string
   secret: string
   account?: Account
+  /** Only the demo's purchase of the last spot knows about it, and the account made with a fingerprint comes first. */
+  wallet?: Wallet
   /** Key of the practice agent, which never has any USDC. */
   practice?: string
   /** An order that the practice agent sent and nobody knows yet whether it got in. `until`: when the network stops taking it, in milliseconds. */

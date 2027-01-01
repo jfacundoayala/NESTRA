@@ -812,3 +812,118 @@ test('Cut: if nobody opens the link, the whole deposit comes back', async ({ pag
   expect(await usdcOf(buyer) - before).toBe(BigInt(deposit))
   await expect(page.getByRole('button', { name: 'Probar con otro plano' })).toBeVisible()
 })
+
+/**
+ * A wallet for the page, in the place of the library of the real ones. It signs with a key that only this test has.
+ * The file of the page is what is replaced, so this needs the page as it is served while developing.
+ */
+async function walletOf(page: Page) {
+  const key = Keypair.random()
+  const wallet = { address: key.publicKey(), opened: [] as string[], asked: 0, approves: true, reading: undefined as Promise<void> | undefined }
+  await page.exposeFunction('walletOpens', (id: string) => { wallet.opened.push(id); return wallet.address })
+  await page.exposeFunction('walletSigns', async (envelope: string, passphrase: string) => {
+    wallet.asked++
+    await wallet.reading
+    if (!wallet.approves) return null
+    const transaction = TransactionBuilder.fromXDR(envelope, passphrase)
+    transaction.sign(key)
+    return transaction.toXDR()
+  })
+  await page.route((url) => url.pathname === '/src/stellar/wallet.ts', (route) => route.fulfill({
+    contentType: 'text/javascript',
+    body: `
+      export const connect = (id) => window.walletOpens(id)
+      export async function signXdr(wallet, xdr, passphrase) {
+        const signed = await window.walletSigns(xdr, passphrase)
+        if (!signed) throw Object.assign(new Error('not approved'), { name: 'WalletCancelled' })
+        return signed
+      }`,
+  }))
+  return wallet
+}
+const NO_FILE = 'the wallet of the test takes the place of a file of the page, which a site that is already built does not have'
+
+test('with a wallet she already had: each tap asks it once, it signs her three steps and the contract has her address', async ({ page }) => {
+  test.skip(!!process.env.SITE, NO_FILE)
+  const { nestra, usdc } = net()
+  const wallet = await walletOf(page)
+  await page.clock.install()
+  await page.goto('/#/last-spot')
+  await page.getByRole('button', { name: 'Entrar con tu wallet de Stellar' }).click()
+  await expect(page.getByRole('button', { name: 'Varial (Freighter)' })).toBeVisible()
+  await page.getByRole('button', { name: 'xBull' }).click()
+  // Opening the wallet asks it for no signature. Setting up the order is a tap of its own.
+  const setUp = page.getByRole('button', { name: 'Armar la compra con tu wallet' })
+  await expect(setUp).toBeVisible()
+  expect((await setUp.boundingBox())!.height).toBeGreaterThanOrEqual(44)
+  expect([wallet.opened, wallet.asked]).toEqual([['xbull'], 0])
+  expect((await savedVisit(page)).wallet).toEqual({ address: wallet.address, id: 'xbull' })
+  // Her account got its test XLM while the wallet was opened, so this tap has less to wait for before the wallet shows its window.
+  expect((await new rpc.Server(net().rpc, { allowHttp: true }).getAccount(wallet.address)).accountId()).toBe(wallet.address)
+  await setUp.click()
+  const deposit = page.getByRole('button', { name: 'Depositar 20,00' })
+  await expect(deposit).toBeEnabled({ timeout: 80_000 })
+  expect(wallet.asked).toBe(1)
+
+  // She takes her time to read in the wallet. The network is not what is slow, so the page does not say so.
+  let approve = () => {}
+  wallet.reading = new Promise<void>((done) => { approve = done })
+  await deposit.click()
+  await expect(page.getByTestId('doing')).toContainText('Esperando que apruebes en tu wallet')
+  await page.clock.fastForward(25_000)
+  await expect(page.getByTestId('doing')).toContainText('Esperando que apruebes en tu wallet')
+  await expect(page.getByRole('alert')).toHaveCount(0)
+  approve()
+  wallet.reading = undefined
+  await expect(page.getByTestId('units')).toHaveText('5')
+  expect(wallet.asked).toBe(2)
+
+  await page.getByRole('button', { name: 'Ver mi compra' }).click()
+  const visit = await savedVisit(page)
+  const id = nativeToScVal(visit.id, { type: 'u32' })
+  const emily = nativeToScVal(wallet.address, { type: 'address' })
+  const balance = () => ask(usdc, 'balance', emily)
+  // The spot is hers, by the address of her wallet and not by the key of the browser.
+  expect((await ask(nestra, 'get', id)).shared[0].seats[2].buyer).toBe(wallet.address)
+  expect(wallet.address).not.toBe(Keypair.fromSecret(visit.secret).publicKey())
+  expect(await balance()).toBe(0n)
+
+  // What anybody can send needs no wallet, and her change goes to her wallet.
+  await page.getByRole('button', { name: 'Cerrar la compra' }).click()
+  await page.getByRole('button', { name: 'Recuperar 5,32' }).click()
+  await page.getByRole('button', { name: 'Simular aviso del comercio' }).click()
+  await expect(page.getByRole('button', { name: 'Ya lo retiré' })).toBeEnabled()
+  expect(await balance()).toBe(53_152_000n)
+  expect(wallet.asked).toBe(2)
+
+  await page.getByRole('button', { name: 'Ya lo retiré' }).click()
+  await expect(page.getByText('Cómo se repartieron tus 14,68')).toBeVisible()
+  expect((await ask(nestra, 'get', id)).shared[0].seats[2].state).toBe(2)
+  expect(wallet.asked).toBe(3)
+})
+
+test('a wallet that she leaves behind is never asked again: after a no in the wallet she enters without an account', async ({ page }) => {
+  test.skip(!!process.env.SITE, NO_FILE)
+  const { nestra } = net()
+  const wallet = await walletOf(page)
+  wallet.approves = false
+  await page.goto('/#/last-spot')
+  await page.getByRole('button', { name: 'Entrar con tu wallet de Stellar' }).click()
+  await page.getByRole('button', { name: 'Albedo' }).click()
+  await page.getByRole('button', { name: 'Armar la compra con tu wallet' }).click()
+  await expect(page.getByRole('alert')).toContainText('No se aprobó en tu wallet y no pasó nada.', { timeout: 80_000 })
+  // Nothing about the network or the test account, and no way out to the simulation: nothing failed there.
+  await expect(page.getByRole('alert').getByRole('link')).toHaveCount(0)
+  expect([wallet.opened, wallet.asked]).toEqual([['albedo'], 1])
+  expect((await savedVisit(page)).id).toBeUndefined()
+
+  await page.getByRole('button', { name: 'Probar sin crear una cuenta' }).click()
+  await expect(page.getByRole('button', { name: 'Depositar 20,00' })).toBeEnabled({ timeout: 80_000 })
+  const visit = await savedVisit(page)
+  expect(visit.wallet).toBeUndefined()
+  await page.getByRole('button', { name: 'Depositar 20,00' }).click()
+  await expect(page.getByTestId('units')).toHaveText('5')
+  // The purchase is of the key of the browser, and the wallet heard nothing of it.
+  expect((await ask(nestra, 'get', nativeToScVal((await savedVisit(page)).id, { type: 'u32' }))).shared[0].seats[2].buyer).toBe(Keypair.fromSecret(visit.secret).publicKey())
+  expect([wallet.opened, wallet.asked]).toEqual([['albedo'], 1])
+})

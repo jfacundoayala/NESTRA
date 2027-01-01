@@ -1,4 +1,4 @@
-import { Account, Keypair, Networks, rpc, StrKey } from '@stellar/stellar-sdk'
+import { Account, Keypair, Networks, rpc, StrKey, type Transaction } from '@stellar/stellar-sdk'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 
 vi.mock('./network', () => ({ network: { rpc: 'https://rpc.test', passphrase: Networks.TESTNET } }))
@@ -161,4 +161,60 @@ test('a network that does not answer is asked once, because three times would be
   const oldest = oldestLedger().catch(() => 'nothing')
   await vi.advanceTimersByTimeAsync(20_000)
   expect([await oldest, asked]).toEqual(['nothing', ['getHealth']])
+})
+
+/** A wallet: it signs when it is asked, and a person takes a while to read. */
+function wallet(key = Keypair.random()) {
+  const sign = vi.fn(async (transaction: Transaction) => { transaction.sign(key); return transaction })
+  return { key, sign, signer: { publicKey: () => key.publicKey(), life: 300, sign } }
+}
+const hex = (bytes: Uint8Array) => Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('')
+/** The network takes it at once, and says what it got and how many seconds it would still have taken it. */
+function taking() {
+  const got: { sent: Transaction; life: number }[] = []
+  vi.spyOn(at, 'sendTransaction').mockImplementation(async (transaction) => {
+    const sent = transaction as Transaction
+    got.push({ sent, life: Number(sent.timeBounds!.maxTime) - Math.floor(Date.now() / 1000) })
+    return status('PENDING')
+  })
+  vi.spyOn(at, 'getTransaction').mockResolvedValue(status('SUCCESS'))
+  return got
+}
+
+test('somebody who signs outside gets 5 minutes to read, is asked once, and what is sent carries their signature', async () => {
+  vi.setSystemTime(new Date(Date.UTC(2027, 0, 1)))
+  const { key, sign, signer } = wallet()
+  const got = taking()
+  const answer = send(signer, call)
+  await vi.advanceTimersByTimeAsync(5000)
+  expect(got).toHaveLength(1)
+  const { sent, life } = got[0]!
+  expect((await answer).hash).toBe(hex(sent.hash()))
+  expect(sign).toHaveBeenCalledTimes(1)
+  expect(life).toBe(300)
+  expect(sent.source).toBe(key.publicKey())
+  expect(sent.signatures).toHaveLength(1)
+  expect(key.verify(sent.hash(), sent.signatures[0]!.signature)).toBe(true)
+})
+
+test('when they do not sign, nothing is sent and nobody is told that something is leaving', async () => {
+  const no = new Error('closed the wallet')
+  const sending = vi.spyOn(at, 'sendTransaction')
+  const leaving = vi.fn()
+  const answer = send({ ...wallet().signer, sign: async () => { throw no } }, call, { leaving }).catch((error) => error)
+  await vi.advanceTimersByTimeAsync(5000)
+  expect(await answer).toBe(no)
+  expect(sending).not.toHaveBeenCalled()
+  expect(leaving).not.toHaveBeenCalled()
+})
+
+test('a key of this page still gets one minute, and signs without being asked', async () => {
+  vi.setSystemTime(new Date(Date.UTC(2027, 0, 1)))
+  const got = taking()
+  const answer = send(me, call)
+  await vi.advanceTimersByTimeAsync(5000)
+  await answer
+  const { sent, life } = got[0]!
+  expect(life).toBe(60)
+  expect(me.verify(sent.hash(), sent.signatures[0]!.signature)).toBe(true)
 })
