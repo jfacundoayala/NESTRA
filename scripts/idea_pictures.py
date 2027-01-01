@@ -39,7 +39,7 @@ HAND = random.Random()  # nothing made by hand is perfectly straight
 
 
 def rgb(code):
-    """Screen colour to the linear light that Blender works with."""
+    """Screen color to the linear light that Blender works with."""
     values = [int(code[i:i + 2], 16) / 255 for i in (1, 3, 5)]
     return [v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in values]
 
@@ -73,7 +73,7 @@ class Nodes:
         self.tree.links.new(a, b)
 
     def put(self, value, socket):
-        """A number, a screen colour or the output of another node."""
+        """A number, a screen color or the output of another node."""
         if isinstance(value, str):
             socket.default_value = (*rgb(value), 1)
         elif isinstance(value, (int, float)):
@@ -147,7 +147,7 @@ class Nodes:
 
 
 def plain(color, rough=.6, grain=.04, **more):
-    """One colour, with the small stains and the uneven shine that everything has."""
+    """One color, with the small stains and the uneven shine that everything has."""
     n = Nodes(color)
     for key, value in more.items():
         n.main.inputs[key.replace('_', ' ')].default_value = value
@@ -332,7 +332,7 @@ def earth():
 
 
 def juicy(color, tip):
-    """The skin of a succulent: pale powder over it, and another colour at the tip."""
+    """The skin of a succulent: pale powder over it, and another color at the tip."""
     n = Nodes('juicy')
     apart = n.add('ShaderNodeSeparateXYZ')
     n.link(n.where.outputs['UV'], apart.inputs['Vector'])
@@ -344,7 +344,7 @@ def juicy(color, tip):
 
 @functools.lru_cache
 def strands(size=2048, wide=5.):
-    """The face of an OSB board, colour and height: flakes of wood pressed one over the other. It repeats without a seam."""
+    """The face of an OSB board, color and height: flakes of wood pressed one over the other. It repeats without a seam."""
     rng = np.random.default_rng(5)
     unit = size / wide
     art, tall = np.ones((size, size, 3)) * screen('#a5814f'), np.zeros((size, size))
@@ -389,14 +389,14 @@ def sheet_material(kind, calm=False):
         color.node.color_ramp.interpolation = 'CONSTANT'
         return color
 
-    if kind == 'mdf':  # pressed fibres, and an edge that the laser left dark
+    if kind == 'mdf':  # pressed fibers, and an edge that the laser left dark
         fibre, speck = noise((5., 9., 5.), turn=.6, Scale=9., Detail=8., Roughness=.75), noise((1., 1., 1.), Scale=60., Detail=6., Roughness=.75)
         mottle = noise((1., 1., 1.), Scale=2.4, Detail=5.)
         face = blend(n.ramp(fibre, (.3, '#86694a'), (.5, '#9c7d5a'), (.7, '#ae906c')), n.ramp(speck, (.3, '#a89a8a'), (.5, '#ffffff')), .55, 'MULTIPLY')
         face = blend(face, n.ramp(mottle, (.3, '#d9d2ca'), (.7, '#ffffff')), .7, 'MULTIPLY')
         edge, rough = n.ramp(speck, (.35, '#2e1c10'), (.65, '#55371f')), .72
         n.bump(fibre, .12)
-    elif kind == 'greyboard':  # old paper pressed again: even, with loose fibres of other tones
+    elif kind == 'greyboard':  # old paper pressed again: even, with loose fibers of other tones
         pulp, mottle = noise((1., 1., 1.), Scale=34., Detail=6., Roughness=.75), noise((1., 1., 1.), Scale=1.8, Detail=3.)
         dark, pale = noise((5., 16., 5.), turn=.9, Scale=7., Detail=2.), noise((16., 5., 5.), turn=.4, Scale=6., Detail=2.)
         face = blend(n.ramp(pulp, (.3, '#746c60'), (.7, '#8d8577')), n.ramp(mottle, (.3, '#eeebe6'), (.7, '#ffffff')), .8, 'MULTIPLY')
@@ -457,7 +457,7 @@ def sheet_material(kind, calm=False):
         face = blend(n.ramp(stain, (.3, '#8b8c89'), (.7, '#acada8')), n.ramp(grit, (.3, '#c4c4c2'), (.55, '#ffffff')), .8, 'MULTIPLY')
         edge, rough = n.ramp(noise((3., 3., 40.), Scale=3., Detail=4.), (.3, '#6d6f6d'), (.7, '#90928f')), .92
         n.bump(grit, .22)
-    elif kind == 'granite':  # crystals of black mica, grey quartz and pale feldspar, big and small together and none equal to the next
+    elif kind == 'granite':  # crystals of black mica, gray quartz and pale feldspar, big and small together and none equal to the next
         def crystals(scale, *stops):
             node, wobble = n.add('ShaderNodeTexVoronoi', Scale=scale), n.add('ShaderNodeTexNoise', Scale=scale * 1.6, Detail=2.)
             n.link(n.spot(1., 1., 1.), wobble.inputs['Vector'])
@@ -513,7 +513,7 @@ def sheet_material(kind, calm=False):
 # ----------------------------------------------------------- flat pictures
 
 def picture(pixels):
-    """Rows of colour, from the top, as an image."""
+    """Rows of color, from the top, as an image."""
     h, w = pixels.shape[:2]
     image = bpy.data.images.new('art', w, h)
     image.pixels.foreach_set(np.dstack([pixels[::-1], np.ones((h, w))]).astype(np.float32).ravel())
@@ -522,7 +522,7 @@ def picture(pixels):
 
 
 def printed(pixels, rough=.3, glow=0.):
-    """Something printed: rows of colour, from the top. A screen also gives light."""
+    """Something printed: rows of color, from the top. A screen also gives light."""
     n = Nodes('print')
     color = n.add('ShaderNodeTexImage', image=picture(pixels)).outputs['Color']
     if glow:
@@ -944,7 +944,7 @@ def framed(camera, wide, tall):
 
 
 def look(at, target, lens=70, stop=.55):
-    """From `at` towards `target`, both only for the angle, and sharp at `target`. `stop` is the opening of the lens: less, and the far things are softer."""
+    """From `at` toward `target`, both only for the angle, and sharp at `target`. `stop` is the opening of the lens: less, and the far things are softer."""
     data = bpy.data.cameras.new('camera')
     camera = bpy.data.objects.new('camera', data)
     bpy.context.collection.objects.link(camera)
@@ -960,7 +960,7 @@ def look(at, target, lens=70, stop=.55):
 
 
 def light():
-    """A real room around, with little colour, and a tall window at the left."""
+    """A real room around, with little color, and a tall window at the left."""
     world = bpy.data.worlds.new('world')
     world.use_nodes = True
     nodes, links = world.node_tree.nodes, world.node_tree.links
@@ -1962,7 +1962,7 @@ def door_plate(board, high):
     for x in (-13.35, 13.35):
         around(box(17.2, .4, 30, plaster(), (x, wall + .2, 0)))
     around(box(12, .1, 30, plain('#1c1815', .9), (0, wall + 1.2, 0)))
-    for side in (-1, 1):  # the frame of the door and the skirting board of the wall
+    for side in (-1, 1):  # the frame of the door and the baseboard of the wall
         around(box(.85, .5, 30, white, (side * 4.52, wall + .1, 0), soft=.02))
         around(box(12, .14, 1.0, white, (side * (4.95 + 6), wall - .06, 0), soft=.03))
     face = wall + .02
@@ -2467,7 +2467,7 @@ def tool_roll(board, high):
     lines = hair.noise((40., .8, 40.), Scale=2., Detail=5., Roughness=.7)
     hair.bump(lines, .8, .01)
     box(.29, .48, .08, hair.finish(hair.ramp(lines, (.35, '#2c211a'), (.65, '#6d5440')), .8), (0, .57, -.005), soft=.02, parent=brush)
-    key = [(math.cos(math.radians(a)) * .2, math.sin(math.radians(a)) * .2 + .72) for a in range(118, 423, 12)]  # a spanner
+    key = [(math.cos(math.radians(a)) * .2, math.sin(math.radians(a)) * .2 + .72) for a in range(118, 423, 12)]  # a wrench
     jaw = [(.1, .72 + .2 * math.sin(math.radians(62))), (.085, .66), (0, .62), (-.085, .66), (-.1, .72 + .2 * math.sin(math.radians(118)))]
     head = [p for p in key if p[1] > .57 or abs(p[0]) > .085]
     low = [i for i in range(len(head) - 1) if head[i][0] < 0 <= head[i + 1][0] and head[i][1] < .72][0]

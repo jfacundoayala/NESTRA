@@ -1,7 +1,7 @@
 import { GAP, pack, SHEET, type Placed, type Size } from '../layout/pack'
 import { allPieces, type Plan } from './plan'
 
-/** Smaller than this, in millimetres, it is not worth posting. */
+/** Smaller than this, in millimeters, it is not worth posting. */
 const LEAST = 60
 
 /** The largest rectangle of a sheet with nothing on it, leaving the width of the saw next to each piece. */

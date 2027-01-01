@@ -44,7 +44,7 @@ test('every shop has open sheets, of 2, 3 or 4 people, with somebody waiting and
   }
 })
 
-test('the aluminium and the PVC of the shops are the sheets Cut offers, lying down, and priced between cardboard and acrylic', () => {
+test('the aluminum and the PVC of the shops are the sheets Cut offers, lying down, and priced between cardboard and acrylic', () => {
   const perM2 = (id: string) => { const { price, sheet } = ROWS.find((row) => row.id === id)!; return Number(price) / 1e7 / ((sheet.w * sheet.h) / 1e6) }
   for (const material of ['aluminium', 'pvc']) {
     const { size } = FORMATS.find(({ id }) => id === material)!
@@ -55,7 +55,7 @@ test('the aluminium and the PVC of the shops are the sheets Cut offers, lying do
   expect(perM2('card-four')).toBeLessThan(perM2('pvc-four'))
   expect(perM2('pvc-four')).toBeLessThan(perM2('aluminium-four'))
   expect(perM2('aluminium-four')).toBeLessThan(perM2('acrylic-four'))
-  expect(SHOPS.filter(({ id }) => ['papel-y-punto', 'obra-seca'].includes(id)).map(({ sells }) => sells)).toEqual([['Cartón y PVC para maquetas', 'Cardboard and PVC for models'], ['Placas para obra y chapa de aluminio', 'Boards for building and aluminium panel']])
+  expect(SHOPS.filter(({ id }) => ['papel-y-punto', 'obra-seca'].includes(id)).map(({ sells }) => sells)).toEqual([['Cartón y PVC para maquetas', 'Cardboard and PVC for models'], ['Placas para obra y chapa de aluminio', 'Boards for building and aluminum panel']])
 })
 
 test('nobody is twice on a sheet, in any language, and nobody has a name of the demo', () => {
@@ -134,19 +134,19 @@ test('Explore counts what is open of each material: its orders and how many of t
   expect(openByMaterial({ 'card-four': [3] }, true).some(({ material }) => material === 'greyboard')).toBe(false)
 })
 
-test('each person still missing on a sheet has a colour of their own, and it stays while others arrive', () => {
+test('each person still missing on a sheet has a color of their own, and it stays while others arrive', () => {
   for (const row of ROWS) {
     const open = openSpots(row)
-    // 0, 1, 2… in the order of the open places. styles.css has four colours for them (open-0 to open-3).
+    // 0, 1, 2… in the order of the open places. styles.css has four colors for them (open-0 to open-3).
     expect(open.map((spot) => missingOf(row, spot)), row.id).toEqual(open.map((_, n) => n))
     expect(open.length, row.id).toBeLessThanOrEqual(4)
-    // Somebody takes the first one: the others keep the colour they had.
+    // Somebody takes the first one: the others keep the color they had.
     expect(openSpots(row, [open[0]!]).map((spot) => missingOf(row, spot)), row.id).toEqual(open.slice(1).map((_, n) => n + 1))
   }
 })
 
-test('nobody shares a colour with somebody else on the same sheet', () => {
-  // Who joined has the colour of their place on the sheet, and there are six (color-0 to color-5).
+test('nobody shares a color with somebody else on the same sheet', () => {
+  // Who joined has the color of their place on the sheet, and there are six (color-0 to color-5).
   for (const row of ROWS) expect(row.spots.length, row.id).toBeLessThanOrEqual(6)
 })
 

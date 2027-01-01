@@ -218,7 +218,7 @@ export function Cut({ from, go }: { from?: string; go: Go }) {
 
   /** The letter of a row. It says which piece the drawing has marked, and a tap marks another. */
   const mark = (piece: number) => <button ref={piece === pieces.length - 1 ? lastRow : undefined} className="letter" aria-label={t('lookAt', { piece: letter(piece) })} aria-pressed={piece === chosen} onClick={() => setLooked(piece)}>{letter(piece)}</button>
-  /** A side, typed in the unit they chose and kept in whole millimetres. */
+  /** A side, typed in the unit they chose and kept in whole millimeters. */
   const side = (label: string, value: number, onChange: (mm: number) => void, { min = 1, max = 5000, ...rest }: { min?: number; max?: number; describedBy?: string; invalid?: boolean } = {}) =>
     unit === 'mm' ? <NumberField label={label} value={value} min={min} max={max} onChange={onChange} {...rest} />
       : <NumberField label={label} value={value / 10} min={min / 10} max={max / 10} cents onChange={(cm) => onChange(Math.round(cm * 10))} {...rest} />

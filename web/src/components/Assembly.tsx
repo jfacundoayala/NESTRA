@@ -3,7 +3,7 @@ import { frameOf, seenAt, type Block, type Project } from '../data/mixes'
 import { useLanguage } from '../i18n'
 import { boardText, useShortName } from './boardText'
 
-/** The colours of each material where its picture is not seen: the front, the side, the edge and its mark in the list. */
+/** The colors of each material where its picture is not seen: the front, the side, the edge and its mark in the list. */
 const TONES: Record<string, [front: string, side: string, edge: string, mark: string]> = {
   eucalyptus: ['#c08a5f', '#94603c', '#8d5a38', '#bd8a61'],
   acrylic: ['url(#assembly-clear)', '#62021c', '#5a0a1c', '#6a1528'],

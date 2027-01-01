@@ -88,7 +88,7 @@ We measured the two fullest shapes the limits allow: 20 orders with 15 spots, an
 
 ### Known limits of this version
 
-These are limits of the code as it is deployed. None of them lets anyone take a deposit. The contracts are frozen for the hackathon, so each one has the change we would make afterwards.
+These are limits of the code as it is deployed. None of them lets anyone take a deposit. The contracts are frozen for the hackathon, so each one has the change we would make afterward.
 
 | Known limit | What the code does today | What would fix it |
 |---|---|---|

@@ -14,7 +14,7 @@ test('H2: each purchase is in the state it really is, and the step of the one un
   const states = (step: Step) => seen(step, past).map(({ standing }) => standing)
   expect(states('deposited')).toEqual(['pending', 'done', 'back', 'cancelled'])
   expect(states('reported')).toEqual(['claim', 'done', 'back', 'cancelled'])
-  // It came undone and her money still waits, so it is cancelled and not refunded.
+  // It came undone and her money still waits, so it is canceled and not refunded.
   expect(states('undone')).toEqual(['cancelled', 'done', 'back', 'cancelled'])
   expect(seen('deposited', past).map(({ now }) => !!now)).toEqual([true, false, false, false])
   expect(seen('none', past).some(({ now }) => now)).toBe(false)

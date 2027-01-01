@@ -12,7 +12,7 @@ import { Heart, NumberField, sizeText, useMaterialName } from './Basics'
 import { Head, lookOf, Nothing, Photo, useShortName } from './Mine'
 import { Window } from './Window'
 
-/** The offcuts somebody likes are also materials they may use. A shared sheet or a group order is a purchase, so it is only in their favourites. */
+/** The offcuts somebody likes are also materials they may use. A shared sheet or a group order is a purchase, so it is only in their favorites. */
 export const likedOffcuts = (offers: Offer[], favourites: string[]) => offers.filter(({ id, kind }) => kind === 'offcut' && favourites.includes(id))
 
 /** How many lines the materials have. */
@@ -143,7 +143,7 @@ function usePrice() {
   return ({ kind, split }: Offer) => (kind === 'spot' ? amount(EMILY_DEAL.cost) : !split ? '' : split === HAND_OVER ? t('libraryPrice', { price: amount(split.pays) }) : amount(split.pays))
 }
 
-/** The same favourites as in Explore. */
+/** The same favorites as in Explore. */
 export function Favourites({ go }: { go: Go }) {
   const { t, pick } = useLanguage()
   const { favourites, posts } = useStore()

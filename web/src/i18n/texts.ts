@@ -204,7 +204,7 @@ export const TEXTS = {
   gainWaste: ['Desperdicio', 'Waste'],
   gainWasteText: [
     'Un sobrante puede terminar tirado o arruinarse con el tiempo, la humedad, la lluvia o el calor. Es dinero invertido que termina en la basura.',
-    'A leftover can end up thrown away or be ruined by time, humidity, rain or heat. That is money invested that ends in the bin.',
+    'A leftover can end up thrown away or be ruined by time, humidity, rain or heat. That is money invested that ends in the trash.',
   ],
   gainsChecked: [
     'El dinero y el espacio son cálculos que podés revisar en esta página. El traslado, el tiempo y el desperdicio son lo que buscamos evitar.',
@@ -900,7 +900,7 @@ export const TEXTS = {
   sheetSize: ['Medida de la placa', 'Unit size'],
   sheetDemo: ['Placa de la demo', 'Demo unit'],
   sheetBoard18: ['MDF o melamina 18 mm', 'MDF or melamine 18 mm'],
-  sheetAluminium: ['Chapa de aluminio 1 mm', 'Aluminium panel 1 mm'],
+  sheetAluminium: ['Chapa de aluminio 1 mm', 'Aluminum panel 1 mm'],
   sheetPvc: ['PVC espumado 3 mm', 'Foamed PVC 3 mm'],
   sheetOther: ['Otra medida', 'Another size'],
   sheetFromDemo: ['Usamos una medida de ejemplo. Podés ingresar la de tu comercio.', 'We use an example size. You can enter the one from your shop.'],
