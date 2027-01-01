@@ -73,8 +73,8 @@ Our first users are Industrial Design students at the **National University of t
 
 - **Price gap.** Smaller formats cost more per square meter in **35 of 43 comparisons (81.4%)**. The median difference across all 43 was **+27.3%**. We matched material and thickness within each shop. Some formats include cutting.
 - **Consistency.** In 17 of the 24 shops every smaller format we checked cost more per square meter. In 4 it never did and in 3 it depends on size or thickness.
-- **Supplier fit.** In Resistencia, 14 shops across seven material categories told us they could receive one combined order. Five set a minimum size, and three of them sell whole units only, which supports splitting one unit into spots. Four described a possible discount. These are ordering practices, not signed partnerships.
-- **Local quote.** One supplier quoted USDC 77.70 for a full MDF board. In our layout, eight pieces for three projects use about 91% of it. The projects are an example and the shop has not confirmed the layout. [Supplier inquiry](docs/supplier-inquiry.md#local-mdf-quote-and-modeled-savings)
+- **Supplier fit.** In Resistencia, 14 shops across seven material categories told us they could receive one combined order. Five set a minimum size, and three of them sell whole units only, which supports splitting one unit into spots. Four described a possible discount.
+- **Local quote.** One supplier quoted USDC 77.70 for a full MDF board. In our layout, eight pieces for three projects use about 91% of it. An example, not confirmed by the shop. [Supplier inquiry](docs/supplier-inquiry.md#local-mdf-quote-and-modeled-savings)
 - **Buyer research.** Lucía asked six classmates and recorded three written responses. [Research and sources](docs/market-validation.md)
 
 ## Business model
@@ -109,10 +109,10 @@ Published prices use a [fixed conversion](docs/business-model.md). Figures are c
 
 </details>
 
-- **[Pricing example](https://nestramarket.vercel.app/?lang=en#/shared-quote).** Compare three individual purchases with one shared order, fees included. A simulation in example USDC.
-- **[What if something goes wrong?](https://nestramarket.vercel.app/?lang=en#/what-if)** Press one button to make a Testnet order fail, then see the deposit claimed back.
+- **[Pricing example](https://nestramarket.vercel.app/?lang=en#/shared-quote).** Compare three individual purchases with one shared order, fees included. A simulation.
+- **[What if something goes wrong?](https://nestramarket.vercel.app/?lang=en#/what-if)** Make a Testnet order fail and claim the deposit back.
 - **[Material library](https://nestramarket.vercel.app/?lang=en#/explore).** Post a leftover piece for someone else to pick up. That person contributes 2.00 USDC, all of it to NESTRA. Simulated listings.
-- **[Inspire](https://nestramarket.vercel.app/?lang=en#/inspire).** See what a leftover piece can become. Ideas come from our list and an AI, with example pictures.
+- **[Inspire](https://nestramarket.vercel.app/?lang=en#/inspire).** See what a leftover piece can become. Ideas from our list and an AI.
 
 ## Why Stellar
 
