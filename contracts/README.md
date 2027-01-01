@@ -72,7 +72,7 @@ To save the exact archive, use `python scripts/verify_build.py --archive nestra-
 
 Run `python scripts/candidate_build.py` from the repository root with the same tools listed above. The six candidate files under `contracts/target/sep55/` each carry `source_repo=github:jfacundoayala/nestra`. Adding metadata changes their hashes. Keep the current Testnet evidence separate.
 
-The [manual workflow](../.github/workflows/attest-contracts.yml) runs only from this repository's main branch. It builds from the selected commit, checks the source metadata, requests an individual GitHub provenance attestation for each file and verifies each against the workflow and commit before uploading the candidates. It cannot deploy them. Local builds produce no GitHub attestations.
+The [provenance workflow](../.github/workflows/attest-contracts.yml) runs on this repository's main branch when the workflow or candidate builder changes, or on manual request. It builds from the selected commit, checks the source metadata, requests an individual GitHub provenance attestation for each file and verifies each against the workflow and commit before uploading the candidates. It cannot deploy them. Local builds produce no GitHub attestations.
 
 To check a downloaded file, use the full commit SHA from the successful workflow run and the GitHub CLI.
 

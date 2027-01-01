@@ -1,6 +1,11 @@
 name: Attest candidate Soroban contracts
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/attest-contracts.yml'
+      - 'scripts/candidate_build.py'
 
 permissions: {}
 
