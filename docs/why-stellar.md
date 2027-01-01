@@ -4,13 +4,13 @@
 
 ## What NESTRA uses from Stellar's 2026 stack
 
-The brief of this hackathon lists what landed on Stellar in 2026 and invites entries to build with it. NESTRA uses three of those pieces. Each one has a transaction on testnet, and the table says what the tests cover.
+The brief of this hackathon lists what landed on Stellar in 2026 and invites entries to build with it. NESTRA uses three of those pieces. Each one has a transaction on testnet, and the table says what the tests cover. Testnet and Mainnet have moved on since then, to Protocol 30 in November 2026. These three pieces still work there and NESTRA's transactions use them.
 
 | Piece | What Stellar added | What NESTRA does with it | Proof |
 |---|---|---|---|
 | Yardstick, Protocol 26 | The `trust` function of an asset's contract lets another contract [create a trustline for an account inside a call](https://developers.stellar.org/docs/tokens/stellar-asset-contract#creating-trustlines-from-a-contract). Before, the account's owner had to send a separate transaction first | The demo's `prepare` calls `trust`, gives a new test account its 20 test USDC and sets up its order, all in one transaction | [The transaction](https://stellar.expert/explorer/testnet/tx/1f62bc08cfdbb8327d584872140490164d7b9cd8307bf71853528ae735e2707a) shows the trustline being created and the 20 test USDC arriving. The call is in [`contracts/demo/src/lib.rs`](../contracts/demo/src/lib.rs#L123-L132). The test [`whole_story_with_only_emily_signing`](../contracts/demo/src/test.rs#L71-L96) covers only that `prepare` makes the call and that one approval is enough. Its test address is a contract, which needs no trustline, so no trustline is created in the test |
-| Zipper, Protocol 27 | [Address-bound credentials](https://developers.stellar.org/docs/build/guides/transactions/signing-soroban-invocations#auth-entry-structure), from [CAP-71](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0071.md). What is signed also contains the address of the account that approves | Each fingerprint approval of our published order is signed this way, and the page checks what will be signed before it asks for the fingerprint | [Mary's deposit](https://stellar.expert/explorer/testnet/tx/b04f4d8a5e03266743b22586269ec4779c3607eb1aee66651fd279d32791f2ed) and [her pickup](https://stellar.expert/explorer/testnet/tx/2fc084665281401210f15703b0b29978649d3fc827a14edf90a038f061ceeffc) carry credentials of the type `SOROBAN_CREDENTIALS_ADDRESS_V2`. The page reads them in [`guard.ts`](../web/src/stellar/guard.ts#L20-L23). The test "W3: an approval written in the newer address form is read the same" in [`guard.mutation.test.ts`](../web/src/stellar/guard.mutation.test.ts#L15-L18) covers it |
-| x402 on Stellar | A payment inside a web request. The facilitator can [pay the network fee](https://developers.stellar.org/docs/build/agentic-payments/x402/seller-and-agent-guide#fee-sponsorship), so the buyer needs no XLM for it | Our test agent, built with the official x402 client, pays the 20 test USDC deposit of a spot. Our server is the facilitator, on testnet only, and pays that fee | [The payment](https://stellar.expert/explorer/testnet/tx/9dd33fb3ba63185d971be70151a245931f177156e9b06d97e736baae68ecdeb5): one account signs the transfer and another pays the fee. [The whole order](transactions.md#an-ai-agent-buys-with-x402), [how to check it](agents.md#verify-an-x402-purchase) and test `A14` in [`agent.spec.ts`](../web/e2e/agent.spec.ts#L77) |
+| Zipper, Protocol 27 | [Address-bound credentials](https://developers.stellar.org/docs/build/guides/transactions/signing-soroban-invocations#auth-entry-structure), from the second part of [CAP-71](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0071.md). What is signed also contains the address of the account that approves. NESTRA does not use the first part, authentication delegation | Each fingerprint approval of our published order is signed this way. The version of Stellar's JavaScript SDK that we use asks for this form by default. Our part is the check. Before it asks for the fingerprint, the page reads the address and the call inside what will be signed and refuses anything else. The check reads the older form too | [Mary's deposit](https://stellar.expert/explorer/testnet/tx/b04f4d8a5e03266743b22586269ec4779c3607eb1aee66651fd279d32791f2ed) and [her pickup](https://stellar.expert/explorer/testnet/tx/2fc084665281401210f15703b0b29978649d3fc827a14edf90a038f061ceeffc) carry credentials of the type `SOROBAN_CREDENTIALS_ADDRESS_V2`. The page reads them in [`guard.ts`](../web/src/stellar/guard.ts#L20-L23). The test "W3: an approval written in the newer address form is read the same" in [`guard.mutation.test.ts`](../web/src/stellar/guard.mutation.test.ts#L15-L18) covers it |
+| x402 on Stellar | A payment inside a web request. The facilitator can [pay the network fee](https://developers.stellar.org/docs/build/agentic-payments/x402/seller-and-agent-guide#fee-sponsorship), so the buyer needs no XLM for it | Our test agent, built with the x402 Foundation's stock client (`@x402/fetch` with `@x402/stellar`), pays the 20 test USDC deposit of a spot. Our server is the facilitator, on testnet only, and pays that fee | [The payment](https://stellar.expert/explorer/testnet/tx/9dd33fb3ba63185d971be70151a245931f177156e9b06d97e736baae68ecdeb5): one account signs the transfer and another pays the fee. [The whole order](transactions.md#an-ai-agent-buys-with-x402), [how to check it](agents.md#verify-an-x402-purchase) and test `A14` in [`agent.spec.ts`](../web/e2e/agent.spec.ts#L77) |
 
 The fee that x402 covers is the network fee of that payment. An agent's account still needs its own XLM reserve to exist and to hold USDC. The passkey check, USDC and the allowance that NESTRA also uses are older than 2026. They are under [Why Stellar](#why-stellar).
 
@@ -63,9 +63,9 @@ The cents use XLM at 0.115 dollars (CoinGecko, December 23, 2026). The main netw
 | A shared unit for three people, from opening it to the last pickup | 0.233 XLM | 2.7 | 95% |
 | A whole visit to our demo, with its made-up buyers | 0.329 XLM | 3.8 | 97% |
 
-On December 31, 2026 the same script printed 0.523 XLM for the shared unit and 0.650 XLM for a whole visit, with 0.010 XLM for each buyer, so the totals move with recent traffic and the cost of each buyer does not.
+On December 31, 2026 the same script printed 0.523 XLM for the shared unit, 0.650 XLM for a whole visit and 0.010 XLM for each buyer. On January 1, 2027 it printed 0.542, 0.657 and 0.017. Every figure moves with the last two days of traffic. In these three runs each buyer stayed under 0.02 XLM.
 
-Almost everything we pay is storage. Stellar charges rent for keeping data, and each step that changes a purchase pays to keep it for 110 days or more. The work itself is small. The heaviest step, preparing the demo, asks for about 13 million instructions, and [the limit of the main network](https://developers.stellar.org/docs/networks/resource-limits-fees) is 400 million for one transaction. So a cheaper version would store less, not calculate less.
+Almost everything we pay is storage. Stellar charges rent for keeping data, and each step that changes a purchase pays to keep it for 110 days or more. The work itself is small. The heaviest step, preparing the demo, asks for about 13 million instructions, and [the limit of the main network](https://developers.stellar.org/docs/networks/resource-limits-fees) is 400 million for one transaction. So a cheaper version would store less, not calculate less. Storing less means fewer or smaller entries, not fewer days. On the main network a new lasting entry is kept for at least about 120 days anyway, and our contract already pays for that long on testnet.
 
 **Is it efficient?** On Mary's piece NESTRA charges 1.13 and in that run the network charged about 0.004 dollars. So the network costs around 0.4% of what we earn on that order. That is why a purchase of 14.68 can be split among three recipients, with the change sent back, and still make sense.
 
@@ -80,7 +80,7 @@ The buyer never sees this fee as a charge. It is paid in XLM, Stellar's own curr
 | An agent with a limit | The agent, with a little XLM of its own |
 | Anyone who sends somebody else's refund | Whoever sends it |
 
-**This works only on the test network**, because Friendbot does not exist on the main one. A fingerprint account is a contract, and a contract [cannot pay its own fees](https://developers.stellar.org/docs/build/guides/transactions/fee-sponsorship). Real buyers need a relayer that sends the transaction and pays for it while they keep the only right to approve it. Stellar documents [the open source one by OpenZeppelin](https://developers.stellar.org/docs/tools/openzeppelin-relayer) and a managed service. We have not built this part. It is on the [roadmap](roadmap.md#finish-what-is-open).
+**This works only on the test network**, because Friendbot does not exist on the main one. A fingerprint account is a contract, and a contract [cannot pay its own fees](https://developers.stellar.org/docs/build/guides/transactions/fee-sponsorship). A fee bump alone does not solve it, because a contract [cannot sign the inner transaction](https://developers.stellar.org/docs/build/guides/transactions/fee-bump-transactions). Real buyers need a relayer that sends the transaction and pays for it while they keep the only right to approve it. They would depend on that relayer to get a transaction in. Stellar documents [the open source one by OpenZeppelin](https://developers.stellar.org/docs/tools/openzeppelin-relayer) and a managed service. Smart Account Kit can send through a relayer with its `relayerUrl` setting. We have not connected one, and the demo pays with a throwaway test account instead. A relayer is on the [roadmap](roadmap.md#finish-what-is-open).
 
 ## Why Stellar
 
@@ -88,7 +88,7 @@ Each reason is something NESTRA already uses, except the last one.
 
 - **Dollars that can wait.** Circle's USDC is [native on Stellar](https://developers.stellar.org/docs/tokens/cross-chain-transfers), so a deposit keeps its value in dollars while the group fills up.
 - **No wallet to install.** Stellar contracts can check [a passkey](https://developers.stellar.org/docs/learn/fundamentals/contract-development/authorization#secp256r1-passkeys-and-contract-accounts), the key behind a fingerprint or a face. The person writes down no secret words. We tested it with a simulated fingerprint in desktop browsers.
-- **Limits inside the money itself.** The USDC contract has [an allowance with an amount and an end date](https://developers.stellar.org/docs/tokens/token-interface#allowances). So the limit you give an agent is not only our word.
+- **Limits inside the money itself.** The USDC contract has [an allowance with an amount and a last ledger](https://developers.stellar.org/docs/tokens/token-interface#allowances). It works as an end date because a ledger closes about every 5 seconds. The network caps how far ahead that ledger can be. So the limit you give an agent is not only our word.
 - **Fees we measured.** They are in the table above.
 - **A way to local money, later.** Stellar has [a standard for businesses that change pesos and tokens](https://developers.stellar.org/docs/learn/fundamentals/anchors). We have not connected one. [What it would take](roadmap.md#from-pesos-to-usdc-and-back).
 
@@ -110,7 +110,7 @@ A contract cannot see a piece of wood. It knows what each person signed and not 
 
 [The first market](pilot.md) is Resistencia and the students of National University of the Northeast (Universidad Nacional del Nordeste, UNNE) who buy materials there.
 
-## Why a blockchain, and why Stellar
+## In short
 
 **The hard part is who holds the money.** Strangers pay before anyone knows if the group will fill up. **Nobody has a key to take it or change the rules, not even us.**
 
@@ -135,7 +135,7 @@ It is never automatic. You ask with a button and your money can only go to you. 
 
 On the test network our team is the arbiter. That has to change before mainnet. [Every rule and deadline](contract.md).
 
-### Why Stellar in the README
+### The four reasons in one place
 
 - **Low cost.** The five steps of the finished order above cost [0.035 XLM in fees](business-model.md#what-it-costs-to-run), less than one US cent. This is what that run cost and not a fixed price. Another run cost 0.015. Opening the account is extra. [The full answer, with the costs and who pays them](why-stellar.md).
 - **A stable amount.** Circle issues USDC [on Stellar itself](https://developers.stellar.org/docs/tokens/cross-chain-transfers), so a deposit can wait for days in dollars.
