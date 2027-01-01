@@ -85,6 +85,8 @@ test('A1: Emily takes the last spot, the price drops for everyone and she picks 
   }
   await expect(page.getByTestId('signShop').locator('s')).toHaveText('87,36 USDC')
   await expect(page.getByTestId('signShop').locator('b')).toHaveText('81,12 USDC')
+  // Her saving and the drop of the two orders, added up under them.
+  await expect(page.getByTestId('together')).toHaveText('Entre vos y los dos negocios pagan 19,80 USDC menos.')
   // Together the three pieces cost more than a whole sheet, so the page says why.
   await unfold(page, 'Por qué baja el precio')
   await expect(page.getByText('Las tres piezas ya incluyen el corte del taller.')).toBeVisible()
@@ -3254,6 +3256,9 @@ test('Audit: after the demo the three ways, Bulk and Explore no longer offer the
   // And from the home.
   await page.evaluate(() => { location.hash = '/last-spot' })
   await page.getByRole('button', { name: 'Deposit 20.00' }).click()
+  // What the group pays less is one sum, in the words and the decimal mark of each language.
+  await page.getByText('See how you unlocked the discount', { exact: true }).click()
+  await expect(page.getByTestId('together')).toHaveText('You and the two businesses pay 19.80 USDC less together.')
   await page.getByRole('button', { name: 'See my order' }).click()
   for (const name of ['Close the group order', 'Get 5.32 USDC back', 'Play the shop and say it’s ready', 'I picked it up']) await page.getByRole('button', { name }).click()
   await compare()

@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import { TEXTS } from '../i18n/texts'
-import { EMILY, PIECES } from '../purchase/demo'
+import { EMILY, PIECES, snapshot } from '../purchase/demo'
 import { money, show } from '../purchase/money'
-import { ANNA_COST, ANNA_WORK, LESS_THAN_BARE, LESS_THAN_LOOSE, LESS_THAN_WHOLE, LOOSE, SHARED, SHEET_CM, STEP, UNUSED, USED, WHOLE, WHOLE_BARE, WHOLE_WORKED } from './gain'
+import { ANNA_COST, ANNA_WORK, LESS_THAN_BARE, LESS_THAN_LOOSE, LESS_THAN_WHOLE, LESS_TOGETHER, LOOSE, SHARED, SHEET_CM, STEP, UNUSED, USED, WHOLE, WHOLE_BARE, WHOLE_WORKED } from './gain'
 
 const said = (amount: bigint) => show(amount, '.')
 
@@ -35,6 +35,20 @@ test('the largest piece costs more than the bare sheet only because of its prepa
   expect(ANNA_COST).toBeGreaterThan(WHOLE)
   expect(ANNA_COST - ANNA_WORK).toBeLessThan(WHOLE)
   expect(ANNA_COST).toBeLessThan(WHOLE_WORKED)
+})
+
+test('the group pays 19.80 less together, her saving plus the drop of the two whole-sheet orders', () => {
+  const [open, full] = [snapshot(false), snapshot(true)]
+  const drops = open.orders.map((order, i) => order.deal.cost - full.orders[i]!.deal.cost)
+  expect([said(LESS_THAN_LOOSE.amount), ...drops.map(said)]).toEqual(['7.32', '6.24', '6.24'])
+  expect(LESS_TOGETHER).toBe(LOOSE - SHARED + drops[0]! + drops[1]!)
+  expect(said(LESS_TOGETHER)).toBe('19.80')
+  expect(show(LESS_TOGETHER, ',')).toBe('19,80')
+  // The sentence takes the amount from the prices and never types it.
+  for (const text of TEXTS.lessTogether) {
+    expect(text).toContain('{saved}')
+    expect(text).not.toMatch(/\d/)
+  }
 })
 
 test('her piece is about 15% of the sheet, so alone about 85% stays unused', () => {
