@@ -6,3 +6,9 @@ export class WalletCancelled extends Error { override name = 'WalletCancelled' }
 export class WrongNetwork extends Error { override name = 'WrongNetwork' }
 /** That wallet is not in this browser. */
 export class NoWallet extends Error { override name = 'NoWallet' }
+/** The wallet signed with another account or for another network. Nothing was sent. */
+export class NotThisWallet extends Error { override name = 'NotThisWallet' }
+/** The account has too little test XLM for the reserve and the fees. */
+export class LowXlm extends Error { override name = 'LowXlm' }
+/** The account has too little test USDC for the deposit. */
+export class NoUsdc extends Error { override name = 'NoUsdc' }
