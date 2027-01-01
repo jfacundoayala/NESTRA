@@ -2,7 +2,7 @@
 <h1 align="center">NESTRA</h1>
 <p align="center"><strong>One small piece can lower the price of an entire order.</strong></p>
 
-NESTRA lets students, makers and small businesses buy materials together. Each buyer pays for their own piece. When the group qualifies for a volume discount, even buyers who joined earlier can save. NESTRA earns a fee on completed purchases.
+Small buyers pay more per square meter and can end up with material they do not use. NESTRA lets students, makers and small businesses buy materials together. Each buyer pays for their own piece. When the group qualifies for a volume discount, even buyers who joined earlier can save.
 
 **Mary pays 14.68 instead of 22.00 USDC for the same piece. Two businesses save 6.24 USDC each.** Try this example on Stellar Testnet with test funds and example buyers. No wallet or installation required.
 
@@ -65,11 +65,16 @@ The distinctive rule is how the cut plan affects the price. Soroban counts funde
 
 <a id="why-now-and-why-here"></a>
 
-Our first users are Industrial Design students at the **National University of the Northeast (Universidad Nacional del Nordeste, UNNE)** in Resistencia, Argentina. Lucía's university project prompted the research. We also see a use for independent makers, workshops and small businesses.
+**Small orders miss the volume price.** A student who needs one piece does not buy enough to reach it. We think the same holds for self-taught makers and independent workers. Some shops sell only whole units, so these buyers take more than they need. The rest can end up stored unused or thrown away.
+
+**It happened to Lucía.** For a university project her team bought a whole 0.90 × 2.40 m board of 15 mm eucalyptus. By her recollection, the wood cost about USDC 34.29 and transport about USDC 22.86. Nearly half the board was left over. [Field notes](docs/field-notes.md#lucías-own-purchase)
+
+Our first users are Industrial Design students at the **National University of the Northeast (Universidad Nacional del Nordeste, UNNE)** in Resistencia, Argentina.
 
 - **Price gap.** Smaller formats cost more per square meter in **35 of 43 comparisons (81.4%)**. The median difference across all 43 was **+27.3%**. We matched material and thickness within each shop. Some formats include cutting.
 - **Consistency.** In 17 of the 24 shops every smaller format we checked cost more per square meter. In 4 it never did and in 3 it depends on size or thickness.
-- **Supplier fit.** All 14 suppliers who answered the combined-order question across seven categories said they could take one consolidated order. These are ordering practices, not signed partnerships.
+- **Supplier fit.** In Resistencia, 14 shops across seven material categories told us they could receive one combined order. Five set a minimum size, and three of them sell whole units only, which supports splitting one unit into spots. Four described a possible discount. These are ordering practices, not signed partnerships.
+- **Local quote.** One supplier quoted USDC 77.70 for a full MDF board. In our layout, eight pieces for three projects use about 91% of it. The projects are an example and the shop has not confirmed the layout. [Supplier inquiry](docs/supplier-inquiry.md#local-mdf-quote-and-modeled-savings)
 - **Buyer research.** Lucía asked six classmates and recorded three written responses. [Research and sources](docs/market-validation.md)
 
 ## Business model
@@ -103,6 +108,11 @@ Published prices use a [fixed conversion](docs/business-model.md). Figures are c
 ![Screens from the demo: Mary chooses a piece, completes the group, and checks her purchase](docs/images/last-spot.png)
 
 </details>
+
+- **[Pricing example](https://nestramarket.vercel.app/?lang=en#/shared-quote).** Compare three individual purchases with one shared order, fees included. A simulation in example USDC.
+- **[What if something goes wrong?](https://nestramarket.vercel.app/?lang=en#/what-if)** Press one button to make a Testnet order fail, then see the deposit claimed back.
+- **[Material library](https://nestramarket.vercel.app/?lang=en#/explore).** Post a leftover piece for someone else to pick up. That person contributes 2.00 USDC, all of it to NESTRA. Simulated listings.
+- **[Inspire](https://nestramarket.vercel.app/?lang=en#/inspire).** See what a leftover piece can become. Ideas come from our list and an AI, with example pictures.
 
 ## Why Stellar
 
