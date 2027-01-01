@@ -1,0 +1,64 @@
+name: Attest candidate Soroban contracts
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/attest-contracts.yml'
+      - 'scripts/candidate_build.py'
+
+permissions: {}
+
+jobs:
+  provenance:
+    if: github.repository == 'jfacundoayala/nestra' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.99.1 --profile minimal --component clippy --target wasm32v1-none
+      - uses: stellar/stellar-cli@f2a7b74175c34585f3b30a1abf42a2d41cbcc390 # v30.0.1
+        with:
+          version: 30.0.1
+      - run: python3 scripts/verify_build.py
+      - run: python3 scripts/candidate_build.py
+      # One subject per statement so every contract is subject[0] for SEP-55 readers.
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-path: contracts/target/sep55/nestra.wasm
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-path: contracts/target/sep55/nestra_demo.wasm
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-path: contracts/target/sep55/nestra_gate.wasm
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-path: contracts/target/sep55/nestra_mailbox.wasm
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-path: contracts/target/sep55/nestra_permit.wasm
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-path: contracts/target/sep55/nestra_person.wasm
+      - name: Verify every attestation against this workflow and commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for file in contracts/target/sep55/*.wasm; do
+            gh attestation verify "$file" --repo "$GITHUB_REPOSITORY" \
+              --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/attest-contracts.yml" \
+              --source-digest "$GITHUB_SHA" || exit 1
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: candidate-contracts-${{ github.sha }}
+          path: contracts/target/sep55/*.wasm
+          if-no-files-found: error
