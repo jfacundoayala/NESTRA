@@ -68,6 +68,22 @@ The first command checks the source archive and build metadata offline. The seco
 
 To save the exact archive, use `python scripts/verify_build.py --archive nestra-source.tar` with a new output path. The single root is `contracts/`. It contains the build script, toolchain file and each crate's manifest, lockfile and Rust sources. USTAR entries use sorted paths, fixed modes, zero timestamps and LF source files. The SHA-256 of those archive bytes is `source_sha256`. The archive excludes build outputs and credentials. Run `python scripts/test_verify_build.py` to test rejection of modified sources, records and binaries.
 
+## Candidate provenance for the next deployment
+
+Run `python scripts/candidate_build.py` from the repository root with the same tools listed above. The six candidate files under `contracts/target/sep55/` each carry `source_repo=github:jfacundoayala/nestra`. Adding metadata changes their hashes. Keep the current Testnet evidence separate.
+
+The [provenance workflow](../.github/workflows/attest-contracts.yml) runs on this repository's main branch when the workflow or candidate builder changes, or on manual request. It builds from the selected commit, checks the source metadata, requests an individual GitHub provenance attestation for each file and verifies each against the workflow and commit before uploading the candidates. It cannot deploy them. Local builds produce no GitHub attestations.
+
+To check a downloaded file, use the full commit SHA from the successful workflow run and the GitHub CLI.
+
+```sh
+gh attestation verify nestra.wasm --repo jfacundoayala/nestra \
+  --signer-workflow jfacundoayala/nestra/.github/workflows/attest-contracts.yml \
+  --source-digest "$COMMIT_SHA"
+```
+
+[SEP-55](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0055.md) ties provenance to the exact Wasm hash. Only claim an attested deployment after matching that hash to the contract on the network.
+
 ## Read more
 
 - [The contract](../docs/contract.md): the life of a purchase, every function, how the price is worked out, limits and deadlines.

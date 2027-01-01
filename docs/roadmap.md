@@ -34,7 +34,7 @@ The supplier receives a coordinated request in the proposed commercial workflow.
 | An arbiter from outside, with a screen | On testnet the arbiter is our own team and decides [from the command line](transactions.md#a-buyer-complains-and-the-arbiter-decides) |
 | Leaving a group early | Today a deposit waits until the closing date. This comes after the hackathon and needs a new contract |
 | A pickup code | Today a shop can say it is ready when it is not, and a buyer who says nothing loses the money. This comes after the hackathon and needs a new contract |
-| Attested contract builds | Today GitHub [rebuilds the contracts and compares hashes](transactions.md#the-code-here-is-the-code-on-stellar). The next deployment adds the `source_repo` entry and a GitHub attestation ([SEP-55](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0055.md)), and records the build environment (SEP-58) |
+| Attested contract builds | Today GitHub [rebuilds the contracts and compares hashes](transactions.md#the-code-here-is-the-code-on-stellar). The [candidate workflow](../contracts/README.md#candidate-provenance-for-the-next-deployment) prepares SEP-55 provenance for a future deployment. The current Testnet checks use separate SEP-58 records |
 | Our own index of contract events | Today old transactions are read from Horizon, which Stellar's docs describe as [nearing end-of-life](https://developers.stellar.org/docs/data/apis), and the public RPC keeps about 7 days |
 | Small orders that [fill a purchase](security.md#known-risks) | The next version of the contract limits whole-unit orders by quantity and not by count, or asks a minimum per order |
 
