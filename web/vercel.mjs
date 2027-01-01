@@ -5,6 +5,7 @@
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { build } from 'vite'
 import { headersFor } from './server/headers.ts'
+import { stellarToml, TOML_HEADERS } from './server/toml.ts'
 
 const out = new URL('../.vercel/output/', import.meta.url)
 const path = (relative) => decodeURIComponent(new URL(relative, out).pathname).replace(/^\/([A-Z]:)/, '$1')
@@ -37,6 +38,7 @@ await writeFile(path('config.json'), JSON.stringify({
   version: 3,
   routes: [
     { src: '/(.*)', headers: headersFor(network), continue: true },
+    { src: '/.well-known/stellar.toml', headers: TOML_HEADERS, continue: true },
     { src: '/assets/(.*)', headers: { 'cache-control': 'public, max-age=31536000, immutable' }, continue: true },
     // Fonts, pictures and videos keep their name when they change, so they are asked for again after a day.
     { src: '/(?:fonts|ideas|materials|video)/(.*)', headers: { 'cache-control': 'public, max-age=86400, stale-while-revalidate=604800' }, continue: true },
@@ -47,3 +49,5 @@ await writeFile(path('config.json'), JSON.stringify({
   ],
 }, null, 2))
 await writeFile(path('static/not-found.json'), JSON.stringify({ error: 'not found' }))
+await mkdir(path('static/.well-known/'), { recursive: true })
+await writeFile(path('static/.well-known/stellar.toml'), stellarToml(network, 'https://nestramarket.vercel.app'))
